@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKF Cursus — enlightened.services</title>
+<link rel="icon" href="data:," />
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #151f32;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
+    color: var(--text);
+  }
+  main {
+    width: min(760px, 100%);
+    background: rgba(21, 31, 50, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 34px 32px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  }
+  .kicker {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.15; }
+  p { color: var(--muted); line-height: 1.65; font-size: 14.5px; margin: 0 0 22px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  a.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  a.btn:hover { border-color: var(--accent); color: var(--accent); }
+  a.btn.primary {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #082f49;
+    border: 0;
+  }
+  a.btn.primary:hover { color: #082f49; filter: brightness(1.08); }
+  .note {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: #64748b;
+  }
+  .note a { color: #94a3b8; }
+  @media (max-width: 560px) {
+    main { padding: 26px 20px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Open Knowledge Format · OKF v0.3</div>
+  <h1>De kennisbank die mensen én AI begrijpen</h1>
+  <p>
+    Een praktische cursus over het Open Knowledge Format: kennis als leesbare
+    tekstbestanden met een etiket, bronnen, vertrouwen en goedgekeurde berekeningen.
+    Beginnend bij opruimen en structureren, tot AI-agenten en Knowledge CI.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="references/lessons/course-overview.html">Start de cursus →</a>
+    <a class="btn" href="references/lessons/course-studio.html?lesson=0">Course Studio</a>
+    <a class="btn" href="viz.html">Kennisgraaf</a>
+    <a class="btn" href="https://github.com/herbrandhofker/okf.enlightened.services" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="note">
+    © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under CC-BY-4.0
+  </div>
+</main>
+</body>
+</html>
