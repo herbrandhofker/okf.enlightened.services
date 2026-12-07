@@ -1,0 +1,6 @@
+# Lab workspaces and scratch directories (dot-prefixed paths are excluded from OKF bundles per SPEC.md §3.2)
+.lab-workspace/
+.playwright-demo/
+.venv/
+__pycache__/
+*.pyc

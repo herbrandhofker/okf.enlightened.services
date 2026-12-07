@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKF v0.3 Interactive Course Studio (Les 0 t/m 7)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #151f32;
+    --panel-alt: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 145px;
+  }
+  .topbar {
+    background: #090e1a;
+    border-bottom: 1px solid #1e293b;
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .topbar-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .lesson-switch {
+    background: #151f32;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s;
+  }
+  .lesson-switch:hover { border-color: var(--accent); color: var(--text); }
+  .lesson-switch.current {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #082f49;
+    border-color: var(--accent);
+    font-weight: 800;
+  }
+  .lesson-switch.lab-pill {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+  }
+  .lesson-switch.lab-pill.current {
+    background: linear-gradient(135deg, #059669, #34d399);
+    color: #022c22;
+    border-color: var(--green);
+    font-weight: 800;
+  }
+  .lesson-switch.done {
+    border-color: rgba(52, 211, 153, 0.75);
+    color: #a7f3d0;
+  }
+  .topbar-sep {
+    width: 1px;
+    height: 18px;
+    background: #334155;
+    margin: 0 6px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand h1 { font-size: 16.5px; margin: 0; font-weight: 700; }
+  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-pill {
+    background: var(--panel-alt);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-pill.active {
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+  main { max-width: 1180px; margin: 24px auto; padding: 0 24px; }
+  .slide { display: none; animation: fadeIn 0.3s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide-kicker {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .slide-header h2 { font-size: 27px; margin: 0 0 8px 0; }
+  .slide-header p { margin: 0 0 20px 0; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 900px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 20px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .card:hover { border-color: #64748b; transform: translateY(-2px); }
+  .card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow), 0 10px 26px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), var(--panel));
+  }
+  .card h3 { margin: 10px 0 7px 0; font-size: 16.5px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.8px; line-height: 1.5; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill-red { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+  .pill-amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+  .pill-green { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+  .pill-blue { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+
+  .detail-box {
+    margin-top: 16px;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 11px;
+    padding: 16px 20px;
+  }
+  .detail-box h4 { margin: 0 0 6px 0; font-size: 15.5px; }
+  .detail-box p { margin: 0; color: #cbd5e1; font-size: 14.2px; line-height: 1.58; }
+
+  .dim-list { display: flex; flex-direction: column; gap: 9px; }
+  .dim-btn {
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: var(--text);
+    font-size: 13.8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dim-btn.selected {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+  }
+
+  pre.code-view {
+    background: #090e1a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px;
+    margin: 0;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 12.8px;
+    line-height: 1.62;
+    overflow-x: auto;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+  }
+  .code-line { display: block; padding: 1px 7px; border-radius: 4px; }
+  .code-line.hl {
+    background: rgba(56, 189, 248, 0.24);
+    border-left: 3px solid var(--accent);
+    color: #ffffff;
+  }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 13px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #082f49;
+    border-color: var(--accent);
+  }
+
+  .quiz-q {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 19px;
+    margin-bottom: 14px;
+  }
+  .quiz-q h4 { margin: 0 0 11px 0; font-size: 15px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    text-align: left;
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .quiz-opt.correct { background: rgba(52, 211, 153, 0.17); border-color: var(--green); color: #ecfdf5; }
+  .quiz-opt.wrong { background: rgba(248, 113, 113, 0.17); border-color: var(--red); }
+  .quiz-fb { margin-top: 9px; font-size: 13.2px; color: var(--green); display: none; }
+
+  .cta-graph {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #082f49;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 6px;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .voice-script {
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 12px 16px;
+  }
+  .voice-script summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 13.5px;
+    user-select: none;
+  }
+  .voice-script .voice-step { margin-top: 12px; }
+  .voice-script .voice-step-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .voice-script .voice-step p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .voice-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .voice-edit, .voice-play {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .voice-edit:hover, .voice-play:hover { border-color: var(--accent); color: var(--accent); }
+  .voice-play.playing { border-color: var(--green); color: var(--green); }
+  .voice-step-actions { display: flex; gap: 6px; }
+  .voice-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .voice-select {
+    background: #151f32;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .voice-edit-area {
+    width: 100%;
+    min-height: 96px;
+    background: #0b1120;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit;
+    line-height: 1.55;
+    resize: vertical;
+  }
+  .voice-edit-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .voice-save, .voice-cancel {
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .voice-save {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #082f49;
+    border: 0;
+  }
+  .voice-cancel {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .voice-edit-error {
+    color: var(--amber);
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .ux-hint {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #bae6fd;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .ux-hint button {
+    background: transparent;
+    border: 0;
+    color: #7dd3fc;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .slide-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 24px;
+    background: rgba(9, 14, 26, 0.96);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .slide-footer button {
+    background: #151f32;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .slide-footer button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .slide-footer button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .slide-progress {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .copyright {
+    color: #64748b;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .copyright:hover { color: var(--accent); }
+  .complete-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .complete-btn:hover { border-color: var(--green); color: var(--green); }
+  .complete-btn.done {
+    border-color: var(--green);
+    color: #a7f3d0;
+    background: rgba(52, 211, 153, 0.12);
+  }
+
+  .code-line .tok {
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    padding: 0 3px;
+    font: inherit;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .tok-index { color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+  .tok-log { color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
+  .code-line .tok:hover { text-decoration: underline; }
+  .token-popup {
+    position: fixed;
+    z-index: 100;
+    background: #0b1120;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    font-size: 13px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+  }
+  .token-popup[hidden] { display: none; }
+  .token-popup h4 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: var(--accent);
+  }
+  .token-popup p { margin: 0; }
+  .token-popup .token-example {
+    margin: 10px 0 0;
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    max-height: none;
+    overflow: visible;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .actor-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tok-human, .tok-team, .tok-process, .tok-tool, .tok-source {
+    border: 1px solid var(--border);
+    background: #151f32;
+    color: #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tok-human { color: #34d399; border-color: rgba(52, 211, 153, 0.5); }
+  .tok-team { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); }
+  .tok-process { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); }
+  .tok-tool { color: #c084fc; border-color: rgba(192, 132, 252, 0.5); }
+  .tok-source { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); }
+  .tok-inline {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline dotted;
+    cursor: pointer;
+  }
+  .tok-inline:hover { text-decoration: underline solid; }
+  .actor-chips .tok:hover { text-decoration: underline; }
+  .card-example {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  .card-example-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .card-example pre {
+    margin: 0;
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" id="lesson-switcher">
+  <span class="topbar-label">OKF v0.3 Cursus Studio:</span>
+</div>
+
+<header>
+  <div class="brand"><h1 id="lesson-title">Laden...</h1></div>
+  <div class="voice-bar">
+    <label for="voice-select">🔊 Stem</label>
+    <select id="voice-select" class="voice-select" title="Kies een stem of zet hem uit">
+      <option value="off">Uit</option>
+      <option value="pim">Pim (NL)</option>
+      <option value="nathalie">Nathalie (BE)</option>
+      <option value="custom">Eigen opname</option>
+    </select>
+    <audio id="voice-player" preload="none"></audio>
+  </div>
+  <nav class="nav-pills" id="slide-nav"></nav>
+</header>
+
+<main>
+  <div class="ux-hint" id="ux-hint">
+    <span>💡 <strong>Zo werkt het:</strong> kies een dia in de balk hierboven, of gebruik <strong>Volgende</strong> onderaan. Op de dia zelf kun je op kaarten, tabs en knoppen klikken voor meer uitleg.</span>
+    <button id="ux-hint-close" title="Uitleg sluiten" aria-label="Uitleg sluiten">×</button>
+  </div>
+  <div id="slides-root"></div>
+</main>
+
+<footer class="slide-footer">
+  <button id="btn-prev">← Vorige</button>
+  <div class="footer-center">
+    <span class="slide-progress" id="slide-progress">Dia 1</span>
+    <button class="complete-btn" id="btn-complete" title="Markeer deze les als voltooid">Markeer als voltooid</button>
+    <a class="copyright" href="https://enlightened.services" target="_blank" rel="noopener">© 2026 enlightened.services</a>
+  </div>
+  <button id="btn-next">Volgende →</button>
+</footer>
+
+<div id="token-popup" class="token-popup" hidden></div>
+
+<script>
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function highlightTokens(text) {
+  return escapeHtml(text)
+    .replace(/index\.md/g, '<button type="button" class="tok tok-index" data-tok="index">index.md</button>')
+    .replace(/log\.md/g, '<button type="button" class="tok tok-log" data-tok="log">log.md</button>');
+}
+
+function cardDetailHtml(card) {
+  let html = `<h4>${escapeHtml(card.detailTitle)}</h4><p>${escapeHtml(card.detailBody)}</p>`;
+  if (card.example) {
+    html += `<div class="card-example"><div class="card-example-label">📄 Voorbeeld</div><pre>${escapeHtml(card.example)}</pre></div>`;
+  }
+  return html;
+}
+
+const PROGRESS_KEY = "okf-course-progress-v1";
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch { return {}; }
+}
+function saveProgress(p) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+}
+
+const TOKEN_INFO = {
+  index: {
+    title: "index.md — inhoudsopgave",
+    body: "index.md is een gereserveerde naam: de inhoudsopgave van een map. Je ziet welke onderwerpen erin staan en waar ze te vinden zijn. Niet verplicht in elke map, wel aanbevolen. De index.md in de hoofdmap is sterk aanbevolen—ontbreekt hij, dan waarschuwt de validator (W125). In een submap heeft hij geen etiket.",
+    example: "# Tabellen\n\n* [Klantabonnementen](klantabonnementen.md) - Eén rij per abonnement.\n* [Betalingen](betalingen.md) - Eén rij per betaling."
+  },
+  log: {
+    title: "log.md — wijzigingsdagboek",
+    body: "log.md is een gereserveerde naam: het wijzigingsdagboek. Het houdt in gewone taal bij wat er is veranderd: nieuwe kennis, vervangen kennis, en wanneer. De nieuwste datum staat bovenaan. Een log.md heeft nooit een etiket.",
+    example: "# Wijzigingsdagboek\n\n## 2026-12-07\n* **Nieuw**: Klantabonnementen toegevoegd.\n* **Verouderd**: Oude omzetdefinitie vervangen.\n\n## 2026-11-20\n* **Start**: Kennisbundel opgezet."
+  },
+  human: {
+    title: "human:naam — een echt persoon",
+    body: "Alleen human: telt als human-reviewed. Gebruik dit nooit voor een tool of een verzonnen naam.",
+    example: "verified:\n  - by: human:alice\n    at: 2026-11-22T09:30:00Z"
+  },
+  team: {
+    title: "team:naam — een team",
+    body: "Een team is nuttig, maar geen persoon die tekent. Het telt als machine-confirmed.",
+    example: "author: team:finance"
+  },
+  process: {
+    title: "process:naam — automatische controle",
+    body: "Een script of geplande controle. Het telt als machine-confirmed.",
+    example: "verified:\n  - by: process:nachtcontrole\n    at: 2026-11-21T02:00:00Z"
+  },
+  tool: {
+    title: "tool/versie — AI of script",
+    body: "De naam vóór de slash is vrij: dat is je tool of model. Het telt als machine-confirmed.",
+    example: "generated:\n  by: ai-hulp/versie-4"
+  },
+  "source-id": {
+    title: "id — vaste naam van de bron",
+    body: "Een korte, vaste naam die je zelf kiest. Gebruik dezelfde naam in de voetnoot.",
+    example: "sources:\n  - id: omzetbeleid"
+  },
+  "source-resource": {
+    title: "resource — waar staat de bron?",
+    body: "Een link of pad naar de plek waar de bron staat, bijvoorbeeld een wiki, dashboard of bestand.",
+    example: "resource: https://wiki.novapay.example/omzetbeleid"
+  },
+  "source-title": {
+    title: "title — leesbare naam",
+    body: "De naam die mensen te zien krijgen. Handig voor wie de bron later opzoekt.",
+    example: "title: Omzetbeleid v4"
+  },
+  "source-footnote": {
+    title: "[^id] — verwijzing in de tekst",
+    body: "Een voetnoot verwijst naar de bron met dat id. Zo zie je precies welke zin uit welke bron komt.",
+    example: "De MRR laat eenmalige kosten weg.[^omzetbeleid]"
+  },
+  "metric-example": {
+    title: "Metriek — een meetbaar cijfer",
+    body: "Een metriek beschrijft één cijfer: wat het betekent en hoe je het berekent. Bijvoorbeeld de maandelijkse omzet.",
+    example: "---\ntype: Metriek\ntitle: Maandelijkse omzet\ndescription: De omzet van alle actieve abonnementen in één maand.\n---\n\n# Definitie\nDe maandelijkse omzet is het totaal van de maandbedragen\nvan alle actieve abonnementen.\n\n# Berekening\nTel de maandbedragen op. Gratis proefmaanden tellen niet mee."
+  },
+  "attested-location": {
+    title: "Waar staat een Attested Computation?",
+    body: "De computation is kennis: een .md-bestand in computations/. De executor en attester zijn gereedschap: scripts onder references/. Eén script kan door meerdere berekeningen gebruikt worden.",
+    example: "kennisbank/\n├── computations/                      ← kennis: de berekening\n│   └── monthly-recurring-revenue.md\n├── metrics/                           ← kennis: de definitie\n│   └── mrr.md\n└── references/                        ← gereedschap: scripts\n    ├── executors/run_sqlite.py        ← voert uit\n    └── attesters/sqlite_sql_attester.py ← controleert"
+  }
+};
+
+const tokenPopup = document.getElementById("token-popup");
+document.addEventListener("click", (e) => {
+  const tok = e.target.closest(".tok");
+  if (tok) {
+    e.preventDefault();
+    const info = TOKEN_INFO[tok.dataset.tok];
+    if (!info) return;
+    tokenPopup.innerHTML = `<h4>${info.title}</h4><p>${info.body}</p>` +
+      (info.example ? `<pre class="token-example">${escapeHtml(info.example)}</pre>` : "");
+    tokenPopup.hidden = false;
+    const rect = tok.getBoundingClientRect();
+    const width = Math.min(600, window.innerWidth - 24);
+    tokenPopup.style.width = width + "px";
+    tokenPopup.style.left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left)) + "px";
+    const height = tokenPopup.offsetHeight;
+    let top = rect.bottom + 8;
+    if (top + height > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - height - 8);
+    }
+    tokenPopup.style.top = top + "px";
+    return;
+  }
+  if (!e.target.closest("#token-popup")) tokenPopup.hidden = true;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") tokenPopup.hidden = true;
+});
+
+async function boot() {
+  const params = new URLSearchParams(window.location.search);
+  const courseProgress = loadProgress();
+  const rawLesson = params.get("lesson");
+  const savedLesson = Number(courseProgress.lastLesson);
+  const lessonId = rawLesson !== null && rawLesson !== ""
+    ? Number(rawLesson)
+    : (Number.isFinite(savedLesson) && courseProgress.lastLesson !== undefined ? savedLesson : 0);
+  const resp = await fetch("lessons-manifest.json");
+  const manifest = await resp.json();
+
+  const switcher = document.getElementById("lesson-switcher");
+  manifest.lessons.forEach((l, idx) => {
+    if (l.id === 8) {
+      const sep = document.createElement("span");
+      sep.className = "topbar-sep";
+      switcher.appendChild(sep);
+    }
+    const isLab = l.id >= 8;
+    const a = document.createElement("a");
+    a.href = `?lesson=${l.id}`;
+    a.id = `switch-lesson-${l.id}`;
+    const baseLabel = l.shortLabel || (isLab ? `Lab ${l.id - 7}` : `Les ${l.id}`);
+    const done = !!courseProgress[l.id]?.completed;
+    a.className = "lesson-switch" + (isLab ? " lab-pill" : "") + (l.id === lessonId ? " current" : "") + (done ? " done" : "");
+    a.dataset.label = baseLabel;
+    a.textContent = baseLabel + (done ? " ✓" : "");
+    a.title = l.title;
+    switcher.appendChild(a);
+  });
+
+  const sep = document.createElement("span");
+  sep.className = "topbar-sep";
+  switcher.appendChild(sep);
+  const overviewLink = document.createElement("a");
+  overviewLink.className = "lesson-switch";
+  overviewLink.href = "course-overview.html";
+  overviewLink.textContent = "🏠 Overzicht";
+  switcher.appendChild(overviewLink);
+
+  const lesson = manifest.lessons.find(l => l.id === lessonId) || manifest.lessons[0];
+  const lessonIndex = manifest.lessons.findIndex(l => l.id === lesson.id);
+  const nextLesson = manifest.lessons[lessonIndex + 1] || null;
+  const rawSlide = params.get("slide");
+  const resumeSlide = (Number(courseProgress.lastLesson) === lesson.id)
+    ? Number(courseProgress.lastSlide)
+    : 0;
+  const startSlide = rawSlide ? Number(rawSlide) : (resumeSlide || 1);
+  document.title = `${lesson.title} — OKF Studio`;
+  document.getElementById("lesson-title").textContent = lesson.title;
+
+  // Map every clickable slide element to its slide index, so each spoken
+  // voice-over step can be shown beside the slide it belongs to.
+  const idToSlide = new Map();
+  lesson.slides.forEach((sl, idx) => {
+    idToSlide.set(`nav-${idx + 1}`, idx);
+    (sl.cards || []).forEach(c => idToSlide.set(c.id, idx));
+    if (sl.codeInspector) sl.codeInspector.buttons.forEach(b => idToSlide.set(b.id, idx));
+    (sl.tabs || []).forEach(t => idToSlide.set(t.id, idx));
+    (sl.quiz || []).forEach(q => q.options.forEach(o => idToSlide.set(o.id, idx)));
+  });
+
+  const stepsBySlide = new Map();
+  (lesson.steps || []).forEach((step, stepIndex) => {
+    let idx = idToSlide.get(String(step.click || "").replace(/^#/, ""));
+    if (idx === undefined) {
+      for (const extra of step.extraClicks || []) {
+        const candidate = idToSlide.get(String(extra).replace(/^#/, ""));
+        if (candidate !== undefined) { idx = candidate; break; }
+      }
+    }
+    if (idx === undefined) return;
+    if (!stepsBySlide.has(idx)) stepsBySlide.set(idx, []);
+    stepsBySlide.get(idx).push({ step, stepIndex: stepIndex + 1 });
+  });
+
+  function startVoiceEdit(button) {
+    const stepIdx = Number(button.dataset.step);
+    const step = lesson.steps[stepIdx - 1];
+    if (!step) return;
+    const holder = button.closest(".voice-step");
+    const paragraph = holder.querySelector(".voice-text");
+    const original = step.voice || "";
+
+    const area = document.createElement("textarea");
+    area.className = "voice-edit-area";
+    area.value = original;
+    paragraph.replaceWith(area);
+    button.style.display = "none";
+
+    const actions = document.createElement("div");
+    actions.className = "voice-edit-actions";
+    actions.innerHTML = `<button class="voice-save">💾 Opslaan</button><button class="voice-cancel">Annuleren</button>`;
+    area.after(actions);
+    area.focus();
+
+    const restore = (text) => {
+      const restored = document.createElement("p");
+      restored.className = "voice-text";
+      restored.textContent = text;
+      area.replaceWith(restored);
+      actions.remove();
+      button.style.display = "";
+    };
+
+    actions.querySelector(".voice-cancel").onclick = () => restore(original);
+
+    actions.querySelector(".voice-save").onclick = async () => {
+      const text = area.value.trim();
+      if (!text) { area.focus(); return; }
+      const saveBtn = actions.querySelector(".voice-save");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "⏳ Opslaan...";
+      try {
+        const res = await fetch("/api/save-script", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lesson: lesson.id, step: stepIdx, voice: text }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        step.voice = text;
+        restore(text);
+      } catch (err) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "💾 Opslaan";
+        let warning = holder.querySelector(".voice-edit-error");
+        if (!warning) {
+          warning = document.createElement("div");
+          warning.className = "voice-edit-error";
+          actions.after(warning);
+        }
+        warning.innerHTML = "Opslaan lukt niet via deze server. Start de Voice Studio met <code>node references/scripts/voice_studio.mjs --studio</code> en open de cursus daar.";
+      }
+    };
+  }
+
+  const voicePlayer = document.getElementById("voice-player");
+  const voiceSelect = document.getElementById("voice-select");
+
+  function playVoiceStep(lessonId, stepIdx, button) {
+    const voice = voiceSelect.value;
+    if (voice === "off") return;
+    const lid = String(lessonId).padStart(2, "0");
+    const sid = String(stepIdx).padStart(2, "0");
+    const folder = voice === "custom" ? "custom" : voice;
+    document.querySelectorAll(".voice-play.playing").forEach(el => el.classList.remove("playing"));
+    if (button) button.classList.add("playing");
+    voicePlayer.src = `/.playwright-demo/audio/${folder}/lesson-${lid}/step-${sid}.wav`;
+    voicePlayer.play().catch(() => {
+      if (voice === "custom") {
+        voicePlayer.src = `/.playwright-demo/audio/pim/lesson-${lid}/step-${sid}.wav`;
+        voicePlayer.play().catch(() => {});
+      }
+    });
+  }
+
+  voicePlayer.addEventListener("ended", () => {
+    document.querySelectorAll(".voice-play.playing").forEach(el => el.classList.remove("playing"));
+  });
+
+  const nav = document.getElementById("slide-nav");
+  const root = document.getElementById("slides-root");
+
+  lesson.slides.forEach((sl, idx) => {
+    const sNum = idx + 1;
+    const pill = document.createElement("button");
+    pill.className = "nav-pill" + (sNum === 1 ? " active" : "");
+    pill.id = `nav-${sNum}`;
+    pill.textContent = sl.nav;
+    pill.onclick = () => window.goSlide(sNum);
+    nav.appendChild(pill);
+
+    const sec = document.createElement("section");
+    sec.className = "slide" + (sNum === 1 ? " active" : "");
+    sec.id = `slide-${sNum}`;
+
+    let inner = `
+      <div class="slide-header">
+        <div class="slide-kicker">${lesson.kicker} · Deel ${sNum} van ${lesson.slides.length}</div>
+        <h2>${sl.heading}</h2>
+        <p>${sl.intro}</p>
+      </div>
+    `;
+
+    if (sl.cards) {
+      const detailId = `cards-detail-${sNum}`;
+      inner += `<div class="grid-3">` + sl.cards.map((c, cIdx) => `
+        <div class="card ${cIdx === 0 ? 'selected' : ''}" id="${c.id}" data-s="${sNum}" data-cidx="${cIdx}">
+          <span class="pill pill-${c.badgeTone}">${c.badge}</span>
+          <h3>${c.title}</h3>
+          <p>${c.summary}</p>
+        </div>
+      `).join("") + `</div>
+      <div class="detail-box" id="${detailId}">
+        ${cardDetailHtml(sl.cards[0])}
+      </div>`;
+    }
+
+    if (sl.codeInspector) {
+      const ci = sl.codeInspector;
+      const firstGrp = ci.buttons[0].id;
+      inner += `<div class="grid-2">
+        <div class="dim-list">` + ci.buttons.map((b, bIdx) => `
+          <button class="dim-btn ${bIdx === 0 ? 'selected' : ''}" id="${b.id}" data-s="${sNum}" data-bidx="${bIdx}">
+            ${b.label}
+          </button>
+        `).join("") + `</div>
+        <div>
+          <pre class="code-view" id="ci-code-${sNum}">` + ci.lines.map(ln =>
+            `<span class="code-line ${ln.grp === firstGrp ? 'hl' : ''}" data-grp="${ln.grp}">${highlightTokens(ln.text)}</span>`
+          ).join("") + `</pre>
+          <div class="detail-box" id="ci-note-${sNum}">
+            <p>${ci.buttons[0].note}</p>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    if (sl.tabs) {
+      inner += `<div class="tabs">` + sl.tabs.map((t, tIdx) => `
+        <button class="tab-btn ${tIdx === 0 ? 'active' : ''}" id="${t.id}" data-s="${sNum}" data-tidx="${tIdx}">
+          ${t.label}
+        </button>
+      `).join("") + `</div>
+      <pre class="code-view" id="tab-code-${sNum}">${escapeHtml(sl.tabs[0].code)}</pre>
+      <div class="detail-box" id="tab-note-${sNum}"><p>${sl.tabs[0].note}</p></div>`;
+    }
+
+    if (sl.quiz) {
+      inner += sl.quiz.map((qObj, qIdx) => `
+        <div class="quiz-q">
+          <h4>${escapeHtml(qObj.q)}</h4>
+          <div class="quiz-opts">` + qObj.options.map(o => `
+            <button class="quiz-opt" id="${o.id}" data-correct="${o.correct}" data-fb="fb-${sNum}-${qIdx}">
+              ${escapeHtml(o.text)}
+            </button>
+          `).join("") + `</div>
+          <div class="quiz-fb" id="fb-${sNum}-${qIdx}">✓ ${escapeHtml(qObj.feedback)}</div>
+        </div>
+      `).join("");
+    }
+
+    if (sl.showVizButton) {
+      inner += `<a class="cta-graph" id="btn-open-viz" href="../../viz.html">🕸️ Open Live OKF Knowledge Graph (viz.html) ➔</a>`;
+    }
+
+    if (sl.cta) {
+      inner += `<button class="cta-graph" onclick="window.goSlide(${sl.cta.slide})">${escapeHtml(sl.cta.label)}</button>`;
+    }
+
+    const slideVoiceSteps = stepsBySlide.get(idx) || [];
+    if (slideVoiceSteps.length) {
+      inner += `<details class="voice-script"><summary>🎙️ Gesproken tekst bij deze dia (${slideVoiceSteps.length}) — klik om te lezen</summary>` +
+        slideVoiceSteps.map(({ step, stepIndex }) =>
+          `<div class="voice-step">
+             <div class="voice-step-head">
+               <span class="voice-step-badge">${escapeHtml(step.badge || "")}</span>
+               <div class="voice-step-actions">
+                 <button class="voice-play" data-lesson="${lesson.id}" data-step="${stepIndex}" title="Beluister deze stap">🔊</button>
+                 <button class="voice-edit" data-lesson="${lesson.id}" data-step="${stepIndex}">✏️ Bewerk</button>
+               </div>
+             </div>
+             <p class="voice-text">${escapeHtml(step.voice || "")}</p>
+           </div>`
+        ).join("") +
+        `</details>`;
+    }
+
+    sec.innerHTML = inner;
+
+    sec.querySelectorAll(".voice-edit").forEach((btn) => {
+      btn.onclick = () => startVoiceEdit(btn);
+    });
+
+    sec.querySelectorAll(".voice-play").forEach((btn) => {
+      btn.onclick = () => playVoiceStep(Number(btn.dataset.lesson), Number(btn.dataset.step), btn);
+    });
+    root.appendChild(sec);
+
+    // Wire events
+    if (sl.cards) {
+      sl.cards.forEach((c) => {
+        const el = sec.querySelector(`#${c.id}`);
+        el.onclick = () => {
+          sl.cards.forEach(other => sec.querySelector(`#${other.id}`).classList.remove("selected"));
+          el.classList.add("selected");
+          sec.querySelector(`#cards-detail-${sNum}`).innerHTML = cardDetailHtml(c);
+        };
+      });
+    }
+    if (sl.codeInspector) {
+      sl.codeInspector.buttons.forEach((b) => {
+        const el = sec.querySelector(`#${b.id}`);
+        el.onclick = () => {
+          sl.codeInspector.buttons.forEach(other => sec.querySelector(`#${other.id}`).classList.remove("selected"));
+          el.classList.add("selected");
+          sec.querySelectorAll(`#ci-code-${sNum} .code-line`).forEach(ln => {
+            ln.classList.toggle("hl", ln.dataset.grp === b.id);
+          });
+          sec.querySelector(`#ci-note-${sNum}`).innerHTML = `<p>${b.note}</p>`;
+        };
+      });
+    }
+    if (sl.tabs) {
+      sl.tabs.forEach((t) => {
+        const el = sec.querySelector(`#${t.id}`);
+        el.onclick = () => {
+          sl.tabs.forEach(other => sec.querySelector(`#${other.id}`).classList.remove("active"));
+          el.classList.add("active");
+          sec.querySelector(`#tab-code-${sNum}`).textContent = t.code;
+          sec.querySelector(`#tab-note-${sNum}`).innerHTML = `<p>${t.note}</p>`;
+        };
+      });
+    }
+    if (sl.quiz) {
+      sec.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.onclick = () => {
+          btn.parentElement.querySelectorAll(".quiz-opt").forEach(sib => sib.classList.remove("correct", "wrong"));
+          const ok = btn.dataset.correct === "true";
+          btn.classList.add(ok ? "correct" : "wrong");
+          if (ok) document.getElementById(btn.dataset.fb).style.display = "block";
+        };
+      });
+    }
+  });
+
+  let currentSlide = 1;
+  const totalSlides = lesson.slides.length;
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnComplete = document.getElementById("btn-complete");
+  const progressEl = document.getElementById("slide-progress");
+
+  function markVisited(n) {
+    const p = loadProgress();
+    const key = String(lesson.id);
+    p[key] = p[key] || { visited: [] };
+    if (!Array.isArray(p[key].visited)) p[key].visited = [];
+    if (!p[key].visited.includes(n)) p[key].visited.push(n);
+    p[key].lastSlide = n;
+    p.lastLesson = lesson.id;
+    p.lastSlide = n;
+    saveProgress(p);
+  }
+
+  function updateCompleteButton() {
+    const done = !!loadProgress()[String(lesson.id)]?.completed;
+    btnComplete.textContent = done ? "✓ Voltooid" : "Markeer als voltooid";
+    btnComplete.classList.toggle("done", done);
+  }
+
+  function updateSwitcherProgress() {
+    const p = loadProgress();
+    document.querySelectorAll(".lesson-switch").forEach(a => {
+      if (!a.id || !a.id.startsWith("switch-lesson-")) return;
+      const id = Number(a.id.replace("switch-lesson-", ""));
+      const done = !!p[id]?.completed;
+      const base = a.dataset.label || a.textContent.replace(/ ✓$/, "");
+      a.dataset.label = base;
+      a.textContent = base + (done ? " ✓" : "");
+      a.classList.toggle("done", done);
+    });
+  }
+
+  function updateFooter(n) {
+    currentSlide = n;
+    progressEl.textContent = `Dia ${n} van ${totalSlides} · ${Math.round(n / totalSlides * 100)}%`;
+    btnPrev.disabled = n <= 1;
+    btnNext.disabled = false;
+    const nextLabel = nextLesson
+      ? (nextLesson.id >= 8 ? "Volgende lab →" : "Volgende les →")
+      : "Naar overzicht →";
+    btnNext.textContent = n >= totalSlides ? nextLabel : "Volgende →";
+    updateCompleteButton();
+  }
+
+  window.goSlide = (n) => {
+    const target = Math.max(1, Math.min(totalSlides, n));
+    document.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("active", i + 1 === target));
+    document.querySelectorAll(".nav-pill").forEach((el, i) => el.classList.toggle("active", i + 1 === target));
+    markVisited(target);
+    updateFooter(target);
+    if (voiceSelect.value !== "off") {
+      const firstPlay = document.querySelector(".slide.active .voice-play");
+      if (firstPlay) firstPlay.click();
+    }
+  };
+
+  btnPrev.onclick = () => window.goSlide(currentSlide - 1);
+  btnNext.onclick = () => {
+    if (currentSlide >= totalSlides) {
+      const p = loadProgress();
+      const key = String(lesson.id);
+      p[key] = p[key] || { visited: [] };
+      p[key].completed = true;
+      saveProgress(p);
+      updateSwitcherProgress();
+      if (nextLesson) window.location.href = `course-studio.html?lesson=${nextLesson.id}`;
+      else window.location.href = "course-overview.html";
+      return;
+    }
+    window.goSlide(currentSlide + 1);
+  };
+  btnComplete.onclick = () => {
+    const p = loadProgress();
+    const key = String(lesson.id);
+    p[key] = p[key] || { visited: [] };
+    p[key].completed = !p[key].completed;
+    saveProgress(p);
+    updateCompleteButton();
+    updateSwitcherProgress();
+  };
+
+  updateFooter(1);
+  updateSwitcherProgress();
+  if (startSlide > 1) window.goSlide(startSlide);
+  else markVisited(1);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable='true']")) return;
+    if (e.key === "ArrowRight") window.goSlide(currentSlide + 1);
+    if (e.key === "ArrowLeft") window.goSlide(currentSlide - 1);
+  });
+
+  const hint = document.getElementById("ux-hint");
+  if (localStorage.getItem("okf-hide-ux-hint") === "1") hint.style.display = "none";
+  document.getElementById("ux-hint-close").onclick = () => {
+    hint.style.display = "none";
+    localStorage.setItem("okf-hide-ux-hint", "1");
+  };
+
+  voiceSelect.onchange = () => {
+    if (voiceSelect.value === "off") {
+      voicePlayer.pause();
+      voicePlayer.removeAttribute("src");
+      document.querySelectorAll(".voice-play.playing").forEach(el => el.classList.remove("playing"));
+      return;
+    }
+    const firstPlay = document.querySelector(".slide.active .voice-play");
+    if (firstPlay) firstPlay.click();
+  };
+
+  window.__studioReady = true;
+}
+
+boot();
+</script>
+</body>
+</html>

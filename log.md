@@ -1,0 +1,86 @@
+# Directory Update Log
+
+## 2026-12-07
+* **Leerervaring**: Added local progress tracking, a "Markeer als voltooid" toggle, checkmarks in the lesson switcher, resume support, next-lesson navigation, and a new [Course Overview](references/lessons/course-overview.html) page.
+* **Consistentie**: Standardised terms in the studio lessons (`etiket`, `lezer`, `hoofdmap`, `schrijvende agent`) and removed most remaining `§`/`consumer`/`frontmatter` jargon.
+* **Branding**: Added © 2026 enlightened.services to the course README/index, Course Studio footer, knowledge graph, and Voice Studio.
+* **Update**: Reworked the Les 7 final quiz (7.4) with four questions covering validation, weekly scanning, migration, and CI.
+* **Clarification**: Simplified Les 7.3 into two maintenance tasks: validate every change and scan weekly for stale/unverified knowledge.
+* **Clarification**: Simplified Les 7.2 migration into a clear before/after with plain-language error explanations.
+* **Clarification**: Made Les 7.1 more concrete with action-oriented card titles and example outputs.
+* **Expansion**: Added an overview slide to Les 7 covering validation, scanning, visualization, and CI before the migration section.
+* **Update**: Reworked the Les 6 quiz (6.5) with four questions covering reading, steering, conflicts, and honest enrichment.
+* **Clarification**: Added a concrete source-enrichment example to Les 6.4 and simplified the producer workflow.
+* **Clarification**: Added concrete examples to Les 6.3 showing when status wins and when trust wins in a conflict.
+* **Restructure**: Moved "Hoe stuur je een agent?" to Les 6.2, shifting conflicts and producer sections down.
+* **Expansion**: Added Les 6.4 "Hoe stuur je een agent?" covering system prompts/Agent Skills, MCP tools, and validation/attester controls.
+* **Clarification**: Simplified Les 6.1 with Dutch names, less jargon, concrete examples per card, and updated narration.
+* **Restructure**: Split Les 6's combined "Conflicten en Aanvullen" slide into "Conflicten oplossen" (reader) and "Kennis Aanvullen" (writer), keeping the lesson count.
+* **Clarification**: Added a clear purpose statement to Les 6: agents must read sparingly, answer honestly, and enrich carefully.
+* **Clarification**: Clarified that `attester` is a standard frontmatter key (not a reserved filename) and that the verification script's name is free.
+* **Clarification**: Rewrote Les 5.2 as three plain-language scenarios (correct, altered SQL, hallucinated value) without CLI/JSON noise, and updated narration.
+* **Clarification**: Explained that "uitvoeren" means running the approved code from `# Computation` (or the `computation:` file), not navigating to a folder.
+* **Clarification**: Clarified that the attester is the controller/inspector (not the executor) in Les 5, with a "who does what" table and updated narration.
+* **Clarification**: Clarified the difference between `computations/` (knowledge), `executors/` (runs it), and `attesters/` (checks it) in Les 5, including annotated trees.
+* **Clarification**: Added a bundle tree showing where an Attested Computation lives, plus a clickable popup in Les 5.1.
+* **Clarification**: Added a clear purpose statement to Les 5: trustworthy numbers—the AI may not invent the calculation, only fill in the inputs.
+* **Update**: Rebuilt Les 4.3 with lifecycle/freshness cards and examples (`status`, `superseded_by`, `stale_after`) plus a matching three-question quiz.
+* **UX**: Added concrete frontmatter examples to the Dag 1, Dag 2, and Dag 5 cards in 4.2.
+* **UX**: Enlarged the popups to 600px and made examples wrap, removing scrollbars for normal content.
+* **UX**: Made the word "metriek" in 4.2 clickable with a popup showing a complete metric example.
+* **Wording**: Changed the Les 4.2 heading to "Hoe een lezer het vertrouwen vaststelt".
+* **UX**: Simplified 4.1.2 to one source and one footnote, and added clickable `id`, `resource`, `title`, and `[^id]` popups with examples.
+* **Clarification**: Rewrote Les 4.2 as a three-day story (AI writes, Alice reviews, AI edits) with plain-language trust outcomes and updated narration.
+* **UX**: Added clickable actor-form chips to 4.1 with popups explaining `human:`, `team:`, `process:`, and `tool/version`.
+* **Clarification**: Clarified that `human:`, `team:`, and `process:` are fixed actor forms, while the tool name in `tool/version` (e.g., `ai-hulp`) is free.
+* **UX**: Reordered the 4.1 tabs so "Wie is wie?" comes first, followed by "Bronnen en voetnoten"; updated the narration accordingly.
+* **Clarification**: Defined what a source is in Les 4.1 (the underlying document, dashboard, database, or mail—not the OKF file itself) and explained the two example sources.
+* **Clarification**: Expanded the 4.1 examples with step-by-step explanations for sources/footnotes and the four actor forms.
+* **Clarification**: Added a clear overview of Les 4: trustworthiness via four questions (origin, authorship/verification, trust level, freshness).
+* **Clarification**: Replaced "bewering" with the lighter "uitspraak" in Les 4, clarified the term, and updated the heading and narration.
+* **Update**: Reworked the Les 3 quiz (3.3) with five questions covering knowledge networks, OKF links, path rules, broken links, and the security boundary; updated narration.
+* **Clarification**: Rewrote Les 3.2 into four clear path examples (external, root-relative, relative, security boundary) with a building analogy.
+* **UX**: Added concrete link examples to the 3.1 cards (body links, label path fields, and wikilink ambiguity).
+* **Clarification**: Added a plain definition of an "OKF-link" (just a standard Markdown link to another bundle file) to Les 3 and updated the narration.
+* **UX**: Added concrete examples to the `index.md` and `log.md` popups in the Les 2 map tree.
+* **Clarification**: Added the "shared memory / brain of the company" metaphor to Les 3, with the nuance that OKF stores and connects knowledge while people and AI do the thinking.
+* **Clarification**: Added a plain-language definition of a knowledge network to Les 3, simplified the first slide's cards, and updated the narration for steps 1–6.
+* **Naming**: Updated Les 3–7 titles, kickers, slide navs, headings, and intros to plain Dutch, matching the written modules.
+* **Update**: Reworked the Les 2 quiz (2.8) with five questions covering bundles/concepts, file classification, subdirectory `index.md`, optional indexes, and YAML tags; updated narration.
+* **UX**: Added concrete file examples to the Les 2 "Welk Bestand Telt Mee?" cards; clicking a card now shows the example inline.
+* **Clarification**: Replaced "OKF-consumer" with "OKF-lezer (consumer)" in Les 2, added a plain-language definition, and updated the quiz wording.
+* **Restructure**: Moved the three examples to Les 2.3 and "Wat is YAML?" to 2.4 in both the studio and the written lesson; swapped the corresponding narration.
+* **Expansion**: Added a metrics example to the Les 2 examples slide and written lesson, so it now shows a table, a metric, and a step-by-step plan.
+* **UX**: Added a prominent "Bekijk de twee voorbeelden" button on the Les 2 basics slide that jumps directly to the examples slide.
+* **UX**: Moved the two full examples off the "De Basis" slide onto their own "Twee Voorbeelden" slide, so clicking a concept card no longer shows an unrelated example below; added narration and shifted the remaining steps.
+* **Clarification**: Clarified that `Stappenplan` is not a reserved word: OKF has no fixed type list, only `index.md`/`log.md` filenames are reserved; the course recommends one consistent `type` value per kind of knowledge.
+* **Restructure**: Made Les 2.1 and 2.2 more logical: the map structure now explains root → subfolders → concepts → index/log, and the basics go file → concept → bundle → label; the YAML extension explanation moved to 2.3.
+* **Clarification**: Clarified that nesting a bundle means removing the label only from the inner `index.md`; the concepts underneath keep their labels. To preserve a bundle's own metadata, keep it as a sibling root instead.
+* **Clarification**: Clarified that a bundle can physically sit inside another folder, but OKF treats it as one tree: a nested bundle's `index.md` cannot carry frontmatter (`E004`) and `/` paths resolve to the outer bundle root.
+* **Clarification**: Added a plain-language explanation of what an OKF bundle is and why it is called a bundle (a package or collection shared as one unit).
+* **Clarification**: Clarified the relationship between a process and a stappenplan/playbook, and that the OKF `type` name is free as long as it is used consistently.
+* **Expansion**: Added explanations for the example subfolders (`tabellen/`, `metrieken/`, `stappenplannen/`) in Les 2, including a "Wat staat waar?" button in the map slide and updated narration.
+* **Clarification**: Clarified that `index.md` is not required in every folder: the bundle-root `index.md` is strongly recommended (validator warning `W125` if missing), subdirectory indexes are optional but useful, and any subdirectory `index.md` must have no frontmatter.
+* **UX**: Highlighted `index.md` and `log.md` in the map tree and added clickable popups explaining their reserved meaning.
+* **Clarification**: Clarified that `kennisbank/` is only an example root folder name and that bundle directories are recursive/hierarchical, with the same `index.md` + concept rules at each level; added a nested example and narration.
+* **Restructure**: Les 2 now starts with the folder structure, followed by the four concepts, YAML, examples, and the remaining rules; the studio transcript is collapsed by default to reduce visual clutter.
+* **UX**: Added a persistent previous/next footer, slide progress counter, arrow-key navigation, and a dismissible "how it works" hint to the Course Studio.
+* **Restructure**: Reordered the written [Les 2](modules/02-bundles-concepts-and-frontmatter.md) to match the studio: basis → map structure → YAML → examples → file classification → label rules → body → index/log → common YAML mistakes → exercise.
+* **Restructure**: Reordered [Les 2](modules/02-bundles-concepts-and-frontmatter.md) into a clearer learning path: De Basis → De Mapstructuur → Wat is YAML? → Welk Bestand Telt Mee? → index.md & log.md → Veelgemaakte YAML-fouten → Quiz; regenerated all lesson audio.
+* **Expansion**: Added a "De Mapstructuur" section and slide to [Les 2](modules/02-bundles-concepts-and-frontmatter.md) with a complete bundle tree (root `index.md`/`log.md`, topic subfolders, per-folder `index.md`, and one concept per file); added narration and shifted the remaining slides/steps.
+* **Expansion**: Added a dedicated "Wat is YAML?" intermediate slide and section to [Les 2](modules/02-bundles-concepts-and-frontmatter.md), explaining key/value lines, lists, and indentation before presenting frontmatter; added matching narration and shifted the remaining slides/steps.
+* **Expansion**: Added a foundational "De Basis" slide and section to [Les 2](modules/02-bundles-concepts-and-frontmatter.md) explaining Markdown, bundles, concepts, and YAML/frontmatter before the file-classification rules; added matching narration and shifted the remaining slides/steps.
+* **Clarification**: Simplified the Les 2 file-classification slide and its first three narration steps: a project folder contains many file types, but only `.md` files with a non-empty `type` are OKF concepts.
+* **Clarification**: Removed all Git references from Les 2 and its narration; OKF is explained as working in any folder, with no version-control tool required.
+* **Clarification**: Made explicit in [Les 1](modules/01-why-okf-and-architecture.md) that OKF is not a program or database but an agreement about plain-text files and labels; updated the matching studio narration and audio.
+* **Enhancement**: Added a voice selector and per-step play buttons to `course-studio.html`, so the Pim, Nathalie, or custom narration can be played directly while reading the transcript.
+* **Expansion**: Added a "Je brondata blijven waar ze zijn" section to [Les 0](modules/00-opruimen-ontdubbelen-en-structureren.md) and a matching "Brondata Blijft Staan" studio slide/step: OKF never moves, renames, or deletes source files; it only adds a knowledge layer that makes the knowledge reachable for AI.
+* **Expansion**: Added a "Waar OKF je bij deze schoonmaak mee helpt" section to [Les 0](modules/00-opruimen-ontdubbelen-en-structureren.md)—covering `index.md`, `log.md`, source linking, and connecting mail archives, dossiers, and people—plus a matching fourth studio slide and step with new Dutch voice-overs.
+* **Enhancement**: Added a per-slide "Gesproken tekst" transcript panel to `course-studio.html`, so learners can read and edit the exact voice-over script while browsing any lesson. Edits save through the Voice Studio server (`voice_studio.mjs --studio`), and `generate_voiceovers.py --lesson <id> --force` regenerates that lesson's AI voice.
+* **Update**: Rewrote [Les 2](modules/02-bundles-concepts-and-frontmatter.md) through [Les 7](modules/07-validation-tooling-and-knowledge-ci.md) in plain Dutch, with fewer technical details and more everyday explanations, while keeping every normative rule, example, link, and lab reference intact.
+* **Enhancement**: Added interactive slides, choreography, and Dutch neural voice-overs (`pim` and `nathalie`) for [Les 0: De Grote Schoonmaak](modules/00-opruimen-ontdubbelen-en-structureren.md) across `lessons-manifest.json`, `course-studio.html`, `voice-recorder.html`, and `play_lesson.mjs`, and regenerated `viz.html`.
+* **Creation**: Added [Les 0: De Grote Schoonmaak](modules/00-opruimen-ontdubbelen-en-structureren.md) covering practical data cleanup, deduplication, and folder structuring prior to OKF adoption, and expanded [Les 1](modules/01-why-okf-and-architecture.md) in plain Dutch.
+* **Initialization**: Created the OKF v0.3 developer course bundle root ([index.md](index.md)) and student quickstart (`README.md`).
+* **Creation**: Added seven core modules under [modules/](modules/) covering OKF architecture, YAML 1.2 frontmatter, graph linking, provenance/trust tiers, attested computations, AI agent patterns, and CI/CD tooling.
+* **Creation**: Added five hands-on engineering labs under [labs/](labs/) and three technical quick-reference guides under [references/](references/).
+* **Creation**: Embedded the [NovaPay Showcase](showcase/) domain concepts (`Table`, `Metric`, `Attested Computation`, and `Playbook`) together with working local SQLite executor and attester scripts in `references/`.
