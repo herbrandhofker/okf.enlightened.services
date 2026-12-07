@@ -1,6 +1,10 @@
 # Engineering Knowledge for AI Agents: The Open Knowledge Format (OKF) Course
 
+> **Live course:** [http://okf.enlightened.services](http://okf.enlightened.services)
+
 Welcome! This repository is a **complete, hands-on engineering course on the Open Knowledge Format (OKF v0.3)**—designed specifically for **software developers, data engineers, and AI engineers** building trustworthy knowledge bases and agentic systems.
+
+> **Online version:** the repository contains the full course, lessons, labs, Course Studio, progress overview, and knowledge graph. Heavy local assets (`.playwright-demo/`, neural voices, and generated WAV audio) are intentionally excluded from Git; run the Voice Studio locally if you want spoken playback.
 
 > **Meta-Design: This course is itself a valid OKF v0.3 Knowledge Bundle.**
 > Every module, lab, reference sheet, and case-study document in this repository adheres strictly to the OKF v0.3 specification. Notice that this `README.md` deliberately omits YAML frontmatter: under **OKF §3.2**, Markdown files without a `type` field are skipped by OKF consumers so repository documentation (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`) can coexist peacefully inside any bundle.
