@@ -286,7 +286,7 @@ function makeHudInitScript(defaultVoice) {
           <span class="pw-eq idle" id="pw-eq"><i></i><i></i><i></i></span>
           <span id="pw-badge-label">OKF DOCENT</span>
         </div>
-        <div id="pw-hud-text">Welkom bij de gesproken OKF v0.3 cursus &amp; hands-on labs!</div>
+        <div id="pw-hud-text">De gesproken OKF v0.3 cursus &amp; hands-on labs!</div>
         <div id="pw-hud-controls">
           <select class="pw-hud-select" id="pw-lesson-select" title="Kies een gesproken Les (0–7) of Hands-On Lab (1–5)">
             <optgroup label="Theorie (Les 0–7)">

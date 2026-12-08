@@ -335,7 +335,7 @@
         {
           "badge": "LES 0 · STAP 1/10",
           "click": "#l0-c-oud",
-          "hud": "Welkom bij <strong>Les 0: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
+          "hud": "<strong>Les 0: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
           "voice": "AI kan helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
         },
         {
@@ -612,8 +612,8 @@
         {
           "badge": "LES 1 · STAP 1/9",
           "click": "#l1-tool",
-          "hud": "Welkom bij <strong>Les 1</strong>! Stel: iemand vraagt hoeveel klanten jullie vorige maand hadden, maar je ziet vier lijstjes die op elkaar lijken. Welke klopt?",
-          "voice": "Welkom bij les één! Stel je voor: iemand vraagt hoeveel betalende klanten jullie vorige maand hadden, maar op de computer staan vier lijstjes die allemaal op elkaar lijken. Vaak zit de uitleg ergens weggestopt in een los programma of oude mailtjes, waardoor niemand het nog terugvindt."
+          "hud": "<strong>Les 1</strong>! Stel: iemand vraagt hoeveel klanten jullie vorige maand hadden, maar je ziet vier lijstjes die op elkaar lijken. Welke klopt?",
+          "voice": "Les één! Stel je voor: iemand vraagt hoeveel betalende klanten jullie vorige maand hadden, maar op de computer staan vier lijstjes die allemaal op elkaar lijken. Vaak zit de uitleg ergens weggestopt in een los programma of oude mailtjes, waardoor niemand het nog terugvindt."
         },
         {
           "badge": "LES 1 · STAP 2/9",
@@ -1031,7 +1031,7 @@
             "#l2-dir-sub"
           ],
           "hud": "<strong>We beginnen met de map:</strong> één hoofdmap (de bundel), submappen per onderwerp, en één concept per <code>.md</code>-bestand.",
-          "voice": "Welkom bij les twee. We beginnen met de mapstructuur. Een bundel is een gewone map met submappen. De naam kennisbank is maar een voorbeeld; je mag zelf een naam kiezen. Bovenaan staan index punt M D voor de inhoudsopgave en log punt M D voor het wijzigingsdagboek. Daaronder maak je een paar herkenbare mappen, bijvoorbeeld tabellen, metrieken en stappenplannen. In tabellen staan tabeldefinities, in metrieken de KPI's en in stappenplannen de vaste procedures. In elke submap kan weer een index punt M D staan—niet verplicht, wel aanbevolen—en daarnaast de kennisbestanden zelf, zoals klantabonnementen punt M D. De structuur is hiërarchisch: een submap mag weer eigen submappen hebben, met op elk niveau een index. Elk bestand met een etiket is één concept. Houd het wel behapbaar: twee of drie niveaus is meestal genoeg."
+          "voice": "Les twee. We beginnen met de mapstructuur. Een bundel is een gewone map met submappen. De naam kennisbank is maar een voorbeeld; je mag zelf een naam kiezen. Bovenaan staan index punt M D voor de inhoudsopgave en log punt M D voor het wijzigingsdagboek. Daaronder maak je een paar herkenbare mappen, bijvoorbeeld tabellen, metrieken en stappenplannen. In tabellen staan tabeldefinities, in metrieken de KPI's en in stappenplannen de vaste procedures. In elke submap kan weer een index punt M D staan—niet verplicht, wel aanbevolen—en daarnaast de kennisbestanden zelf, zoals klantabonnementen punt M D. De structuur is hiërarchisch: een submap mag weer eigen submappen hebben, met op elk niveau een index. Elk bestand met een etiket is één concept. Houd het wel behapbaar: twee of drie niveaus is meestal genoeg."
         },
         {
           "badge": "LES 2 · STAP 2/12",
@@ -1288,8 +1288,8 @@
         {
           "badge": "LES 3 · STAP 1/7",
           "click": "#l3-edge-body",
-          "hud": "Welkom bij <strong>Les 3</strong>! Een kennisnetwerk verbindt onderwerpen. Een <strong>OKF-link</strong> is gewoon een Markdown-link naar een ander bestand in de bundel.",
-          "voice": "Welkom bij les drie: je kennis met elkaar verbinden. Een kennisnetwerk is een verzameling kennisonderwerpen die met elkaar verbonden zijn. De mappen zeggen waar iets staat; de links zeggen hoe het samenhangt. Een OKF-link is niets bijzonders: het is een gewone Markdown-link naar een ander bestand in de bundel. De zin eromheen vertelt waarom de twee onderwerpen bij elkaar horen."
+          "hud": "<strong>Les 3</strong>! Een kennisnetwerk verbindt onderwerpen. Een <strong>OKF-link</strong> is gewoon een Markdown-link naar een ander bestand in de bundel.",
+          "voice": "Les drie: je kennis met elkaar verbinden. Een kennisnetwerk is een verzameling kennisonderwerpen die met elkaar verbonden zijn. De mappen zeggen waar iets staat; de links zeggen hoe het samenhangt. Een OKF-link is niets bijzonders: het is een gewone Markdown-link naar een ander bestand in de bundel. De zin eromheen vertelt waarom de twee onderwerpen bij elkaar horen."
         },
         {
           "badge": "LES 3 · STAP 2/7",
@@ -1491,8 +1491,8 @@
         {
           "badge": "LES 4 · STAP 1/7",
           "click": "#l4-actors",
-          "hud": "<strong>Welkom bij Les 4: betrouwbaarheid.</strong> We beginnen met wie wie is: alleen <code>human:naam</code> telt als human-reviewed; team, process en tool zijn machine-confirmed.",
-          "voice": "Welkom bij les vier. Deze les gaat over betrouwbaarheid: waar komt de informatie vandaan, wie schreef haar en wie keek haar na, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel? We beginnen met wie wie is. Alleen human: naam is een echt persoon en telt als human-reviewed. Een team, een automatische controle of een AI-tool telt als machine-confirmed, omdat niet vastligt welke persoon heeft getekend."
+          "hud": "<strong>Les 4: betrouwbaarheid.</strong> We beginnen met wie wie is: alleen <code>human:naam</code> telt als human-reviewed; team, process en tool zijn machine-confirmed.",
+          "voice": "Les vier. Deze les gaat over betrouwbaarheid: waar komt de informatie vandaan, wie schreef haar en wie keek haar na, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel? We beginnen met wie wie is. Alleen human: naam is een echt persoon en telt als human-reviewed. Een team, een automatische controle of een AI-tool telt als machine-confirmed, omdat niet vastligt welke persoon heeft getekend."
         },
         {
           "badge": "LES 4 · STAP 2/7",
@@ -1702,7 +1702,7 @@
           "badge": "LES 5 · STAP 1/7",
           "click": "#l5-c1",
           "hud": "<strong>Les 5 gaat over betrouwbare cijfers:</strong> de AI mag de berekening niet zelf bedenken, alleen de invoer invullen.",
-          "voice": "Welkom bij les vijf. Deze les gaat over belangrijke cijfers. Vraag je een AI om de omzet, dan kan ze overtuigend antwoorden en er toch naast zitten. Daarom leg je de berekening één keer vast als een goedgekeurd concept. De AI mag alleen de invoer invullen, zoals de maand. Een programma voert de berekening uit en een controleprogramma bewijst dat precies het goedgekeurde recept is gebruikt."
+          "voice": "Les vijf. Deze les gaat over belangrijke cijfers. Vraag je een AI om de omzet, dan kan ze overtuigend antwoorden en er toch naast zitten. Daarom leg je de berekening één keer vast als een goedgekeurd concept. De AI mag alleen de invoer invullen, zoals de maand. Een programma voert de berekening uit en een controleprogramma bewijst dat precies het goedgekeurde recept is gebruikt."
         },
         {
           "badge": "LES 5 · STAP 2/7",
@@ -1946,7 +1946,7 @@
           "badge": "LES 6 · STAP 1/7",
           "click": "#l6-dump",
           "hud": "<strong>Les 6 gaat over de rol van de AI-agent:</strong> zuinig lezen, eerlijk antwoorden en zorgvuldig kennis aanvullen. We beginnen met zuinig lezen.",
-          "voice": "Welkom bij les zes. Deze les gaat over de rol van de AI-agent. Een agent moet drie dingen goed doen: zuinig lezen, eerlijk antwoorden en zorgvuldig kennis aanvullen. We beginnen met zuinig lezen. Alle driehonderd bestanden in één prompt laden verspilt honderdduizenden tokens en veroorzaakt verwarring."
+          "voice": "Les zes. Deze les gaat over de rol van de AI-agent. Een agent moet drie dingen goed doen: zuinig lezen, eerlijk antwoorden en zorgvuldig kennis aanvullen. We beginnen met zuinig lezen. Alle driehonderd bestanden in één prompt laden verspilt honderdduizenden tokens en veroorzaakt verwarring."
         },
         {
           "badge": "LES 6 · STAP 2/7",
@@ -2170,7 +2170,7 @@
             "#l7-overview-control"
           ],
           "hud": "<strong>Les 7 gaat over onderhoud:</strong> controleren met <code>validate.py</code>, opsporen met <code>scan.py</code>, bekijken met de kennisgraaf, en automatiseren in CI.",
-          "voice": "Welkom bij de laatste les. Een kennisbank is nooit af. Je leert vier dingen: controleren met validate punt py, opsporen met scan punt py, bekijken met de kennisgraaf, en automatiseren in je CI. Zo voorkom je dat fouten en verouderde kennis stilletjes blijven staan."
+          "voice": "De laatste les. Een kennisbank is nooit af. Je leert vier dingen: controleren met validate punt py, opsporen met scan punt py, bekijken met de kennisgraaf, en automatiseren in je CI. Zo voorkom je dat fouten en verouderde kennis stilletjes blijven staan."
         },
         {
           "badge": "LES 7 · STAP 2/7",
@@ -2308,8 +2308,8 @@
         {
           "badge": "LAB 1 · STAP 1/5",
           "click": "#lab1-c1",
-          "hud": "Welkom bij <strong>Hands-On Lab 1</strong>! We bouwen de <strong>CloudPulse</strong> bundel in <code>.lab-workspace/cloudpulse-bundle</code>.",
-          "voice": "Welkom bij Hands-On Lab één! In dit lab bouw je vanaf nul een eigen OKF bundel voor het CloudPulse platform, netjes geïsoleerd in de map punt lab-workspace."
+          "hud": "<strong>Hands-On Lab 1</strong>! We bouwen de <strong>CloudPulse</strong> bundel in <code>.lab-workspace/cloudpulse-bundle</code>.",
+          "voice": "Hands-On Lab één! In dit lab bouw je vanaf nul een eigen OKF bundel voor het CloudPulse platform, netjes geïsoleerd in de map punt lab-workspace."
         },
         {
           "badge": "LAB 1 · STAP 2/5",
@@ -2383,8 +2383,8 @@
         {
           "badge": "LAB 2 · STAP 1/4",
           "click": "#lab2-t-src",
-          "hud": "Welkom bij <strong>Lab 2</strong>! Eerst voeg je twee <code>sources</code> met <code>usage_count</code>, <code>usage_window</code> en <code>[^id]</code> voetnoten toe aan de tabel.",
-          "voice": "Welkom bij Lab twee! Eerst verrijk je de telemetrie-tabel met twee bronnen in sources, een usage window, en stabiele voetnoten in de Markdown tekst."
+          "hud": "<strong>Lab 2</strong>! Eerst voeg je twee <code>sources</code> met <code>usage_count</code>, <code>usage_window</code> en <code>[^id]</code> voetnoten toe aan de tabel.",
+          "voice": "Lab twee! Eerst verrijk je de telemetrie-tabel met twee bronnen in sources, een usage window, en stabiele voetnoten in de Markdown tekst."
         },
         {
           "badge": "LAB 2 · STAP 2/4",
@@ -2455,8 +2455,8 @@
         {
           "badge": "LAB 3 · STAP 1/4",
           "click": "#lab3-t-exec",
-          "hud": "Welkom bij <strong>Lab 3</strong>! Met <code>run_sqlite.py</code> draai je lokaal de goedgekeurde MRR-query voor november 2026 ➔ <code>14850.0</code>.",
-          "voice": "Welkom bij Lab drie! Met run sqlite punt py voer je lokaal de goedgekeurde M R R berekening uit voor november tweeduizendzesentwintig, wat een receipt oplevert van veertien-duizend-acht-honderd-vijftig dollar."
+          "hud": "<strong>Lab 3</strong>! Met <code>run_sqlite.py</code> draai je lokaal de goedgekeurde MRR-query voor november 2026 ➔ <code>14850.0</code>.",
+          "voice": "Lab drie! Met run sqlite punt py voer je lokaal de goedgekeurde M R R berekening uit voor november tweeduizendzesentwintig, wat een receipt oplevert van veertien-duizend-acht-honderd-vijftig dollar."
         },
         {
           "badge": "LAB 3 · STAP 2/4",
@@ -2581,8 +2581,8 @@
         {
           "badge": "LAB 4 · STAP 1/4",
           "click": "#lab4-k1",
-          "hud": "Welkom bij <strong>Lab 4</strong>! Je bouwt <code>resolve_topic.py</code> bovenop <code>scan.py --json</code> met een 4-delige Python tuple-sorteersleutel.",
-          "voice": "Welkom bij Lab vier! Hier schrijf je een Python hulpscript voor AI agents dat concurrerende concepten sorteert met één heldere tuple van vier prioriteiten."
+          "hud": "<strong>Lab 4</strong>! Je bouwt <code>resolve_topic.py</code> bovenop <code>scan.py --json</code> met een 4-delige Python tuple-sorteersleutel.",
+          "voice": "Lab vier! Hier schrijf je een Python hulpscript voor AI agents dat concurrerende concepten sorteert met één heldere tuple van vier prioriteiten."
         },
         {
           "badge": "LAB 4 · STAP 2/4",
@@ -2658,8 +2658,8 @@
         {
           "badge": "LAB 5 · STAP 1/4",
           "click": "#lab5-t-gen",
-          "hud": "Welkom bij het sluitstuk: <strong>Hands-On Lab 5</strong>! Met <code>setup_lab05_bundle.py</code> genereer je een realistische kapotte v0.2 bundel.",
-          "voice": "Welkom bij het vijfde en laatste praktijk-lab! Met setup lab nul vijf bundle punt py zet je een kapotte legacy bundel klaar met vier echte fouten en vijf waarschuwingen."
+          "hud": "Het sluitstuk: <strong>Hands-On Lab 5</strong>! Met <code>setup_lab05_bundle.py</code> genereer je een realistische kapotte v0.2 bundel.",
+          "voice": "Het vijfde en laatste praktijk-lab! Met setup lab nul vijf bundle punt py zet je een kapotte legacy bundel klaar met vier echte fouten en vijf waarschuwingen."
         },
         {
           "badge": "LAB 5 · STAP 2/4",

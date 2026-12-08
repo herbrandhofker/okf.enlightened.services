@@ -15,7 +15,7 @@ x-okfcourse-duration: "45m"
 
 # Les 1: Introductie — Waar gaan we mee aan de slag, en waarom?
 
-## Welkom bij de cursus!
+## Start van de cursus!
 
 In deze cursus leer je stap voor stap werken met het **Open Knowledge Format**, kortweg **OKF**.
 
