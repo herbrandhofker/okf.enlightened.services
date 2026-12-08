@@ -611,16 +611,6 @@
 
 <header>
   <div class="brand"><h1 id="lesson-title">Laden...</h1></div>
-  <div class="voice-bar">
-    <label for="voice-select">🔊 Stem</label>
-    <select id="voice-select" class="voice-select" title="Kies een stem of zet hem uit">
-      <option value="off">Uit</option>
-      <option value="pim">Pim (NL)</option>
-      <option value="nathalie">Nathalie (BE)</option>
-      <option value="custom">Eigen opname</option>
-    </select>
-    <audio id="voice-player" preload="none"></audio>
-  </div>
   <nav class="nav-pills" id="slide-nav"></nav>
 </header>
 
@@ -935,30 +925,6 @@ async function boot() {
     };
   }
 
-  const voicePlayer = document.getElementById("voice-player");
-  const voiceSelect = document.getElementById("voice-select");
-
-  function playVoiceStep(lessonId, stepIdx, button) {
-    const voice = voiceSelect.value;
-    if (voice === "off") return;
-    const lid = String(lessonId).padStart(2, "0");
-    const sid = String(stepIdx).padStart(2, "0");
-    const folder = voice === "custom" ? "custom" : voice;
-    document.querySelectorAll(".voice-play.playing").forEach(el => el.classList.remove("playing"));
-    if (button) button.classList.add("playing");
-    voicePlayer.src = `/.playwright-demo/audio/${folder}/lesson-${lid}/step-${sid}.wav`;
-    voicePlayer.play().catch(() => {
-      if (voice === "custom") {
-        voicePlayer.src = `/.playwright-demo/audio/pim/lesson-${lid}/step-${sid}.wav`;
-        voicePlayer.play().catch(() => {});
-      }
-    });
-  }
-
-  voicePlayer.addEventListener("ended", () => {
-    document.querySelectorAll(".voice-play.playing").forEach(el => el.classList.remove("playing"));
-  });
-
   const nav = document.getElementById("slide-nav");
   const root = document.getElementById("slides-root");
 
@@ -1060,10 +1026,6 @@ async function boot() {
           `<div class="voice-step">
              <div class="voice-step-head">
                <span class="voice-step-badge">${escapeHtml(step.badge || "")}</span>
-               <div class="voice-step-actions">
-                 <button class="voice-play" data-lesson="${lesson.id}" data-step="${stepIndex}" title="Beluister deze stap">🔊</button>
-                 <button class="voice-edit" data-lesson="${lesson.id}" data-step="${stepIndex}">✏️ Bewerk</button>
-               </div>
              </div>
              <p class="voice-text">${escapeHtml(step.voice || "")}</p>
            </div>`
@@ -1073,13 +1035,6 @@ async function boot() {
 
     sec.innerHTML = inner;
 
-    sec.querySelectorAll(".voice-edit").forEach((btn) => {
-      btn.onclick = () => startVoiceEdit(btn);
-    });
-
-    sec.querySelectorAll(".voice-play").forEach((btn) => {
-      btn.onclick = () => playVoiceStep(Number(btn.dataset.lesson), Number(btn.dataset.step), btn);
-    });
     root.appendChild(sec);
 
     const slidePromptBtn = sec.querySelector(".slide-prompt");
@@ -1203,10 +1158,6 @@ async function boot() {
     document.querySelectorAll(".nav-pill").forEach((el, i) => el.classList.toggle("active", i + 1 === target));
     markVisited(target);
     updateFooter(target);
-    if (voiceSelect.value !== "off") {
-      const firstPlay = document.querySelector(".slide.active .voice-play");
-      if (firstPlay) firstPlay.click();
-    }
   };
 
   btnPrev.onclick = () => window.goSlide(currentSlide - 1);
@@ -1252,16 +1203,6 @@ async function boot() {
     localStorage.setItem("okf-hide-ux-hint", "1");
   };
 
-  voiceSelect.onchange = () => {
-    if (voiceSelect.value === "off") {
-      voicePlayer.pause();
-      voicePlayer.removeAttribute("src");
-      document.querySelectorAll(".voice-play.playing").forEach(el => el.classList.remove("playing"));
-      return;
-    }
-    const firstPlay = document.querySelector(".slide.active .voice-play");
-    if (firstPlay) firstPlay.click();
-  };
 
   window.__studioReady = true;
 }
