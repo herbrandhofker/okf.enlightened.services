@@ -1,6 +1,6 @@
 ---
 type: Course Module
-title: "Les 0: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren"
+title: "Introductie: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren"
 description: Waarom een betrouwbare kennisbank altijd begint met oude ballast schrappen, dubbele documenten samenvoegen en logisch ordenen—en hoe OKF helpt om dat opgeschoonde resultaat netjes te houden zonder je brondata aan te raken.
 tags: [voorbereiding, opschonen, ontdubbelen, structureren, les-0, praktijk]
 generated: { by: "antigravity/gemini-4", at: "2026-12-07T19:44:00Z" }
@@ -13,9 +13,9 @@ x-okfcourse-module: "00"
 x-okfcourse-duration: "35m"
 ---
 
-# Les 0: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren
+# Introductie: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren
 
-## Waarom we beginnen bij Les 0 (vóórdat we naar OKF kijken!)
+## Waarom we beginnen bij de introductie (vóórdat we naar OKF kijken!)
 
 Wie in de praktijk een kennisbank voor mensen en AI opzet, ontdekt op de allereerste middag meteen één gouden waarheid:
 
@@ -23,7 +23,7 @@ Wie in de praktijk een kennisbank voor mensen en AI opzet, ontdekt op de alleree
 
 Voordat je ook maar één bestand in het **Open Knowledge Format (OKF)** zet, hoort er een onmisbare voorbereidende stap plaats te vinden: **de grote schoonmaak van je bestaande informatie**.
 
-In deze **Les 0** doorlopen we precies dat praktische proces in vier overzichtelijke stappen:
+In deze **introductie** doorlopen we precies dat praktische proces in vier overzichtelijke stappen:
 1. **Inventariseren** *(wat er rondzwerft)*
 2. **Oude ballast wegdoen** *(wat echt achterhaald of dood is, neem je niet mee)*
 3. **Ontdubbelen** *(van meerdere bijna-dezelfde versies naar één duidelijke waarheid)*
@@ -60,7 +60,7 @@ Maak eventueel een grote backup voor je begint.
 
 Bij de **start** van je nieuwe kennisbank maak je daarom een scherp onderscheid:
 
-| Soort oude informatie | Wat doe je ermee in Les 0? | Waarom? |
+| Soort oude informatie | Wat doe je ermee in de introductie? | Waarom? |
 | :--- | :--- | :--- |
 | **Echt dood & achterhaald** *(bijv. handleiding van software die in 2022 is uitgezet, oude kladversies, verlopen tijdelijke acties)* | **Weglaten uit je nieuwe kennisbank!** *(Zet het hooguit buiten beeld in een los historisch archiefmapje, nooit tussen je actieve kennis.)* | Wat er niet in zit, kan ook nooit per ongeluk door een collega of AI als huidige waarheid worden aangezien. |
 | **Recent vervangen begrip waar mensen nog wel op zoeken** *(bijv. een oude naam van een afdeling of rekenwijze die vorige maand veranderde)* | **Kort verwijsbriefje bewaren** *(later in OKF met een wegwijzer naar de nieuwe pagina).* | Alleen bewaren als mensen of oude linkjes nog op de oude term zoeken; anders gewoon schrappen! |
@@ -92,7 +92,7 @@ Nu je alleen nog actuele én ontdubbelde onderwerpen over hebt, geef je ze een l
 
 ```mermaid
 flowchart LR
-    Chaos["Chaos vóór Les 0:<br/>• Omzet_v2_DEF.docx<br/>• Kopie omzet(1).txt<br/>• Oud_systeem_2021.pdf<br/>• Klanten_nieuwste.xlsx"] --> Clean["Les 0 Schoonmaak:<br/>1. Oude ballast weg<br/>2. Dubbele versies samengevoegd<br/>3. Eén bestand per onderwerp"]
+    Chaos["Chaos vóór de introductie:<br/>• Omzet_v2_DEF.docx<br/>• Kopie omzet(1).txt<br/>• Oud_systeem_2021.pdf<br/>• Klanten_nieuwste.xlsx"] --> Clean["Introductie: schoonmaak:<br/>1. Oude ballast weg<br/>2. Dubbele versies samengevoegd<br/>3. Eén bestand per onderwerp"]
     Clean --> Neat["Schone Structuur (Klaar voor Les 1!):<br/>kennisbank/<br/>├── begrippen/maandelijkse-omzet.md<br/>├── tabellen/klanten.md<br/>└── stappenplannen/nieuwe-klant.md"]
 ```
 
@@ -152,7 +152,7 @@ Daarom kun je gerust blijven werken zoals je gewend bent. Voeg je een nieuw doss
 
 ## De brug naar Les 1: Schoon gemaakt—en hoe *houd* je het nu schoon?
 
-Als je deze vier stappen van **Les 0** hebt gezet (precies zoals je in de praktijk als allereerste doet!), heb je al 50% van de winst binnen: de oude rommel is weg, dubbelingen zijn opgelost en alles staat netjes geordend per onderwerp.
+Als je deze vier stappen van de **introductie** hebt gezet (precies zoals je in de praktijk als allereerste doet!), heb je al 50% van de winst binnen: de oude rommel is weg, dubbelingen zijn opgelost en alles staat netjes geordend per onderwerp.
 
 Maar dan komt de volgende uitdaging: **hoe voorkom je dat deze schone map over een halfjaar wéér een onoverzichtelijke rommelmap wordt—zeker als collega's én AI-assistenten er dagelijks in gaan meeschrijven en meelezen?**
 
@@ -160,11 +160,11 @@ Precies dáár neemt [Les 1: Introductie tot het Open Knowledge Format (OKF)](01
 
 ---
 
-## Korte zelfcheck van Les 0
+## Korte zelfcheck van de introductie
 
 1. **Waarom heeft het geen zin om direct OKF-etiketten te plakken op een onopgeruimde schijf vol oude documenten?**
    *Omdat tegenstrijdige en achterhaalde informatie met een net etiket erop nog steeds verwarrende en foute antwoorden oplevert—voor zowel mensen als AI.*
-2. **Je vindt drie documenten die allemaal op een iets andere manier uitleggen wat een 'Actieve Klant' is. Wat doe je in Les 0?**
+2. **Je vindt drie documenten die allemaal op een iets andere manier uitleggen wat een 'Actieve Klant' is. Wat doe je in de introductie?**
    *Je stemt met de inhoudelijk eigenaar af wat vandaag de enige juiste definitie is, voegt het samen tot één bestand (`actieve-klant.md`), en gooit de dubbele versies weg.*
 3. **Waarom is `omzet-definitief-v3.md` een onhandige bestandsnaam?**
    *Omdat versienummers en woorden als 'definitief' in bestandsnamen verouderen en opnieuw voor kopieën (`v4`, `v5`) zorgen; gebruik liever één stabiele onderwerpnaam zoals `maandelijkse-omzet.md`.*

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Automated Playwright Live-Demo & Multi-Voice Neural Teacher for OKF v0.3
- * Covers ALL 8 Units: Les 0 + 7 Theory Lessons (Les 1–7)!
+ * Covers ALL 8 Units: Introductie + 7 Theory Lessons (Les 1–7)!
  *
  * Features:
  * - Two offline neural voices selectable via CLI (--voice pim | nathalie) AND live
@@ -33,7 +33,7 @@ const { chromium } = require("playwright-core");
 const manifest = JSON.parse(
   fs.readFileSync(path.join(COURSE_ROOT, "references/lessons/lessons-manifest.json"), "utf-8")
 );
-const MIN_UNIT_ID = Math.min(...manifest.lessons.map((l) => l.id)); // 0 (Les 0)
+const MIN_UNIT_ID = Math.min(...manifest.lessons.map((l) => l.id)); // 0 (Introductie)
 const MAX_UNIT_ID = Math.max(...manifest.lessons.map((l) => l.id)); // 7 (Les 7)
 
 const args = process.argv.slice(2);
@@ -279,8 +279,8 @@ function makeHudInitScript(defaultVoice) {
         <div id="pw-hud-text">De gesproken OKF v0.3 cursus!</div>
         <div id="pw-hud-controls">
           <select class="pw-hud-select" id="pw-lesson-select" title="Kies een gesproken les (0–7)">
-            <optgroup label="Theorie (Les 0–7)">
-              <option value="0">▶ Les 0: De Grote Schoonmaak</option>
+            <optgroup label="Theorie (Introductie + Les 1–7)">
+              <option value="0">▶ Introductie: De Grote Schoonmaak</option>
               <option value="1">▶ Les 1: Architectuur</option>
               <option value="2">▶ Les 2: YAML & Bundels</option>
               <option value="3">▶ Les 3: Kennisgraaf</option>

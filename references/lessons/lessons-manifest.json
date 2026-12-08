@@ -2,9 +2,9 @@
   "lessons": [
     {
       "id": 0,
-      "shortLabel": "Les 0",
-      "title": "Les 0: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren",
-      "kicker": "Les 0 · Voorbereiding vóórdat je OKF gebruikt",
+      "shortLabel": "Introductie",
+      "title": "Introductie: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren",
+      "kicker": "Introductie · Voorbereiding vóórdat je OKF gebruikt",
       "slides": [
         {
           "nav": "1. Eerst Opruimen",
@@ -132,13 +132,13 @@
           "tabs": [
             {
               "id": "l0-tab-before",
-              "label": "❌ Vóór Les 0: Doolhof op de Netwerkschijf",
+              "label": "❌ Vóór de introductie: Doolhof op de Netwerkschijf",
               "code": "Gedeelde-Map/\n├── Klantenlijst_2022_OUD.xlsx\n├── Uitleg_Omzet_v2.docx\n├── Uitleg_Omzet_v2_DEFINITIEF.docx\n├── Uitleg_Omzet_Sanne_nieuwste(1).docx\n├── Kopie van Werkinstructie_Facturen.pdf\n├── Aantekeningen_overleg_maart_2021.txt\n└── Diverse_losse_notities/\n\nGevolg: een AI ziet niet dat 'DEFINITIEF' ouder is dan 'Sanne_nieuwste(1)',\nen gebruikt het overlegverslag uit 2021 alsof het vandaag nog geldt.",
               "note": "Een AI kan het verschil tussen verouderde en actuele kopieën niet ruiken als alles door elkaar in één rommelige map staat."
             },
             {
               "id": "l0-tab-after",
-              "label": "✅ Ná Les 0: Schone Ladekast (Klaar voor Les 1!)",
+              "label": "✅ Ná de introductie: Schone Ladekast (Klaar voor Les 1!)",
               "code": "kennisbank/\n├── begrippen/\n│   ├── maandelijkse-omzet.md       (1 duidelijke uitleg, afgestemd met Sanne)\n│   └── actieve-klant.md            (1 tijdloze bestandsnaam)\n├── tabellen/\n│   └── klanten.md                  (vaste plek, geen kopieën)\n└── stappenplannen/\n    └── facturen-opstellen.md       (verwijst met link naar klanten.md)\n\nGevolg: 50% van de winst is al binnen! In Les 1 plakken we op deze\nschone bestanden het OKF-etiket zodat het ook over een halfjaar schoon blijft.",
               "note": "Met schone platte tekst (.md), één onderwerp per bestand en duidelijke hoofdmappen leg je de perfecte rode loper uit voor OKF."
             }
@@ -259,10 +259,10 @@
           ]
         },
         {
-          "nav": "7. Les 0 Quiz",
-          "heading": "Korte Zelfcheck van Les 0",
+          "nav": "7. Introductie Quiz",
+          "heading": "Korte Zelfcheck van de Introductie",
           "intro": "Controleer of je de grote schoonmaak én de AI-hulp onder de knie hebt voordat je doorgaat naar Les 1.",
-          "prompt": "Stel mij vier meerkeuzevragen om te controleren of ik Les 0 begrijp: één over inventariseren, één over opruimen, één over ontdubbelen en één over filenamen. Geef na elk antwoord korte feedback.",
+          "prompt": "Stel mij vier meerkeuzevragen om te controleren of ik de introductie begrijp: één over inventariseren, één over opruimen, één over ontdubbelen en één over filenamen. Geef na elk antwoord korte feedback.",
           "quiz": [
             {
               "q": "1. Waarom heeft het geen zin om direct OKF-etiketten te plakken op een onopgeruimde schijf vol oude documenten?",
@@ -281,7 +281,7 @@
               "feedback": "Precies! Rommel met een net etiket erop blijft rommel—opruimen en ontdubbelen komt altijd eerst."
             },
             {
-              "q": "2. Je vindt drie documenten die allemaal op een iets andere manier uitleggen wat een 'Actieve Klant' is. Wat doe je in Les 0?",
+              "q": "2. Je vindt drie documenten die allemaal op een iets andere manier uitleggen wat een 'Actieve Klant' is. Wat doe je in de introductie?",
               "options": [
                 {
                   "id": "l0-q2-a",
@@ -335,7 +335,7 @@
         {
           "badge": "LES 0 · STAP 1/10",
           "click": "#l0-c-oud",
-          "hud": "<strong>Les 0: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
+          "hud": "<strong>Introductie: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
           "voice": "AI kan helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
         },
         {
@@ -407,7 +407,7 @@
             "#l0-q3-b",
             "#l0-q4-a"
           ],
-          "hud": "🎉 <strong>Les 0 afgerond!</strong> Kies hierna <strong>Les 1</strong> om te zien hoe het OKF-etiket deze schone kennisbank betrouwbaar houdt.",
+          "hud": "🎉 <strong>Introductie afgerond!</strong> Kies hierna <strong>Les 1</strong> om te zien hoe het OKF-etiket deze schone kennisbank betrouwbaar houdt.",
           "voice": "En deze korte zelfcheck vat les nul samen: eerst inventariseren, dan oude data opruimen, ontdubbelen naar één waarheid en tijdloze namen kiezen. Maak vooraf een backup en laat AI daarna helpen. Daarna ben je helemaal klaar voor les één!"
         }
       ]

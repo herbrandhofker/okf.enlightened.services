@@ -1,6 +1,6 @@
 # Course Modules
 
-* [Les 0: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren](00-opruimen-ontdubbelen-en-structureren.md) - Waarom een betrouwbare kennisbank altijd begint met oude ballast schrappen, dubbele documenten samenvoegen en logisch ordenen—en hoe OKF helpt om dat resultaat netjes te houden zonder je brondata aan te raken.
+* [Introductie: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren](00-opruimen-ontdubbelen-en-structureren.md) - Waarom een betrouwbare kennisbank altijd begint met oude ballast schrappen, dubbele documenten samenvoegen en logisch ordenen—en hoe OKF helpt om dat resultaat netjes te houden zonder je brondata aan te raken.
 * [Les 1: Introductie tot het Open Knowledge Format (OKF)](01-why-okf-and-architecture.md) - Waarom en hoe we met OKF een open, betrouwbare kennisbank bouwen voor mensen en AI, inclusief heldere uitleg van cat, git clone en elk onderdeel van een OKF-bestand.
 * [Les 2: Bundels, concepten en het etiket bovenaan](02-bundles-concepts-and-frontmatter.md) - Hoe je een OKF-map overzichtelijk indeelt, welke bestanden meetellen, wat er bovenaan elk kennisbestand staat en hoe index.md en log.md je helpen de weg te vinden.
 * [Les 3: Je kennis met elkaar verbinden](03-graphs-links-and-path-resolution.md) - Hoe gewone links in je tekst en verwijzingen bovenaan een bestand samen een kennisnetwerk maken, hoe je paden leest en waarom je nooit buiten je eigen map moet kijken.

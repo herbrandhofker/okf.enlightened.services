@@ -97,7 +97,7 @@ Andere indelingen mogen ook—denk aan `personen/`, `dossiers/`, `bronnen/` of `
 
 Een bundel mag de hoofdmap van een eigen project zijn, maar ook in een zipbestand zitten of ergens diep in een groter project staan.
 
-De bundel bevat alleen de kenniskaarten. Je brondata—mails, dossiers, PDF's—blijft daarbuiten staan, precies zoals je in Les 0 hebt gezien.
+De bundel bevat alleen de kenniskaarten. Je brondata—mails, dossiers, PDF's—blijft daarbuiten staan, precies zoals je in de introductie hebt gezien.
 
 ---
 
