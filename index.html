@@ -47,12 +47,61 @@
     font-size: 16px;
     font-weight: 700;
   }
-  .claim-stack {
+  .brein-stack {
+    position: relative;
     display: inline-grid;
-    justify-items: start;
     vertical-align: bottom;
   }
-  .claim-stack .brand-tag { margin: 0 0 4px 14px; }
+  .brein-stack::before {
+    content: "";
+    height: 32px;
+  }
+  .brein-stack .brand-tag {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: flex;
+    transform: translateX(-50%) rotate(-2deg);
+    animation: tag-glow 4.5s ease-in-out infinite;
+  }
+  .brein-stack .brand-tag::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #334155;
+  }
+  .brein {
+    position: relative;
+    background: linear-gradient(90deg, #7dd3fc 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.22));
+  }
+  .brein::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: -5px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(125,211,252,0), #7dd3fc, #a78bfa, rgba(167,139,250,0));
+    opacity: 0.85;
+  }
+  @keyframes tag-glow {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(125, 211, 252, 0.12)); }
+    50% { filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.32)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brein-stack .brand-tag { animation: none; }
+  }
   .brand-tag { margin: 0 0 14px; }
   .brand-tag a {
     display: inline-block;
@@ -200,7 +249,7 @@
 <body>
 
 <main>
-  <p class="claim">Maak uw <span class="claim-stack"><span class="brand-tag"><a href="https://enlightened.services" target="_blank" rel="noopener">enlightened</a></span><span>eigen <span class="accent">(bedrijfs)brein</span></span></span></p>
+  <p class="claim">Maak uw eigen <span class="accent">(bedrijfs)</span><span class="brein-stack"><span class="brand-tag"><a href="https://enlightened.services" target="_blank" rel="noopener">enlightened</a></span><span class="brein">brein</span></span></p>
 
   <nav>
     <a href="references/lessons/course-overview.html">Naar cursus</a>
