@@ -562,8 +562,8 @@
             {
               "id": "l1-case-good",
               "label": "✅ Met OKF: Etiket Lezen & Wegwijzer Volgen",
-              "code": "1. De AI kijkt eerst op het etiket van het oude bestand en ziet: 'verouderd -> ga naar het nieuwe bestand!'\n2. Op het nieuwe etiket ziet hij dat Sanne van de administratie deze uitleg heeft nagekeken.\n3. Hij pakt de vaste, goedgekeurde rekensom en vult alléén 'november 2026' in.\n\n--> Antwoord van de AI: \"€ 14.850\" (gecontroleerd door Sanne én aantoonbaar juist uitgerekend!)",
-              "note": "De bestanden zelf blijven simpele tekst die je zo kunt openen, terwijl de etiketten voor rust en betrouwbaarheid zorgen. Een AI mag die etiketten invullen, maar nooit een goedkeuring van een mens verzinnen."
+              "code": "1. De AI kijkt eerst op het etiket van het oude bestand en ziet: 'verouderd -> ga naar het nieuwe bestand!'\n2. Op het nieuwe etiket ziet hij dat Sanne van de administratie deze uitleg heeft nagekeken (zie les 4).\n3. Hij pakt de vaste, goedgekeurde rekensom en vult alléén 'november 2026' in.\n\n--> Antwoord van de AI: \"€ 14.850\" (gecontroleerd door Sanne én aantoonbaar juist uitgerekend!)",
+              "note": "De bestanden zelf blijven simpele tekst die je zo kunt openen, terwijl de etiketten voor rust en betrouwbaarheid zorgen. Een AI mag die etiketten invullen, maar nooit een goedkeuring van een mens verzinnen. Meer over verificatie en vertrouwen? <a href='course-studio.html?lesson=4'>Zie les 4</a>."
             }
           ]
         },
