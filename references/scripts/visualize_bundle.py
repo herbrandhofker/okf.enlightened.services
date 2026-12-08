@@ -140,8 +140,26 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8" />
-<title>__TITLE__ — OKF Kennisgraaf</title>
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Interactieve kennisgraaf van de OKF-cursus: verken concepten, types, statussen, bronnen en onderlinge links." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="canonical" href="https://okf.enlightened.services/viz.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://okf.enlightened.services/viz.html" />
+<meta property="og:title" content="__TITLE__" />
+<meta property="og:description" content="Interactieve kennisgraaf van de OKF-cursus: verken concepten, types, statussen, bronnen en onderlinge links." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="__TITLE__" />
+<meta name="twitter:description" content="Interactieve kennisgraaf van de OKF-cursus: verken concepten, types, statussen, bronnen en onderlinge links." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<title>__TITLE__</title>
 <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <style>
@@ -203,15 +221,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <a class="toolbar-btn" href="index.html" title="Terug naar de introductie">← Terug</a>
       <h1>__TITLE__</h1>
       <input id="search" type="search" placeholder="Zoek op titel, ID of tag..." />
-      <select id="typeFilter"><option value="">Alle types</option></select>
+      <select id="typeFilter"><option value="">Alle soorten</option></select>
       <select id="layoutSelect">
         <option value="cose">Krachtgericht (COSE)</option>
         <option value="breadthfirst">Hiërarchie</option>
         <option value="concentric">Concentrisch</option>
         <option value="circle">Cirkel</option>
       </select>
-      <label><input type="checkbox" id="labelsToggle" /> Labels</label>
-      <button class="toolbar-btn" id="resetView">Reset</button>
+      <label><input type="checkbox" id="labelsToggle" /> Titels</label>
+      <button class="toolbar-btn" id="resetView">Herstel</button>
     </header>
     <div id="graph-wrap">
       <div id="cy"></div>
@@ -220,7 +238,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <div id="right">
     <div id="legend"></div>
     <div id="detail">
-      <p style="color:#94a3b8">Beweeg over een punt voor de titel. Klik op een punt om de kenniskaart, status en bronnen te bekijken. Zet <b>Labels</b> aan om alle titels te tonen.</p>
+      <p style="color:#94a3b8">Beweeg over een punt voor de titel. Klik op een punt om de kenniskaart, status en bronnen te bekijken. Zet <b>Titels</b> aan om alle titels te tonen.</p>
     </div>
     <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · <a href="/privacy.html">Privacy</a></div>
   </div>
@@ -230,9 +248,19 @@ const BUNDLE = __BUNDLE_JSON__;
 const palette = ["#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb923c", "#2dd4bf", "#f87171"];
 const types = [...new Set(BUNDLE.concepts.map(c => c.type))].sort();
 const typeColor = Object.fromEntries(types.map((t, i) => [t, palette[i % palette.length]]));
+const typeLabel = {
+  "Course Module": "Les",
+  "Reference": "Naslag",
+  "Table": "Tabel",
+  "Metric": "Metriek",
+  "Attested Computation": "Bewezen berekening",
+  "Playbook": "Stappenplan",
+  "Hands-On Lab": "Lab"
+};
+const labelForType = t => typeLabel[t] || t;
 
 const tf = document.getElementById("typeFilter");
-types.forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = t; tf.appendChild(o); });
+types.forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = labelForType(t); tf.appendChild(o); });
 
 const byId = Object.fromEntries(BUNDLE.concepts.map(c => [c.id, c]));
 const backlinks = Object.fromEntries(BUNDLE.concepts.map(c => [c.id, []]));
@@ -287,13 +315,13 @@ const cy = window.cy = cytoscape({
 
 const legend = document.getElementById("legend");
 legend.innerHTML = types.map(t =>
-  `<span class="item"><span class="dot" style="background:${typeColor[t]}"></span>${t}</span>`
+  `<span class="item"><span class="dot" style="background:${typeColor[t]}"></span>${labelForType(t)}</span>`
 ).join("");
 
 const tooltip = document.getElementById("tooltip");
 cy.on("mouseover", "node", evt => {
   const c = byId[evt.target.id()];
-  tooltip.textContent = `${c.title} · ${c.type}`;
+  tooltip.textContent = `${c.title} · ${labelForType(c.type)}`;
   tooltip.style.display = "block";
 });
 cy.on("mousemove", "node", evt => {
@@ -320,7 +348,7 @@ function selectConcept(id) {
   const tierLabel = { "human-reviewed": "menselijk nagekeken", "machine-confirmed": "machine-bevestigd", "unverified": "onbevestigd" };
   const statusLabel = { stable: "actueel", draft: "concept", deprecated: "verouderd" };
   const badges = [
-    `<span class="badge" style="background:${typeColor[c.type]};color:#0f172a">${c.type}</span>`,
+    `<span class="badge" style="background:${typeColor[c.type]};color:#0f172a">${labelForType(c.type)}</span>`,
     `<span class="badge tier-${c.trust_tier}">${tierLabel[c.trust_tier] || c.trust_tier}</span>`
   ];
   if (c.status !== "stable") badges.push(`<span class="badge status-${c.status}">${statusLabel[c.status] || c.status}</span>`);
@@ -395,12 +423,7 @@ def main() -> int:
         return 2
 
     now = datetime.now(timezone.utc)
-    root_title = args.name or bundle_root.name
-    root_index = bundle_root / "index.md"
-    if not args.name and root_index.is_file():
-        rmeta, _ = split_frontmatter(root_index.read_text(encoding="utf-8"))
-        if rmeta and isinstance(rmeta.get("title"), str):
-            root_title = rmeta["title"]
+    root_title = args.name or "OKF Cursus — Kennisgraaf"
 
     raw_concepts: dict[str, tuple[Path, dict[str, Any], str]] = {}
     for path in sorted(bundle_root.rglob("*.md")):
