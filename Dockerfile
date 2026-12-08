@@ -1,6 +1,7 @@
 FROM nginx:1.27-alpine
 
 # Static OKF course site. The build context is the repository root.
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY . /usr/share/nginx/html
 
 # Remove files that should never be served, even if .dockerignore changes.
