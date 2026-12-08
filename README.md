@@ -1,6 +1,6 @@
 # Engineering Knowledge for AI Agents: The Open Knowledge Format (OKF) Course
 
-> **Live course:** [http://okf.enlightened.services](http://okf.enlightened.services)
+> **Live course:** [https://okf.enlightened.services](https://okf.enlightened.services)
 
 Welcome! This repository is a **complete, hands-on engineering course on the Open Knowledge Format (OKF v0.3)**—designed specifically for **software developers, data engineers, and AI engineers** building trustworthy knowledge bases and agentic systems.
 
@@ -42,7 +42,7 @@ python3 references/scripts/visualize_bundle.py . --out viz.html
 
 > **Tip:** When you run `validate.py .`, you will see **0 errors** and **1 expected `W120` warning** pointing at `README.md` (`not a concept: the file has no frontmatter`). You will explore why validators emit `W120` while consumers silently skip `README.md` in [Module 2](modules/02-bundles-concepts-and-frontmatter.md) and [Module 7](modules/07-validation-tooling-and-knowledge-ci.md).
 
-> **Nieuw hier?** Start met de [introductie en installatie](references/lessons/introductie.html).
+> **Nieuw hier?** Start met de [introductie](index.html).
 >
 > **Voortgang & overzicht:** open de [Course Overview](references/lessons/course-overview.html) om alle lessen en labs te zien, je voortgang te bekijken en verder te gaan waar je gebleven was.
 
