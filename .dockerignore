@@ -1,0 +1,8 @@
+.git
+.github
+.playwright-demo
+.lab-workspace
+.venv
+__pycache__
+*.pyc
+node_modules
