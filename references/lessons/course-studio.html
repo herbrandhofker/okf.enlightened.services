@@ -402,6 +402,32 @@
     cursor: pointer;
     line-height: 1;
   }
+  .lesson-notice {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(251, 146, 60, 0.10));
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    border-left: 5px solid #fbbf24;
+    color: #fef3c7;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.55;
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.10);
+  }
+  .lesson-notice strong { color: #fffbeb; }
+  .lesson-notice .notice-label {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fbbf24;
+    color: #451a03;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
   .slide-footer {
     position: fixed;
     left: 0;
@@ -599,6 +625,7 @@
 </header>
 
 <main>
+  <div class="lesson-notice" id="lesson-notice" role="note" hidden></div>
   <div class="ux-hint" id="ux-hint">
     <span>💡 <strong>Zo werkt het:</strong> kies een dia in de balk hierboven, of gebruik <strong>Volgende</strong> onderaan. Op de dia zelf kun je op kaarten, tabs en knoppen klikken voor meer uitleg.</span>
     <button id="ux-hint-close" title="Uitleg sluiten" aria-label="Uitleg sluiten">×</button>
@@ -816,6 +843,12 @@ async function boot() {
   const startSlide = rawSlide ? Number(rawSlide) : (resumeSlide || 1);
   document.title = `${lesson.title} — OKF Studio`;
   document.getElementById("lesson-title").textContent = lesson.title;
+
+  const noticeEl = document.getElementById("lesson-notice");
+  if (lesson.notice) {
+    noticeEl.innerHTML = lesson.notice;
+    noticeEl.hidden = false;
+  }
 
   // Map every clickable slide element to its slide index, so each spoken
   // voice-over step can be shown beside the slide it belongs to.

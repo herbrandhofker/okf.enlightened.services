@@ -1540,6 +1540,7 @@
       "id": 5,
       "title": "Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken",
       "kicker": "Les 5 van 7 · Goedgekeurde berekeningen",
+      "notice": "<span class='notice-label'>Noot</span> Ga dit nooit zelf maken — laat AI dit genereren. <strong>Dit geldt voor al deze lessen!</strong>",
       "slides": [
         {
           "nav": "1. Het Contract",
