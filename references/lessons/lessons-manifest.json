@@ -446,16 +446,16 @@
               "badge": "De OKF-Oplossing",
               "badgeTone": "green",
               "title": "Tekstbestanden + Een Vast Etiket",
-              "summary": "Gewoon een map met leesbare tekstbestanden, met bovenaan elk bestand een duidelijk etiket.",
+              "summary": "Gewoon een map met leesbare tekstbestanden, met bovenaan elk concept een duidelijk etiket.",
               "detailTitle": "Net Zo Makkelijk als een Map Kopiëren, Wél Betrouwbaar",
-              "detailBody": "Open Knowledge Format (OKF) bewaart kennis in gewone tekstbestanden die je simpelweg kunt openen, kopiëren of mailen. Het slimme zit bovenaan elk bestand: een klein, vast etiket dat vertelt waar de uitleg vandaan komt, wie hem nakeek en of hij nog geldig is."
+              "detailBody": "Open Knowledge Format (OKF) legt de kennis vast in gewone Markdown-bestanden die je simpelweg kunt openen, kopiëren of mailen. De bron zelf blijft waar hij is—een document, dashboard, database of mail. OKF maakt voor dat bronmateriaal een eigen conceptbestand in de kennisbundel, met bovenaan een klein, vast etiket: naar welke bron het verwijst, wie de uitleg nakeek en of hij nog geldig is."
             }
           ]
         },
         {
           "nav": "2. Het Potje Jam",
           "heading": "Vergelijk het met het Etiket op een Pot Jam",
-          "intro": "Zonder etiket zie je alleen rode jam, maar weet je niet wie hem maakte of tot wanneer hij houdbaar is. Bovenaan elk OKF-bestand staan een paar vaste Engelse steekwoorden (net als op een waslabel), met daarnaast gewoon jouw Nederlandse uitleg:",
+          "intro": "Zonder etiket zie je alleen rode jam, maar weet je niet wie hem maakte of tot wanneer hij houdbaar is. Bovenaan elk OKF-concept staan een paar vaste Engelse steekwoorden (net als op een waslabel), met daarnaast gewoon jouw Nederlandse uitleg:",
           "codeInspector": {
             "lines": [
               {
