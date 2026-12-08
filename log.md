@@ -36,7 +36,12 @@
 * **Course Studio**: Transcript gepresenteerd als "📖 Uitleg bij deze dia"; voice-knoppen blijven voorlopig staan.
 * **CLI**: Added an optional section with the correct `okf-schema` commands (`init <naam>`, `validate --path <bundel>`), the v0.2 caveat, and the canonical repo's `skills/` and `samples/` locations.
 * **Installatie**: Documented the venv + symlink route for systems where `pip install --user` is blocked, including the `okf-schema: command not found` PATH troubleshooting.
-* **Vereenvoudigd**: Alle inhoud onder de korte intro verwijderd (OKF-uitleg, benodigdheden, installatie, leerpad, FAQ en CTA).
+* **Labs**: De vijf hands-on labs zijn uit de actieve cursus verwijderd; de quizzen zijn nu de praktijkoefening. De labbestanden en lablessen zijn uit de repo verwijderd.
+* **Naamgeving**: Les 0 heet nu "Introductie"; badges, links, README en verwijzingen zijn bijgewerkt.
+* **Voortgang**: De voortgangsopslag is naar v2 gegaan; oude v1-data wordt verwijderd en dia-bezoeken worden opgeschoond.
+* **SEO**: robots.txt, sitemap.xml, llms.txt, OG-afbeelding, favicon, JSON-LD, canonical-URL's en statische HTML-versies van alle lessen toegevoegd. Raw Markdown krijgt `X-Robots-Tag: noindex`.
+* **Tooling**: `build_html.py` genereert de statische lespagina's; Mermaid-diagrammen renderen in de HTML-lessen.
+* **Analytics & privacy**: Cloudflare Web Analytics toegevoegd aan alle publieke pagina's; een privacypagina en footerlinks toegevoegd.
 
 ## 2026-12-07
 * **Leerervaring**: Added local progress tracking, a "Markeer als voltooid" toggle, checkmarks in the lesson switcher, resume support, next-lesson navigation, and a new [Course Overview](references/lessons/course-overview.html) page.

@@ -29,6 +29,7 @@ CORE_PAGES = [
     ("/references/lessons/course-overview.html", "0.9", "weekly"),
     ("/references/lessons/course-studio.html", "0.9", "weekly"),
     ("/viz.html", "0.6", "monthly"),
+    ("/privacy.html", "0.3", "yearly"),
 ]
 
 CLOUDFLARE_BEACON = """<!-- Cloudflare Web Analytics -->
@@ -215,7 +216,7 @@ $body
 </main>
 <footer class="site-footer">
   © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
-  · Licensed under CC-BY-4.0
+  · Licensed under CC-BY-4.0 · <a href="/privacy.html">Privacy</a>
 </footer>
 $mermaid_script
 $cloudflare_beacon

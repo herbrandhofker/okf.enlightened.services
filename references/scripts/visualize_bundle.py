@@ -222,7 +222,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div id="detail">
       <p style="color:#94a3b8">Beweeg over een punt voor de titel. Klik op een punt om de kenniskaart, status en bronnen te bekijken. Zet <b>Labels</b> aan om alle titels te tonen.</p>
     </div>
-    <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a></div>
+    <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · <a href="/privacy.html">Privacy</a></div>
   </div>
   <div id="tooltip"></div>
 <script>
