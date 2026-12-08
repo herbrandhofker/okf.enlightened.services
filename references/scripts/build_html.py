@@ -31,6 +31,10 @@ CORE_PAGES = [
     ("/viz.html", "0.6", "monthly"),
 ]
 
+CLOUDFLARE_BEACON = """<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->"""
+
 PAGE_TEMPLATE = Template("""<!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -128,6 +132,16 @@ $json_ld
     line-height: 1.55;
   }
   pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -203,6 +217,8 @@ $body
   © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
   · Licensed under CC-BY-4.0
 </footer>
+$mermaid_script
+$cloudflare_beacon
 </body>
 </html>
 """)
@@ -312,8 +328,32 @@ def rewrite_links(rendered: str, rel: str, generated_md: set[str]) -> str:
     return re.sub(r'href="([^"]+)"', repl, rendered)
 
 
+MERMAID_SCRIPT = """<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'dark',
+  themeVariables: {
+    background: '#0f172a',
+    mainBkg: '#111827',
+    primaryColor: '#111827',
+    primaryTextColor: '#e5e7eb',
+    primaryBorderColor: '#38bdf8',
+    lineColor: '#64748b',
+    secondaryColor: '#1e293b',
+    tertiaryColor: '#0f172a',
+    fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
+  }
+});
+</script>"""
+
+
+def mermaid_script_for(body_html: str) -> str:
+    return MERMAID_SCRIPT if '<pre class="mermaid"' in body_html else ""
+
+
 def build_page(rel: str, title: str, description: str, meta: dict, body_html: str,
-               source_href: str, lesson_nav: str) -> str:
+               source_href: str, lesson_nav: str, mermaid_script: str) -> str:
     canonical = f"{BASE}/{rel[:-3]}.html"
     page_type = str(meta.get("type", "")).strip()
     if page_type == "Course Module":
@@ -352,6 +392,8 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
         body=body_html,
         lesson_nav=lesson_nav,
         source_href=html.escape(source_href, quote=True),
+        mermaid_script=mermaid_script,
+        cloudflare_beacon=CLOUDFLARE_BEACON,
     )
 
 
@@ -435,6 +477,7 @@ def main() -> int:
             body_html=body_html,
             source_href=source_href,
             lesson_nav=lesson_nav,
+            mermaid_script=mermaid_script_for(body_html),
         )
         out_path = ROOT / (rel[:-3] + ".html")
         out_path.write_text(output, encoding="utf-8")
