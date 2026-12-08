@@ -1,5 +1,15 @@
 # Directory Update Log
 
+## 2026-12-08
+* **Creation**: Added a Dutch [introductie en installatie](references/lessons/introductie.html) page based on [okf.md](https://okf.md), covering the three OKF rules, the official agent skill and `validate.sh`, what you need, the learning path, and an FAQ.
+* **Verwijderd**: De sectie "Zo start je" is verwijderd en de CTA's zijn hernoemd naar "Naar de cursus" / "Verder met de cursus", omdat de cursus al vanuit de Course Studio draait.
+* **Navigation**: Linked the introduction from the landing page, the Course Overview, the Course Studio topbar, the course index, and the README.
+* **Intro**: Kept only Google's motivation for OKF, the AI prompt shown as an `ai>` terminal command (see https://okf.md, then create "mijn-kennisbank"), the resulting folder tree, and the contents of the three generated files.
+* **Positionering**: Intro stelt nu expliciet: "AI beheert het. Deze cursus geeft alleen achtergrondinformatie."
+* **CLI**: Added an optional section with the correct `okf-schema` commands (`init <naam>`, `validate --path <bundel>`), the v0.2 caveat, and the canonical repo's `skills/` and `samples/` locations.
+* **Installatie**: Documented the venv + symlink route for systems where `pip install --user` is blocked, including the `okf-schema: command not found` PATH troubleshooting.
+* **Vereenvoudigd**: Alle inhoud onder de korte intro verwijderd (OKF-uitleg, benodigdheden, installatie, leerpad, FAQ en CTA).
+
 ## 2026-12-07
 * **Leerervaring**: Added local progress tracking, a "Markeer als voltooid" toggle, checkmarks in the lesson switcher, resume support, next-lesson navigation, and a new [Course Overview](references/lessons/course-overview.html) page.
 * **Consistentie**: Standardised terms in the studio lessons (`etiket`, `lezer`, `hoofdmap`, `schrijvende agent`) and removed most remaining `§`/`consumer`/`frontmatter` jargon.

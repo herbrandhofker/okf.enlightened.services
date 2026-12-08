@@ -38,6 +38,8 @@
   }
   header h1 { margin: 0 0 6px; font-size: 26px; }
   header p { margin: 0; color: var(--muted); font-size: 14px; max-width: 640px; line-height: 1.55; }
+  header p a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  header p a:hover { text-decoration: underline; }
   main { max-width: 1120px; margin: 0 auto; padding: 10px 24px 40px; }
   .progress-card {
     background: var(--panel);
@@ -172,9 +174,12 @@
 <header>
   <div>
     <h1>OKF Cursus — Overzicht</h1>
-    <p>Kies een les of lab, of ga verder waar je gebleven was. Je voortgang wordt lokaal in deze browser bewaard.</p>
+    <p>Kies een les of lab, of ga verder waar je gebleven was. Je voortgang wordt lokaal in deze browser bewaard. Nieuw hier? Begin met de <a href="introductie.html">introductie</a>.</p>
   </div>
-  <a class="btn primary" href="course-studio.html?lesson=0">Start met Les 0 →</a>
+  <div class="actions" style="margin-top:0">
+    <a class="btn primary" href="introductie.html">Start met de introductie →</a>
+    <a class="btn" href="course-studio.html?lesson=0">Naar Les 0 →</a>
+  </div>
 </header>
 
 <main>

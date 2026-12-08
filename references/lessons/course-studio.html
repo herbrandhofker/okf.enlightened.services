@@ -756,6 +756,11 @@ async function boot() {
   const sep = document.createElement("span");
   sep.className = "topbar-sep";
   switcher.appendChild(sep);
+  const introLink = document.createElement("a");
+  introLink.className = "lesson-switch";
+  introLink.href = "introductie.html";
+  introLink.textContent = "📖 Introductie";
+  switcher.appendChild(introLink);
   const overviewLink = document.createElement("a");
   overviewLink.className = "lesson-switch";
   overviewLink.href = "course-overview.html";
