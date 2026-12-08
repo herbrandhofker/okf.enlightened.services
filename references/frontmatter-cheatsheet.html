@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKF v0.3 Frontmatter &amp; Syntax Cheat Sheet — OKF Cursus</title>
+<meta name="description" content="Quick reference for every OKF v0.3 frontmatter key, RFC 3339 timestamp rule, actor format, and conventional Markdown heading." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/references/frontmatter-cheatsheet.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/references/frontmatter-cheatsheet.html" />
+<meta property="og:title" content="OKF v0.3 Frontmatter &amp; Syntax Cheat Sheet — OKF Cursus" />
+<meta property="og:description" content="Quick reference for every OKF v0.3 frontmatter key, RFC 3339 timestamp rule, actor format, and conventional Markdown heading." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OKF v0.3 Frontmatter &amp; Syntax Cheat Sheet — OKF Cursus" />
+<meta name="twitter:description" content="Quick reference for every OKF v0.3 frontmatter key, RFC 3339 timestamp rule, actor format, and conventional Markdown heading." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "OKF v0.3 Frontmatter & Syntax Cheat Sheet",
+  "headline": "OKF v0.3 Frontmatter & Syntax Cheat Sheet",
+  "description": "Quick reference for every OKF v0.3 frontmatter key, RFC 3339 timestamp rule, actor format, and conventional Markdown heading.",
+  "url": "https://okf.enlightened.services/references/frontmatter-cheatsheet.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  }
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>OKF v0.3 Frontmatter &amp; Syntax Cheat Sheet</span></p>
+  <h1>OKF v0.3 Frontmatter &amp; Syntax Cheat Sheet</h1>
+  <article>
+<h2 id="1-complete-concept-frontmatter-template">1. Complete Concept Frontmatter Template</h2>
+<p>Every non-reserved <code>.md</code> file with a non-empty <code>type</code> is an OKF concept (§3.2).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <strong><code>type</code> is the only required key</strong>; all other keys are optional unless <code>type</code> is <code>Attested Computation</code> (where <code>runtime</code> is required).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Core Identity &amp; Discovery (§4.1) ---</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> BigQuery Table</span><span class="co">                    # REQUIRED: open short string (e.g. Table, Metric, Playbook, Reference, Attested Computation)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Customer Subscriptions</span><span class="co">           # Display title (falls back to filename if omitted)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> One-sentence summary used in index.md, search snippets, and scan.py.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://console.cloud.google.com/bigquery?p=novapay&amp;d=billing&amp;t=subscriptions</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tags</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">billing</span><span class="kw">,</span><span class="at"> subscriptions</span><span class="kw">,</span><span class="at"> tier</span><span class="dv">-1</span><span class="kw">]</span><span class="co">  # Always a YAML list! Never comma-separated string.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Lifecycle &amp; Freshness (§5.4, §5.5) ---</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> stable</span><span class="co">                          # draft | stable (default if omitted) | deprecated</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># superseded_by: /tables/contracts.md   # Only meaningful when status: deprecated</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">stale_after</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2027-06-30T00:00:00Z&quot;</span><span class="co">     # Absolute RFC 3339 instant when re-verification is due</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Trust: Authorship &amp; Confirmation (§5.2, §5.3, §7) ---</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">generated</span><span class="kw">:</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;reference_agent/gemini-2.5-pro&quot;</span><span class="co">  # Actor: &lt;producer&gt;/&lt;version&gt; or &lt;scheme&gt;:&lt;id&gt;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-01T14:00:00Z&quot;</span><span class="co">            # Last meaningful content change (RFC 3339 date-time)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">verified</span><span class="kw">:</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;process:nightly-dq&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-02T02:00:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;human:alice-fpa&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-03T09:30:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Provenance &amp; Credibility Signals (§5.1) ---</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> billing-spec</span><span class="co">                    # Stable join key for body footnotes: [^billing-spec]</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://wiki.novapay.example/billing/schema</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Billing Schema Specification</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;team:billing-eng&quot;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">usage_count</span><span class="kw">:</span><span class="at"> </span><span class="dv">3400</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">last_modified</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-11-25T00:00:00Z&quot;</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">usage_window</span><span class="kw">:</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">from</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-11-01T00:00:00Z&quot;</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">to</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-11-30T00:00:00Z&quot;</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Producer Extensions (§4.1) ---</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">x-novapay-pii</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">                    # Always prefix custom keys with x-&lt;producer&gt;-&lt;name&gt;</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<hr />
+<h2 id="2-additional-keys-for-type-attested-computation-102">2. Additional Keys for <code>type: Attested Computation</code> (§10.2)</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> Attested Computation</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">runtime</span><span class="kw">:</span><span class="at"> sqlite</span><span class="co">                         # REQUIRED for Attested Computation (bigquery, dbt, sqlite, postgres, python, ...)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">parameters</span><span class="kw">:</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> billing_month</span><span class="kw">,</span><span class="at"> </span><span class="fu">type</span><span class="kw">:</span><span class="at"> string</span><span class="kw">,</span><span class="at"> </span><span class="fu">required</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="at"> </span><span class="kw">}</span><span class="co">   # required defaults to false</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># computation: /references/sql/mrr.sql  # Use EITHER this path field OR a single fenced block under # Computation</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">executor</span><span class="kw">:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> /references/executors/run_sqlite.py</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">receipt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">run_id</span><span class="kw">,</span><span class="at"> executed_sql</span><span class="kw">,</span><span class="at"> bound_parameters</span><span class="kw">,</span><span class="at"> result</span><span class="kw">]</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">attester</span><span class="kw">:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> /references/attesters/sqlite_sql_attester.py</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<hr />
+<h2 id="3-reserved-files-rules-8-9">3. Reserved Files Rules (§8, §9)</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Reserved File</th>
+<th style="text-align: left;">Frontmatter Allowed?</th>
+<th style="text-align: left;">Required Body Conventions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Root <code>index.md</code></strong></td>
+<td style="text-align: left;"><strong>Yes (Recommended):</strong> <code>okf_version: "0.3"</code>, <code>title</code>, <code>description</code>, <code>license</code> (SPDX or path)</td>
+<td style="text-align: left;"><code># Section Heading</code> with <code>* [Title](relative/path.md) - description</code> bullets</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Subdirectory <code>index.md</code></strong></td>
+<td style="text-align: left;"><strong>NO (<code>E004</code> error if present!)</strong></td>
+<td style="text-align: left;"><code># Section Heading</code> with <code>* [Title](relative-file.md) - description</code> bullets</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>log.md</code> (any level)</strong></td>
+<td style="text-align: left;"><strong>NO (<code>E006</code> error if present!)</strong></td>
+<td style="text-align: left;">Reverse chronological <code>## YYYY-MM-DD</code> headings (<code>E005</code> if invalid date)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-actors-trust-tiers--timestamps-quick-lookup">4. Actors, Trust Tiers &amp; Timestamps Quick Lookup</h2>
+<ul>
+<li><strong>Actors (§7):</strong> <code>&lt;tool&gt;/&lt;version&gt;</code> (<code>"antigravity/gemini-4"</code>), <code>"human:&lt;id&gt;"</code>, <code>"team:&lt;id&gt;"</code>, <code>"process:&lt;id&gt;"</code>.</li>
+<li><strong>Trust Tiers (§5.3):</strong> Computed <strong>only</strong> from <code>verified</code> events where <code>verified[].at &gt;= generated.at</code> (or <code>generated</code> is absent):
+<ul>
+<li><code>human-reviewed</code>: At least one current <code>human:&lt;id&gt;</code> event.</li>
+<li><code>machine-confirmed</code>: Current events exist, all non-<code>human:</code> (<code>team:</code>, <code>process:</code>, <code>&lt;tool&gt;/&lt;ver&gt;</code>).</li>
+<li><code>unverified</code>: Zero current verification events.</li>
+</ul></li>
+<li><strong>RFC 3339 Timestamps (§5):</strong> Always quote strings! Allowed forms: <code>"2026-12-07T15:40:00Z"</code>, <code>"2026-12-07T16:40:00+01:00"</code>, or <code>"2026-12-07"</code> (<code>00:00:00Z</code>). Use full date-time on <code>generated.at</code> and <code>verified[].at</code>.</li>
+<li><strong>Conventional Body Headings (§4.2):</strong> <code># Schema</code>, <code># Examples</code>, <code># Computation</code>.</li>
+</ul>
+<p>See <a href="../modules/02-bundles-concepts-and-frontmatter.html">Module 2</a> and <a href="../modules/04-provenance-trust-and-lifecycle.html">Module 4</a> for full explanations.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+  </article>
+  
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="frontmatter-cheatsheet.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+</footer>
+</body>
+</html>

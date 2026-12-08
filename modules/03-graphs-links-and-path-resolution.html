@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Les 3: Je kennis met elkaar verbinden — OKF Cursus</title>
+<meta name="description" content="Hoe gewone links in je tekst en verwijzingen bovenaan een bestand samen een kennisnetwerk maken, hoe je paden leest en waarom je nooit buiten je eigen map mo..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/modules/03-graphs-links-and-path-resolution.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/modules/03-graphs-links-and-path-resolution.html" />
+<meta property="og:title" content="Les 3: Je kennis met elkaar verbinden — OKF Cursus" />
+<meta property="og:description" content="Hoe gewone links in je tekst en verwijzingen bovenaan een bestand samen een kennisnetwerk maken, hoe je paden leest en waarom je nooit buiten je eigen map mo..." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Les 3: Je kennis met elkaar verbinden — OKF Cursus" />
+<meta name="twitter:description" content="Hoe gewone links in je tekst en verwijzingen bovenaan een bestand samen een kennisnetwerk maken, hoe je paden leest en waarom je nooit buiten je eigen map mo..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Les 3: Je kennis met elkaar verbinden",
+  "headline": "Les 3: Je kennis met elkaar verbinden",
+  "description": "Hoe gewone links in je tekst en verwijzingen bovenaan een bestand samen een kennisnetwerk maken, hoe je paden leest en waarom je nooit buiten je eigen map mo...",
+  "url": "https://okf.enlightened.services/modules/03-graphs-links-and-path-resolution.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Les",
+  "educationalLevel": "Beginner tot gevorderd"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Les 3: Je kennis met elkaar verbinden</span></p>
+  <h1>Les 3: Je kennis met elkaar verbinden</h1>
+  <article>
+<h2 id="waar-deze-les-over-gaat">Waar deze les over gaat</h2>
+<p>Losse kennisbestanden zijn als losse hoofdstukken uit een boek. Pas als ze naar elkaar verwijzen, ontstaat er een verhaal.</p>
+<p>Na deze les weet je:</p>
+<ol type="1">
+<li>Hoe je met gewone links een kennisnetwerk maakt.</li>
+<li>Hoe je verwijzingen leest die met <code>/</code> beginnen of juist relatief zijn.</li>
+<li>Waarom een link naar een nog niet geschreven bestand geen ramp is.</li>
+<li>Waarom je een AI nooit zomaar buiten je eigen map moet laten lezen.</li>
+</ol>
+<hr />
+<h2 id="deel-1-een-map-is-nog-geen-kennisnetwerk">Deel 1: Een map is nog geen kennisnetwerk</h2>
+<p>Kennis past zelden netjes in één boomstructuur. Een tabel met abonnementen hoort in de map <code>tables/</code>, maar hij hoort inhoudelijk ook bij klanten, bij de omzetmetriek en bij het stappenplan voor betalingsproblemen.</p>
+<p>OKF laat die twee dingen naast elkaar bestaan:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<ul>
+<li><strong>De mappenboom</strong> zegt waar een bestand staat.</li>
+<li><strong>De links</strong> zeggen hoe kennis met elkaar samenhangt.</li>
+</ul>
+<p>Een tabel kan dus in <code>tables/</code> staan en tegelijk linken naar een metriek in <code>metrics/</code> en naar een stappenplan in <code>playbooks/</code>. Samen vormen al die links een <strong>kennisgraaf</strong>: een kaart van onderwerpen die naar elkaar wijzen.</p>
+<p>Metaforisch kun je dit het <strong>gedeelde geheugen van het bedrijf</strong> noemen—het "brein" waarin de kennis ligt opgeslagen. Belangrijk onderscheid: het denkwerk doen mensen en AI; OKF bewaart en verbindt de kennis.</p>
+<p>Een <strong>OKF-link</strong> is niets bijzonders: het is een <strong>gewone Markdown-link</strong> naar een ander bestand in de bundel, zoals <code>[Klantabonnementen](../tables/subscriptions.md)</code>. De linktekst is voor mensen; het pad tussen de haakjes wijst naar het bestand. De zin eromheen vertelt waarom de twee onderwerpen bij elkaar horen.</p>
+<p>Er zijn twee manieren om zo'n verbinding te maken:</p>
+<ol type="1">
+<li><strong>Een gewone link in de tekst</strong>, bijvoorbeeld: <em>"De omzet halen we uit <a href="../showcase/tables/subscriptions.html">de abonnementstabel</a>."</em></li>
+<li><strong>Een verwijzing bovenaan het bestand</strong>, bijvoorbeeld bij <code>superseded_by</code> (welk nieuwer bestand dit vervangt) of bij <code>sources</code> (waar de informatie vandaan komt).</li>
+</ol>
+<p>Meer is het niet. Geen aparte linktaal, geen verplichte labels zoals "hangt af van" of "is onderdeel van". De zin om de link heen vertelt wat de bedoeling is.</p>
+<h3 id="waarom-geen-wikilinks">Waarom geen <code>[[wikilinks]]</code>?</h3>
+<p>Programma's zoals Obsidian gebruiken <code>[[subscriptions]]</code>. Dat is kort, maar het werkt alleen goed binnen dat ene programma.</p>
+<p>OKF gebruikt daarom gewone Markdown-links: <code>[Klantabonnementen](../tables/subscriptions.md)</code>. Die werken op GitHub, in GitLab, in elke tekstverwerker en in elke AI-omgeving. En ze blijven ondubbelzinnig als twee afdelingen allebei een bestand <code>users.md</code> hebben.</p>
+<hr />
+<h2 id="deel-2-hoe-lees-je-een-verwijzing">Deel 2: Hoe lees je een verwijzing?</h2>
+<p>Je komt drie soorten verwijzingen tegen. Je hoeft alleen naar het begin te kijken:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Begin van de verwijzing</th>
+<th style="text-align: left;">Wat het betekent</th>
+<th style="text-align: left;">Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>https:</code>, <code>s3:</code>, <code>bigquery:</code></td>
+<td style="text-align: left;"><strong>Extern.</strong> Ergens op internet of in een andere dienst. OKF leest dit nooit van je eigen schijf.</td>
+<td style="text-align: left;"><code>https://wiki.novapay.example/omzetregels</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>/</code></td>
+<td style="text-align: left;"><strong>Vanaf de hoofdmap van de bundel.</strong> Dus niet vanaf de hoofdmap van je computer.</td>
+<td style="text-align: left;"><code>/showcase/computations/monthly-recurring-revenue.md</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Iets anders</td>
+<td style="text-align: left;"><strong>Relatief.</strong> Vanaf de map waarin het bestand staat dat de link bevat.</td>
+<td style="text-align: left;"><code>../tables/subscriptions.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Een handige gewoonte:</p>
+<ul>
+<li><strong>In de lopende tekst gebruik je relatieve links.</strong> Die werken ook als iemand je bundel op GitHub bekijkt of hem in een groter project plaatst.</li>
+<li><strong>Bovenaan het bestand gebruik je liever een <code>/</code>-pad.</strong> Dan is meteen duidelijk dat je vanaf de hoofdmap van de bundel bedoelt, hoe diep het bestand ook staat.</li>
+</ul>
+<blockquote>
+<p><strong>Let op:</strong> in oudere OKF-versies (v0.2) werd een pad zonder <code>/</code> nog vanaf de bundelmap gelezen. In v0.3 is dat veranderd: zonder <code>/</code> telt de map van het bestand zelf. Bij het overzetten van oude bundels is dat een veelgemaakte fout.</p>
+</blockquote>
+<hr />
+<h2 id="deel-3-spaties-hoofdletters-en-kapotte-links">Deel 3: Spaties, hoofdletters en kapotte links</h2>
+<p>Een paar kleine gewoonten voorkomen veel ellende:</p>
+<ul>
+<li><strong>Gebruik geen spaties in bestandsnamen.</strong> Noem een bestand <code>sales-metrics.md</code> in plaats van <code>sales metrics.md</code>. Kleine letters en streepjes werken overal het beste.</li>
+<li><strong>Let op hoofdletters.</strong> <code>Tabellen/Orders.md</code> en <code>tabellen/orders.md</code> zijn twee verschillende bestanden. Maak nooit twee bestanden die alleen in hoofdletters verschillen.</li>
+<li><strong>Een link met een sprongetje is handig.</strong> <code>[MRR-uitsluitingen](../metrics/mrr.md#exclusions)</code> brengt de lezer meteen naar het juiste kopje.</li>
+</ul>
+<h3 id="een-link-naar-iets-dat-nog-niet-bestaat">Een link naar iets dat nog niet bestaat</h3>
+<p>Stel: je schrijft in een tabel dat de verzendgegevens in <code>shipments.md</code> staan, maar dat bestand is nog niet geschreven. Is je bundel nu kapot?</p>
+<p><strong>Nee.</strong> In een levende kennisbank is zo'n link juist nuttig: hij markeert een gat dat je later wilt vullen. Een lezer slaat hem over; een validator waarschuwt alleen zodat je een echte typefout niet vergeet.</p>
+<hr />
+<h2 id="deel-4-nooit-buiten-je-eigen-map-lezen">Deel 4: Nooit buiten je eigen map lezen</h2>
+<p>AI-agenten krijgen vaak kennisbundels van andere teams of organisaties. Die kun je niet blind vertrouwen.</p>
+<p>Stel dat ergens in een bestand dit staat:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">computation</span><span class="kw">:</span><span class="at"> ../../../../etc/passwd</span></span></code></pre></div>
+<p>Dan wijst die verwijzing naar een belangrijk systeembestand buiten de bundel. Een goede OKF-lezer <strong>weigert</strong> dat. Hij behandelt zo'n pad als "extern" en leest het nooit van je computer.</p>
+<p>Hetzelfde geldt voor snelkoppelingen (symbolische links) die naar buiten de bundel wijzen. Die worden niet gevolgd.</p>
+<p>Dit is geen detail voor beveiligingsexperts. Zodra je een bundel van iemand anders inleest, is dit het verschil tussen "kennis lezen" en "per ongeluk je hele schijf openzetten".</p>
+<hr />
+<h2 id="deel-5-waar-bewaar-je-scripts-en-hulpbestanden">Deel 5: Waar bewaar je scripts en hulpbestanden?</h2>
+<p>Soms hoort er bij je kennis een script, een SQL-bestand of een kopie van een beleidsdocument. Daarvoor gebruikt OKF de afgesproken map <strong><code>references/</code></strong>.</p>
+<p>Dat is geen magische map: een kennisbestand in <code>references/</code> met een <code>type</code> is gewoon een concept, zoals het <a href="../references/frontmatter-cheatsheet.html">spiekbriefje</a>. En een script zonder <code>.md</code>, zoals <a href="../references/attesters/sqlite_sql_attester.py">sqlite_sql_attester.py</a>, is een hulpbestand.</p>
+<p>Door alles wat ondersteunend is in <code>references/</code> te zetten, blijven je domeinmappen <code>tables/</code>, <code>metrics/</code> en <code>playbooks/</code> lekker overzichtelijk.</p>
+<hr />
+<h2 id="even-checken">Even checken</h2>
+<ol type="1">
+<li>Een bestand staat in <code>bundles/finance/metrics/gross-margin.md</code>. Naar welk bestand wijst <code>superseded_by: net-margin.md</code>, en naar welk bestand wijst <code>superseded_by: /metrics/net-margin.md</code>? <em>(Antwoord: allebei naar <code>bundles/finance/metrics/net-margin.md</code>. De eerste vanaf de map van het bestand zelf, de tweede vanaf de hoofdmap van de bundel.)</em></li>
+<li>Waarom gebruikt OKF gewone Markdown-links in plaats van <code>[[wikilinks]]</code>? <em>(Omdat gewone links overal werken en niet afhankelijk zijn van één programma of van unieke bestandsnamen.)</em></li>
+<li>Voer <code>python3 references/scripts/visualize_bundle.py . --out viz.html</code> uit en bekijk de kaart van deze cursus.</li>
+</ol>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Open Knowledge Format (OKF) v0.3 Specificatie<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesnavigatie"><a href="02-bundles-concepts-and-frontmatter.html">← Les 2: Bundels, concepten en het etiket bovenaan</a><a href="04-provenance-trust-and-lifecycle.html">Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen? →</a></nav>
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="03-graphs-links-and-path-resolution.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+</footer>
+</body>
+</html>

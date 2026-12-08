@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Les 1: Introductie tot het Open Knowledge Format (OKF) — OKF Cursus</title>
+<meta name="description" content="Waarom en hoe we met OKF een open, betrouwbare kennisbank bouwen voor mensen en AI, inclusief heldere uitleg van cat, git clone en elk onderdeel van een OKF-..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/modules/01-why-okf-and-architecture.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/modules/01-why-okf-and-architecture.html" />
+<meta property="og:title" content="Les 1: Introductie tot het Open Knowledge Format (OKF) — OKF Cursus" />
+<meta property="og:description" content="Waarom en hoe we met OKF een open, betrouwbare kennisbank bouwen voor mensen en AI, inclusief heldere uitleg van cat, git clone en elk onderdeel van een OKF-..." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Les 1: Introductie tot het Open Knowledge Format (OKF) — OKF Cursus" />
+<meta name="twitter:description" content="Waarom en hoe we met OKF een open, betrouwbare kennisbank bouwen voor mensen en AI, inclusief heldere uitleg van cat, git clone en elk onderdeel van een OKF-..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Les 1: Introductie tot het Open Knowledge Format (OKF)",
+  "headline": "Les 1: Introductie tot het Open Knowledge Format (OKF)",
+  "description": "Waarom en hoe we met OKF een open, betrouwbare kennisbank bouwen voor mensen en AI, inclusief heldere uitleg van cat, git clone en elk onderdeel van een OKF-...",
+  "url": "https://okf.enlightened.services/modules/01-why-okf-and-architecture.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Les",
+  "educationalLevel": "Beginner tot gevorderd"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Les 1: Introductie tot het Open Knowledge Format (OKF)</span></p>
+  <h1>Les 1: Introductie tot het Open Knowledge Format (OKF)</h1>
+  <article>
+<h2 id="start-van-de-cursus">Start van de cursus!</h2>
+<p>In deze cursus leer je stap voor stap werken met het <strong>Open Knowledge Format</strong>, kortweg <strong>OKF</strong>.</p>
+<p>Voordat we naar voorbeeldjes of bestanden kijken, eerst de belangrijkste vraag: <strong>waar zijn we in deze cursus eigenlijk mee bezig, en waarom is dit nu zo belangrijk?</strong></p>
+<h3 id="waar-gaan-we-mee-aan-de-slag">Waar gaan we mee aan de slag?</h3>
+<p>We gaan leren hoe je de kennis binnen een organisatie, team of project—denk aan werkafspraken, begrippen, overzichten van tabellen, en vaste rekenregels—op één heldere, open manier opschrijft. Niet in een ingewikkeld of duur systeem, maar zó dat <strong>zowel gewone mensen als slimme AI-hulpen</strong> (zoals ChatGPT, Claude of een eigen bedrijfs-assistent) die kennis moeiteloos kunnen lezen, vertrouwen én samen bijhouden.</p>
+<h3 id="waarom-doen-we-dit">Waarom doen we dit?</h3>
+<p>Bijna iedereen gebruikt tegenwoordig wel een vorm van AI op het werk. Zo'n AI kan prachtig samenvatten, teksten schrijven en meedenken, maar heeft één groot blind punt: <strong>een AI weet uit zichzelf helemaal niets van jóúw organisatie.</strong></p>
+<p>Stel je een herkenbare situatie op maandagochtend voor. Iemand vraagt:</p>
+<blockquote>
+<p><em>"Hoeveel betalende klanten hadden we vorige maand, en wat was onze omzet?"</em></p>
+</blockquote>
+<p>Op de bedrijfscomputer staan vier bestanden die allemaal op elkaar lijken:</p>
+<ul>
+<li><code>klanten</code></li>
+<li><code>klanten_nieuw</code></li>
+<li><code>klanten_oud</code></li>
+<li><code>klanten_definitief</code></li>
+</ul>
+<p>Welke lijst is de juiste? En tellen mensen met een gratis proefmaand eigenlijk mee? Een ervaren collega zoals Sanne van de administratie weet dat uit haar hoofd (<em>"<code>klanten_nieuw</code> was een testje uit 2024, en proefmaanden tellen nooit mee!"</em>). Maar als die uitleg niet goed is vastgelegd, gebeuren er twee dingen:</p>
+<ol type="1">
+<li><strong>Zit kennis verstopt in losse programma's, intranetten of oude mailtjes?</strong> Dan vergeet iedereen het bij te werken, zit je kennis opgesloten in dat ene programma, en kan een AI-hulp er niet bij.</li>
+<li><strong>Zet je alles in een map met losse tekstbestandjes zonder spelregels?</strong> Dat is al veel opener, maar zodra zowel collega's als AI-hulpen teksten gaan aanvullen en herschrijven, zie je aan een kale tekst niet meer: <em>wie heeft dit geschreven, heeft iemand het gecontroleerd, of is deze regel allang achterhaald?</em></li>
+</ol>
+<p><strong>Het doel van OKF</strong> is om het beste van twee werelden te combineren: de eenvoud en vrijheid van gewone tekstbestanden in mappen, aangevuld met een paar slimme, vaste afspraken voor betrouwbaarheid.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<hr />
+<h2 id="deel-2-waarom-zegt-okf-if-you-can-cat-a-file-en-if-you-can-git-clone">Deel 2: Waarom zegt OKF <em>"If you can <code>cat</code> a file..."</em> en <em>"If you can <code>git clone</code>..."</em>?</h2>
+<p>In de officiële handleiding van OKF vat Google Cloud de achterliggende gedachte samen in één beroemde Engelse zin:<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<blockquote>
+<p><em>"If you can <code>cat</code> a file, you can read OKF. If you can <code>git clone</code> a repository, you can ship it."</em></p>
+</blockquote>
+<p>Wat betekenen die twee computertermen precies, en <strong>waarom</strong> kiezen de makers juist voor deze vergelijking?</p>
+<h3 id="1-waarom-cat-jouw-kennis-zit-nooit-opgesloten">1. Waarom <code>cat</code>? <em>(Jouw kennis zit nooit opgesloten)</em></h3>
+<p>Op Linux- en Mac-computers is <code>cat</code> het allereenvoudigste basiscommando om de ruwe inhoud van een bestand direct op je scherm te laten rollen—nog simpeler dan Kladblok. <code>cat</code> begrijpt géén opmaakcodes, geen Word-documenten, geen Excel-tabbladen en geen databases.</p>
+<ul>
+<li><strong>Probeer je een Word-bestand (<code>.docx</code>) of databasebestand te openen met <code>cat</code>?</strong> Dan zie je alleen onleesbare tekens en computercode; je hebt per se Microsoft Word of die specifieke database nodig om je eigen tekst terug te lezen.</li>
+<li><strong>Open je een OKF-bestand met <code>cat</code>?</strong> Dan staat jouw complete tekst én alle informatie bovenaan het bestand gewoon helder en leesbaar op je scherm!</li>
+</ul>
+<p><strong>De diepere gedachte achter <code>cat</code>:</strong> Omdat OKF voor 100% uit gewone, platte tekst bestaat, zit je kennis <strong>nooit opgesloten bij een softwareleverancier</strong> (<em>geen vendor lock-in</em>). Elk computerprogramma, elke tekstverwerker, elk mens én elk AI-model—nu én over twintig jaar—kan het zonder speciale hulpprogramma's lezen.</p>
+<h3 id="2-wat-betekent-git-clone-en-waarom-staat-dat-er-delen-met-een-slimme-tijdmachine">2. Wat betekent <code>git clone</code> (en waarom staat dat er)? <em>(Delen met een slimme tijdmachine)</em></h3>
+<p>Veel mensen buiten de softwarewereld kennen <code>cat</code> of gewone tekstbestanden wel, maar vragen zich terecht af: <strong>wat is <code>git clone</code> precies?</strong></p>
+<ul>
+<li><strong>Wat is Git?</strong> Zie <strong>Git</strong> als een slimme, gedeelde projectmap (een beetje vergelijkbaar met Dropbox of Google Drive, veel gebruikt via websites als GitHub of GitLab) met één superkracht: <strong>een ingebouwde tijdmachine en logboek</strong>. Elke keer als iemand—een collega óf een AI-hulp—een zin in een bestand aanpast, onthoudt Git exact <em>welke regel</em> veranderde, <em>wie</em> dat deed en <em>wanneer</em>. Gaat er iets mis? Dan draai je het met één druk op de knop terug, en collega's kunnen elkaars wijzigingen eerst rustig nakijken voordat ze definitief worden.</li>
+<li><strong>Wat doet <code>git clone</code>?</strong> Het woord <em>clone</em> betekent letterlijk <em>klonen</em> of <em>kopiëren</em>. Met het commando <code>git clone</code> zeg je tegen je computer: <em>"Haal een complete kopie van die hele gedeelde map binnen op mijn eigen computer."</em></li>
+</ul>
+<p><strong>Waarom zegt OKF <em>"If you can <code>git clone</code>, you can ship it"</em> (<em>dan kun je het uitleveren</em>)?</strong> Bij klassieke kennissystemen (zoals een grote bedrijfswiki of data-catalogus) staat alle kennis vast in een centrale database op een server. Wil een andere afdeling of een AI-assistent die kennis gebruiken, dan moet je servers inrichten, wachtwoorden koppelen en speciale verbindingen bouwen. Bij OKF hoeft dat allemaal niet: <strong>de map met tekstbestanden ís zelf de complete kennisbank.</strong> Zodra je die map kopieert—via <code>git clone</code>, of trouwens net zo makkelijk door de map in te pakken als een <strong><code>.zip</code>-bestandje</strong> of op een USB-stick te zetten!—heb je de volledige, werkende kennisbank direct in handen.</p>
+<blockquote>
+<p><strong>Eerlijke nuance:</strong> Met <code>cat</code> en een kopie van de map kun je elk OKF-bestand altijd <em>openen en verspreiden</em>. Om daarnaast automatisch te controleren of een tekst nog vers is of door een mens is goedgekeurd, lees je het <strong>etiket</strong> bovenaan het bestand met duidelijke spelregels (of een klein controlescriptje). Precies dat etiket bekijken we nu!</p>
+</blockquote>
+<hr />
+<h2 id="deel-3-het-etiket-bovenaan-elk-kennisbestand-elk-onderdeel-uitgelegd">Deel 3: Het etiket bovenaan elk kennisbestand (elk onderdeel uitgelegd)</h2>
+<p>Eerst een misverstand uit de weg: <strong>OKF is geen programma en geen database.</strong> Het is een afspraak over hoe je gewone tekstbestanden en hun etiketten opbouwt. Je hebt dus geen nieuwe software nodig; je bestaande mappen, teksteditor en Git blijven gewoon werken. Alleen de vaste afspraken maken je kennis vindbaar en betrouwbaar.</p>
+<p>Het etiket mag door een mens, een script of een AI-hulp worden geschreven. Maar het is <strong>geen keurmerk</strong>: het legt vast wie de tekst maakte, waar de informatie vandaan komt en wie hem controleerde. Een AI mag het etiket dus invullen, maar nooit doen alsof een mens de tekst heeft goedgekeurd.</p>
+<p>Hoe zorgt OKF ervoor dat zowel mensen als AI-systemen weten of een tekstbestand te vertrouwen is?</p>
+<p>Vergelijk het met een <strong>pot aardbeienjam in de supermarkt</strong>. Zonder etiket zie je alleen rode jam in glas, maar weet je niet wie hem gemaakt heeft, welke ingrediënten erin zitten of wanneer hij over de datum gaat.</p>
+<p>Daarom begint elk onderwerp in OKF met een klein <strong>etiket</strong> tussen twee lijntjes van drie streepjes (<code>---</code>). Op dat etiket staan vaste Engelse veldnamen (net als op het waslabel in kleding, zodat elk programma wereldwijd dezelfde woorden herkent), met daarachter jouw informatie:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> Begrip</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Maandelijkse Omzet</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Hoe wij onze vaste maandelijkse abonnementsomzet berekenen, zonder gratis proefmaanden.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> stable</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">generated</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;ai-hulp/versie-4&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-01T09:00:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">verified</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;human:sanne&quot;</span><span class="kw">,</span><span class="at">      </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-02T14:30:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">stale_after</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2027-06-30&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> handboek-admin</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://intranet.voorbeeld.nl/administratie/omzetregels</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Handboek Administratie 2026</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p>Laten we <strong>elk onderdeel van dit etiket</strong> rustig langsgaan:</p>
+<h3 id="1-wat-is-dit-voor-bestand-type-title-en-description">1. Wat is dit voor bestand? (<code>type</code>, <code>title</code> en <code>description</code>)</h3>
+<ul>
+<li><strong><code>type</code> <em>(het enige verplichte veld!)</em>:</strong> Vertelt in één of twee woorden wat voor soort kennis dit bestand bevat. Is het een <code>Begrip</code>, een <code>Tabel</code>, een <code>Stappenplan</code> (<em>Playbook</em>), of een <code>Rekenrecept</code> (<em>Attested Computation</em>)? Zo weet een lezer of AI direct waar hij naar kijkt.</li>
+<li><strong><code>title</code> en <code>description</code>:</strong> De leesbare titel en één korte samenvattende zin. Die ene zin is goud waard: daarmee kan een inhoudsopgave of AI razendsnel zien waar het bestand over gaat, zonder eerst tien pagina's tekst te hoeven openen.</li>
+</ul>
+<h3 id="2-waar-komt-deze-informatie-vandaan-sources--bronnen">2. Waar komt deze informatie vandaan? (<code>sources</code> = bronnen)</h3>
+<ul>
+<li>Onder <strong><code>sources</code></strong> vermeld je op welke echte documenten, handboeken of overzichten deze uitleg gebaseerd is.</li>
+<li>In de lopende tekst kun je met een voetnoot (zoals <code>[^handboek-admin]</code>) zelfs per zin aanwijzen uit welke bron een uitspraak komt. Zo komt geen enkele regel zomaar uit de lucht vallen.</li>
+</ul>
+<h3 id="3-wie-schreef-het-en-wie-keek-het-na-generated-versus-verified">3. Wie schreef het, en wie keek het na? (<code>generated</code> versus <code>verified</code>)</h3>
+<p>Dit is een van de slimste onderdelen van OKF wanneer je samenwerkt met AI:</p>
+<ul>
+<li><strong><code>generated</code> <em>(gemaakt door)</em>:</strong> Laat eerlijk zien wie de huidige tekst heeft geschreven én wanneer (bijvoorbeeld vannacht door een AI-hulp, of door een collega).</li>
+<li><strong><code>verified</code> <em>(nagekeken door)</em>:</strong> Laat zien wie daarna heeft gecontroleerd dat de inhoud écht klopt (bijvoorbeeld <code>human:sanne</code> op 2 december).</li>
+<li><strong>De ingebouwde veiligheidsrem:</strong> Stel dat Sanne het bestand op <strong>2 december</strong> nakijkt en goedkeurt. Een week later, op <strong>9 december</strong>, vult een automatische AI-hulp een nieuwe alinea in; de datum bij <code>generated</code> springt naar 9 december. Elk leesprogramma vergelijkt die twee datums en ziet meteen: <em>de tekst van 9 december is nieuwer dan de controle van Sanne op 2 december!</em> Het goedkeuringsvinkje van Sanne telt daardoor automatisch niet meer mee tot zij de nieuwe tekst opnieuw bekijkt.</li>
+</ul>
+<h3 id="4-geldt-deze-tekst-nog-en-is-hij-nog-vers-status-superseded_by-en-stale_after">4. Geldt deze tekst nog, en is hij nog vers? (<code>status</code>, <code>superseded_by</code> en <code>stale_after</code>)</h3>
+<ul>
+<li><strong><code>stale_after</code> <em>(houdbaarheidsdatum)</em>:</strong> Hiermee zet je een datum op het etiket waarop iemand even moet controleren of de werkafspraak nog steeds klopt. Is die datum voorbij? Dan is de tekst niet meteen verboden, maar krijgt iedereen een duidelijke waarschuwing: <em>"Let op, tijd voor een nieuwe controle!"</em></li>
+<li><strong><code>status</code> en <code>superseded_by</code> <em>(wegwijzer bij veroudering)</em>:</strong> Wordt een oude rekenregel vervangen door een nieuwe? Gooi het oude bestand dan niet zomaar weg (anders lopen oude linkjes dood), maar zet <code>status: deprecated</code> (<em>verouderd</em>) op het etiket, samen met <code>superseded_by: /nieuwe-uitleg.md</code>. Elke lezer en elke AI wordt dan als door een verkeersbord direct doorgestuurd naar de nieuwe afspraak!</li>
+</ul>
+<h3 id="5-vaste-rekenrecepten-voor-belangrijke-getallen-attested-computation">5. Vaste rekenrecepten voor belangrijke getallen (<code>Attested Computation</code>)</h3>
+<p>Bij belangrijke cijfers—zoals maandelijkse omzet of winst—wil je <strong>nooit</strong> dat een AI-assistent op goed geluk zelf een rekensom bedenkt. In OKF leg je zo'n goedgekeurde rekensom vast in een apart bestand met <code>type: Attested Computation</code>. De AI mag de som niet aanpassen en mag alléén het gevraagde maandnummer invullen; een klein controlescriptje controleert achteraf of echt exact het goedgekeurde recept is gebruikt.</p>
+<hr />
+<h2 id="deel-4-hoe-ziet-een-complete-okf-map-eruit-in-de-praktijk">Deel 4: Hoe ziet een complete OKF-map eruit in de praktijk?</h2>
+<p>Stel dat jullie kennisbank groeit naar vijftig of honderd bestanden. Hoe houd je daar overzicht in? Precies zoals in een goede <strong>reisgids</strong>:<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<pre class="mermaid"><code>flowchart TD
+    Root[&quot;Hoofdmap van de Kennisbundel&quot;] --&gt; Index[&quot;index.md&lt;br/&gt;(De Inhoudsopgave voorin)&quot;]
+    Root --&gt; Log[&quot;log.md&lt;br/&gt;(Het Wijzigingsdagboek op datum)&quot;]
+    Root --&gt; Map1[&quot;Submap: begrippen/&quot;]
+    Root --&gt; Map2[&quot;Submap: tabellen/&quot;]
+    Root --&gt; Map3[&quot;Submap: stappenplannen/&quot;]
+
+    Map1 --&gt; B1[&quot;omzet.md (Actueel, nagekeken door Sanne)&quot;]
+    Map1 --&gt; B2[&quot;omzet-oud.md (Verouderd -&gt; wijst naar omzet.md)&quot;]
+    Map2 --&gt; T1[&quot;klanten.md (Welke kolommen staan erin?)&quot;]
+
+    B1 -- &quot;Klikbare verwijzing in de tekst&quot; --&gt; T1
+    B2 -- &quot;Wegwijzer op het etiket&quot; --&gt; B1</code></pre>
+<ol type="1">
+<li><strong>De inhoudsopgave (<a href="../index.html">index.md</a>):</strong> Ligt voorin de hoofdmap (en in elke submap). Een mens of AI leest eerst deze korte inhoudsopgave en slaat daarna alléén de twee of drie bestanden open die voor de vraag nodig zijn.</li>
+<li><strong>Het wijzigingsdagboek (<a href="../log.md">log.md</a>):</strong> Een chronologisch overzicht zodat je in één oogopslag ziet welke onderwerpen er recent bij zijn gekomen of verouderd zijn verklaard.</li>
+<li><strong>Onderlinge verwijzingen vormen een kennisnetwerk:</strong> Omdat bestanden met gewone klikbare links naar elkaar verwijzen (<em>"De maandelijkse omzet halen we uit het overzicht <code>klanten.md</code>"</em>), ontstaat vanzelf een samenhangend web van kennis dat je ook visueel als kaart kunt bekijken in <a href="../viz.html">viz.html</a>.</li>
+</ol>
+<hr />
+<h2 id="deel-5-samenvatting--korte-check">Deel 5: Samenvatting &amp; Korte Check</h2>
+<p>Laten we kort controleren of de hoofdgedachten van deze eerste les helder zijn:</p>
+<ol type="1">
+<li><strong>Waarom noemt OKF het commando <code>cat</code>?</strong> <em>Omdat <code>cat</code> alleen onopgemaakte platte tekst kan tonen. Dat bewijst dat OKF-bestanden nooit opgesloten zitten in een speciaal computerprogramma en door ieder mens én elke AI direct te lezen zijn.</em></li>
+<li><strong>Wat wordt er bedoeld met <code>git clone</code>?</strong> <em>Git is een gedeelde projectmap met versiegeschiedenis, en <code>git clone</code> betekent simpelweg: één complete kopie van die hele map binnenhalen naar je eigen computer (al kun je een OKF-map net zo goed delen als een gewoon <code>.zip</code>-bestand).</em></li>
+<li><strong>Waarom vervalt het goedkeuringsvinkje van Sanne automatisch als een AI de tekst later bijwerkt?</strong> <em>Omdat de wijzigingsdatum bij <code>generated</code> dan nieuwer wordt dan de controledatum van Sanne bij <code>verified</code>—iedereen ziet daardoor meteen dat Sanne de nieuwste wijziging nog niet heeft beoordeeld.</em></li>
+</ol>
+<h3 id="wat-gaan-we-in-de-volgende-lessen-doen">Wat gaan we in de volgende lessen doen?</h3>
+<p>Nu het totaalplaatje en het <em>waarom</em> duidelijk zijn, gaan we in <a href="02-bundles-concepts-and-frontmatter.html">Module 2</a> van dichtbij bekijken hoe je zo'n etiket en zo'n inhoudsopgave (<code>index.md</code> en <code>log.md</code>) zelf foutloos opbouwt!</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Open Knowledge Format (OKF) v0.3 Specificatie<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Open Knowledge Format (OKF) v0.3 Specificatie<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Open Knowledge Format (OKF) v0.3 Specificatie<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Open Knowledge Format (OKF) v0.3 Specificatie<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesnavigatie"><a href="00-opruimen-ontdubbelen-en-structureren.html">← Introductie: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren</a><a href="02-bundles-concepts-and-frontmatter.html">Les 2: Bundels, concepten en het etiket bovenaan →</a></nav>
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="01-why-okf-and-architecture.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+</footer>
+</body>
+</html>

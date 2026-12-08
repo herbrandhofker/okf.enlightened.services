@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Les 7: Controleren, opschonen en automatisch bewaken — OKF Cursus</title>
+<meta name="description" content="Hoe je een kennisbundel foutloos houdt met een controlescript, hoe je verouderde kennis opspoort en hoe je een oude bundel veilig overzet naar de nieuwste OK..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/modules/07-validation-tooling-and-knowledge-ci.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/modules/07-validation-tooling-and-knowledge-ci.html" />
+<meta property="og:title" content="Les 7: Controleren, opschonen en automatisch bewaken — OKF Cursus" />
+<meta property="og:description" content="Hoe je een kennisbundel foutloos houdt met een controlescript, hoe je verouderde kennis opspoort en hoe je een oude bundel veilig overzet naar de nieuwste OK..." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Les 7: Controleren, opschonen en automatisch bewaken — OKF Cursus" />
+<meta name="twitter:description" content="Hoe je een kennisbundel foutloos houdt met een controlescript, hoe je verouderde kennis opspoort en hoe je een oude bundel veilig overzet naar de nieuwste OK..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Les 7: Controleren, opschonen en automatisch bewaken",
+  "headline": "Les 7: Controleren, opschonen en automatisch bewaken",
+  "description": "Hoe je een kennisbundel foutloos houdt met een controlescript, hoe je verouderde kennis opspoort en hoe je een oude bundel veilig overzet naar de nieuwste OK...",
+  "url": "https://okf.enlightened.services/modules/07-validation-tooling-and-knowledge-ci.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Les",
+  "educationalLevel": "Beginner tot gevorderd"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Les 7: Controleren, opschonen en automatisch bewaken</span></p>
+  <h1>Les 7: Controleren, opschonen en automatisch bewaken</h1>
+  <article>
+<h2 id="waar-deze-les-over-gaat">Waar deze les over gaat</h2>
+<p>Een kennisbank is nooit "af". Mensen voegen kennis toe, AI-hulpen vullen aan, en ondertussen raakt informatie verouderd. Zonder controle groeit er vanzelf rommel.</p>
+<p>Gelukkig hoef je dat niet met de hand te doen. In deze les leer je drie eenvoudige hulpmiddelen:</p>
+<ol type="1">
+<li>Een <strong>controleprogramma</strong> dat fouten in je bestanden opspoort.</li>
+<li>Een <strong>scanner</strong> die snel laat zien welke kennis verouderd of onbevestigd is.</li>
+<li>Een <strong>kaart</strong> van je kennisbank, zodat je met eigen ogen ziet hoe alles samenhangt.</li>
+</ol>
+<p>Daarna zetten we een automatische controle op, zodat nieuwe fouten niet stilletjes binnenkomen.</p>
+<hr />
+<h2 id="deel-1-eerst-controleren-dan-pas-delen">Deel 1: Eerst controleren, dan pas delen</h2>
+<p>OKF-lezers zijn bewust tolerant: ze slaan een kapot bestand liever over dan dat ze de hele bundel weigeren. Dat is fijn voor gebruikers, maar gevaarlijk voor makers. Een typefout valt dan namelijk niet op.</p>
+<p>Daarom is er een apart controleprogramma: <strong><code>validate.py</code></strong>. Dat kijkt streng naar je bundel voordat je hem deelt.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gewone controle</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/validate.py .</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Strenge controle: ook waarschuwingen tellen als fout</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/validate.py . <span class="at">--strict</span></span></code></pre></div>
+<p>Je krijgt drie soorten meldingen:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Soort</th>
+<th style="text-align: left;">Wat het betekent</th>
+<th style="text-align: left;">Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Fout (<code>E</code>)</strong></td>
+<td style="text-align: left;">De bundel voldoet niet. Dit moet je oplossen.</td>
+<td style="text-align: left;">Een <code>index.md</code> in een submap heeft toch een etiket.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Waarschuwing (<code>W</code>)</strong></td>
+<td style="text-align: left;">Het werkt, maar het is slordig of riskant.</td>
+<td style="text-align: left;">Een link naar een bestand dat niet bestaat.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Info (<code>I</code>)</strong></td>
+<td style="text-align: left;">Een nuttige observatie, geen fout.</td>
+<td style="text-align: left;">Deze kennis is over de houdbaarheidsdatum.</td>
+</tr>
+</tbody>
+</table>
+<p>De volledige lijst met codes en uitleg vind je in de <a href="../references/validator-and-consumer-rules.html">naslag over validatorcodes</a>. Je hoeft ze niet uit je hoofd te leren; het programma zegt precies waar je moet kijken.</p>
+<hr />
+<h2 id="deel-2-snel-zien-hoe-gezond-je-kennisbank-is">Deel 2: Snel zien hoe gezond je kennisbank is</h2>
+<p>Het controleprogramma kijkt vooral naar vormfouten. Met <strong><code>scan.py</code></strong> stel je andere vragen: welke kennis is verouderd? Wat is nog niet nagekeken? Welke onderwerpen heb ik eigenlijk?</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alles opsommen</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py .</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Alleen verouderde kennis</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py . <span class="at">--stale</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Alleen kennis die (nog) niet is nagekeken</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py . <span class="at">--unverified</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Filteren op soort en trefwoord</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py . <span class="at">--type</span> <span class="st">&quot;Attested Computation&quot;</span> <span class="at">--tag</span> finance</span></code></pre></div>
+<p>Omdat de scanner alleen de etiketten bovenaan leest, is hij razendsnel—ook bij duizenden bestanden.</p>
+<hr />
+<h2 id="deel-3-je-kennisbank-als-kaart-bekijken">Deel 3: Je kennisbank als kaart bekijken</h2>
+<p>Mensen begrijpen een netwerk sneller als ze het zien. Daarom kun je van elke bundel een interactieve kaart maken:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/visualize_bundle.py . <span class="at">--out</span> viz.html</span></code></pre></div>
+<p>Open <code>viz.html</code> daarna in je browser. Je ziet dan:</p>
+<ul>
+<li>onderwerpen als gekleurde punten, gegroepeerd per soort;</li>
+<li>pijltjes tussen onderwerpen die naar elkaar verwijzen;</li>
+<li>in één oogopslag welke kennis verouderd of onbevestigd is;</li>
+<li>een zoekvak en een voorbeeld van elk concept.</li>
+</ul>
+<p>Dit is vooral handig bij het nakijken van wijzigingen. Je ziet meteen of een nieuwe link ergens anders een gat slaat.</p>
+<hr />
+<h2 id="deel-4-een-oude-bundel-overzetten">Deel 4: Een oude bundel overzetten</h2>
+<p>Misschien heb je al een kennisbank in een oudere OKF-versie. Die hoef je niet weg te gooien. Met een paar gerichte aanpassingen werk je hem bij:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Oude situatie</th>
+<th style="text-align: left;">Wat je doet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bovenaan staat alleen een datum, zonder te vermelden wie het schreef.</td>
+<td style="text-align: left;">Vervang door <code>generated</code> met een eerlijke naam en datum.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bronnen staan als lijstje onderaan de tekst.</td>
+<td style="text-align: left;">Zet ze bovenaan bij <code>sources</code>, met een vaste <code>id</code>, en verwijs in de tekst met <code>[^id]</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Paden beginnen zonder <code>/</code>.</td>
+<td style="text-align: left;">Zet een <code>/</code> voor paden die vanaf de hoofdmap van de bundel tellen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Datums zijn onvolledig of hebben geen tijdzone.</td>
+<td style="text-align: left;">Schrijf volledige datums met tijd, bijvoorbeeld <code>2026-06-20T14:00:00Z</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Oude goedkeuringen gelden nog steeds.</td>
+<td style="text-align: left;">Laat ze opnieuw controleren; na een wijziging telt een oude controle niet meer.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">De hoofdmap heeft geen beschrijving.</td>
+<td style="text-align: left;">Voeg <code>okf_version</code>, <code>title</code>, <code>description</code> en <code>license</code> toe aan de <code>index.md</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Na de overzetting laat je <code>validate.py</code> nog eens lopen. Zo zie je meteen wat je bent vergeten.</p>
+<hr />
+<h2 id="deel-5-automatisch-bewaken">Deel 5: Automatisch bewaken</h2>
+<p>De beste controle is een controle die vanzelf gaat. Koppel je kennisbank daarom aan je codeplatform (bijvoorbeeld GitHub). Bij elke voorgestelde wijziging—een <em>pull request</em>—draait dan automatisch:</p>
+<ol type="1">
+<li><strong>De controle.</strong> Zijn er fouten of ongewenste waarschuwingen? Dan gaat de wijziging niet door.</li>
+<li><strong>De samenvatting.</strong> De scanner toont welke kennis verouderd of onbevestigd is, zodat de beoordelaar dat meteen ziet.</li>
+<li><strong>De wekelijkse veeg.</strong> Ook zonder wijzigingen draait er een controle, want tijd gaat door. Zo weet je precies wanneer een <code>stale_after</code>-datum verstrijkt.</li>
+</ol>
+<p>Eén uitzondering is gebruikelijk: een gewoon <code>README.md</code> zonder etiket mag die ene waarschuwing houden. Alle echte kennisbestanden moeten foutloos zijn.</p>
+<hr />
+<h2 id="klaar-met-de-theorie">Klaar met de theorie!</h2>
+<p>Je hebt nu alle zeven lessen gehad. De quizzen in de lessen laten zien of je de stof beheerst. Daarmee is de cursus compleet.</p>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesnavigatie"><a href="06-ai-agents-producing-and-consuming-okf.html">← Les 6: Een AI-agent die kennis leest én netjes aanvult</a></nav>
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="07-validation-tooling-and-knowledge-ci.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+</footer>
+</body>
+</html>

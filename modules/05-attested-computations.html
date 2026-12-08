@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken — OKF Cursus</title>
+<meta name="description" content="Hoe je een goedgekeurde berekening vastlegt als een soort verzegeld recept, zodat een AI alleen de invoer mag invullen en een controleprogramma achteraf bewi..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/modules/05-attested-computations.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/modules/05-attested-computations.html" />
+<meta property="og:title" content="Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken — OKF Cursus" />
+<meta property="og:description" content="Hoe je een goedgekeurde berekening vastlegt als een soort verzegeld recept, zodat een AI alleen de invoer mag invullen en een controleprogramma achteraf bewi..." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken — OKF Cursus" />
+<meta name="twitter:description" content="Hoe je een goedgekeurde berekening vastlegt als een soort verzegeld recept, zodat een AI alleen de invoer mag invullen en een controleprogramma achteraf bewi..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken",
+  "headline": "Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken",
+  "description": "Hoe je een goedgekeurde berekening vastlegt als een soort verzegeld recept, zodat een AI alleen de invoer mag invullen en een controleprogramma achteraf bewi...",
+  "url": "https://okf.enlightened.services/modules/05-attested-computations.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Les",
+  "educationalLevel": "Beginner tot gevorderd"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken</span></p>
+  <h1>Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken</h1>
+  <article>
+<p>Kort gezegd gaat deze les over <strong>betrouwbare cijfers</strong>: de AI mag de berekening niet zelf verzinnen—alleen de invoer invullen.</p>
+<h2 id="waar-deze-les-over-gaat">Waar deze les over gaat</h2>
+<p>Vraag een AI: <em>"Wat was onze omzet vorige maand?"</em> En je krijgt vaak een prachtig, overtuigend antwoord. Maar klopt het ook?</p>
+<p>Een taalmodel is goed in taal, niet in rekenen. Het kan zomaar een filter vergeten, een verkeerde maand pakken of een getal afronden dat niet afgerond mag worden. Bij belangrijke cijfers is dat onacceptabel.</p>
+<p>OKF lost dat op met een <strong>Attested Computation</strong>: een goedgekeurde berekening die als een verzegeld recept vastligt. De AI mag alleen de ingrediënten invullen—de maand, bijvoorbeeld. Aan de berekening zelf mag hij niet komen. Een controleprogramma kijkt achteraf of precies het goedgekeurde recept is gebruikt.</p>
+<hr />
+<h2 id="deel-1-het-probleem-met-schrijf-maar-even-een-query">Deel 1: Het probleem met "schrijf maar even een query"</h2>
+<p>Stel dat een AI elke keer zelf een SQL-query schrijft voor de maandomzet. Dan gebeurt dit:</p>
+<ul>
+<li>Op dinsdag schrijft hij <code>status = 'actief'</code>, maar vergeet hij proefabonnementen uit te sluiten.</li>
+<li>Op woensdag deelt hij jaarabonnementen door 12, maar rondt hij halverwege af.</li>
+<li>Op donderdag leest hij de uitkomst verkeerd en noemt hij in zijn antwoord een ander getal.</li>
+</ul>
+<p>Elke keer ziet het antwoord er overtuigend uit. En elke keer kan het net anders zijn.</p>
+<p>De oplossing is simpel: <strong>leg de berekening één keer vast, keur hem goed, en laat de AI er daarna alleen nog naar wijzen.</strong></p>
+<blockquote>
+<p><strong>De gouden regel:</strong> de AI mag alleen waarden invullen voor de invoervelden die van tevoren zijn afgesproken. Hij mag de berekening niet aanpassen, geen filters toevoegen en geen andere query verzinnen. Een controleprogramma—zonder AI—kijkt of de juiste berekening is uitgevoerd en of het getoonde cijfer overeenkomt met de uitkomst.</p>
+</blockquote>
+<p>Let op: OKF voert zelf geen code uit. OKF legt alleen de afspraak vast tussen de berekening, het programma dat hem uitvoert en het programma dat hem controleert.</p>
+<hr />
+<h2 id="deel-2-eén-berekening-één-eigen-bestand">Deel 2: Eén berekening, één eigen bestand</h2>
+<p>Je stopt niet vijf SQL-query's in één metriekbestand. In plaats daarvan krijg je:</p>
+<ul>
+<li>Een <strong>metriekbestand</strong> dat uitlegt wat de omzet is en waarom die belangrijk is.</li>
+<li>Een <strong>apart berekeningsbestand</strong> met daarin het goedgekeurde recept.</li>
+</ul>
+<p>Dat heeft drie voordelen:</p>
+<ol type="1">
+<li><strong>Duidelijkheid.</strong> Eén berekening hoort bij één uitvoeromgeving (bijvoorbeeld SQLite of BigQuery) en één lijst met invoervelden. Geen verwarring.</li>
+<li><strong>Hergebruik.</strong> Meerdere rapporten en metrieken kunnen naar dezelfde berekening verwijzen. Je hoeft de SQL dus maar op één plek te onderhouden.</li>
+<li><strong>Eigen levensloop.</strong> De omzetberekening kan door een mens zijn nagekeken, terwijl een andere berekening misschien verouderd is. Elk concept heeft zijn eigen status.</li>
+</ol>
+<h3 id="waar-staat-dat-bestand">Waar staat dat bestand?</h3>
+<p>Een Attested Computation is een gewoon <code>.md</code>-bestand in je bundel, meestal in een map <code>computations/</code> of <code>berekeningen/</code>:</p>
+<pre class="text"><code>kennisbank/
+├── index.md
+├── computations/                      ← kennis: de goedgekeurde berekening
+│   ├── index.md
+│   └── monthly-recurring-revenue.md
+├── metrics/                           ← kennis: de businessdefinitie
+│   └── mrr.md                         ← linkt naar de berekening
+└── references/                        ← hulpmiddelen: scripts
+    ├── executors/run_sqlite.py        ← voert de berekening uit
+    └── attesters/sqlite_sql_attester.py ← controleert de uitvoering</code></pre>
+<p>De <strong>computation</strong> is de kennis: een tekstbestand met een etiket dat het goedgekeurde recept beschrijft. De <strong>executor</strong> en <strong>attester</strong> zijn <strong>gereedschap</strong>: scripts die de berekening uitvoeren en controleren. Daarom staan ze apart onder <code>references/</code>. Eén executor of attester kan door meerdere berekeningen gebruikt worden. De berekening zelf is en blijft een kennisbestand met een etiket.</p>
+<hr />
+<h2 id="deel-3-hoe-ziet-zon-berekening-eruit">Deel 3: Hoe ziet zo'n berekening eruit?</h2>
+<p>Een vereenvoudigd voorbeeld:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Attested Computation</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Genormaliseerde MRR voor een factuurmaand</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">runtime:</span><span class="co"> sqlite</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">parameters:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  - { name: factuurmaand, type: string, required: true }</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="an">executor:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  resource: /references/executors/run_sqlite.py</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="an">attester:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">  resource: /references/attesters/sqlite_sql_attester.py</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu"># Computation</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>SELECT ROUND(SUM(</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  CASE factuurperiode</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    WHEN &#39;jaar&#39; THEN bedrag_centen / 12.0 / 100.0</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    WHEN &#39;maand&#39; THEN bedrag_centen / 100.0</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  END</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>), 2) AS mrr</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>FROM abonnementen</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>WHERE status = &#39;actief&#39;</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  AND is_proef = 0</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  AND actieve_maand = :factuurmaand</span></code></pre></div>
+<p>De belangrijkste onderdelen:</p>
+<ul>
+<li><strong><code>runtime</code></strong> — waar de berekening draait, bijvoorbeeld <code>sqlite</code>, <code>bigquery</code> of <code>python</code>.</li>
+<li><strong><code>parameters</code></strong> — welke invoer de AI mag invullen. Hier: alleen de maand.</li>
+<li><strong><code>executor</code></strong> — het programma dat de berekening <strong>uitvoert</strong> en een ontvangstbewijs oplevert. Het leest de code uit het <code># Computation</code>-blok (of het bestand achter <code>computation:</code>), vult de parameters in en laat de code draaien in de gekozen <code>runtime</code>.</li>
+<li><strong><code>attester</code></strong> — de <strong>controleur</strong>: het programma dat achteraf kijkt of de juiste code is uitgevoerd en of het getoonde cijfer klopt.</li>
+</ul>
+<p>De berekening zelf staat onder de kop <strong><code># Computation</code></strong>. Bij lange query's mag je ook verwijzen naar een los bestand, bijvoorbeeld <code>computation: /references/sql/mrr.sql</code>.</p>
+<h3 id="wie-doet-wat">Wie doet wat?</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rol</th>
+<th style="text-align: left;">Wat doet het?</th>
+<th style="text-align: left;">Vergelijking</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Executor</strong></td>
+<td style="text-align: left;">Voert de berekening uit.</td>
+<td style="text-align: left;">De kok.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Attester</strong></td>
+<td style="text-align: left;">Controleert of het recept en het resultaat kloppen.</td>
+<td style="text-align: left;">De inspecteur.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>AI</strong></td>
+<td style="text-align: left;">Vult alleen de invoer in.</td>
+<td style="text-align: left;">De ober die de bestelling doorgeeft.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Metriek</strong></td>
+<td style="text-align: left;">Beschrijft het cijfer en linkt naar de berekening.</td>
+<td style="text-align: left;">De menukaart.</td>
+</tr>
+</tbody>
+</table>
+<p>De <strong>attester is dus de controleur</strong>, niet de uitvoerder. Hij rekent niets zelf uit; hij controleert het bewijs dat de executor heeft gemaakt.</p>
+<p>Let op: <code>attester</code> is een <strong>vaste sleutel</strong> in de frontmatter van een Attested Computation, geen gereserveerde bestandsnaam. Het script waarnaar hij verwijst mag je zelf een naam geven, bijvoorbeeld <code>check_mrr.py</code>.</p>
+<hr />
+<h2 id="deel-4-zo-werkt-het-in-de-praktijk">Deel 4: Zo werkt het in de praktijk</h2>
+<p>Als een gebruiker vraagt naar de omzet van november, gebeurt dit:</p>
+<ol type="1">
+<li><strong>Zoeken.</strong> De AI zoekt het juiste berekeningsbestand.</li>
+<li><strong>Laden.</strong> Hij leest het goedgekeurde recept.</li>
+<li><strong>Invullen.</strong> Hij vult alleen de afgesproken invoer in: <code>{ "factuurmaand": "2026-11" }</code>.</li>
+<li><strong>Uitvoeren.</strong> Het uitvoerprogramma leest de goedgekeurde code uit <code># Computation</code> (of het bestand achter <code>computation:</code>), vult de invoer in en laat de code draaien in de gekozen runtime. Daarna maakt het een ontvangstbewijs met de gebruikte code en de uitkomst.</li>
+<li><strong>Controleren.</strong> Het controleprogramma vergelijkt de uitgevoerde code met het goedgekeurde recept en vergelijkt de uitkomst met het getal dat de AI wil tonen.</li>
+<li><strong>Tonen of blokkeren.</strong> Is de controle goed? Dan mag het cijfer worden getoond, met de vermelding dat het gecontroleerd is. Is de controle niet goed? Dan mag het cijfer <strong>nergens</strong> verschijnen—ook niet in een excuses-zin.</li>
+</ol>
+<p>En als er iets ontbreekt? Dan geldt:</p>
+<ul>
+<li>Geen <code>runtime</code> of geen <code>attester</code>? Dan mag het resultaat nooit "gecontroleerd" heten.</li>
+<li>Geen toegang tot de database? Dan verzint de AI <strong>geen</strong> vervangende query. Hij zegt eerlijk dat de berekening niet is uitgevoerd.</li>
+<li>Is de kennis verouderd? Dan toont hij het cijfer alleen met een duidelijke waarschuwing.</li>
+</ul>
+<hr />
+<h2 id="deel-5-goedgekeurd-recept-versus-goed-uitgevoerde-maaltijd">Deel 5: Goedgekeurd recept versus goed uitgevoerde maaltijd</h2>
+<p>Mensen verwarren twee soorten controle vaak met elkaar. Het verschil is als volgt:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Vraag</th>
+<th style="text-align: left;"><code>verified</code> (goedkeuring)</th>
+<th style="text-align: left;">Controle na uitvoering (attestatie)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Wat wordt gecontroleerd?</strong></td>
+<td style="text-align: left;">Klopt het opgeschreven recept met het bedrijfsbeleid?</td>
+<td style="text-align: left;">Is déze berekening, door déze vraag, echt met dat recept uitgevoerd?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Wanneer?</strong></td>
+<td style="text-align: left;">Af en toe, bijvoorbeeld bij een review.</td>
+<td style="text-align: left;">Elke keer dat iemand een cijfer opvraagt.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Waar bewaard?</strong></td>
+<td style="text-align: left;">In het bestand zelf.</td>
+<td style="text-align: left;">Alleen in het tijdelijke ontvangstbewijs.</td>
+</tr>
+</tbody>
+</table>
+<p>Een recept kan dus goedgekeurd zijn en toch elke keer opnieuw gecontroleerd moeten worden. Anders zou een sluwe vraag de AI alsnog kunnen verleiden om stiekem een filter te veranderen.</p>
+<hr />
+<h2 id="zelf-proberen">Zelf proberen</h2>
+<p>De showcase bevat een werkende executor en attester. Bekijk de <a href="../showcase/computations/monthly-recurring-revenue.html">voorbeeldberekening</a> en draai die eventueel lokaal met <code>references/executors/run_sqlite.py</code>.</p>
+<p>Daarna gaan we in <a href="06-ai-agents-producing-and-consuming-okf.html">Les 6</a> kijken hoe je een AI-agent zulke kennis netjes laat gebruiken—en laten aanvullen.</p>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesnavigatie"><a href="04-provenance-trust-and-lifecycle.html">← Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen?</a><a href="06-ai-agents-producing-and-consuming-okf.html">Les 6: Een AI-agent die kennis leest én netjes aanvult →</a></nav>
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="05-attested-computations.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+</footer>
+</body>
+</html>

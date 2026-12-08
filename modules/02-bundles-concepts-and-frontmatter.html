@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Les 2: Bundels, concepten en het etiket bovenaan — OKF Cursus</title>
+<meta name="description" content="Hoe je een OKF-map overzichtelijk indeelt, welke bestanden meetellen, wat er bovenaan elk kennisbestand staat en hoe index.md en log.md je helpen de weg te v..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" />
+<meta property="og:title" content="Les 2: Bundels, concepten en het etiket bovenaan — OKF Cursus" />
+<meta property="og:description" content="Hoe je een OKF-map overzichtelijk indeelt, welke bestanden meetellen, wat er bovenaan elk kennisbestand staat en hoe index.md en log.md je helpen de weg te v..." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Les 2: Bundels, concepten en het etiket bovenaan — OKF Cursus" />
+<meta name="twitter:description" content="Hoe je een OKF-map overzichtelijk indeelt, welke bestanden meetellen, wat er bovenaan elk kennisbestand staat en hoe index.md en log.md je helpen de weg te v..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Les 2: Bundels, concepten en het etiket bovenaan",
+  "headline": "Les 2: Bundels, concepten en het etiket bovenaan",
+  "description": "Hoe je een OKF-map overzichtelijk indeelt, welke bestanden meetellen, wat er bovenaan elk kennisbestand staat en hoe index.md en log.md je helpen de weg te v...",
+  "url": "https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Les",
+  "educationalLevel": "Beginner tot gevorderd"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Les 2: Bundels, concepten en het etiket bovenaan</span></p>
+  <h1>Les 2: Bundels, concepten en het etiket bovenaan</h1>
+  <article>
+<h2 id="waar-deze-les-over-gaat">Waar deze les over gaat</h2>
+<p>In Les 1 zag je hoe een OKF-bestand eruitziet: een gewoon tekstbestand met bovenaan een etiket. Nu kijken we naar de map eromheen.</p>
+<p>Na deze les weet je:</p>
+<ol type="1">
+<li>Welke bestanden in een OKF-map <strong>kennis</strong> zijn en welke niet.</li>
+<li>Wat er bovenaan een kennisbestand staat, en waarom dat zo belangrijk is.</li>
+<li>Hoe je met een <code>index.md</code> en een <code>log.md</code> overzicht houdt, ook als je honderd bestanden hebt.</li>
+</ol>
+<hr />
+<h2 id="de-mapstructuur">De mapstructuur</h2>
+<p>Een bundel is een gewone map met submappen. De hoofdmap is de bundel; de kennisbestanden daarin zijn concepten. De naam <code>kennisbank/</code> is maar een voorbeeld—je mag zelf een naam kiezen. Zo kan hij eruitzien:</p>
+<pre class="text"><code>kennisbank/
+├── index.md                          # inhoudsopgave van de hele bundel
+├── log.md                            # wijzigingsdagboek
+├── tabellen/
+│   ├── index.md                      # inhoudsopgave van deze submap
+│   └── klantabonnementen.md          # één concept (tabel)
+├── metrieken/
+│   ├── index.md
+│   └── maandelijkse-omzet.md         # één concept (metriek)
+└── stappenplannen/
+    ├── index.md
+    └── nieuwe-klant-aanmelden.md     # één concept (stappenplan)</code></pre>
+<ul>
+<li><strong>De hoofdmap</strong> is de bundel (in dit voorbeeld <code>kennisbank/</code>). Alles daarbinnen hoort bij je kennisbank.</li>
+<li><strong>De submappen</strong> groeperen kennis per onderwerp, bijvoorbeeld <code>tabellen/</code>, <code>metrieken/</code> en <code>stappenplannen/</code>.</li>
+<li><strong>De kennisbestanden</strong> zijn de <code>.md</code>-bestanden met een etiket, zoals <code>klantabonnementen.md</code>. Elk kennisbestand is één concept over één onderwerp.</li>
+<li><strong>Een <code>index.md</code></strong> is de inhoudsopgave van een map. In de hoofdmap is hij sterk aanbevolen; in een submap is hij optioneel. Hij heeft zelf géén etiket.</li>
+<li><strong>Een <code>log.md</code></strong> is het wijzigingsdagboek van een map: wat er is veranderd en wanneer. Ook dat is niet verplicht.</li>
+<li><strong>Je kiest zelf de mapnamen.</strong> Er is geen verplichte indeling, maar houd het rustig: drie tot vijf herkenbare hoofdmappen is meestal genoeg.</li>
+</ul>
+<p>De structuur is <strong>hiërarchisch</strong>: een submap mag weer eigen submappen hebben. Op elk niveau gelden dezelfde regels—een <code>index.md</code> als inhoudsopgave en de kennisbestanden als concepten. Houd het wel behapbaar: twee of drie niveaus is meestal genoeg.</p>
+<p>Zo kun je ook dieper gaan:</p>
+<pre class="text"><code>kennisbank/
+├── index.md
+├── klanten/
+│   ├── index.md
+│   ├── particulier/
+│   │   ├── index.md
+│   │   └── abonnementen.md
+│   └── zakelijk/
+│       ├── index.md
+│       └── contracten.md
+└── log.md</code></pre>
+<p>De regel blijft op elk niveau hetzelfde: een <code>index.md</code> als inhoudsopgave, en de <code>.md</code>-bestanden met een etiket als concepten.</p>
+<h3 id="wat-staat-in-welke-submap">Wat staat in welke submap?</h3>
+<p>De namen hierboven zijn voorbeelden. Je kiest zelf de mappen die bij je onderwerp passen. In deze cursus gebruiken we:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Submap</th>
+<th style="text-align: left;">Voorbeeld-<code>type</code></th>
+<th style="text-align: left;">Wat staat erin?</th>
+<th style="text-align: left;">Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>tabellen/</code></td>
+<td style="text-align: left;"><code>Tabel</code></td>
+<td style="text-align: left;">Definities van tabellen en datasets: welke kolommen, welk type, waar de data vandaan komt.</td>
+<td style="text-align: left;"><code>klantabonnementen.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>metrieken/</code></td>
+<td style="text-align: left;"><code>Metriek</code></td>
+<td style="text-align: left;">Definities en berekeningen van KPI's (kritieke prestatie-indicatoren): wat betekent de maat, hoe reken je hem uit?</td>
+<td style="text-align: left;"><code>maandelijkse-omzet.md</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>stappenplannen/</code></td>
+<td style="text-align: left;"><code>Stappenplan</code></td>
+<td style="text-align: left;">Vaste procedures of processen: stap voor stap wat je doet bij een terugkerende taak.</td>
+<td style="text-align: left;"><code>nieuwe-klant-aanmelden.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Een <strong>proces</strong> is het geheel van stappen; een <strong>stappenplan</strong> is de beschreven route erdoorheen. In OKF is de <code>type</code> vrij: je kunt <code>Stappenplan</code>, <code>Proces</code> of <code>Playbook</code> gebruiken. Kies één term en houd die consistent.</p>
+<blockquote>
+<p><strong>Wat is een KPI?</strong> KPI staat voor <em>Key Performance Indicator</em>: een meetbaar cijfer dat laat zien hoe goed je op een doel presteert. Voorbeelden: maandelijkse omzet, uitvalpercentage (churn), klanttevredenheid. Niet elk cijfer is een KPI—alleen de cijfers die je bewust volgt omdat ze belangrijk zijn voor je doel.</p>
+</blockquote>
+<blockquote>
+<p><strong>Zijn <code>Tabel</code>, <code>Metriek</code> en <code>Stappenplan</code> gereserveerde woorden?</strong> Nee. OKF heeft <strong>geen vaste lijst met types</strong>. Je mag <code>Tabel</code>, <code>Table</code>, <code>Dataset</code>, <code>Metriek</code>, <code>Metric</code>, <code>KPI</code>, <code>Stappenplan</code>, <code>Proces</code>, <code>Playbook</code> of iets anders gebruiken. Alleen de bestandsnamen <code>index.md</code> en <code>log.md</code> zijn gereserveerd—niet de waarde van <code>type</code>. Kies wel één set termen en gebruik die overal, anders kan een tool niet betrouwbaar filteren. In de showcase gebruiken we de Engelse namen (<code>Table</code>, <code>Metric</code>, <code>Playbook</code>); in deze Nederlandse lessen de Nederlandse (<code>Tabel</code>, <code>Metriek</code>, <code>Stappenplan</code>).</p>
+<p><strong>Eén uitzondering:</strong> <code>Attested Computation</code> is geen vrije naam. Dat type heeft een vaste betekenis in OKF: er horen een <code>runtime</code>, <code>executor</code> en <code>attester</code> bij (zie Les 5).</p>
+</blockquote>
+<p>Andere indelingen mogen ook—denk aan <code>personen/</code>, <code>dossiers/</code>, <code>bronnen/</code> of <code>beleid/</code>. Het belangrijkste is dat de namen voorspelbaar zijn en dat je één soort kennis per map houdt.</p>
+<blockquote>
+<p><strong>Een bundel in een bundel?</strong> Fysiek kan het, maar OKF ziet het als <strong>één boom</strong>. De <code>index.md</code> van de binnenste bundel is dan een submap-index en mag geen etiket hebben (<code>E004</code>). Paden die met <code>/</code> beginnen, verwijzen naar de <strong>buitenste</strong> bundel. Wil je de binnenste map toch opnemen? Haal dan <strong>alleen het etiket van de binnenste <code>index.md</code></strong> weg—de concepten eronder houden hun etiket. Wil je de binnenste bundel zelfstandig houden, zet hem dan <strong>naast</strong> de andere bundel in plaats van erin.</p>
+</blockquote>
+<p>Een bundel mag de hoofdmap van een eigen project zijn, maar ook in een zipbestand zitten of ergens diep in een groter project staan.</p>
+<p>De bundel bevat alleen de kenniskaarten. Je brondata—mails, dossiers, PDF's—blijft daarbuiten staan, precies zoals je in de introductie hebt gezien.</p>
+<hr />
+<h2 id="de-basis-vier-woorden-die-je-steeds-terugziet">De basis: vier woorden die je steeds terugziet</h2>
+<p>Nu je de map hebt gezien, zijn vier begrippen handig—van klein naar groot:</p>
+<ul>
+<li><strong>Markdown (<code>.md</code>)</strong> — Gewone platte tekst met eenvoudige opmaak. Een hekje <code>#</code> maakt een kop, een streepje <code>-</code> maakt een lijstje, en <code>[tekst](link)</code> maakt een link. Je hebt geen Word of PDF nodig; elke editor en elke AI kan het lezen. <strong>Waarom Markdown?</strong> Omdat het overal werkt, geen duur programma of licentie nodig heeft, en je precies kunt zien welke regel veranderde.</li>
+<li><strong>Concept</strong> — Eén kennisbestand over één onderwerp, met bovenaan een etiket. Bijvoorbeeld een tabel, een metriek, een persoon of een stappenplan. Meerdere concepten samen vormen de bundel.</li>
+<li><strong>Bundel</strong> — Alle concepten samen in één map, met submappen, <code>index.md</code> en <code>log.md</code>. Je kunt die map kopiëren, als zip versturen of op een gedeelde schijf zetten. De naam komt van het Engelse <em>bundle</em>: een pakket dat je als geheel kopieert of deelt.</li>
+<li><strong>Het etiket (YAML / frontmatter)</strong> — Het etiket bovenaan een concept, tussen twee regels met drie streepjes (<code>---</code>). Het bestaat uit regels zoals <code>type: Tabel</code> en <code>title: Klantabonnementen</code>. De gewone tekst daaronder is de inhoud. De technische naam voor dit etiket is <strong>frontmatter</strong>; in deze cursus zeggen we vooral gewoon "etiket".</li>
+</ul>
+<p><strong>Waarom een etiket?</strong> Zonder etiket moet je de hele tekst lezen om te weten wát een bestand is, waar het vandaan komt en of het nog klopt. Met het etiket ziet een mens of programma dat in één oogopslag. Tools kunnen er bovendien snel op filteren—zonder de tekst te openen. Zo vind je in seconden alle tabellen, alle verouderde onderwerpen of alle kennis die door een mens is nagekeken.</p>
+<p>Een klein voorbeeld maakt het concreet:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Tabel</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Klantabonnementen</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Eén rij per abonnement van een klant.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Schema</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>Hier komt de uitleg over de kolommen.</span></code></pre></div>
+<p>Het blok tussen de streepjes is het <strong>etiket</strong>. De tekst daaronder is de <strong>inhoud</strong>. Dit bestand is één <strong>concept</strong> in de <strong>bundel</strong> <code>kennisbank/</code>.</p>
+<h2 id="drie-eenvoudige-voorbeelden">Drie eenvoudige voorbeelden</h2>
+<p><strong>Voorbeeld 1 — een tabel:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Tabel</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Klantabonnementen</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Eén rij per abonnement van een klant.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Schema</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Kolom <span class="pp">|</span> Betekenis <span class="pp">|</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="pp">| :---</span> <span class="pp">| :---</span> <span class="pp">|</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> klant_id <span class="pp">|</span> Unieke klant <span class="pp">|</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> bedrag <span class="pp">|</span> Maandbedrag in euro <span class="pp">|</span></span></code></pre></div>
+<p><strong>Voorbeeld 2 — een metriek:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Metriek</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Maandelijkse omzet</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> De omzet van alle actieve abonnementen in één maand.</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Definitie</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>De maandelijkse omzet is het totaal van de maandbedragen</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>van alle actieve abonnementen.</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu"># Berekening</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>Tel de maandbedragen op. Gratis proefmaanden tellen niet mee.</span></code></pre></div>
+<p><strong>Voorbeeld 3 — een stappenplan:</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Stappenplan</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Nieuwe klant aanmelden</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> De vaste stappen om een nieuwe klant in te voeren.</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Stappen</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Controleer de gegevens van de klant.</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Maak de klant aan in het systeem.</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Stuur de welkomstmail.</span></code></pre></div>
+<p>In alle drie de bestanden geldt:</p>
+<ul>
+<li><strong>Tussen de streepjes</strong> staat het etiket: <code>type</code>, <code>title</code> en <code>description</code>.</li>
+<li><strong>Daaronder</strong> staat de inhoud: de tabel, de metriek of het stappenplan.</li>
+<li>Het bestand is gewoon <strong>Markdown</strong> (<code>.md</code>); het etiket is een <strong>YAML-blok</strong> binnen dat bestand.</li>
+</ul>
+<h2 id="wat-is-yaml">Wat is YAML?</h2>
+<p>YAML is een eenvoudige manier om gegevens op te schrijven. Je schrijft steeds <code>sleutel: waarde</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> Tabel</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Klantabonnementen</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Eén rij per abonnement van een klant.</span></span></code></pre></div>
+<ul>
+<li>Links van de dubbele punt staat de <strong>sleutel</strong> (<code>type</code>), rechts de <strong>waarde</strong> (<code>Tabel</code>).</li>
+<li>Met streepjes maak je een lijstje:</li>
+</ul>
+<div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tags</span><span class="kw">:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> facturatie</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> abonnementen</span></span></code></pre></div>
+<ul>
+<li>Met inspringing (twee spaties) geef je aan wat bij elkaar hoort:</li>
+</ul>
+<div class="sourceCode" id="cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> handboek</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Handboek Administratie</span></span></code></pre></div>
+<p>YAML is maar een <strong>opschrijfwijze</strong>. Het weet zelf niet wat <code>type</code> of <code>title</code> betekent; OKF spreekt af welke sleutels meetellen. Je hoeft YAML niet te leren als programmeertaal—je hoeft alleen het patroon <code>sleutel: waarde</code> te herkennen.</p>
+<blockquote>
+<p><strong>Let op:</strong> YAML is geen bestandsextensie. Het is de <strong>schrijfwijze</strong> van het etiket. Dat etiket zit ín het <code>.md</code>-bestand, tussen de streepjes. Je hebt dus geen los <code>.yaml</code>-bestand nodig.</p>
+</blockquote>
+<p>Je kunt het op drie niveaus uit elkaar houden:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Vraag</th>
+<th style="text-align: left;">Antwoord</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Wat is het bestand?</strong></td>
+<td style="text-align: left;">Een Markdown-bestand: bijvoorbeeld <code>klantabonnementen.md</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Wat is het blok bovenaan?</strong></td>
+<td style="text-align: left;">Het etiket (technisch: frontmatter) met <code>type</code>, <code>title</code> en <code>description</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>In welke taal is dat blok geschreven?</strong></td>
+<td style="text-align: left;">YAML: de regels met <code>sleutel: waarde</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Moet de extensie dan <code>.yaml</code> zijn?</strong></td>
+<td style="text-align: left;">Nee. De extensie geldt voor het hele bestand. Alleen een klein blokje bovenaan is YAML; de rest is Markdown.</td>
+</tr>
+</tbody>
+</table>
+<p>Vergelijk het met een brief in een envelop: de envelop is het bestand (<code>.md</code>), het adres op de envelop is het etiket (frontmatter), en de brief zelf is de inhoud (Markdown). Je noemt de envelop toch ook geen "adresbestand"?</p>
+<h2 id="welk-bestand-telt-mee">Welk bestand telt mee?</h2>
+<blockquote>
+<p><strong>Wat is een OKF-lezer?</strong> Een programma of AI-hulp dat een bundel leest—bijvoorbeeld een zoekassistent, een dashboard of een validatieprogramma. In de OKF-specificatie heet zo'n lezer een <em>consumer</em>. Hij schrijft niets; hij leest en gebruikt de kennis.</p>
+</blockquote>
+<p>Het mooie is: je hoeft een bestaand project niet eerst helemaal leeg te ruimen. Tussen je kennisbestanden mogen gewoon een <code>README.md</code>, een <code>CONTRIBUTING.md</code> of een <code>AGENTS.md</code> staan. Die hebben geen etiket bovenaan, en dus slaat OKF ze netjes over. Ze storen niet.</p>
+<p>Je kunt het vergelijken met een verhuisdoos waarop je hebt geschreven wat erin zit. Niet alles in de doos is hetzelfde: sommige dingen zijn spullen, sommige zijn een inventarislijst, en sommige zijn alleen verpakkingsmateriaal.</p>
+<p>Zo kijkt OKF naar een map:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Soort bestand</th>
+<th style="text-align: left;">Telt het mee als kennis?</th>
+<th style="text-align: left;">Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Concept</strong></td>
+<td style="text-align: left;">Ja</td>
+<td style="text-align: left;">Een bestand met bovenaan een <code>type</code>, zoals een tabel, metriek of stappenplan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Vast bestand</strong></td>
+<td style="text-align: left;">Nee, het heeft een eigen rol</td>
+<td style="text-align: left;"><code>index.md</code> (inhoudsopgave) en <code>log.md</code> (wijzigingsdagboek).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gewoon Markdown</strong></td>
+<td style="text-align: left;">Nee, wordt overgeslagen</td>
+<td style="text-align: left;"><code>README.md</code> zonder etiket.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Hulpbestand</strong></td>
+<td style="text-align: left;">Nee, maar je kunt er wel naar linken</td>
+<td style="text-align: left;">Een script, een SQL-bestand of een plaatje.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Verborgen map</strong></td>
+<td style="text-align: left;">Nee</td>
+<td style="text-align: left;">Een systeemmap of een tijdelijke werkmap.</td>
+</tr>
+</tbody>
+</table>
+<p>Eén regel is dus allesbepalend: <strong>staat er bovenaan een geldig etiket met een <code>type</code>?</strong> Zo ja, dan is het een concept. Zo nee, dan is het iets anders—en dat is prima.</p>
+<blockquote>
+<p><strong>Voor de techneut:</strong> een validator meldt een etiketloos Markdown-bestand als waarschuwing <code>W120</code>. Dat is geen fout; het is een geheugensteuntje.</p>
+</blockquote>
+<hr />
+<h2 id="het-etiket-de-schrijfregels">Het etiket: de schrijfregels</h2>
+<p>Herinner je je de pot jam uit Les 1? Bovenaan elk kennisbestand staat zo'n etiket. In OKF noemen we dat het <strong>etiket</strong> (technisch: frontmatter): een klein blokje tussen twee lijntjes met drie streepjes.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Tabel</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Klantabonnementen</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Eén rij per abonnement van een klant, met abonnementstype en maandbedrag.</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="an">tags:</span><span class="co"> [facturatie, abonnementen]</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu"># Schema</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>Hier komt de uitleg over de kolommen.</span></code></pre></div>
+<p>Tussen de streepjes staan dus een paar vaste afspraken. De belangrijkste zijn:</p>
+<ul>
+<li><strong><code>type</code></strong> — Wat voor soort kennis is dit? Een <code>Tabel</code>, een <code>Metriek</code>, een <code>Stappenplan</code>? Dit is het enige verplichte veld.</li>
+<li><strong><code>title</code></strong> — De titel die mensen te zien krijgen.</li>
+<li><strong><code>description</code></strong> — Eén korte zin die samenvat waar het over gaat. Hier leunt elke inhoudsopgave en elk zoeksysteem op.</li>
+<li><strong><code>tags</code></strong> — Een paar trefwoorden, zodat je kennis ook over mappen heen kunt groeperen.</li>
+</ul>
+<h3 id="een-paar-eenvoudige-schrijfregels">Een paar eenvoudige schrijfregels</h3>
+<p>Je hoeft geen YAML-expert te zijn. Onthoud deze vier dingen:</p>
+<ol type="1">
+<li><strong>Begin op regel 1 met <code>---</code></strong> en sluit het blok met nog een regel <code>---</code>.</li>
+<li><strong>Gebruik <code>sleutel: waarde</code></strong>, niet allerlei exotische tekens.</li>
+<li><strong>Zet twijfelachtige waarden tussen aanhalingstekens.</strong> Bijvoorbeeld <code>okf_version: "0.3"</code> of een titel met een dubbele punt: <code>title: "Storing: webhooks lopen achter"</code>.</li>
+<li><strong>Zet <code>tags</code> tussen vierkante haken:</strong> <code>tags: [facturatie, mrr]</code>. Niet als losse tekst met komma's.</li>
+</ol>
+<p>Meer heb je voor normaal gebruik niet nodig. De volledige regels staan in het <a href="../references/frontmatter-cheatsheet.html">spiekbriefje</a>.</p>
+<blockquote>
+<p><strong>Voor de techneut:</strong> dubbele sleutels en een verkeerd getypeerde <code>tags</code> geven respectievelijk <code>E007</code> en <code>W110</code> in <code>validate.py</code>.</p>
+</blockquote>
+<h3 id="extra-velden-voor-je-eigen-organisatie">Extra velden voor je eigen organisatie</h3>
+<p>Soms wil je iets kwijt dat alleen voor jullie geldt, zoals een kostenplaats of een interne servicenaam. Dat mag. Zet er wel altijd <code>x-</code> voor, bijvoorbeeld:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">x-novapay-afdeling</span><span class="kw">:</span><span class="at"> finance</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">x-okfcourse-duur</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;45m&quot;</span></span></code></pre></div>
+<p>Die <code>x-</code> zorgt ervoor dat je nooit botst met een toekomstige officiële afspraak.</p>
+<hr />
+<h2 id="de-tekst-onder-het-etiket">De tekst onder het etiket</h2>
+<p>Onder de streepjes schrijf je gewone Markdown: koppen, lijstjes, tabellen, links en codeblokken. Niets bijzonders dus.</p>
+<p>Drie koppen hebben binnen OKF wel een vaste betekenis. Je bent ze niet verplicht, maar ze helpen een lezer wel:</p>
+<ul>
+<li><strong><code># Schema</code></strong> — welke kolommen of velden heeft deze tabel of dataset?</li>
+<li><strong><code># Examples</code></strong> — een paar concrete voorbeelden.</li>
+<li><strong><code># Computation</code></strong> — de code van een goedgekeurde berekening (daar gaat Les 5 over).</li>
+</ul>
+<p>Vermijd verder zelfgemaakte HTML-blokjes of speciale invoegtoepassingen van één programma. Gewone Markdown werkt overal; bijzondere trucjes werken vaak maar op één plek.</p>
+<hr />
+<h2 id="de-twee-vaste-bestanden-indexmd-en-logmd">De twee vaste bestanden: index.md en log.md</h2>
+<p>In elke map mogen twee speciale bestanden staan. Ze zijn geen kennis, maar ze helpen je wel enorm bij het overzicht. De <code>index.md</code> in de hoofdmap is sterk aanbevolen—de validator waarschuwt <code>W125</code> als hij ontbreekt. In submappen is een <code>index.md</code> optioneel.</p>
+<h3 id="indexmd-de-inhoudsopgave"><code>index.md</code>: de inhoudsopgave</h3>
+<p>Stel je voor dat je een AI alle vijfhonderd bestanden van je kennisbank in één keer geeft. Dat is veel te veel. Daarom werkt OKF met een inhoudsopgave:</p>
+<ol type="1">
+<li>De AI leest eerst de <code>index.md</code> van de hoofdmap.</li>
+<li>Daarin ziet hij welke submappen er zijn.</li>
+<li>Hij opent alleen de submap die bij de vraag past.</li>
+<li>En daar leest hij uiteindelijk de twee of drie kennisbestanden die echt nodig zijn.</li>
+</ol>
+<p>Zo blijft het overzichtelijk, ook als je kennisbank groeit.</p>
+<p>De <code>index.md</code> in de <strong>hoofdmap</strong> mag bovenaan wat informatie over de hele bundel hebben:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="an">okf_version:</span><span class="co"> &quot;0.3&quot;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> NovaPay Analytics Kennisbundel</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Tabellen, omzetmetrieken en goedgekeurde berekeningen voor NovaPay.</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="an">license:</span><span class="co"> CC-BY-4.0</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tabellen</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span><span class="co">[</span><span class="ot">Klantabonnementen</span><span class="co">](tables/subscriptions.md)</span> - Eén rij per abonnement van een klant.</span></code></pre></div>
+<p>De <code>index.md</code> in een <strong>submap</strong> heeft géén etiket bovenaan. Anders denkt OKF dat het een kennisbestand is, en dat is het niet. Vergelijk de <a href="../index.html">index.md</a> in de hoofdmap maar eens met <a href="index.html">modules/index.md</a>.</p>
+<h3 id="logmd-het-wijzigingsdagboek"><code>log.md</code>: het wijzigingsdagboek</h3>
+<p>Een <code>log.md</code> vertelt in gewone taal wat er is veranderd: welke kennis nieuw is, wat verouderd is, en wanneer.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Wijzigingsdagboek</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-12-07</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Verouderd**: Oude bruto-MRR vervangen door Genormaliseerde MRR.</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Nieuw**: Documentatie over betalingswebhooks toegevoegd.</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-11-20</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Start**: De kennisbundel is opgezet.</span></code></pre></div>
+<p>Drie simpele afspraken:</p>
+<ol type="1">
+<li>Geen etiket bovenaan.</li>
+<li>Datums schrijf je als <code>2026-12-07</code>.</li>
+<li>De nieuwste datum staat bovenaan.</li>
+</ol>
+<blockquote>
+<p><strong>Voor de techneut:</strong> een etiket in <code>log.md</code> geeft <code>E006</code>, een verkeerde datum <code>E005</code>, en datums door elkaar <code>W118</code>.</p>
+</blockquote>
+<hr />
+<h2 id="veelgemaakte-yaml-fouten-voor-als-je-dieper-wilt">Veelgemaakte YAML-fouten (voor als je dieper wilt)</h2>
+<p>Deze fouten kom je vooral tegen als je YAML met de hand schrijft:</p>
+<ol type="1">
+<li><strong>Een versienummer als getal.</strong> <code>okf_version: 0.3</code> wordt als getal gelezen. Schrijf <code>okf_version: "0.3"</code>.</li>
+<li><strong>Tags als één tekst.</strong> <code>tags: facturatie, abonnementen</code> is één tag met een komma. Schrijf <code>tags: [facturatie, abonnementen]</code>.</li>
+<li><strong>Dezelfde sleutel twee keer.</strong> YAML pakt dan stil de laatste waarde. Gebruik elke sleutel maar één keer.</li>
+</ol>
+<hr />
+<h2 id="kleine-oefening">Kleine oefening</h2>
+<ol type="1">
+<li>Open het <a href="../references/frontmatter-cheatsheet.html">spiekbriefje</a> en kijk welke velden je allemaal kunt gebruiken.</li>
+<li>Voer <code>python3 references/scripts/scan.py . --type "Course Module"</code> uit. Zie je dat de titel en beschrijving uit het etiket komen, zonder dat de hele tekst gelezen hoeft te worden?</li>
+<li>Klaar met oefenen? Ga verder naar <a href="03-graphs-links-and-path-resolution.html">Les 3: je kennis met elkaar verbinden</a>.</li>
+</ol>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesnavigatie"><a href="01-why-okf-and-architecture.html">← Les 1: Introductie tot het Open Knowledge Format (OKF)</a><a href="03-graphs-links-and-path-resolution.html">Les 3: Je kennis met elkaar verbinden →</a></nav>
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="02-bundles-concepts-and-frontmatter.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+</footer>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen? — OKF Cursus</title>
+<meta name="description" content="Hoe je bronnen vastlegt, wie iets heeft geschreven en nagekeken, wanneer kennis verouderd is en hoe je oude kennis netjes vervangt zonder linkjes te breken." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/modules/04-provenance-trust-and-lifecycle.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/modules/04-provenance-trust-and-lifecycle.html" />
+<meta property="og:title" content="Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen? — OKF Cursus" />
+<meta property="og:description" content="Hoe je bronnen vastlegt, wie iets heeft geschreven en nagekeken, wanneer kennis verouderd is en hoe je oude kennis netjes vervangt zonder linkjes te breken." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen? — OKF Cursus" />
+<meta name="twitter:description" content="Hoe je bronnen vastlegt, wie iets heeft geschreven en nagekeken, wanneer kennis verouderd is en hoe je oude kennis netjes vervangt zonder linkjes te breken." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen?",
+  "headline": "Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen?",
+  "description": "Hoe je bronnen vastlegt, wie iets heeft geschreven en nagekeken, wanneer kennis verouderd is en hoe je oude kennis netjes vervangt zonder linkjes te breken.",
+  "url": "https://okf.enlightened.services/modules/04-provenance-trust-and-lifecycle.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Les",
+  "educationalLevel": "Beginner tot gevorderd"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen?</span></p>
+  <h1>Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen?</h1>
+  <article>
+<p>Kort gezegd gaat deze les over <strong>betrouwbaarheid</strong>: waar komt de informatie vandaan, wie heeft haar geschreven en gecontroleerd, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel?</p>
+<h2 id="waar-deze-les-over-gaat">Waar deze les over gaat</h2>
+<p>Een kennisbank wordt pas waardevol als je kunt zien:</p>
+<ul>
+<li><strong>Waar</strong> een uitspraak vandaan komt.</li>
+<li><strong>Wie</strong> de tekst heeft geschreven.</li>
+<li><strong>Of</strong> iemand de tekst heeft nagekeken.</li>
+<li><strong>Of</strong> de tekst misschien verouderd is.</li>
+</ul>
+<p>Dat klinkt als veel werk, maar OKF maakt het juist makkelijk: je legt het één keer vast bovenaan het bestand, en elk programma kan het daarna controleren.</p>
+<p>Een <strong>uitspraak</strong> is een zin die iets beweert, bijvoorbeeld: <em>"De omzet was € 14.850."</em> Niet elke uitspraak is automatisch een feit; daarom leg je vast waar hij vandaan komt.</p>
+<hr />
+<h2 id="deel-1-bronnen-vastleggen">Deel 1: Bronnen vastleggen</h2>
+<p>Vraag je af: als een AI morgen een tabel samenvat, waar heeft hij die wijsheid dan vandaan? Zonder bronnen is dat niet na te gaan.</p>
+<p>Een <strong>bron</strong> is de plek waar de informatie oorspronkelijk vandaan komt: een beleidsdocument, een dashboard, een database of een mail. Het is niet het OKF-bestand zelf—dat verwijst alleen naar de bron.</p>
+<p>Daarom zet je bovenaan het bestand een lijstje met <strong>bronnen</strong>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> omzetbeleid</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://wiki.novapay.example/finance/omzetregels</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> NovaPay Omzetbeleid v4</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;team:finance&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> mrr-dashboard</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://bi.novapay.example/dashboards/mrr</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Directie-dashboard MRR</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;team:revops&quot;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">usage_count</span><span class="kw">:</span><span class="at"> </span><span class="dv">4200</span></span></code></pre></div>
+<p>Elke bron heeft een korte <strong><code>id</code></strong> (een naam die je zelf kiest), een <strong><code>resource</code></strong> (waar de bron staat) en een <strong><code>title</code></strong> (hoe de bron heet). Soms vul je aan met <strong><code>author</code></strong>, hoe vaak de bron gebruikt is (<strong><code>usage_count</code></strong>) of wanneer hij voor het laatst is aangepast (<strong><code>last_modified</code></strong>).</p>
+<p>Waarom die extra gegevens? Omdat je zo kunt zien of een bron nog leeft. Een dashboard dat duizenden keren per maand wordt bekeken, is waarschijnlijk actueler dan een spreadsheet die niemand meer opent.</p>
+<blockquote>
+<p><strong>Belangrijk:</strong> OKF slaat nooit een cijfer als "betrouwbaarheid: 87%" op. Zo'n cijfer zegt niets en veroudert meteen. In plaats daarvan bewaart OKF <strong>feiten</strong>: wie de bron maakte, hoe vaak hij gebruikt wordt en wanneer hij veranderde.</p>
+</blockquote>
+<h3 id="welke-zin-komt-uit-welke-bron">Welke zin komt uit welke bron?</h3>
+<p>Je kunt zelfs per zin aangeven waar de informatie vandaan komt:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>De genormaliseerde MRR laat eenmalige opstartkosten en btw weg,<span class="ot">[^omzetbeleid]</span> en komt overeen met het cijfer op het directiedashboard.<span class="ot">[^mrr-dashboard]</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ot">[^omzetbeleid]: </span>NovaPay Omzetbeleid v4</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ot">[^mrr-dashboard]: </span>Directie-dashboard MRR</span></code></pre></div>
+<p>Gebruik daarvoor de <strong><code>id</code></strong> van de bron, niet een nummer zoals <code>[^1]</code>. Waarom? Omdat een AI teksten regelmatig herschrijft en bronnen verplaatst. Een nummer wijst dan ineens naar de verkeerde bron; een vaste naam blijft kloppen.</p>
+<hr />
+<h2 id="deel-2-wie-schreef-het-en-wie-keek-het-na">Deel 2: Wie schreef het, en wie keek het na?</h2>
+<p>Dit is het hart van het vertrouwen in OKF. Een bestand houdt twee dingen apart:</p>
+<ul>
+<li><strong><code>generated</code></strong> — wie de huidige tekst heeft gemaakt, en wanneer.</li>
+<li><strong><code>verified</code></strong> — wie daarna heeft gecontroleerd dat de tekst klopt.</li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generated</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;ai-hulp/versie-4&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-11-20T14:00:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">verified</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;process:nightly-check&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-11-21T02:00:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;human:alice&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-11-22T09:30:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span></code></pre></div>
+<p>Achter <code>by</code> staat altijd <strong>wie</strong> het deed, in een vaste vorm:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Vorm</th>
+<th style="text-align: left;">Betekenis</th>
+<th style="text-align: left;">Voorbeeld</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>human:naam</code></td>
+<td style="text-align: left;">Een echt persoon</td>
+<td style="text-align: left;"><code>human:alice</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>team:naam</code></td>
+<td style="text-align: left;">Een team</td>
+<td style="text-align: left;"><code>team:finance</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>process:naam</code></td>
+<td style="text-align: left;">Een automatische controle</td>
+<td style="text-align: left;"><code>process:nachtcontrole</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>tool/versie</code></td>
+<td style="text-align: left;">Een AI-hulp of script</td>
+<td style="text-align: left;"><code>ai-hulp/versie-4</code></td>
+</tr>
+</tbody>
+</table>
+<p>Alleen <code>human:</code> telt als een <strong>menselijke</strong> controle. Een teamnaam of een automatisch script is nuttig, maar het is geen persoon die de tekst heeft gelezen.</p>
+<p><code>human:</code>, <code>team:</code> en <code>process:</code> zijn <strong>vaste actorvormen</strong>. De naam vóór de slash—zoals <code>ai-hulp</code> in <code>ai-hulp/versie-4</code>—is vrij: dat is gewoon de naam van je tool of model.</p>
+<h3 id="de-slimme-veiligheidsrem">De slimme veiligheidsrem</h3>
+<p>Stel: Alice keurt de tekst goed op 22 november. Op 1 december vult een AI-hulp een nieuwe alinea in. Dan springt de datum bij <code>generated</code> naar 1 december.</p>
+<p>Elk programma ziet nu meteen: <strong>de tekst is nieuwer dan Alice' controle.</strong> Haar vinkje geldt dus niet meer voor de nieuwe tekst. Dat is precies de bedoeling.</p>
+<p>Zo kent OKF drie niveaus van vertrouwen:</p>
+<ol type="1">
+<li><strong><code>unverified</code></strong> — niemand heeft de huidige tekst gecontroleerd.</li>
+<li><strong><code>machine-confirmed</code></strong> — een team, script of AI heeft gekeken, maar geen mens.</li>
+<li><strong><code>human-reviewed</code></strong> — een echt persoon heeft de huidige tekst nagekeken.</li>
+</ol>
+<p>En de belangrijkste regel: <strong>een AI mag nooit zelf een goedkeuring verzinnen.</strong> Geen <code>verified</code>-regel namens een mens, ook niet omdat de naam toevallig in de computer staat.</p>
+<hr />
+<h2 id="deel-3-oude-kennis-netjes-vervangen">Deel 3: Oude kennis netjes vervangen</h2>
+<p>Kennis verandert. Een oude rekenregel wordt vervangen, een metriek krijgt een nieuwe naam, een stappenplan raakt in onbruik.</p>
+<p>Je kunt zo'n bestand dan weggooien, maar dan lopen oude links dood. Beter is om het te laten staan en te markeren:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> deprecated</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">superseded_by</span><span class="kw">:</span><span class="at"> /showcase/metrics/mrr.md</span></span></code></pre></div>
+<ul>
+<li><strong><code>status: stable</code></strong> — normaal te gebruiken. Dit is de standaard als je niets invult.</li>
+<li><strong><code>status: draft</code></strong> — nog in wording.</li>
+<li><strong><code>status: deprecated</code></strong> — verouderd, maar bewaard zodat oude links blijven werken.</li>
+</ul>
+<p>Met <strong><code>superseded_by</code></strong> wijs je naar het nieuwe bestand. Een lezer die het oude bestand opzoekt, wordt als het ware doorgestuurd naar de opvolger.</p>
+<p>Bekijk in de showcase maar eens <a href="../showcase/metrics/mrr-legacy.html">mrr-legacy.md</a> en zie hoe hij verwijst naar <a href="../showcase/metrics/mrr.html">mrr.md</a>.</p>
+<blockquote>
+<p><strong>Tip bij het verplaatsen van een bestand:</strong> verplaats de inhoud naar de nieuwe plek en laat op de oude plek een kort berichtje achter met <code>status: deprecated</code> en <code>superseded_by</code>. Zo blijft niemand met een dode link achter.</p>
+</blockquote>
+<hr />
+<h2 id="deel-4-hoe-lang-blijft-kennis-vers">Deel 4: Hoe lang blijft kennis vers?</h2>
+<p>Sommige kennis heeft een houdbaarheidsdatum. Een prijsafspraak van vorig jaar is misschien nog waar, maar verdient wel een nieuwe controle.</p>
+<p>Daarvoor gebruik je <strong><code>stale_after</code></strong>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stale_after</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2027-03-31&quot;</span></span></code></pre></div>
+<p>Is die datum voorbij, dan zegt OKF niet "deze kennis is fout". Hij zegt: <strong>"deze kennis moet opnieuw bekeken worden."</strong> De lezer krijgt een waarschuwing, maar mag de kennis nog steeds gebruiken.</p>
+<p>Twee praktische afspraken:</p>
+<ul>
+<li><strong>Verzin geen datum.</strong> Heeft je kennis geen vaste controledatum? Laat <code>stale_after</code> dan gewoon weg.</li>
+<li><strong>Een onleesbare datum is verdacht.</strong> Kan een programma de datum niet lezen, dan behandelt het de kennis als verouderd. Liever veilig dan stilzwijgend "vers".</li>
+</ul>
+<hr />
+<h2 id="even-oefenen">Even oefenen</h2>
+<p>Voer eens uit:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py . <span class="at">--grep</span> <span class="st">&quot;MRR&quot;</span></span></code></pre></div>
+<p>Je ziet dan zowel <code>mrr</code> (stabiel en door een mens nagekeken) als <code>mrr-legacy</code> (verouderd, met een verwijzing naar de nieuwe versie).</p>
+<p>Daarna gaan we in <a href="05-attested-computations.html">Les 5</a> een stap verder: belangrijke cijfers die een AI niet zelf mag bedenken.</p>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesnavigatie"><a href="03-graphs-links-and-path-resolution.html">← Les 3: Je kennis met elkaar verbinden</a><a href="05-attested-computations.html">Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken →</a></nav>
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="04-provenance-trust-and-lifecycle.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+</footer>
+</body>
+</html>

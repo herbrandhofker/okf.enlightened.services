@@ -25,7 +25,7 @@ Welcome! This repository is a **complete engineering course on the Open Knowledg
 
 ## Prerequisites & Local Setup
 
-You only need **Python 3.10+** (with `pyyaml` and built-in `sqlite3`) and `git`. No cloud credentials or external databases are required to run any tool in this course.
+You only need **Python 3.10+** (with `pyyaml` and built-in `sqlite3`) and `git`. Static HTML pages are generated with `pandoc`; the generated files are committed. No cloud credentials or external databases are required to run any tool in this course.
 
 Verify your environment from the course root:
 
@@ -38,6 +38,9 @@ python3 references/scripts/validate.py .
 
 # 3. Generate an interactive single-file HTML Knowledge Graph of this course
 python3 references/scripts/visualize_bundle.py . --out viz.html
+
+# 4. Generate static HTML versions of the lessons (after editing Markdown)
+python3 references/scripts/build_html.py
 ```
 
 > **Tip:** When you run `validate.py .`, you will see **0 errors** and **1 expected `W120` warning** pointing at `README.md` (`not a concept: the file has no frontmatter`). You will explore why validators emit `W120` while consumers silently skip `README.md` in [Module 2](modules/02-bundles-concepts-and-frontmatter.md) and [Module 7](modules/07-validation-tooling-and-knowledge-ci.md).
