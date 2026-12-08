@@ -455,7 +455,7 @@
         {
           "nav": "2. Het Potje Jam",
           "heading": "Vergelijk het met het Etiket op een Pot Jam",
-          "intro": "Zonder etiket zie je alleen rode jam, maar weet je niet wie hem maakte of tot wanneer hij houdbaar is. Bovenaan elk OKF-concept staan een paar vaste Engelse steekwoorden (net als op een waslabel), met daarnaast gewoon jouw Nederlandse uitleg:",
+          "intro": "Zonder etiket zie je alleen rode jam, maar weet je niet wie hem maakte of tot wanneer hij houdbaar is. Bovenaan elk OKF-concept staat een etiket met een paar vaste Engelse steekwoorden (net als op een waslabel), met daarnaast gewoon jouw Nederlandse uitleg. Voor belangrijke bedragen verwijst de tekst daarnaast naar één vast, goedgekeurd recept:",
           "codeInspector": {
             "lines": [
               {
@@ -511,7 +511,7 @@
                 "grp": ""
               },
               {
-                "text": "# En voor belangrijke bedragen wijzen we naar één vaste rekensom:",
+                "text": "# En voor belangrijke bedragen: gebruik altijd hetzelfde goedgekeurde recept:",
                 "grp": "l1-q5"
               },
               {
@@ -537,13 +537,13 @@
               },
               {
                 "id": "l1-q4",
-                "label": "4. Is er een nieuwere afspraak? (wegwijzer)",
-                "note": "Oude uitleg gooi je niet zomaar weg: je zet op het etiket 'verouderd' met een wegwijzer naar het nieuwe bestand."
+                "label": "4. Is er al een nieuwere pot? (wegwijzer)",
+                "note": "Een oude pot jam blijft staan, maar het etiket zegt: 'verouderd—kijk op de nieuwste pot.' Zo pakt niemand per ongeluk de oude jam."
               },
               {
                 "id": "l1-q5",
-                "label": "5. Hoe rekenen we zonder gokwerk? (vaste rekensom)",
-                "note": "Voor belangrijke bedragen leg je één goedgekeurde som vast. De AI mag dan zelf niks verzinnen en vult alleen de maand in."
+                "label": "5. Volgens welk goedgekeurd recept? (vaste rekensom)",
+                "note": "Belangrijke bedragen komen niet uit een eigen gok, maar uit één vast, goedgekeurd recept. De AI vult alleen de maand in en mag de som zelf niet verzinnen."
               }
             ]
           }
