@@ -1022,7 +1022,7 @@ async function boot() {
 
     const slideVoiceSteps = stepsBySlide.get(idx) || [];
     if (slideVoiceSteps.length) {
-      inner += `<details class="voice-script"><summary>📖 Uitleg bij deze dia</summary>` +
+      inner += `<details class="voice-script"><summary>📖 Uitleg</summary>` +
         slideVoiceSteps.map(({ step, stepIndex }) =>
           `<div class="voice-step">
              <div class="voice-step-head">
