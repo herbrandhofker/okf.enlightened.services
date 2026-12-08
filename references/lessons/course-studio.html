@@ -668,7 +668,9 @@ function wirePromptButton(container, prompt) {
   };
 }
 
-const PROGRESS_KEY = "okf-course-progress-v1";
+const PROGRESS_KEY = "okf-course-progress-v2";
+const LEGACY_PROGRESS_KEY = "okf-course-progress-v1";
+try { localStorage.removeItem(LEGACY_PROGRESS_KEY); } catch {}
 function loadProgress() {
   try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch { return {}; }
 }
@@ -1113,8 +1115,13 @@ async function boot() {
     const p = loadProgress();
     const key = String(lesson.id);
     p[key] = p[key] || { visited: [] };
-    if (!Array.isArray(p[key].visited)) p[key].visited = [];
-    if (!p[key].visited.includes(n)) p[key].visited.push(n);
+    const visited = new Set(
+      (Array.isArray(p[key].visited) ? p[key].visited : [])
+        .map(Number)
+        .filter(x => Number.isInteger(x) && x >= 1 && x <= totalSlides)
+    );
+    visited.add(n);
+    p[key].visited = [...visited].sort((a, b) => a - b);
     p[key].lastSlide = n;
     p.lastLesson = lesson.id;
     p.lastSlide = n;
