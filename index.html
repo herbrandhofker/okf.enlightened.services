@@ -43,6 +43,12 @@
     color: #94a3b8;
     font-size: 14px;
   }
+  .claim-stack {
+    display: inline-grid;
+    justify-items: start;
+    vertical-align: bottom;
+  }
+  .claim-stack .brand-tag { margin: 0 0 4px; }
   .brand-tag { margin: 0 0 14px; }
   .brand-tag a {
     display: inline-block;
@@ -65,7 +71,7 @@
     line-height: 1.15;
     letter-spacing: -0.025em;
   }
-  .claim span { color: #7dd3fc; }
+  .claim .accent { color: #7dd3fc; }
   h1 {
     margin: 0 0 22px;
     font-size: clamp(32px, 7vw, 46px);
@@ -190,8 +196,7 @@
 <body>
 
 <main>
-  <p class="brand-tag"><a href="https://enlightened.services" target="_blank" rel="noopener">enlightened</a></p>
-  <p class="claim">Maak uw eigen <span>(bedrijfs)brein</span></p>
+  <p class="claim">Maak uw <span class="claim-stack"><span class="brand-tag"><a href="https://enlightened.services" target="_blank" rel="noopener">enlightened</a></span><span>eigen <span class="accent">(bedrijfs)brein</span></span></span></p>
 
   <nav>
     <a href="references/lessons/course-overview.html">Naar cursus</a>
