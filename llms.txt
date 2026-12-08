@@ -1,0 +1,29 @@
+# OKF Cursus
+
+> Nederlandstalige cursus over het Open Knowledge Format (OKF v0.3): kennis vastleggen in gewone Markdown-bestanden, met etiketten voor herkomst, betrouwbaarheid en houdbaarheid. Voor developers, data-engineers en AI-engineers.
+
+Live: https://okf.enlightened.services
+
+## Lessen
+
+- [Introductie: De Grote Schoonmaak](https://okf.enlightened.services/modules/00-opruimen-ontdubbelen-en-structureren.md): eerst oude ballast, dubbele bestanden en rommelige namen opruimen.
+- [Les 1: Introductie tot OKF](https://okf.enlightened.services/modules/01-why-okf-and-architecture.md): waarom OKF, gewone tekst, etiketten en het idee achter de standaard.
+- [Les 2: Bundels, concepten en frontmatter](https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.md): mappen, concepten, YAML en `index.md`/`log.md`.
+- [Les 3: Kennis met elkaar verbinden](https://okf.enlightened.services/modules/03-graphs-links-and-path-resolution.md): links, paden en het kennisnetwerk.
+- [Les 4: Herkomst, vertrouwen en levenscyclus](https://okf.enlightened.services/modules/04-provenance-trust-and-lifecycle.md): bronnen, verified, trust tiers, status en stale_after.
+- [Les 5: Attested Computations](https://okf.enlightened.services/modules/05-attested-computations.md): belangrijke cijfers vastleggen als goedgekeurde berekening.
+- [Les 6: AI-agents en OKF](https://okf.enlightened.services/modules/06-ai-agents-producing-and-consuming-okf.md): agents die kennis lezen, conflicten oplossen en aanvullen.
+- [Les 7: Validatie, tooling en CI](https://okf.enlightened.services/modules/07-validation-tooling-and-knowledge-ci.md): valideren, visualiseren, migreren en bewaken.
+
+## Cursus
+
+- [Cursusoverzicht](https://okf.enlightened.services/references/lessons/course-overview.html): alle lessen, voortgang en startlinks.
+- [Course Studio](https://okf.enlightened.services/references/lessons/course-studio.html): interactieve lessen met voorbeelden en quizzen.
+- [Kennisgraaf](https://okf.enlightened.services/viz.html): interactieve visualisatie van de cursusbundel.
+
+## Naslag
+
+- [Frontmatter cheatsheet](https://okf.enlightened.services/references/frontmatter-cheatsheet.md)
+- [Validator- en consumerregels](https://okf.enlightened.services/references/validator-and-consumer-rules.md)
+- [OKF vs. RAG, MCP en semantic layers](https://okf.enlightened.services/references/okf-vs-rag-architecture.md)
+- [NovaPay showcase](https://okf.enlightened.services/showcase/index.md)
