@@ -9,7 +9,7 @@ x-okfcourse-audience: developers-and-ai-engineers
 
 # Course Modules
 
-> **Nieuw hier?** Begin met de [introductie en installatie](references/lessons/introductie.html). Daarna vind je in het [cursusoverzicht](references/lessons/course-overview.html) alle lessen en labs, je voortgang en een directe link naar de [Course Studio](references/lessons/course-studio.html).
+> **Nieuw hier?** Begin met de [introductie](index.html). Daarna vind je in het [cursusoverzicht](references/lessons/course-overview.html) alle lessen en labs, je voortgang en een directe link naar de [Course Studio](references/lessons/course-studio.html).
 
 * [Les 0: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren](modules/00-opruimen-ontdubbelen-en-structureren.md) - Waarom een betrouwbare kennisbank altijd begint met oude ballast schrappen, dubbele documenten samenvoegen en logisch ordenen—en hoe OKF helpt om dat resultaat netjes te houden zonder je brondata aan te raken.
 * [Les 1: Introductie tot het Open Knowledge Format (OKF)](modules/01-why-okf-and-architecture.md) - Waarom en hoe we met OKF een open, betrouwbare kennisbank bouwen voor mensen en AI, inclusief heldere uitleg van cat, git clone en elk onderdeel van een OKF-bestand.

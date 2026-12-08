@@ -3,102 +3,279 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>OKF Cursus — enlightened.services</title>
+<title>OKF in één minuut — Introductie</title>
 <link rel="icon" href="data:," />
 <style>
-  :root {
-    --bg: #0b1120;
-    --panel: #151f32;
-    --border: #334155;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --green: #34d399;
-  }
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
-    color: var(--text);
+    background: #0b1120;
+    color: #e5e7eb;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
   main {
-    width: min(760px, 100%);
-    background: rgba(21, 31, 50, 0.88);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 34px 32px;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 56px;
   }
+  nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+    font-size: 14px;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
   .kicker {
-    color: var(--accent);
+    color: #7dd3fc;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     margin-bottom: 10px;
   }
-  h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.15; }
-  p { color: var(--muted); line-height: 1.65; font-size: 14.5px; margin: 0 0 22px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  a.btn {
+  h1 {
+    margin: 0 0 22px;
+    font-size: clamp(32px, 7vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #f8fafc;
+  }
+  h2 {
+    margin: 42px 0 10px;
+    font-size: 18px;
+    color: #f8fafc;
+  }
+  h3 {
+    margin: 22px 0 6px;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  p { margin: 0 0 14px; color: #cbd5e1; }
+  strong { color: #f8fafc; }
+  .prompt-title {
+    margin: 20px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid #38bdf8;
+    color: #f8fafc;
+    font-size: 15px;
+  }
+  .prompt-title span { color: #94a3b8; font-weight: 400; }
+  .statement {
+    margin: 26px 0 8px;
+    padding: 18px 20px;
+    border-left: 4px solid #38bdf8;
+    background: #111827;
+    border-radius: 0 8px 8px 0;
+    color: #f8fafc;
+    font-size: clamp(21px, 3.4vw, 30px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .statement span {
+    display: block;
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 0.62em;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .understatement {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 20px;
+  }
+  pre {
+    margin: 0 0 6px;
+    padding: 14px 16px;
+    background: #111827;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+  code { font-family: inherit; }
+  .cmd { position: relative; margin-bottom: 18px; }
+  .cmd pre { margin: 0; padding-right: 86px; }
+  .copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    margin: 0;
+    padding: 4px 8px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    background: #0b1120;
+    color: #94a3b8;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy:hover { color: #7dd3fc; border-color: #7dd3fc; }
+  .next-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 32px;
+  }
+  .btn {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--text);
-    text-decoration: none;
-    border-radius: 9px;
+    gap: 6px;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
     padding: 10px 16px;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
   }
-  a.btn:hover { border-color: var(--accent); color: var(--accent); }
-  a.btn.primary {
-    background: linear-gradient(135deg, #0284c7, #38bdf8);
-    color: #082f49;
-    border: 0;
-  }
-  a.btn.primary:hover { color: #082f49; filter: brightness(1.08); }
-  .note {
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    font-size: 12.5px;
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn.primary { background: #38bdf8; color: #062438; }
+  .btn.secondary { background: transparent; color: #7dd3fc; }
+  footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
     color: #64748b;
+    font-size: 12px;
   }
-  .note a { color: #94a3b8; }
-  @media (max-width: 560px) {
-    main { padding: 26px 20px; }
-    h1 { font-size: 24px; }
+  footer a { color: #94a3b8; }
+  @media (max-width: 600px) {
+    main { padding-top: 32px; }
+    nav { margin-bottom: 30px; }
   }
 </style>
 </head>
 <body>
+
 <main>
+  <nav>
+    <a href="references/lessons/course-overview.html">Naar cursus</a>
+    <a href="viz.html">Kennisgraaf</a>
+  </nav>
+
   <div class="kicker">Open Knowledge Format · OKF v0.3</div>
-  <h1>De kennisbank die mensen én AI begrijpen</h1>
+  <h1>OKF in één minuut</h1>
+
   <p>
-    Een praktische cursus over het Open Knowledge Format: kennis als leesbare
-    tekstbestanden met een etiket, bronnen, vertrouwen en goedgekeurde berekeningen.
-    Beginnend bij opruimen en structureren, tot AI-agenten en Knowledge CI.
+    Het Open Knowledge Format (OKF) is door Google geïnitieerd met het doel om kennis over
+    data en systemen vast te leggen in gewone Markdown-bestanden.
   </p>
-  <div class="actions">
-    <a class="btn primary" href="references/lessons/introductie.html">Start met de introductie →</a>
-    <a class="btn" href="references/lessons/course-overview.html">Cursusoverzicht</a>
-    <a class="btn" href="references/lessons/course-studio.html?lesson=0">Course Studio</a>
-    <a class="btn" href="viz.html">Kennisgraaf</a>
-    <a class="btn" href="https://github.com/herbrandhofker/okf.enlightened.services" target="_blank" rel="noopener">GitHub</a>
+  <p>
+    Zo kunnen mensen én AI-agents dezelfde kennis lezen, delen en actueel houden—zonder
+    speciale SDK, database of leverancier.
+  </p>
+  <p class="statement">
+    AI doet al het werk.<br />
+    <span>Deze cursus geeft alleen achtergrondinformatie.</span>
+  </p>
+  <p class="understatement">Het is heel simpel en deze cursus is feitelijk overbodig.</p>
+  <p>
+    <strong>Belangrijk:</strong> Na de initiële schoonmaak kan AI je helpen om de data goed te beheren.
+  </p>
+
+  <h2>Aan de slag</h2>
+  <p class="prompt-title"><strong>AI in de terminal?</strong><br /><span>Dan voer dit uit</span></p>
+
+  <div class="cmd">
+    <pre id="cmd-spec">ai&gt; Zie https://okf.md</pre>
+    <button class="copy" type="button" data-copy="cmd-spec" data-copy-text="Zie https://okf.md">Kopieer</button>
   </div>
-  <div class="note">
-    © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under CC-BY-4.0
+
+  <p>Nu weet de AI wat OKF is en nu:</p>
+
+  <div class="cmd">
+    <pre id="cmd-bundle">ai&gt; Maak een nieuwe OKF-bundel met naam 'mijn-kennisbank'.</pre>
+    <button class="copy" type="button" data-copy="cmd-bundle" data-copy-text="Maak een nieuwe OKF-bundel met naam 'mijn-kennisbank'.">Kopieer</button>
   </div>
+
+  <h2>Resultaat</h2>
+  <pre>mijn-kennisbank/
+├── index.md
+├── log.md
+└── mijn-kennisbank.md</pre>
+
+  <h2>Inhoud van de bestanden</h2>
+
+  <h3>mijn-kennisbank/index.md</h3>
+  <pre>---
+okf_version: "0.3"
+title: Mijn kennisbank
+---
+
+# Mijn kennisbank
+
+* [Dit is mijn kennisbank](mijn-kennisbank.md) - Mijn eerste OKF-concept.</pre>
+
+  <h3>mijn-kennisbank/log.md</h3>
+  <pre># Logboek
+
+## 2026-12-08
+* **Gestart**: Eerste concept toegevoegd.</pre>
+
+  <h3>mijn-kennisbank/mijn-kennisbank.md</h3>
+  <pre>---
+type: concept
+title: Dit is mijn kennisbank
+---
+
+Hier verzamel ik kennis die mensen én AI kunnen lezen.</pre>
+
+  <p class="next-actions">
+    <a class="btn secondary" href="references/lessons/course-studio.html?lesson=0">Start cursus →</a>
+  </p>
 </main>
+
+<footer>
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0
+  · Introductie gebaseerd op <a href="https://okf.md" target="_blank" rel="noopener">okf.md</a>
+  (<a href="https://okf.md/spec/" target="_blank" rel="noopener">OKF v0.3</a>)
+</footer>
+
+<script>
+  function legacyCopy(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  document.querySelectorAll('.copy').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copy);
+      const text = button.dataset.copyText ?? source?.innerText ?? '';
+      const original = button.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'gekopieerd';
+      } catch {
+        button.textContent = legacyCopy(text) ? 'gekopieerd' : 'mislukt';
+      }
+      setTimeout(() => { button.textContent = original; }, 1400);
+    });
+  });
+</script>
+
 </body>
 </html>

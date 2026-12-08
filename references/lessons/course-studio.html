@@ -155,6 +155,20 @@
   .pill-amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
   .pill-green { background: rgba(52, 211, 153, 0.16); color: var(--green); }
   .pill-blue { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+  .prompt-btn {
+    margin-top: 11px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .prompt-btn:hover { background: rgba(56, 189, 248, 0.12); }
+  .slide-prompt { margin-bottom: 18px; }
 
   .detail-box {
     margin-top: 16px;
@@ -623,6 +637,20 @@ function cardDetailHtml(card) {
   return html;
 }
 
+function noteHtml(item) {
+  return `<p>${item.note}</p>` +
+    (item.prompt ? '<button class="prompt-btn" type="button">Prompt</button>' : '');
+}
+
+function wirePromptButton(container, prompt) {
+  const button = container.querySelector(".prompt-btn");
+  if (!button) return;
+  button.onclick = (e) => {
+    e.stopPropagation();
+    showPromptPopup(prompt, button);
+  };
+}
+
 const PROGRESS_KEY = "okf-course-progress-v1";
 function loadProgress() {
   try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch { return {}; }
@@ -695,6 +723,26 @@ const TOKEN_INFO = {
 };
 
 const tokenPopup = document.getElementById("token-popup");
+
+function placePopup(anchor) {
+  const rect = anchor.getBoundingClientRect();
+  const width = Math.min(600, window.innerWidth - 24);
+  tokenPopup.style.width = width + "px";
+  tokenPopup.style.left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left)) + "px";
+  const height = tokenPopup.offsetHeight;
+  let top = rect.bottom + 8;
+  if (top + height > window.innerHeight - 12) {
+    top = Math.max(12, rect.top - height - 8);
+  }
+  tokenPopup.style.top = top + "px";
+}
+
+function showPromptPopup(text, anchor) {
+  tokenPopup.innerHTML = `<h4>Prompt</h4><p>${escapeHtml(text)}</p>`;
+  tokenPopup.hidden = false;
+  placePopup(anchor);
+}
+
 document.addEventListener("click", (e) => {
   const tok = e.target.closest(".tok");
   if (tok) {
@@ -704,16 +752,7 @@ document.addEventListener("click", (e) => {
     tokenPopup.innerHTML = `<h4>${info.title}</h4><p>${info.body}</p>` +
       (info.example ? `<pre class="token-example">${escapeHtml(info.example)}</pre>` : "");
     tokenPopup.hidden = false;
-    const rect = tok.getBoundingClientRect();
-    const width = Math.min(600, window.innerWidth - 24);
-    tokenPopup.style.width = width + "px";
-    tokenPopup.style.left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left)) + "px";
-    const height = tokenPopup.offsetHeight;
-    let top = rect.bottom + 8;
-    if (top + height > window.innerHeight - 12) {
-      top = Math.max(12, rect.top - height - 8);
-    }
-    tokenPopup.style.top = top + "px";
+    placePopup(tok);
     return;
   }
   if (!e.target.closest("#token-popup")) tokenPopup.hidden = true;
@@ -758,7 +797,7 @@ async function boot() {
   switcher.appendChild(sep);
   const introLink = document.createElement("a");
   introLink.className = "lesson-switch";
-  introLink.href = "introductie.html";
+  introLink.href = "../../index.html";
   introLink.textContent = "📖 Introductie";
   switcher.appendChild(introLink);
   const overviewLink = document.createElement("a");
@@ -903,11 +942,14 @@ async function boot() {
     sec.className = "slide" + (sNum === 1 ? " active" : "");
     sec.id = `slide-${sNum}`;
 
+    const promptText = sl.prompt;
+
     let inner = `
       <div class="slide-header">
         <div class="slide-kicker">${lesson.kicker} · Deel ${sNum} van ${lesson.slides.length}</div>
         <h2>${sl.heading}</h2>
         <p>${sl.intro}</p>
+        ${sl.prompt ? '<button class="prompt-btn slide-prompt" type="button">Prompt</button>' : ''}
       </div>
     `;
 
@@ -918,6 +960,7 @@ async function boot() {
           <span class="pill pill-${c.badgeTone}">${c.badge}</span>
           <h3>${c.title}</h3>
           <p>${c.summary}</p>
+          ${(c.prompt || c.detailTitle === "Prompt") && !c.noPrompt ? '<button class="prompt-btn" type="button">Prompt</button>' : ''}
         </div>
       `).join("") + `</div>
       <div class="detail-box" id="${detailId}">
@@ -939,7 +982,7 @@ async function boot() {
             `<span class="code-line ${ln.grp === firstGrp ? 'hl' : ''}" data-grp="${ln.grp}">${highlightTokens(ln.text)}</span>`
           ).join("") + `</pre>
           <div class="detail-box" id="ci-note-${sNum}">
-            <p>${ci.buttons[0].note}</p>
+            ${noteHtml(ci.buttons[0])}
           </div>
         </div>
       </div>`;
@@ -979,7 +1022,7 @@ async function boot() {
 
     const slideVoiceSteps = stepsBySlide.get(idx) || [];
     if (slideVoiceSteps.length) {
-      inner += `<details class="voice-script"><summary>🎙️ Gesproken tekst bij deze dia (${slideVoiceSteps.length}) — klik om te lezen</summary>` +
+      inner += `<details class="voice-script"><summary>📖 Uitleg bij deze dia</summary>` +
         slideVoiceSteps.map(({ step, stepIndex }) =>
           `<div class="voice-step">
              <div class="voice-step-head">
@@ -1006,6 +1049,14 @@ async function boot() {
     });
     root.appendChild(sec);
 
+    const slidePromptBtn = sec.querySelector(".slide-prompt");
+    if (slidePromptBtn) {
+      slidePromptBtn.onclick = (e) => {
+        e.stopPropagation();
+        showPromptPopup(promptText, slidePromptBtn);
+      };
+    }
+
     // Wire events
     if (sl.cards) {
       sl.cards.forEach((c) => {
@@ -1015,6 +1066,13 @@ async function boot() {
           el.classList.add("selected");
           sec.querySelector(`#cards-detail-${sNum}`).innerHTML = cardDetailHtml(c);
         };
+        const promptBtn = el.querySelector(".prompt-btn");
+        if (promptBtn) {
+          promptBtn.onclick = (e) => {
+            e.stopPropagation();
+            showPromptPopup(c.prompt ?? c.detailBody, promptBtn);
+          };
+        }
       });
     }
     if (sl.codeInspector) {
@@ -1026,9 +1084,12 @@ async function boot() {
           sec.querySelectorAll(`#ci-code-${sNum} .code-line`).forEach(ln => {
             ln.classList.toggle("hl", ln.dataset.grp === b.id);
           });
-          sec.querySelector(`#ci-note-${sNum}`).innerHTML = `<p>${b.note}</p>`;
+          const noteEl = sec.querySelector(`#ci-note-${sNum}`);
+          noteEl.innerHTML = noteHtml(b);
+          wirePromptButton(noteEl, b.prompt);
         };
       });
+      wirePromptButton(sec.querySelector(`#ci-note-${sNum}`), sl.codeInspector.buttons[0].prompt);
     }
     if (sl.tabs) {
       sl.tabs.forEach((t) => {

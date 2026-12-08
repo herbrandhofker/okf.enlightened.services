@@ -24,14 +24,14 @@ Wie in de praktijk een kennisbank voor mensen en AI opzet, ontdekt op de alleree
 Voordat je ook maar één bestand in het **Open Knowledge Format (OKF)** zet, hoort er een onmisbare voorbereidende stap plaats te vinden: **de grote schoonmaak van je bestaande informatie**.
 
 In deze **Les 0** doorlopen we precies dat praktische proces in vier overzichtelijke stappen:
-1. **Alles op tafel leggen** *(inventariseren wat er rondzwerft)*
+1. **Inventariseren** *(wat er rondzwerft)*
 2. **Oude ballast wegdoen** *(wat echt achterhaald of dood is, neem je niet mee)*
-3. **Ontdubbelen** *(van vier bijna-dezelfde versies naar één duidelijke waarheid)*
+3. **Ontdubbelen** *(van meerdere bijna-dezelfde versies naar één duidelijke waarheid)*
 4. **Goed structureren** *(een rustige mappen- en naamgevingsstructuur bouwen)*
 
 ---
 
-## Stap 1: Alles op tafel leggen (Wat zweeft er eigenlijk rond?)
+## Stap 1: Inventariseren (Wat zweeft er eigenlijk rond?)
 
 In bijna elk team groeit informatie door de jaren heen organisch uit tot een doolhof. Denk aan een gedeelde netwerkschijf, Google Drive of SharePoint-map vol bestanden zoals:
 
@@ -48,13 +48,15 @@ Gedeelde-Map/
 
 Als je een nieuwe collega—of een AI-hulp zoals ChatGPT—op deze map loslaat, gaat het gegarandeerd mis. De AI weet niet dat `DEFINITIEF` ouder is dan `Sanne_nieuwste(1)`, en behandelt een achterhaald overlegverslag uit 2021 alsof het vandaag nog steeds beleid is.
 
-Net als wanneer je een overvolle voorraadkast gaat opruimen, begin je daarom met **alles eerst op tafel leggen en grofweg bekijken wat je hebt**.
+Net als wanneer je een overvolle voorraadkast gaat opruimen, begin je daarom met **eerst te inventariseren wat je hebt**.
 
 ---
 
 ## Stap 2: Oude data en achterhaalde ballast wegdoen
 
 Veel teams durven nooit iets weg te gooien, uit angst dat iemand het ooit nog nodig heeft. Het gevolg is dat 60% van een kennisbank bestaat uit informatie over systemen, producten of werkafspraken die al jaren niet meer bestaan.
+
+Maak eventueel een grote backup voor je begint.
 
 Bij de **start** van je nieuwe kennisbank maak je daarom een scherp onderscheid:
 
@@ -67,7 +69,7 @@ Bij de **start** van je nieuwe kennisbank maak je daarom een scherp onderscheid:
 
 ---
 
-## Stap 3: Ontdubbelen — Van vier versies naar één bron van waarheid
+## Stap 3: Ontdubbelen — Van meerdere versies naar één bron van waarheid
 
 Na het weggooien van oude rommel kom je het tweede grote probleem tegen: **dubbele en net-niet-gelijke informatie**.
 
@@ -104,6 +106,19 @@ flowchart LR
 
 ---
 
+## Laat AI helpen
+
+Na de eerste inventarisatie kun je AI vragen om hetzelfde werk nog eens systematisch te doen. Dat is geen vervanging van je eigen controle, maar een snelle tweede ronde. Gebruik bijvoorbeeld deze vier opdrachten:
+
+1. **Inventariseer:** *"Loop alle bestanden in deze map na en maak een overzicht van onderwerp, type, laatste wijziging en mogelijke duplicaten."*
+2. **Ruim oude, ongebruikte data op:** *"Wijs bestanden aan die aantoonbaar verouderd of niet meer gebruikt zijn, en stel voor welke je niet meeneemt naar de nieuwe kennisbank."*
+3. **Ontdubbel:** *"Wijs dubbele of bijna-dubbele documenten aan en stel per onderwerp één definitieve versie voor."*
+4. **Maak filenamen beter:** *"Stel tijdloze bestandsnamen voor zonder 'nieuw', 'definitief' of versienummers."*
+
+> **Tip:** vraag de AI om eerst een backup te maken of om niets te verwijderen zonder jouw akkoord.
+
+---
+
 ## Waar OKF je bij deze schoonmaak mee helpt
 
 Je zou denken: OKF is pas de laatste stap—het etiket dat je op een opgeruimde map plakt. Maar OKF helpt juist ook om het **resultaat van de schoonmaak vast te houden**.
@@ -117,6 +132,8 @@ Je zou denken: OKF is pas de laatste stap—het etiket dat je op een opgeruimde 
 > **Praktijkvoorbeeld:** Stel dat je al je zakelijke e-mail wilt ontsluiten. Dan maak je geen kopie van elke mail. Je maakt een kaart over het mailarchief, verwijst naar de zoekindex en koppelt de belangrijkste dossiers en personen. Een AI kan daarna gericht zoeken, terwijl jij precies kunt zien waar elk antwoord vandaan komt.
 
 Belangrijk: OKF neemt de menselijke beslissing niet over. **Jij** bepaalt wat verouderd is en wat de juiste werkafspraak is. OKF zorgt ervoor dat die beslissing zichtbaar blijft, zodat een collega of AI hem later kan terugvinden en controleren.
+
+**Belangrijk:** Na de initiële schoonmaak kan AI je helpen om de data goed te beheren.
 
 ### Je brondata blijven waar ze zijn
 
@@ -151,5 +168,7 @@ Precies dáár neemt [Les 1: Introductie tot het Open Knowledge Format (OKF)](01
    *Je stemt met de inhoudelijk eigenaar af wat vandaag de enige juiste definitie is, voegt het samen tot één bestand (`actieve-klant.md`), en gooit de dubbele versies weg.*
 3. **Waarom is `omzet-definitief-v3.md` een onhandige bestandsnaam?**
    *Omdat versienummers en woorden als 'definitief' in bestandsnamen verouderen en opnieuw voor kopieën (`v4`, `v5`) zorgen; gebruik liever één stabiele onderwerpnaam zoals `maandelijkse-omzet.md`.*
+4. **Je wilt AI vragen om oude, ongebruikte bestanden op te ruimen. Wat doe je eerst?**
+   *Je maakt eerst een grote backup, zodat je altijd terug kunt. Daarna laat je AI inventariseren, oude data aanwijzen, ontdubbelen en betere filenamen voorstellen.*
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

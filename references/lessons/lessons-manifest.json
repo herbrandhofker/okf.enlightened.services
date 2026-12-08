@@ -10,6 +10,7 @@
           "nav": "1. Eerst Opruimen",
           "heading": "Waarom Begint Elke Kennisbank met de Grote Schoonmaak?",
           "intro": "Als je een rommelige berg oude en dubbele bestanden voorziet van nette OKF-etiketten, heb je nog steeds rommel—alleen nu met een net etiket erop. Klik op de drie valkuilen die we eerst oplossen:",
+          "prompt": "Inventariseer de map die ik je geef. Wijs de drie grootste problemen aan: oude ballast, dubbele versies en rommelige bestandsnamen. Geef per probleem twee concrete bestanden als voorbeeld.",
           "cards": [
             {
               "id": "l0-c-oud",
@@ -18,16 +19,18 @@
               "title": "Oude Ballast Blijft Staan",
               "summary": "Aantekeningen uit 2021 of handleidingen van systemen die allang zijn uitgezet.",
               "detailTitle": "Wat Niet Meegaat, Kan Ook Niet Misgaan",
-              "detailBody": "Veel teams durven niets weg te laten. Maar wat echt achterhaald is, neem je niet mee naar je nieuwe kennisbank—anders ziet een nieuwe collega of AI-hulp het alsnog aan voor huidige werkafspraak."
+              "detailBody": "Veel teams durven niets weg te laten. Maar wat echt achterhaald is, neem je niet mee naar je nieuwe kennisbank—anders ziet een nieuwe collega of AI-hulp het alsnog aan voor huidige werkafspraak. Maak eventueel een grote backup voor je begint.",
+              "prompt": "Wijs oude, ongebruikte bestanden aan die niet mee hoeven naar mijn nieuwe kennisbank. Kijk naar laatste wijziging en inhoud. Verwijder niets; geef per bestand de bestandsnaam en de reden."
             },
             {
               "id": "l0-c-dubbel",
               "badge": "Probleem 2",
               "badgeTone": "amber",
-              "title": "Vier Bijna-Dezelfde Versies",
+              "title": "Meerdere Bijna-Dezelfde Versies",
               "summary": "Omzet_v2, Omzet_DEFINITIEF en Omzet_Sanne_nieuwste(1) spreken elkaar tegen.",
               "detailTitle": "Eén Onderwerp = Eén Plek (Single Source of Truth)",
-              "detailBody": "Een AI kan niet zelf kiezen tussen het Word-document en het mailtje van Sanne. Vraag één keer na bij de eigenaar wat vandaag klopt, voeg alles samen tot één waarheid en verwijs verder met klikbare links."
+              "detailBody": "Een AI kan niet zelf kiezen tussen het Word-document en het mailtje van Sanne. Vraag één keer na bij de eigenaar wat vandaag klopt, voeg alles samen tot één waarheid en verwijs verder met klikbare links.",
+              "prompt": "Wijs dubbele of bijna-dubbele documenten aan en stel per onderwerp één definitieve versie voor. Vergelijk de inhoud en geef per groep de verschillen en het advies."
             },
             {
               "id": "l0-c-naam",
@@ -36,7 +39,8 @@
               "title": "Rommelige Bestandsnamen",
               "summary": "Woorden als 'nieuw', 'definitief' en '(1)' in bestandsnamen verouderen direct.",
               "detailTitle": "Tijdloze Namen & Rustige Ladekast",
-              "detailBody": "Gebruik kleine letters met koppeltekens zoals maandelijkse-omzet.md in 3 tot 5 overzichtelijke hoofdmappen. Zet nooit 'nieuw' of 'v3' in een bestandsnaam: klanten-nieuw.md is over twee jaar vanzelf oud!"
+              "detailBody": "Gebruik kleine letters met koppeltekens zoals maandelijkse-omzet.md in 3 tot 5 overzichtelijke hoofdmappen. Zet nooit 'nieuw' of 'v3' in een bestandsnaam: klanten-nieuw.md is over twee jaar vanzelf oud!",
+              "prompt": "Stel tijdloze bestandsnamen voor zonder 'nieuw', 'definitief' of versienummers. Gebruik kleine letters en koppeltekens. Geef een tabel met de oude naam en de nieuwe naam."
             }
           ]
         },
@@ -44,10 +48,11 @@
           "nav": "2. 4 Stappen Plan",
           "heading": "Van Chaos op de Schijf naar een Rustige Ladekast",
           "intro": "Doorloop deze vier praktische stappen vóórdat je in Les 1 OKF-etiketten plakt. Klik op elke stap links om te zien wat er gebeurt:",
+          "prompt": "Doorloop de vier stappen op mijn kennisbank: inventariseer, ruim oude data op, ontdubbel en structureer. Werk stap voor stap, stop na elke stap en vraag om mijn akkoord. Verwijder niets zonder toestemming.",
           "codeInspector": {
             "lines": [
               {
-                "text": "Gedeelde-Map/                               # Stap 1: Alles op tafel leggen",
+                "text": "Gedeelde-Map/                               # Stap 1: Inventariseren",
                 "grp": "l0-s1"
               },
               {
@@ -94,23 +99,27 @@
             "buttons": [
               {
                 "id": "l0-s1",
-                "label": "Stap 1: Alles op tafel leggen (Inventariseren)",
-                "note": "Net als bij een overvolle voorraadkast begin je met alles op tafel leggen: wat zweeft er rond op netwerkschijven, in Drive of in losse mailtjes?"
+                "label": "Stap 1: Inventariseren",
+                "note": "Net als bij een overvolle voorraadkast begin je met inventariseren: wat zweeft er rond op netwerkschijven, in Drive of in losse mailtjes?",
+                "prompt": "Loop alle bestanden in deze map na en maak een overzicht van onderwerp, type, laatste wijziging en mogelijke duplicaten. Geef het resultaat als een tabel met één regel per bestand."
               },
               {
                 "id": "l0-s2",
                 "label": "Stap 2: Oude ballast weglaten",
-                "note": "Minder bestanden van hoge kwaliteit verslaan honderden twijfelgevallen. Laat echt dode informatie buiten je schone kennisbank—bewaar hooguit kort een verwijsbriefje voor heel recent hernoemde begrippen."
+                "note": "Minder bestanden van hoge kwaliteit verslaan honderden twijfelgevallen. Laat echt dode informatie buiten je schone kennisbank—bewaar hooguit kort een verwijsbriefje voor heel recent hernoemde begrippen. Maak eventueel een grote backup voor je begint.",
+                "prompt": "Wijs bestanden aan die aantoonbaar verouderd of niet meer gebruikt zijn, en stel voor welke je niet meeneemt naar de nieuwe kennisbank. Verwijder niets; geef per bestand de reden en vraag om bevestiging."
               },
               {
                 "id": "l0-s3",
                 "label": "Stap 3: Ontdubbelen naar één waarheid",
-                "note": "Groepeer op onderwerp, los tegenstrijdigheden één keer op met de eigenaar en schrijf dezelfde uitleg nooit op drie plekken opnieuw."
+                "note": "Groepeer op onderwerp, los tegenstrijdigheden één keer op met de eigenaar en schrijf dezelfde uitleg nooit op drie plekken opnieuw.",
+                "prompt": "Wijs dubbele of bijna-dubbele documenten aan en stel per onderwerp één definitieve versie voor. Vergelijk de inhoud en geef per groep de verschillen en het advies."
               },
               {
                 "id": "l0-s4",
                 "label": "Stap 4: Rustig structureren in .md",
-                "note": "Maak 3 tot 5 hoofdmappen op soort, zet één onderwerp per bestand en kies schone namen zonder versienummers—klaar om in Les 1 het OKF-etiket op te plakken!"
+                "note": "Maak 3 tot 5 hoofdmappen op soort, zet één onderwerp per bestand en kies schone namen zonder versienummers—klaar om in Les 1 het OKF-etiket op te plakken!",
+                "prompt": "Stel tijdloze bestandsnamen voor zonder 'nieuw', 'definitief' of versienummers. Gebruik kleine letters en koppeltekens. Geef een tabel met de oude naam en de nieuwe naam."
               }
             ]
           }
@@ -119,6 +128,7 @@
           "nav": "3. Voor & Na",
           "heading": "In de Praktijk: Hoe Ziet een Schone Map Eruit?",
           "intro": "Vergelijk een gegroeid doolhof op een gedeelde schijf met een opgeschoonde ladekast die klaarstaat voor OKF:",
+          "prompt": "Analyseer mijn huidige map en stel een schonere mappenstructuur voor. Geef een before/after-boom en leg per wijziging kort uit waarom.",
           "tabs": [
             {
               "id": "l0-tab-before",
@@ -137,7 +147,8 @@
         {
           "nav": "4. Waar OKF Helpt",
           "heading": "OKF Helpt Ook Ná de Schoonmaak",
-          "intro": "Opruimen is stap één. OKF zorgt ervoor dat je opgeschoonde kennis daarna niet weer dichtslibt. Klik op de drie manieren waarop het helpt:",
+          "intro": "Opruimen is stap één. OKF zorgt ervoor dat je opgeschoonde kennis daarna niet weer dichtslibt—en na de initiële schoonmaak kan AI je helpen om de data goed te beheren. Klik op de drie manieren waarop het helpt:",
+          "prompt": "Leg uit hoe OKF mijn opgeschoonde kennisbank helpt met index.md, log.md en bronlinks. Gebruik een concreet voorbeeld uit mijn eigen kennisbank.",
           "cards": [
             {
               "id": "l0-okf-index",
@@ -172,6 +183,7 @@
           "nav": "5. Brondata Blijft Staan",
           "heading": "OKF Raakt Je Brondata Niet Aan",
           "intro": "OKF is geen nieuwe opslagplaats, maar een kennislaag bovenop je bestaande data. Kort gezegd: OKF blijft van je brondata af. Je werkt gewoon zoals je gewend bent—en de kennis wordt goed bereikbaar voor AI.",
+          "prompt": "Controleer of mijn brondata ongewijzigd blijft en maak alleen een kennislaag bovenop de bestaande mappen. Maak geen kopieën en wijzig geen bronbestanden; voeg alleen .md-kenniskaarten toe en verwijs naar de originelen.",
           "cards": [
             {
               "id": "l0-bron-blijft",
@@ -203,9 +215,54 @@
           ]
         },
         {
-          "nav": "6. Les 0 Quiz",
+          "nav": "6. Laat AI helpen",
+          "heading": "Vraag AI om de schoonmaak te doen",
+          "intro": "Na je eerste inventarisatie kan AI dezelfde vier taken systematisch uitvoeren. Gebruik deze opdrachten—en vraag eerst om een backup.",
+          "prompt": "Voer de vier AI-opdrachten uit: inventariseer, ruim oude data op, ontdubbel en verbeter filenamen. Maak eerst een backup, werk stap voor stap en vraag toestemming voordat je iets verwijdert.",
+          "cards": [
+            {
+              "id": "l0-ai-inventaris",
+              "badge": "AI 1",
+              "badgeTone": "blue",
+              "title": "Inventariseer",
+              "summary": "Loop alle bestanden in deze map na en maak een overzicht van onderwerp, type, laatste wijziging en mogelijke duplicaten. Geef het resultaat als een tabel met één regel per bestand.",
+              "detailTitle": "Prompt",
+              "detailBody": "Loop alle bestanden in deze map na en maak een overzicht van onderwerp, type, laatste wijziging en mogelijke duplicaten. Geef het resultaat als een tabel met één regel per bestand."
+            },
+            {
+              "id": "l0-ai-oud",
+              "badge": "AI 2",
+              "badgeTone": "red",
+              "title": "Ruim oude, ongebruikte data op",
+              "summary": "Wijs bestanden aan die aantoonbaar verouderd of niet meer gebruikt zijn, en stel voor welke je niet meeneemt naar de nieuwe kennisbank. Verwijder niets; geef per bestand de reden en vraag om bevestiging.",
+              "detailTitle": "Prompt",
+              "detailBody": "Wijs bestanden aan die aantoonbaar verouderd of niet meer gebruikt zijn, en stel voor welke je niet meeneemt naar de nieuwe kennisbank. Verwijder niets; geef per bestand de reden en vraag om bevestiging."
+            },
+            {
+              "id": "l0-ai-dubbel",
+              "badge": "AI 3",
+              "badgeTone": "amber",
+              "title": "Ontdubbel",
+              "summary": "Wijs dubbele of bijna-dubbele documenten aan en stel per onderwerp één definitieve versie voor. Vergelijk de inhoud en geef per groep de verschillen en het advies.",
+              "detailTitle": "Prompt",
+              "detailBody": "Wijs dubbele of bijna-dubbele documenten aan en stel per onderwerp één definitieve versie voor. Vergelijk de inhoud en geef per groep de verschillen en het advies."
+            },
+            {
+              "id": "l0-ai-namen",
+              "badge": "AI 4",
+              "badgeTone": "green",
+              "title": "Maak filenamen beter",
+              "summary": "Stel tijdloze bestandsnamen voor zonder 'nieuw', 'definitief' of versienummers. Gebruik kleine letters en koppeltekens. Geef een tabel met de oude naam en de nieuwe naam.",
+              "detailTitle": "Prompt",
+              "detailBody": "Stel tijdloze bestandsnamen voor zonder 'nieuw', 'definitief' of versienummers. Gebruik kleine letters en koppeltekens. Geef een tabel met de oude naam en de nieuwe naam."
+            }
+          ]
+        },
+        {
+          "nav": "7. Les 0 Quiz",
           "heading": "Korte Zelfcheck van Les 0",
-          "intro": "Controleer of je de vier stappen van de grote schoonmaak onder de knie hebt voordat je doorgaat naar Les 1.",
+          "intro": "Controleer of je de grote schoonmaak én de AI-hulp onder de knie hebt voordat je doorgaat naar Les 1.",
+          "prompt": "Stel mij vier meerkeuzevragen om te controleren of ik Les 0 begrijp: één over inventariseren, één over opruimen, één over ontdubbelen en één over filenamen. Geef na elk antwoord korte feedback.",
           "quiz": [
             {
               "q": "1. Waarom heeft het geen zin om direct OKF-etiketten te plakken op een onopgeruimde schijf vol oude documenten?",
@@ -254,6 +311,22 @@
                 }
               ],
               "feedback": "Klopt! Tijdloze bestandsnamen houden je ladekast rustig en voorspelbaar."
+            },
+            {
+              "q": "4. Je wilt AI vragen om oude, ongebruikte bestanden op te ruimen. Wat doe je eerst?",
+              "options": [
+                {
+                  "id": "l0-q4-a",
+                  "text": "Je maakt eerst een grote backup, zodat je altijd terug kunt.",
+                  "correct": true
+                },
+                {
+                  "id": "l0-q4-b",
+                  "text": "Je laat AI meteen alles verwijderen zonder controle.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Precies! Eerst een backup, dan pas opruimen."
             }
           ]
         }
@@ -263,12 +336,12 @@
           "badge": "LES 0 · STAP 1/10",
           "click": "#l0-c-oud",
           "hud": "Welkom bij <strong>Les 0: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
-          "voice": "Welkom bij de cursus OFK les 0.  Als je OFK gedownload hebt, en je AI ziet de download, dan kan AO helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
+          "voice": "AI kan helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
         },
         {
           "badge": "LES 0 · STAP 2/10",
           "click": "#l0-c-dubbel",
-          "hud": "<strong>Probleem 2:</strong> Vier bijna-dezelfde versies zoals <code>DEFINITIEF</code> en <code>Sanne_nieuwste(1)</code>. Eén onderwerp hoort op <strong>één plek</strong>!",
+          "hud": "<strong>Probleem 2:</strong> Meerdere bijna-dezelfde versies zoals <code>DEFINITIEF</code> en <code>Sanne_nieuwste(1)</code>. Eén onderwerp hoort op <strong>één plek</strong>!",
           "voice": "Het tweede grote probleem zijn dubbele en tegenstrijdige versies. Een AI kan niet voor jou beslissen of het oude Word-document of het mailtje van Sanne klopt. Vraag het één keer na, voeg alles samen tot één duidelijke waarheid en vermijd duplicatie. Dit is iets wat bij opstart met OKF nodig is. Daarna houdt AI uw data netjes"
         },
         {
@@ -283,8 +356,8 @@
           "extraClicks": [
             "#l0-s2"
           ],
-          "hud": "<strong>Het 4-stappenplan:</strong> Stap 1 is alles op tafel leggen; in Stap 2 laat je aantekeningen uit 2021 en oude Excel-lijsten gewoon weg.",
-          "voice": "Zo werkt de schoonmaak in vier stappen. Eerst leg je alles op tafel. Daarna gooi je in stap twee de echt dode informatie weg. Minder bestanden van hoge kwaliteit verslaan altijd honderden twijfelgevallen."
+          "hud": "<strong>Het 4-stappenplan:</strong> Stap 1 is inventariseren; in Stap 2 laat je aantekeningen uit 2021 en oude Excel-lijsten gewoon weg.",
+          "voice": "Zo werkt de schoonmaak in vier stappen. Eerst inventariseer je wat je hebt. Daarna gooi je in stap twee de echt dode informatie weg. Minder bestanden van hoge kwaliteit verslaan altijd honderden twijfelgevallen."
         },
         {
           "badge": "LES 0 · STAP 5/10",
@@ -327,14 +400,15 @@
         },
         {
           "badge": "LES 0 · STAP 10/10",
-          "click": "#nav-6",
+          "click": "#nav-7",
           "extraClicks": [
             "#l0-q1-b",
             "#l0-q2-a",
-            "#l0-q3-b"
+            "#l0-q3-b",
+            "#l0-q4-a"
           ],
           "hud": "🎉 <strong>Les 0 afgerond!</strong> Kies hierna <strong>Les 1</strong> om te zien hoe het OKF-etiket deze schone kennisbank betrouwbaar houdt.",
-          "voice": "En deze korte zelfcheck vat les nul samen: eerst opruimen, dan ontdubbelen naar één waarheid, en tijdloze namen kiezen. Daarna ben je helemaal klaar voor les één!"
+          "voice": "En deze korte zelfcheck vat les nul samen: eerst inventariseren, dan oude data opruimen, ontdubbelen naar één waarheid en tijdloze namen kiezen. Maak vooraf een backup en laat AI daarna helpen. Daarna ben je helemaal klaar voor les één!"
         }
       ]
     },

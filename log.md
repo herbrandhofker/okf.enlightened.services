@@ -4,8 +4,36 @@
 * **Creation**: Added a Dutch [introductie en installatie](references/lessons/introductie.html) page based on [okf.md](https://okf.md), covering the three OKF rules, the official agent skill and `validate.sh`, what you need, the learning path, and an FAQ.
 * **Verwijderd**: De sectie "Zo start je" is verwijderd en de CTA's zijn hernoemd naar "Naar de cursus" / "Verder met de cursus", omdat de cursus al vanuit de Course Studio draait.
 * **Navigation**: Linked the introduction from the landing page, the Course Overview, the Course Studio topbar, the course index, and the README.
-* **Intro**: Kept only Google's motivation for OKF, the AI prompt shown as an `ai>` terminal command (see https://okf.md, then create "mijn-kennisbank"), the resulting folder tree, and the contents of the three generated files.
-* **Positionering**: Intro stelt nu expliciet: "AI beheert het. Deze cursus geeft alleen achtergrondinformatie."
+* **Intro**: Kept only Google's motivation for OKF, the AI prompt under "U heeft AI in de terminal? Mogen we aannemen dat AI dan al het werk doet? Om te beginnen, doe dit commando:" split into two `ai>` steps with "Nu weet de AI wat OKF is en nu:" in between, the resulting folder tree, and the contents of the three generated files.
+* **Positionering**: Intro opent nu met: "Het is heel simpel en deze cursus is feitelijk overbodig."
+* **Correctie**: De onjuiste zin "Elk bestand heeft bovenaan een etiket..." verwijderd; `index.md` en `log.md` zijn gereserveerd en niet elk bestand is een concept.
+* **UX**: Intro page redesigned: single centered column, genummerde stappen, terminalvensters met kopieerknoppen (alleen de twee `ai>`-commando's, zonder prefix), responsive bestandskaarten en mobiele regelafbreking.
+* **UX**: Achtergrondkaart verwijderd; de twee OKF-paragrafen staan nu direct onder de kop, gevolgd door de "feitelijk overbodig"-regel.
+* **Simplificatie**: Intro teruggebracht tot één rustige kolom met platte tekst, twee commando's, resultaat en bestandsinhoud; decoratieve kaarten, stappen, chips en terminalvensters verwijderd.
+* **Wording**: "Laat de AI het werk doen; deze pagina..." vervangen door "AI doet al het werk, deze cursus geeft alleen achtergrondinformatie."
+* **Wording**: Startinstructie directer gemaakt: "AI in de terminal? Voer dit uit:"
+* **UX**: Kopieerlinks vervangen door een kleine kopieerknop in de codeblokken.
+* **UX**: "AI in de terminal? Dan voer dit uit" voorzien van een accentstreep, duidelijker hiërarchie en op twee regels gezet.
+* **Structuur**: De introductie staat nu op [index.html](index.html); de aparte introductiepagina is verwijderd en alle links zijn bijgewerkt.
+* **UX**: "AI doet al het werk, deze cursus geeft alleen achtergrondinformatie" prominent gemaakt als statement-blok met accentrand.
+* **UX**: "Naar Les 1"-knop boven "Aan de slag" verwijderd; de nadruk ligt nu op "Aan de slag".
+* **Navigatie**: Onderaan een prominente knop "Start cursus" toegevoegd; de "Naar Les 1"-knop is verwijderd.
+* **Navigatie**: "← Terug"-knop toegevoegd aan de kennisgraaf (`viz.html`) en aan de generator `visualize_bundle.py`.
+* **Navigatie**: Topnavigatie vereenvoudigd: "Cursusoverzicht" → "Naar cursus"; de dubbele "Start cursus"-link is verwijderd (de knop onderaan blijft).
+* **Les 0**: "Maak eventueel een grote backup voor je begint." toegevoegd aan de kaart, stap 2 en de geschreven les.
+* **Les 0**: "Vier bijna-dezelfde versies" veralgemeend naar "Meerdere bijna-dezelfde versies" (kaart, HUD en geschreven les).
+* **Les 0**: "Belangrijk: Na de initiële schoonmaak kan AI je helpen om de data goed te beheren." toegevoegd aan de geschreven les en de OKF-hulp-slide.
+* **Les 0**: "Op tafel leggen" hernoemd naar "Inventariseren"; nieuwe sectie en studio-slide "Laat AI helpen" met inventariseren, oude data opruimen, ontdubbelen en filenamen verbeteren.
+* **Les 0**: De vier AI-prompts staan nu direct op de kaarten zelf (en in de detailweergave).
+* **Course Studio**: Elke AI-kaart heeft een "Prompt"-knop die de prompt in een popup toont.
+* **Course Studio**: Ook de vier stappen van het 4-stappenplan (Les 0.2) hebben nu een "Prompt"-knop met popup.
+* **Course Studio**: Elke dia heeft nu een "Prompt"-knop; Les 0 heeft concrete prompts per dia, andere lessen een algemene prompt.
+* **Course Studio**: Alle kaarten in alle lessen hebben nu een "Prompt"-knop; specifieke prompts waar beschikbaar, anders een algemene prompt op basis van titel en samenvatting.
+* **Les 0.7**: Quiz uitgebreid met een vierde vraag over backup maken voordat AI oude data opruimt; intro, prompt en HUD bijgewerkt.
+* **Les 1**: Kaart "Tekstbestanden + Een Vast Etiket" bevat alleen uitleg; de prompt-knop daar is verwijderd.
+* **Prompts**: Alle AI-prompts in Les 0 aangescherpt; generieke fallback verwijderd—de Prompt-knop verschijnt alleen bij een specifieke, duidelijke prompt.
+* **Index**: Dezelfde belangrijke zin toegevoegd aan de introductietekst op `index.html`.
+* **Course Studio**: Transcript gepresenteerd als "📖 Uitleg bij deze dia"; voice-knoppen blijven voorlopig staan.
 * **CLI**: Added an optional section with the correct `okf-schema` commands (`init <naam>`, `validate --path <bundel>`), the v0.2 caveat, and the canonical repo's `skills/` and `samples/` locations.
 * **Installatie**: Documented the venv + symlink route for systems where `pip install --user` is blocked, including the `okf-schema: command not found` PATH troubleshooting.
 * **Vereenvoudigd**: Alle inhoud onder de korte intro verwijderd (OKF-uitleg, benodigdheden, installatie, leerpad, FAQ en CTA).

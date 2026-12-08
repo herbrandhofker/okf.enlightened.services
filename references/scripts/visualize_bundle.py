@@ -175,6 +175,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .toolbar-btn {
     background: #0f172a; color: #f8fafc; border: 1px solid #475569;
     border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap;
   }
   .toolbar-btn:hover { border-color: #38bdf8; color: #38bdf8; }
   header label { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #cbd5e1; }
@@ -199,6 +200,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <body>
   <div id="left">
     <header>
+      <a class="toolbar-btn" href="index.html" title="Terug naar de introductie">← Terug</a>
       <h1>__TITLE__</h1>
       <input id="search" type="search" placeholder="Zoek op titel, ID of tag..." />
       <select id="typeFilter"><option value="">Alle types</option></select>
