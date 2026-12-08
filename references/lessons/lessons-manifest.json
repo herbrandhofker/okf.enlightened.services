@@ -20,7 +20,7 @@
               "summary": "Aantekeningen uit 2021 of handleidingen van systemen die allang zijn uitgezet.",
               "detailTitle": "Wat Niet Meegaat, Kan Ook Niet Misgaan",
               "detailBody": "Veel teams durven niets weg te laten. Maar wat echt achterhaald is, neem je niet mee naar je nieuwe kennisbank—anders ziet een nieuwe collega of AI-hulp het alsnog aan voor huidige werkafspraak. Maak eventueel een grote backup voor je begint.",
-              "prompt": "Wijs oude, ongebruikte bestanden aan die niet mee hoeven naar mijn nieuwe kennisbank. Kijk naar laatste wijziging en inhoud. Verwijder niets; geef per bestand de bestandsnaam en de reden."
+              "prompt": "AI: zoek oude, ongebruikte bestanden. Wijs aan welke niet mee hoeven naar mijn nieuwe kennisbank. Kijk naar laatste wijziging en inhoud. Verwijder nog niks; geef per bestand de bestandsnaam en de reden."
             },
             {
               "id": "l0-c-dubbel",
