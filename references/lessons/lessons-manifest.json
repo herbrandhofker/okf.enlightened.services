@@ -333,25 +333,25 @@
       ],
       "steps": [
         {
-          "badge": "LES 0 · STAP 1/10",
+          "badge": "INTRODUCTIE · STAP 1/10",
           "click": "#l0-c-oud",
           "hud": "<strong>Introductie: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
           "voice": "AI kan helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
         },
         {
-          "badge": "LES 0 · STAP 2/10",
+          "badge": "INTRODUCTIE · STAP 2/10",
           "click": "#l0-c-dubbel",
           "hud": "<strong>Probleem 2:</strong> Meerdere bijna-dezelfde versies zoals <code>DEFINITIEF</code> en <code>Sanne_nieuwste(1)</code>. Eén onderwerp hoort op <strong>één plek</strong>!",
           "voice": "Het tweede grote probleem zijn dubbele en tegenstrijdige versies. Een AI kan niet voor jou beslissen of het oude Word-document of het mailtje van Sanne klopt. Vraag het één keer na, voeg alles samen tot één duidelijke waarheid en vermijd duplicatie. Dit is iets wat bij opstart met OKF nodig is. Daarna houdt AI uw data netjes"
         },
         {
-          "badge": "LES 0 · STAP 3/10",
+          "badge": "INTRODUCTIE · STAP 3/10",
           "click": "#l0-c-naam",
           "hud": "<strong>Probleem 3:</strong> Vermijd woorden als <code>nieuw</code>, <code>definitief</code> of <code>v3</code> in bestandsnamen—kies één tijdloze naam zoals <code>maandelijkse-omzet.md</code>.",
           "voice": "En ten derde: geef bestanden schone, tijdloze namen met kleine letters en koppeltekens. Zet nooit woorden als nieuw of definitief in een bestandsnaam, want het blijft niet nieuw en het blijft niet definitief"
         },
         {
-          "badge": "LES 0 · STAP 4/10",
+          "badge": "INTRODUCTIE · STAP 4/10",
           "click": "#nav-2",
           "extraClicks": [
             "#l0-s2"
@@ -360,19 +360,19 @@
           "voice": "Zo werkt de schoonmaak in vier stappen. Eerst inventariseer je wat je hebt. Daarna gooi je in stap twee de echt dode informatie weg. Minder bestanden van hoge kwaliteit verslaan altijd honderden twijfelgevallen."
         },
         {
-          "badge": "LES 0 · STAP 5/10",
+          "badge": "INTRODUCTIE · STAP 5/10",
           "click": "#l0-s3",
           "hud": "<strong>Stap 3 (Ontdubbelen):</strong> Drie versies van de omzetuitleg worden samengevoegd tot één helder bestand, en andere pagina's linken daarheen.",
           "voice": "In stap drie voeg je losse versies over hetzelfde onderwerp samen tot één bron van waarheid. Verandert de regel later? Dan hoef je het nog maar op één plek aan te passen."
         },
         {
-          "badge": "LES 0 · STAP 6/10",
+          "badge": "INTRODUCTIE · STAP 6/10",
           "click": "#l0-s4",
           "hud": "<strong>Stap 4 (Structureren):</strong> Bouw een rustige ladekast met 3 tot 5 hoofdmappen in gewone platte tekst (<code>.md</code>), één onderwerp per bestand.",
           "voice": "En in stap vier bouw je een rustige ladekast: drie tot vijf herkenbare hoofdmappen, één onderwerp per bestand, en geschreven in gewone platte tekst. Daarmee leg je de rode loper uit voor OKF.  Maar bij al deze stappen kan AI je helpen. Maak eerst een complete backup en ga dan deze acties doen"
         },
         {
-          "badge": "LES 0 · STAP 7/10",
+          "badge": "INTRODUCTIE · STAP 7/10",
           "click": "#nav-3",
           "extraClicks": [
             "#l0-tab-after"
@@ -381,7 +381,7 @@
           "voice": "Kijk naar het verschil tussen het oude doolhof en de opgeschoonde ladekast. Je hebt nu al de helft van de winst binnen. In les één leer je hoe je deze schone map met OKF-etiketten ook op de lange termijn netjes houdt."
         },
         {
-          "badge": "LES 0 · STAP 8/10",
+          "badge": "INTRODUCTIE · STAP 8/10",
           "click": "#nav-4",
           "extraClicks": [
             "#l0-okf-bron"
@@ -390,7 +390,7 @@
           "voice": "En hier komt OKF om de hoek kijken. OKF is niet alleen een etiket dat je achteraf op een schone map plakt. Het helpt je ook om die schoonmaak vast te houden: één inhoudsopgave, één wijzigingsdagboek, één onderwerp per bestand en gewone links tussen dossiers, personen en je mailarchief. Je hoeft een mailbox met tienduizenden berichten niet te kopiëren; je verwijst ernaar en legt vast waar de informatie vandaan komt en of ze nog actueel is."
         },
         {
-          "badge": "LES 0 · STAP 9/10",
+          "badge": "INTRODUCTIE · STAP 9/10",
           "click": "#nav-5",
           "extraClicks": [
             "#l0-bron-ai"
@@ -399,7 +399,7 @@
           "voice": "En dit is belangrijk: OKF raakt je brondata niet aan. Je mails, dossiers en spreadsheets blijven precies waar ze staan. Je voegt nieuwe bestanden toe of verwijdert ze zoals je gewend bent, in je eigen programma's. OKF legt daar bovenop een kennislaag aan: het beschrijft welke kennis er in de bronnen zit, waar je die kunt vinden en hoe betrouwbaar die is. Zo wordt de kennis goed bereikbaar voor AI, terwijl de brondata zelf onaangeroerd blijft."
         },
         {
-          "badge": "LES 0 · STAP 10/10",
+          "badge": "INTRODUCTIE · STAP 10/10",
           "click": "#nav-7",
           "extraClicks": [
             "#l0-q1-b",
