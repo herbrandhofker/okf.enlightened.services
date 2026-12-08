@@ -131,10 +131,7 @@ Eén uitzondering is gebruikelijk: een gewoon `README.md` zonder etiket mag die 
 
 ## Klaar met de theorie!
 
-Je hebt nu alle zeven lessen gehad. Tijd om het zelf te doen:
-
-- Ga naar [Lab 5: een oude bundel opsporen, overzetten en bewaken](../labs/lab-05-audit-migrate-and-ci-gate.md).
-- Of begin rustig bij [Lab 1](../labs/lab-01-bootstrap-your-first-bundle.md) en werk alle labs op volgorde door.
+Je hebt nu alle zeven lessen gehad. De quizzen in de lessen laten zien of je de stof beheerst. Daarmee is de cursus compleet.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie
 [^okf-repo]: Open Knowledge Format Reference Repository

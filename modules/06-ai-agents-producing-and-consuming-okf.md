@@ -70,8 +70,6 @@ Een goede agent kiest niet op gevoel, maar volgens vier vaste stappen. De eerste
 
 En dan de belangrijkste regel: **verzwijg het conflict niet.** De agent antwoordt met de winnende definitie, maar vertelt ook dat er een andere versie bestond en waarom die niet won. Zo kan de gebruiker altijd zelf beoordelen of het antwoord klopt.
 
-In [Lab 4](../labs/lab-04-build-an-okf-consumer-agent.md) programmeer je deze afweging zelf in Python.
-
 ---
 
 ## Deel 3: Nieuwe kennis toevoegen zonder te verzinnen

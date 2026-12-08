@@ -3,10 +3,10 @@
 
 Because .lab-workspace starts with a dot ('.'), OKF v0.3 §3.2 excludes it from
 the parent course bundle automatically—keeping the main course bundle 100% clean
-while giving Lab 5 students a realistic broken bundle to diagnose and migrate!
+while giving the archived Lab 5 a realistic broken bundle to diagnose and migrate!
 
 Usage:
-    python3 references/scripts/setup_lab05_bundle.py
+    python3 .archive/labs/tools/setup_lab05_bundle.py
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 def main() -> int:
-    course_root = Path(__file__).resolve().parents[2]
+    course_root = Path(__file__).resolve().parents[3]
     target = course_root / ".lab-workspace" / "legacy-bundle"
     if target.exists():
         shutil.rmtree(target)

@@ -174,7 +174,7 @@
 <header>
   <div>
     <h1>OKF Cursus — Overzicht</h1>
-    <p>Kies een les of lab, of ga verder waar je gebleven was. Je voortgang wordt lokaal in deze browser bewaard. Nieuw hier? Begin met de <a href="../../index.html">introductie</a>.</p>
+    <p>Kies een les, of ga verder waar je gebleven was. Je voortgang wordt lokaal in deze browser bewaard. Nieuw hier? Begin met de <a href="../../index.html">introductie</a>.</p>
   </div>
   <div class="actions" style="margin-top:0">
     <a class="btn primary" href="../../index.html">Start met de introductie →</a>
@@ -186,7 +186,7 @@
   <section class="progress-card">
     <div class="progress-top">
       <span>Totale voortgang</span>
-      <strong id="progress-label">0 / 13</strong>
+      <strong id="progress-label">0 / 8</strong>
     </div>
     <div class="bar"><div id="progress-bar"></div></div>
     <div class="actions">
@@ -198,11 +198,6 @@
   <section>
     <h2>Lessen</h2>
     <div id="lessons" class="grid"></div>
-  </section>
-
-  <section>
-    <h2>Labs</h2>
-    <div id="labs" class="grid"></div>
   </section>
 </main>
 
@@ -222,7 +217,7 @@ function escapeHtml(s) {
 }
 
 function unitLabel(unit) {
-  return unit.shortLabel || (unit.id >= 8 ? `Lab ${unit.id - 7}` : `Les ${unit.id}`);
+  return unit.shortLabel || `Les ${unit.id}`;
 }
 
 function statusFor(unit, progress) {
@@ -262,16 +257,13 @@ function cardFor(unit, progress) {
   const response = await fetch("lessons-manifest.json");
   const manifest = await response.json();
   const units = manifest.lessons;
-  const lessons = units.filter(u => u.id < 8);
-  const labs = units.filter(u => u.id >= 8);
+  const lessons = units;
 
   const lessonsEl = document.getElementById("lessons");
-  const labsEl = document.getElementById("labs");
   lessons.forEach(u => lessonsEl.appendChild(cardFor(u, progress)));
-  labs.forEach(u => labsEl.appendChild(cardFor(u, progress)));
 
-  const completed = units.filter(u => progress[u.id] && progress[u.id].completed).length;
-  const total = units.length;
+  const completed = lessons.filter(u => progress[u.id] && progress[u.id].completed).length;
+  const total = lessons.length;
   document.getElementById("progress-label").textContent = `${completed} / ${total} voltooid`;
   document.getElementById("progress-bar").style.width = `${Math.round(completed / total * 100)}%`;
 

@@ -4,7 +4,7 @@
 Seeds a deterministic NovaPay sample database (by default at
 .lab-workspace/novapay.db) if it does not yet exist, extracts the sanctioned
 SQL computation from an OKF Attested Computation document (or runs an explicit
---sql-override to let Lab 3 students test attester tamper detection!), binds
+--sql-override to test attester tamper detection), binds
 typed named parameters natively, and writes a JSON receipt matching
 executor.receipt.
 

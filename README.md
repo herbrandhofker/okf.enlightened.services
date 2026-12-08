@@ -2,12 +2,12 @@
 
 > **Live course:** [https://okf.enlightened.services](https://okf.enlightened.services)
 
-Welcome! This repository is a **complete, hands-on engineering course on the Open Knowledge Format (OKF v0.3)**—designed specifically for **software developers, data engineers, and AI engineers** building trustworthy knowledge bases and agentic systems.
+Welcome! This repository is a **complete engineering course on the Open Knowledge Format (OKF v0.3)**—designed specifically for **software developers, data engineers, and AI engineers** building trustworthy knowledge bases and agentic systems.
 
-> **Online version:** the repository contains the full course, lessons, labs, Course Studio, progress overview, and knowledge graph. Heavy local assets (`.playwright-demo/`, neural voices, and generated WAV audio) are intentionally excluded from Git; run the Voice Studio locally if you want spoken playback.
+> **Online version:** the repository contains the full course, lessons, Course Studio, progress overview, and knowledge graph. Heavy local assets (`.playwright-demo/`, neural voices, and generated WAV audio) are intentionally excluded from Git; run the Voice Studio locally if you want spoken playback.
 
 > **Meta-Design: This course is itself a valid OKF v0.3 Knowledge Bundle.**
-> Every module, lab, reference sheet, and case-study document in this repository adheres strictly to the OKF v0.3 specification. Notice that this `README.md` deliberately omits YAML frontmatter: under **OKF §3.2**, Markdown files without a `type` field are skipped by OKF consumers so repository documentation (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`) can coexist peacefully inside any bundle.
+> Every module, reference sheet, and case-study document in this repository adheres strictly to the OKF v0.3 specification. Notice that this `README.md` deliberately omits YAML frontmatter: under **OKF §3.2**, Markdown files without a `type` field are skipped by OKF consumers so repository documentation (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`) can coexist peacefully inside any bundle.
 
 ---
 
@@ -25,7 +25,7 @@ Welcome! This repository is a **complete, hands-on engineering course on the Ope
 
 ## Prerequisites & Local Setup
 
-You only need **Python 3.10+** (with `pyyaml` and built-in `sqlite3`) and `git`. No cloud credentials or external databases are required to run any tool or lab in this course.
+You only need **Python 3.10+** (with `pyyaml` and built-in `sqlite3`) and `git`. No cloud credentials or external databases are required to run any tool in this course.
 
 Verify your environment from the course root:
 
@@ -44,19 +44,19 @@ python3 references/scripts/visualize_bundle.py . --out viz.html
 
 > **Nieuw hier?** Start met de [introductie](index.html).
 >
-> **Voortgang & overzicht:** open de [Course Overview](references/lessons/course-overview.html) om alle lessen en labs te zien, je voortgang te bekijken en verder te gaan waar je gebleven was.
+> **Voortgang & overzicht:** open de [Course Overview](references/lessons/course-overview.html) om alle lessen te zien, je voortgang te bekijken en verder te gaan waar je gebleven was.
 
 ---
 
-## Recommended Study Path (~6–8 Hours Total)
+## Recommended Study Path (~4–5 Hours Total)
 
-| Step | Theory | Hands-On Practice | Estimated Time |
-| :--- | :--- | :--- | :--- |
-| **1. Foundations** | [Module 1](modules/01-why-okf-and-architecture.md) & [Module 2](modules/02-bundles-concepts-and-frontmatter.md) | [Lab 1: Bootstrap Your First Bundle](labs/lab-01-bootstrap-your-first-bundle.md) | 90 min |
-| **2. Graph & Trust** | [Module 3](modules/03-graphs-links-and-path-resolution.md) & [Module 4](modules/04-provenance-trust-and-lifecycle.md) | [Lab 2: Provenance, Trust & Deprecation](labs/lab-02-provenance-trust-and-deprecation.md) | 90 min |
-| **3. Safe Metrics** | [Module 5: Attested Computations](modules/05-attested-computations.md) | [Lab 3: Attested Computations in Action](labs/lab-03-attested-computations-in-action.md) | 75 min |
-| **4. Agent Integration** | [Module 6: AI Agents & OKF](modules/06-ai-agents-producing-and-consuming-okf.md) | [Lab 4: Build an OKF Consumer Agent](labs/lab-04-build-an-okf-consumer-agent.md) | 90 min |
-| **5. Production Ops** | [Module 7: Validation & Knowledge CI](modules/07-validation-tooling-and-knowledge-ci.md) | [Lab 5: Audit, Migrate & CI-Gate](labs/lab-05-audit-migrate-and-ci-gate.md) | 75 min |
+| Step | Theory | Estimated Time |
+| :--- | :--- | :--- |
+| **1. Foundations** | [Module 1](modules/01-why-okf-and-architecture.md) & [Module 2](modules/02-bundles-concepts-and-frontmatter.md) | 60 min |
+| **2. Graph & Trust** | [Module 3](modules/03-graphs-links-and-path-resolution.md) & [Module 4](modules/04-provenance-trust-and-lifecycle.md) | 60 min |
+| **3. Safe Metrics** | [Module 5: Attested Computations](modules/05-attested-computations.md) | 45 min |
+| **4. Agent Integration** | [Module 6: AI Agents & OKF](modules/06-ai-agents-producing-and-consuming-okf.md) | 60 min |
+| **5. Production Ops** | [Module 7: Validation & Knowledge CI](modules/07-validation-tooling-and-knowledge-ci.md) | 45 min |
 
 Explore the embedded **[NovaPay Showcase](showcase/index.md)** at any point to inspect realistic `Table`, `Metric`, `Attested Computation`, and `Playbook` documents across different trust tiers, statuses, and staleness states.
 

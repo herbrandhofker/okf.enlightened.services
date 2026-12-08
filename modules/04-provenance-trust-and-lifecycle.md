@@ -169,6 +169,6 @@ python3 references/scripts/scan.py . --grep "MRR"
 
 Je ziet dan zowel `mrr` (stabiel en door een mens nagekeken) als `mrr-legacy` (verouderd, met een verwijzing naar de nieuwe versie).
 
-Wil je dit zelf leren doen? Ga naar [Lab 2: bronnen, vertrouwen en veilig vervangen](../labs/lab-02-provenance-trust-and-deprecation.md). Daarna gaan we in [Les 5](05-attested-computations.md) een stap verder: belangrijke cijfers die een AI niet zelf mag bedenken.
+Daarna gaan we in [Les 5](05-attested-computations.md) een stap verder: belangrijke cijfers die een AI niet zelf mag bedenken.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

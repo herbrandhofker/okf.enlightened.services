@@ -1,5 +1,6 @@
 .git
 .github
+.archive
 .playwright-demo
 .lab-workspace
 .venv

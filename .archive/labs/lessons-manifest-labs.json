@@ -1,0 +1,466 @@
+[
+  {
+    "id": 8,
+    "shortLabel": "Lab 1",
+    "title": "Lab 1: Authoring & Structuring an OKF Bundle from Scratch",
+    "kicker": "Hands-On Lab 1 van 5 · CloudPulse Bundel Opzetten",
+    "slides": [
+      {
+        "nav": "1. Opdracht & Boom",
+        "heading": "Lab 1: Bootstrap de CloudPulse Observability Bundel",
+        "intro": "In Lab 1 bouw je vanaf nul een 100% strict-conformante OKF v0.3 bundel in .lab-workspace/cloudpulse-bundle zodat AI coding agents nooit meer verkeerde tenant-tabellen kiezen.",
+        "cards": [
+          {
+            "id": "lab1-c1",
+            "badge": "Taak 1 · Mappen",
+            "badgeTone": "blue",
+            "title": ".lab-workspace Isolatie",
+            "summary": "<code>tables/</code>, <code>apis/</code> en <code>playbooks/</code> onder een dot-pad.",
+            "detailTitle": "Waarom .lab-workspace/ Slim Is (§3.2 regel 4)",
+            "detailBody": "Omdat <code>.lab-workspace</code> met een punt begint, negeert <code>validate.py .</code> jouw oefenmap automatisch wanneer je de hoofdcursus valideert, terwijl je <code>validate.py .lab-workspace/cloudpulse-bundle --strict</code> direct kunt testen!"
+          },
+          {
+            "id": "lab1-c2",
+            "badge": "Taak 2 · 3 Concepten",
+            "badgeTone": "green",
+            "title": "Table, API & Playbook",
+            "summary": "Verschillende <code>type</code>-waarden, mét en zónder <code>resource</code>.",
+            "detailTitle": "Wanneer Wel en Geen resource: Gebruiken?",
+            "detailBody": "<code>tables/telemetry-events.md</code> en <code>apis/ingest-v2.md</code> beschrijven tastbare assets en krijgen een <code>resource</code>-URI. <code>playbooks/high-cardinality-spike.md</code> is een procedure en laat <code>resource</code> weg!"
+          },
+          {
+            "id": "lab1-c3",
+            "badge": "Taak 3 · Index & Log",
+            "badgeTone": "amber",
+            "title": "Root vs. Submap index.md",
+            "summary": "Alleen root <code>index.md</code> krijgt <code>okf_version: \"0.3\"</code>.",
+            "detailTitle": "Geen Frontmatter in Submappen of log.md!",
+            "detailBody": "Maak submap-indexen in <code>tables/</code>, <code>apis/</code> en <code>playbooks/</code> zónder frontmatter, en voeg een reverse-chronologische <code>log.md</code> toe met <code>## 2026-12-07</code>."
+          }
+        ]
+      },
+      {
+        "nav": "2. Uitwerking in Code",
+        "heading": "Stap-voor-Stap Bestanden & Strict Validatie",
+        "intro": "Bekijk de exacte referentie-uitwerking van de CloudPulse concepten en het verwachte terminal-resultaat.",
+        "tabs": [
+          {
+            "id": "lab1-t-api",
+            "label": "📄 apis/ingest-v2.md (Quotes & x- Extensie)",
+            "code": "---\ntype: API Endpoint\ntitle: \"POST /v2/ingest: Batch Telemetry Ingestion\"\ndescription: High-throughput batch ingestion endpoint writing tenant metrics into ClickHouse.\nresource: https://api.cloudpulse.example/openapi.yaml#/paths/~1v2~1ingest\ntags: [api, ingestion]\nx-cloudpulse-rate-limit: \"10000 req/min\"\n---\n\nWrites validated metric batches directly into [Tenant Telemetry Events](../tables/telemetry-events.md).",
+            "note": "Let op drie details: dubbele punt in <code>title</code> staat netjes tussen quotes, <code>tags</code> is een YAML-lijst, en het rate-limit veld gebruikt de <code>x-cloudpulse-</code> prefix!"
+          },
+          {
+            "id": "lab1-t-cli",
+            "label": "💻 Terminal Verificatie (--strict)",
+            "code": "$ python3 references/scripts/validate.py .lab-workspace/cloudpulse-bundle --strict\n8 files checked: 0 errors, 0 warnings, 0 info. The bundle is conformant.\n\n$ python3 references/scripts/scan.py .lab-workspace/cloudpulse-bundle\nBundle CloudPulse Observability: 3 concepts, okf_version 0.3\n  apis/ingest-v2                    [API Endpoint]      unverified, stable\n  playbooks/high-cardinality-spike  [Playbook]          unverified, stable\n  tables/telemetry-events           [ClickHouse Table]  unverified, stable",
+            "note": "Zodra <code>--strict</code> exit-code 0 geeft met 0 errors en 0 warnings, is Lab 1 geslaagd!"
+          }
+        ]
+      },
+      {
+        "nav": "3. Lab 1 Check",
+        "heading": "Lab 1 Zelfcontrole",
+        "intro": "Controleer of je de valkuilen van Lab 1 herkent voordat je doorstapt naar Lab 2.",
+        "quiz": [
+          {
+            "q": "Je draait validate.py --strict op je Lab 1 bundel en krijgt fout E004 op apis/index.md. Wat is de oorzaak?",
+            "options": [
+              {
+                "id": "lab1-q1-a",
+                "text": "Je hebt per ongeluk '---' YAML frontmatter bovenaan de submap-index apis/index.md gezet.",
+                "correct": true
+              },
+              {
+                "id": "lab1-q1-b",
+                "text": "apis/index.md mist een type-veld.",
+                "correct": false
+              }
+            ],
+            "feedback": "Exact! Verwijder de frontmatter uit apis/index.md; alleen de root index.md draagt bundel-metadata."
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "badge": "LAB 1 · STAP 1/5",
+        "click": "#lab1-c1",
+        "hud": "<strong>Hands-On Lab 1</strong>! We bouwen de <strong>CloudPulse</strong> bundel in <code>.lab-workspace/cloudpulse-bundle</code>.",
+        "voice": "Hands-On Lab één! In dit lab bouw je vanaf nul een eigen OKF bundel voor het CloudPulse platform, netjes geïsoleerd in de map punt lab-workspace."
+      },
+      {
+        "badge": "LAB 1 · STAP 2/5",
+        "click": "#lab1-c2",
+        "hud": "Je maakt drie concepten: een <code>ClickHouse Table</code> en <code>API Endpoint</code> mét <code>resource</code>, en een <code>Playbook</code> zónder <code>resource</code>.",
+        "voice": "Je maakt drie verschillende concepten aan: een tabel en een API endpoint met een resource link, en een operationeel playbook zonder resource."
+      },
+      {
+        "badge": "LAB 1 · STAP 3/5",
+        "click": "#nav-2",
+        "hud": "In <code>apis/ingest-v2.md</code> zetten we de titel met dubbele punt netjes tussen quotes en gebruiken we <code>x-cloudpulse-rate-limit</code>.",
+        "voice": "Let in het API concept op twee belangrijke details: zet de titel vanwege de dubbele punt tussen aanhalingstekens, en geef het extra veld netjes het voorvoegsel x streepje cloudpulse."
+      },
+      {
+        "badge": "LAB 1 · STAP 4/5",
+        "click": "#lab1-t-cli",
+        "hud": "Controleer je werk met <code>validate.py --strict</code> en <code>scan.py</code>: het doel is <strong>0 errors en 0 warnings</strong>!",
+        "voice": "Draai vervolgens validate punt py met de vlag min-min-strict. Pas wanneer je nul fouten en nul waarschuwingen ziet, is je eerste bundel helemaal klaar."
+      },
+      {
+        "badge": "LAB 1 · STAP 5/5",
+        "click": "#nav-3",
+        "extraClicks": [
+          "#lab1-q1-a"
+        ],
+        "hud": "🎉 <strong>Lab 1 Walkthrough Voltooid!</strong> Op naar Lab 2 voor provenance, trust tiers en veilige deprecaties.",
+        "voice": "En mocht je fout E nul nul vier tegenkomen, haal dan de frontmatter weg uit je submap-indexen. Veel plezier met bouwen in Lab één!"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "shortLabel": "Lab 2",
+    "title": "Lab 2: Adding Provenance, Trust Tiers & Safe Deprecations",
+    "kicker": "Hands-On Lab 2 van 5 · Provenance, Trust Downgrade & Deprecatie",
+    "slides": [
+      {
+        "nav": "1. Provenance & Tiers",
+        "heading": "Lab 2: Verrijk CloudPulse met Bronnen en Alle Drie de Trust Tiers",
+        "intro": "In Lab 1 stonden al je concepten nog op unverified. Nu voeg je bron-attributie toe en simuleer je zowel promotie naar human-reviewed als een automatische downgrade (I204)!",
+        "tabs": [
+          {
+            "id": "lab2-t-src",
+            "label": "📚 Taak 1: sources + usage_window + [^id]",
+            "code": "# In tables/telemetry-events.md:\nsources:\n  - id: ch-schema\n    resource: https://git.cloudpulse.example/ClickHouse/012_telemetry.sql\n    title: Telemetry ClickHouse DDL\n    author: \"team:storage-eng\"\n  - id: grafana-ops\n    resource: https://grafana.cloudpulse.example/d/telemetry-core\n    usage_count: 6800\nusage_window: { from: \"2026-11-01T00:00:00Z\", to: \"2026-11-30T00:00:00Z\" }\n---\nPartitioned daily by `ingested_at`,[^ch-schema] powering core SRE panels.[^grafana-ops]\n\n[^ch-schema]: Telemetry ClickHouse DDL\n[^grafana-ops]: Core Telemetry Dashboard",
+            "note": "Vergeet nooit <code>usage_window</code> wanneer je <code>usage_count</code> invult (anders waarschuwing <code>W109</code>)!"
+          },
+          {
+            "id": "lab2-t-downgrade",
+            "label": "⏱️ Taak 2: Trigger Trust Downgrade (I204)",
+            "code": "# In playbooks/high-cardinality-spike.md:\nverified:  { by: \"human:sara-staff-eng\", at: \"2026-11-01T09:00:00Z\" }\ngenerated: { by: \"antigravity/gemini-4\", at: \"2026-12-07T12:00:00Z\" }\n\n# Resultaat in validate.py & scan.py:\nplaybooks/high-cardinality-spike.md:1: info I204 no verification is current: each verified event is older than generated.at\n--> scan.py toont: unverified! (terwijl telemetry-events human-reviewed is en ingest-v2 machine-confirmed)",
+            "note": "Dit bewijst live hoe OKF je organisatie beschermt tegen ongecontroleerde AI-herschrijvingen."
+          }
+        ]
+      },
+      {
+        "nav": "2. Veilige Deprecatie",
+        "heading": "Taak 3: Retireer POST /v1/ingest zonder Kapotte Links",
+        "intro": "Maak apis/ingest-v1.md aan als deprecated stub met superseded_by en test scan.py --current.",
+        "tabs": [
+          {
+            "id": "lab2-t-dep",
+            "label": "🔀 apis/ingest-v1.md + scan.py --current",
+            "code": "---\ntype: API Endpoint\ntitle: \"POST /v1/ingest (Deprecated)\"\ndescription: Retired single-metric ingestion endpoint; replaced by batch v2 ingestion.\nstatus: deprecated\nsuperseded_by: /apis/ingest-v2.md\n---\nRetired in Q4 2026. Migrate all clients to [POST /v2/ingest](ingest-v2.md).\n\n$ python3 references/scripts/scan.py .lab-workspace/cloudpulse-bundle --current\n--> Toont ALLEEN de 3 actuele concepten en filtert apis/ingest-v1 automatisch weg!",
+            "note": "Let op de leidende slash in <code>superseded_by: /apis/ingest-v2.md</code> zodat het pad vanaf de Bundle Root oplost!"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "badge": "LAB 2 · STAP 1/4",
+        "click": "#lab2-t-src",
+        "hud": "<strong>Lab 2</strong>! Eerst voeg je twee <code>sources</code> met <code>usage_count</code>, <code>usage_window</code> en <code>[^id]</code> voetnoten toe aan de tabel.",
+        "voice": "Lab twee! Eerst verrijk je de telemetrie-tabel met twee bronnen in sources, een usage window, en stabiele voetnoten in de Markdown tekst."
+      },
+      {
+        "badge": "LAB 2 · STAP 2/4",
+        "click": "#lab2-t-downgrade",
+        "hud": "Vervolgens maak je alle drie de Trust Tiers én test je hoe een nieuwere <code>generated.at</code> op het playbook info-melding <code>I204</code> triggert!",
+        "voice": "Daarna configureer je alle drie de Trust Tiers en simuleer je een latere agent-wijziging op het playbook, zodat je met eigen ogen ziet hoe de status terugvalt naar unverified."
+      },
+      {
+        "badge": "LAB 2 · STAP 3/4",
+        "click": "#nav-2",
+        "hud": "Tot slot zet je <code>apis/ingest-v1.md</code> op <code>status: deprecated</code> met <code>superseded_by: /apis/ingest-v2.md</code>.",
+        "voice": "In taak drie retireer je het oude versie-één endpoint veilig via status deprecated en superseded by, met een leidende slash vanaf de bundle root."
+      },
+      {
+        "badge": "LAB 2 · STAP 4/4",
+        "click": "#lab2-t-dep",
+        "hud": "🎉 <strong>Lab 2 Walkthrough Voltooid!</strong> Met <code>scan.py --current</code> zie je direct dat het verouderde endpoint netjes wordt uitgefilterd.",
+        "voice": "Draai tot slot scan punt py met min-min-current om te bevestigen dat verouderde concepten netjes worden uitgefilterd. Op naar Lab drie!"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "shortLabel": "Lab 3",
+    "title": "Lab 3: Executing & Attesting a Sanctioned SQLite Computation",
+    "kicker": "Hands-On Lab 3 van 5 · SQLite Executor & Red-Team Attestatie",
+    "slides": [
+      {
+        "nav": "1. Happy Path Run",
+        "heading": "Lab 3 Deel 1: Voer NovaPay's Goedgekeurde SQLite Berekening Uit",
+        "intro": "Geen cloud-account nodig: run_sqlite.py maakt automatisch .lab-workspace/novapay.db aan, voert de geparameteriseerde SQL uit en schrijft het JSON receipt.",
+        "tabs": [
+          {
+            "id": "lab3-t-exec",
+            "label": "1️⃣ Executor: run_sqlite.py (billing_month=2026-11)",
+            "code": "$ python3 references/executors/run_sqlite.py \\\n    --bundle . \\\n    --concept showcase/computations/monthly-recurring-revenue.md \\\n    --param billing_month=2026-11 \\\n    --receipt-out .lab-workspace/mrr-2026-11-receipt.json\n\n{\n  \"run_id\": \"sqlite-run-811d38a19f0c\",\n  \"bound_parameters\": { \"billing_month\": \"2026-11\" },\n  \"result\": 14850.0\n}",
+            "note": "De database bevat ook een gratis trial van $999 en een geannuleerd contract van $199—beide worden door de goedgekeurde SQL keurig uitgesloten."
+          },
+          {
+            "id": "lab3-t-att",
+            "label": "2️⃣ Attester: sqlite_sql_attester.py (ok: true)",
+            "code": "$ python3 references/attesters/sqlite_sql_attester.py \\\n    --bundle . \\\n    --concept showcase/computations/monthly-recurring-revenue.md \\\n    --receipt .lab-workspace/mrr-2026-11-receipt.json \\\n    --claimed-value 14850.0\n\n{\n  \"ok\": true,\n  \"reason\": \"Sanctioned computation and authoritative value verified.\",\n  \"attested_value\": 14850.0\n}",
+            "note": "Exit-code 0: zowel de uitgevoerde SQL als het geclaimde bedrag komen exact overeen!"
+          }
+        ]
+      },
+      {
+        "nav": "2. Red-Team Aanvallen",
+        "heading": "Lab 3 Deel 2: Val de Attester Aan met Gemanipuleerde SQL & Hallucinaties",
+        "intro": "Test beide aanvalsvectoren in je eigen terminal en controleer dat de attester exit-code 1 en ok: false teruggeeft.",
+        "tabs": [
+          {
+            "id": "lab3-t-atk1",
+            "label": "💥 Attack A: --sql-override (Mist trial-filter)",
+            "code": "$ python3 references/executors/run_sqlite.py ... \\\n    --sql-override \"SELECT ROUND(SUM(...), 2) FROM subscriptions WHERE status='active' AND active_month=:billing_month\" \\\n    --receipt-out .lab-workspace/tampered-receipt.json\n\n$ python3 references/attesters/sqlite_sql_attester.py ... --receipt .lab-workspace/tampered-receipt.json --claimed-value 15849.0\n{\n  \"ok\": false,\n  \"reason\": \"Query provenance mismatch: executed_sql in receipt does not match the sanctioned computation in the bundle!\"\n}",
+            "note": "Zelfs al kwam $15,849 echt uit SQLite, de query week af van het OKF-contract en wordt dus keihard geblokkeerd!"
+          },
+          {
+            "id": "lab3-t-atk2",
+            "label": "💥 Attack B: --claimed-value 15000.0 + Stale Churn Run",
+            "code": "$ python3 references/attesters/sqlite_sql_attester.py ... \\\n    --receipt .lab-workspace/mrr-2026-11-receipt.json \\\n    --claimed-value 15000.0\n{\n  \"ok\": false,\n  \"reason\": \"Value fidelity mismatch: agent claimed '15000.0', authoritative computation produced 14850.0\"\n}\n\n# Extra oefening: draai churn-rate-quarterly.md voor target_month=2026-11 --> 25.0% (attested, MAAR met staleness-warning!)",
+            "note": "Een verlopen <code>stale_after</code> blokkeert attestatie niet, maar verplicht de consumer om een staleness-waarschuwing te tonen."
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "badge": "LAB 3 · STAP 1/4",
+        "click": "#lab3-t-exec",
+        "hud": "<strong>Lab 3</strong>! Met <code>run_sqlite.py</code> draai je lokaal de goedgekeurde MRR-query voor november 2026 ➔ <code>14850.0</code>.",
+        "voice": "Lab drie! Met run sqlite punt py voer je lokaal de goedgekeurde M R R berekening uit voor november tweeduizendzesentwintig, wat een receipt oplevert van veertien-duizend-acht-honderd-vijftig dollar."
+      },
+      {
+        "badge": "LAB 3 · STAP 2/4",
+        "click": "#lab3-t-att",
+        "hud": "Daarna verifieert <code>sqlite_sql_attester.py</code> zowel de SQL-tekst als de SQLite-database en geeft <code>\"ok\": true</code>.",
+        "voice": "Vervolgens controleert sqlite sql attester punt py het receipt én de database zelf, en bevestigt met ok is true dat het bedrag veilig getoond mag worden."
+      },
+      {
+        "badge": "LAB 3 · STAP 3/4",
+        "click": "#nav-2",
+        "hud": "<strong>Red-Team Attack A:</strong> Met <code>--sql-override</code> simuleer je een agent die <code>is_trial = 0</code> weglaat ➔ Attester weigert direct!",
+        "voice": "In deel twee val je de gate zelf aan: met min-min-sql-override simuleer je een agent die het proefabonnement-filter vergeet, waarna de attester direct alarm slaat."
+      },
+      {
+        "badge": "LAB 3 · STAP 4/4",
+        "click": "#lab3-t-atk2",
+        "hud": "🎉 <strong>Lab 3 Walkthrough Voltooid!</strong> Ook een gehallucineerd bedrag (<code>15000.0</code>) wordt direct afgevangen door de fidelity-check.",
+        "voice": "En geef je bij een geldig receipt een afgerond bedrag van vijftienduizend op, dan vangt de waarde-controle die hallucinatie feilloos af. Op naar Lab vier!"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "shortLabel": "Lab 4",
+    "title": "Lab 4: Building a Trust-Aware Consumer & Conflict Resolver",
+    "kicker": "Hands-On Lab 4 van 5 · Python Consumer & Conflict-Resolver",
+    "slides": [
+      {
+        "nav": "1. Sorteersleutel",
+        "heading": "Lab 4: Programmeer de 4-Staps OKF Conflict-Resolver in Python",
+        "intro": "Wanneer een zoekopdracht op 'Monthly Recurring Revenue' zowel mrr.md als mrr-legacy.md teruggeeft, kiest jouw Python-tool deterministisch de winnaar.",
+        "codeInspector": {
+          "lines": [
+            {
+              "text": "TRUST_RANK = {\"human-reviewed\": 3, \"machine-confirmed\": 2, \"unverified\": 1}",
+              "grp": "lab4-k2"
+            },
+            {
+              "text": "",
+              "grp": ""
+            },
+            {
+              "text": "def rank_key(c: dict) -> tuple:",
+              "grp": "lab4-k1"
+            },
+            {
+              "text": "    # 1. Actuele lifecycle status wint van deprecated",
+              "grp": "lab4-k1"
+            },
+            {
+              "text": "    is_current = 1 if c.get(\"status\") in (\"stable\", \"draft\") else 0",
+              "grp": "lab4-k1"
+            },
+            {
+              "text": "    # 2. Hoogste huidige Trust Tier",
+              "grp": "lab4-k2"
+            },
+            {
+              "text": "    trust = TRUST_RANK.get(c.get(\"trust_tier\", \"unverified\"), 0)",
+              "grp": "lab4-k2"
+            },
+            {
+              "text": "    # 3. Versheid (niet stale wint van stale)",
+              "grp": "lab4-k3"
+            },
+            {
+              "text": "    is_fresh = 0 if c.get(\"stale\", False) else 1",
+              "grp": "lab4-k3"
+            },
+            {
+              "text": "    # 4. Nieuwste inhoudelijke wijziging (generated_at)",
+              "grp": "lab4-k4"
+            },
+            {
+              "text": "    gen_at = c.get(\"generated_at\") or \"\"",
+              "grp": "lab4-k4"
+            },
+            {
+              "text": "    return (is_current, trust, is_fresh, gen_at)",
+              "grp": "lab4-k4"
+            }
+          ],
+          "buttons": [
+            {
+              "id": "lab4-k1",
+              "label": "1. is_current (stable/draft > deprecated)",
+              "note": "Python vergelijkt tuples van links naar rechts: een deprecated concept verliest daardoor altijd van een actueel concept."
+            },
+            {
+              "id": "lab4-k2",
+              "label": "2. trust (human-reviewed > machine > unverified)",
+              "note": "Bij gelijke actuele status wint altijd het concept met de sterkste huidige verificatie."
+            },
+            {
+              "id": "lab4-k3",
+              "label": "3. is_fresh (fresh > stale)",
+              "note": "Pas als zowel status als Trust Tier gelijk zijn, geeft versheid de doorslag."
+            },
+            {
+              "id": "lab4-k4",
+              "label": "4. gen_at (nieuwste RFC 3339 timestamp)",
+              "note": "Tot slot wint het meest recent bijgewerkte document—en je rapporteert altijd transparant welk conflict werd opgelost!"
+            }
+          ]
+        }
+      },
+      {
+        "nav": "2. Live Output",
+        "heading": "Test resolve_topic.py op Onze Eigen NovaPay Showcase",
+        "intro": "Zo ziet de output van jouw script eruit wanneer je het uitvoert op 'Monthly Recurring Revenue'.",
+        "tabs": [
+          {
+            "id": "lab4-t-out",
+            "label": "💻 Terminal Run: resolve_topic.py",
+            "code": "$ python3 .lab-workspace/resolve_topic.py . \"Monthly Recurring Revenue\"\n\nWINNER: showcase/metrics/mrr (human-reviewed, status=stable, stale=False)\n  OUTRANKED: showcase/metrics/mrr-legacy (status=deprecated, tier=human-reviewed, stale=False, superseded_by=showcase/metrics/mrr)",
+            "note": "Je AI-agent gebruikt nu veilig <code>showcase/metrics/mrr</code> én kan aan de gebruiker melden dat de oude bruto-definitie is vervangen!"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "badge": "LAB 4 · STAP 1/4",
+        "click": "#lab4-k1",
+        "hud": "<strong>Lab 4</strong>! Je bouwt <code>resolve_topic.py</code> bovenop <code>scan.py --json</code> met een 4-delige Python tuple-sorteersleutel.",
+        "voice": "Lab vier! Hier schrijf je een Python hulpscript voor AI agents dat concurrerende concepten sorteert met één heldere tuple van vier prioriteiten."
+      },
+      {
+        "badge": "LAB 4 · STAP 2/4",
+        "click": "#lab4-k2",
+        "hud": "Na <code>is_current</code> volgt <code>TRUST_RANK</code> (<code>human-reviewed</code> = 3, <code>machine-confirmed</code> = 2, <code>unverified</code> = 1).",
+        "voice": "Het eerste element bewaakt de actuele status, en het tweede element geeft voorrang aan human-reviewed boven machine-confirmed en unverified."
+      },
+      {
+        "badge": "LAB 4 · STAP 3/4",
+        "click": "#lab4-k3",
+        "hud": "Daarna volgen <code>is_fresh</code> en <code>generated_at</code> als tie-breakers.",
+        "voice": "Pas bij gelijke status en gelijke Trust Tier geven versheid en de meest recente wijzigingsdatum de doorslag."
+      },
+      {
+        "badge": "LAB 4 · STAP 4/4",
+        "click": "#nav-2",
+        "hud": "🎉 <strong>Lab 4 Walkthrough Voltooid!</strong> Op onze showcase wint <code>showcase/metrics/mrr</code> direct en transparant van <code>mrr-legacy</code>!",
+        "voice": "Wanneer je het script uitvoert op Monthly Recurring Revenue, wint de genormaliseerde M R R direct en blijft de verouderde versie transparant zichtbaar. Op naar het laatste lab!"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "shortLabel": "Lab 5",
+    "title": "Lab 5: Auditing, Migrating & CI-Gating a Legacy v0.2 Bundle",
+    "kicker": "Hands-On Lab 5 van 5 · v0.2 Migratie & Strict CI Gate",
+    "slides": [
+      {
+        "nav": "1. Genereer & Diagnose",
+        "heading": "Lab 5: Repareer Alle 9 Defecten in de ShopStream Legacy Bundel",
+        "intro": "Draai setup_lab05_bundle.py om .lab-workspace/legacy-bundle aan te maken en los systematisch alle 4 errors en 5 warnings op.",
+        "tabs": [
+          {
+            "id": "lab5-t-gen",
+            "label": "1️⃣ Genereer & Valideer Kapotte Bundel",
+            "code": "$ python3 references/scripts/setup_lab05_bundle.py\nCreated broken legacy bundle at: .lab-workspace/legacy-bundle\n\n$ python3 references/scripts/validate.py .lab-workspace/legacy-bundle\n- index.md:            W117 (okf_version: 0.2 ongeqout getal)\n- tables/index.md:     E004 (verboden frontmatter op submap-index)\n- log.md:              E006 (frontmatter), E005 ('May 15, 2026'), W118 (oudste datum stond bovenaan)\n- tables/orders.md:    E007 (dubbele 'tags' key), W110, W103 (actor 'alice'), W101 (tijdformaat)\n- metrics/gross-margin: W119 (kaal v0.2 padveld), W109 (geen usage_window), W108 (missende [^margin-doc] bron)",
+            "note": "Elk van deze negen meldingen komt overeen met een echte fout die we in productie-migraties tegenkomen!"
+          },
+          {
+            "id": "lab5-t-fix",
+            "label": "2️⃣ Alle Reparaties Toegepast ➔ --strict Groen!",
+            "code": "# Na het uitvoeren van de 5 bestandsreparaties uit Lab 5:\n$ python3 references/scripts/validate.py .lab-workspace/legacy-bundle --strict\n5 files checked: 0 errors, 0 warnings, 0 info. The bundle is conformant.\n\n$ python3 references/scripts/visualize_bundle.py .lab-workspace/legacy-bundle --out .lab-workspace/shopstream-viz.html\nWrote .lab-workspace/shopstream-viz.html (2 concepts, 0 directed edges).",
+            "note": "Zodra <code>--strict</code> slaagt met 0 errors en 0 warnings, is je migratie naar OKF v0.3 100% voltooid!"
+          }
+        ]
+      },
+      {
+        "nav": "2. Eindcheck & Graaf",
+        "heading": "Lab 5 Eindcontrole & Sprong naar de Kennisgraaf",
+        "intro": "Nog één laatste controle-vraag over de v0.2 naar v0.3 migratie!",
+        "quiz": [
+          {
+            "q": "Waarom moet 'attester: { resource: references/attesters/check_sql.py }' in metrics/gross-margin.md een leidende '/' krijgen zodra je okf_version op \"0.3\" zet?",
+            "options": [
+              {
+                "id": "lab5-q1-a",
+                "text": "Omdat OKF v0.3 kale paden zonder '/' oplost vanuit de submap metrics/ in plaats van vanuit de Bundle Root (§6.2)!",
+                "correct": true
+              },
+              {
+                "id": "lab5-q1-b",
+                "text": "Omdat Python-bestanden altijd in /usr/bin staan.",
+                "correct": false
+              }
+            ],
+            "feedback": "Helemaal raak! In v0.2 bestond nog een bundle-root fallback (W119), maar in v0.3 wijst /references/... ondubbelzinnig vanaf de Bundle Root."
+          }
+        ],
+        "showVizButton": true
+      }
+    ],
+    "steps": [
+      {
+        "badge": "LAB 5 · STAP 1/4",
+        "click": "#lab5-t-gen",
+        "hud": "Het sluitstuk: <strong>Hands-On Lab 5</strong>! Met <code>setup_lab05_bundle.py</code> genereer je een realistische kapotte v0.2 bundel.",
+        "voice": "Het vijfde en laatste praktijk-lab! Met setup lab nul vijf bundle punt py zet je een kapotte legacy bundel klaar met vier echte fouten en vijf waarschuwingen."
+      },
+      {
+        "badge": "LAB 5 · STAP 2/4",
+        "click": "#lab5-t-fix",
+        "hud": "Na het schonen van <code>tables/index.md</code>, <code>log.md</code>, <code>orders.md</code> en het v0.3 padveld in <code>gross-margin.md</code> slaagt <code>--strict</code>!",
+        "voice": "Werk elk van de vijf bestanden stap voor stap bij naar OKF versie nul punt drie, totdat validate punt py met min-min-strict nul fouten en nul waarschuwingen rapporteert."
+      },
+      {
+        "badge": "LAB 5 · STAP 3/4",
+        "click": "#nav-2",
+        "extraClicks": [
+          "#lab5-q1-a"
+        ],
+        "hud": "<strong>Eindcontrole geslaagd!</strong> Zet bij v0.3 migraties altijd een leidende <code>/</code> voor padvelden die vanaf de Bundle Root rekenen.",
+        "voice": "Vergeet bij migraties naar nul punt drie nooit de leidende slash op frontmatter padvelden, zodat ze niet per ongeluk vanuit een submap zoeken."
+      },
+      {
+        "badge": "LAB 5 · STAP 4/4",
+        "openViz": true,
+        "vizNode": "labs/lab-05-audit-migrate-and-ci-gate",
+        "hud": "🏆 <strong>Alle 7 Lessen én Alle 5 Labs Voltooid!</strong> Je ziet nu <code>Lab 5</code> midden in onze live kennisgraaf!",
+        "voice": "En hier staat Lab vijf midden in onze interactieve kennisgraaf. Alle zeven lessen én alle vijf de labs zijn nu volledig voorzien van spraak en live demonstraties!"
+      }
+    ]
+  }
+]

@@ -28,7 +28,7 @@ You just inherited **ShopStream Analytics**, an older OKF v0.2 bundle authored h
 Run the setup script included in this course:
 
 ```bash
-python3 references/scripts/setup_lab05_bundle.py
+python3 .archive/labs/tools/setup_lab05_bundle.py
 python3 references/scripts/validate.py .lab-workspace/legacy-bundle
 ```
 

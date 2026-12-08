@@ -169,7 +169,7 @@ Een recept kan dus goedgekeurd zijn en toch elke keer opnieuw gecontroleerd moet
 
 ## Zelf proberen
 
-In [Lab 3: een goedgekeurde berekening uitvoeren en controleren](../labs/lab-03-attested-computations-in-action.md) draai je zelf de executor en de attester. Je ziet dan hoe het controleprogramma zowel een aangepaste `WHERE`-filter als een verzonnen getal betrapt.
+De showcase bevat een werkende executor en attester. Bekijk de [voorbeeldberekening](../showcase/computations/monthly-recurring-revenue.md) en draai die eventueel lokaal met `references/executors/run_sqlite.py`.
 
 Daarna gaan we in [Les 6](06-ai-agents-producing-and-consuming-okf.md) kijken hoe je een AI-agent zulke kennis netjes laat gebruiken—en laten aanvullen.
 

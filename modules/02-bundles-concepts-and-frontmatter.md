@@ -387,6 +387,6 @@ Deze fouten kom je vooral tegen als je YAML met de hand schrijft:
 
 1. Open het [spiekbriefje](../references/frontmatter-cheatsheet.md) en kijk welke velden je allemaal kunt gebruiken.
 2. Voer `python3 references/scripts/scan.py . --type "Course Module"` uit. Zie je dat de titel en beschrijving uit het etiket komen, zonder dat de hele tekst gelezen hoeft te worden?
-3. Wil je meteen oefenen? Ga naar [Lab 1: je eerste OKF-bundel opzetten](../labs/lab-01-bootstrap-your-first-bundle.md). Liever eerst verder lezen? Ga naar [Les 3: je kennis met elkaar verbinden](03-graphs-links-and-path-resolution.md).
+3. Klaar met oefenen? Ga verder naar [Les 3: je kennis met elkaar verbinden](03-graphs-links-and-path-resolution.md).
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

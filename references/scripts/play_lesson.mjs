@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Automated Playwright Live-Demo & Multi-Voice Neural Teacher for OKF v0.3
- * Covers ALL 13 Units: Les 0 + 7 Theory Lessons (Les 1–7) + 5 Hands-On Labs (Lab 1–5)!
+ * Covers ALL 8 Units: Les 0 + 7 Theory Lessons (Les 1–7)!
  *
  * Features:
  * - Two offline neural voices selectable via CLI (--voice pim | nathalie) AND live
@@ -12,11 +12,9 @@
  *
  * Usage:
  *   node references/scripts/play_lesson.mjs --lesson 0              # Play Lesson 0
- *   node references/scripts/play_lesson.mjs --lab 1                 # Play Hands-On Lab 1
- *   node references/scripts/play_lesson.mjs --labs                  # Auto-play Labs 1..5
- *   node references/scripts/play_lesson.mjs --all                   # Auto-play all 13 units
- *   node references/scripts/play_lesson.mjs --lab 3 --voice nathalie
- *   node references/scripts/play_lesson.mjs --headless-test         # Self-test all 13 units
+ *   node references/scripts/play_lesson.mjs --all                   # Auto-play all 8 units
+ *   node references/scripts/play_lesson.mjs --lesson 3 --voice nathalie
+ *   node references/scripts/play_lesson.mjs --headless-test         # Self-test all 8 units
  */
 
 import fs from "node:fs";
@@ -36,12 +34,11 @@ const manifest = JSON.parse(
   fs.readFileSync(path.join(COURSE_ROOT, "references/lessons/lessons-manifest.json"), "utf-8")
 );
 const MIN_UNIT_ID = Math.min(...manifest.lessons.map((l) => l.id)); // 0 (Les 0)
-const MAX_UNIT_ID = Math.max(...manifest.lessons.map((l) => l.id)); // 12 (Lab 5)
+const MAX_UNIT_ID = Math.max(...manifest.lessons.map((l) => l.id)); // 7 (Les 7)
 
 const args = process.argv.slice(2);
 const isHeadlessTest = args.includes("--headless-test");
 const playAll = args.includes("--all") || isHeadlessTest;
-const playLabsOnly = args.includes("--labs");
 const autoClose = args.includes("--auto-close") || isHeadlessTest;
 
 function hasAnyCustomAudio() {
@@ -64,22 +61,15 @@ const initialVoice =
       ? "custom"
       : "pim";
 
-const labArgIdx = args.indexOf("--lab");
 const lessonArgIdx = args.indexOf("--lesson");
 let initialLessonId = MIN_UNIT_ID;
-if (playLabsOnly) {
-  initialLessonId = 8;
-}
-if (labArgIdx !== -1) {
-  const labNum = Math.min(5, Math.max(1, Number(args[labArgIdx + 1]) || 1));
-  initialLessonId = 7 + labNum;
-} else if (lessonArgIdx !== -1) {
+if (lessonArgIdx !== -1) {
   const parsed = Number(args[lessonArgIdx + 1]);
   initialLessonId = Number.isNaN(parsed)
     ? MIN_UNIT_ID
     : Math.min(MAX_UNIT_ID, Math.max(MIN_UNIT_ID, parsed));
 } else {
-  const bare = args.find((a) => /^([0-9]|1[0-2])$/.test(a));
+  const bare = args.find((a) => /^[0-7]$/.test(a));
   if (bare !== undefined) initialLessonId = Number(bare);
 }
 
@@ -286,9 +276,9 @@ function makeHudInitScript(defaultVoice) {
           <span class="pw-eq idle" id="pw-eq"><i></i><i></i><i></i></span>
           <span id="pw-badge-label">OKF DOCENT</span>
         </div>
-        <div id="pw-hud-text">De gesproken OKF v0.3 cursus &amp; hands-on labs!</div>
+        <div id="pw-hud-text">De gesproken OKF v0.3 cursus!</div>
         <div id="pw-hud-controls">
-          <select class="pw-hud-select" id="pw-lesson-select" title="Kies een gesproken Les (0–7) of Hands-On Lab (1–5)">
+          <select class="pw-hud-select" id="pw-lesson-select" title="Kies een gesproken les (0–7)">
             <optgroup label="Theorie (Les 0–7)">
               <option value="0">▶ Les 0: De Grote Schoonmaak</option>
               <option value="1">▶ Les 1: Architectuur</option>
@@ -298,13 +288,6 @@ function makeHudInitScript(defaultVoice) {
               <option value="5">▶ Les 5: Attested Computations</option>
               <option value="6">▶ Les 6: AI-Agents & MCP</option>
               <option value="7">▶ Les 7: Validatie & CI/CD</option>
-            </optgroup>
-            <optgroup label="Praktijk (Lab 1–5)">
-              <option value="8">🧪 Lab 1: Bootstrap Bundel</option>
-              <option value="9">🧪 Lab 2: Trust & Deprecatie</option>
-              <option value="10">🧪 Lab 3: SQLite Attestatie</option>
-              <option value="11">🧪 Lab 4: Conflict-Resolver</option>
-              <option value="12">🧪 Lab 5: v0.2 Migratie & CI</option>
             </optgroup>
           </select>
           <select class="pw-hud-select" id="pw-voice-select" title="Wissel direct tussen jouw eigen stem en de AI-stemmen">
@@ -703,7 +686,7 @@ async function main() {
       currentUnit = nextRequested;
       continue;
     }
-    if ((playAll || playLabsOnly) && currentUnit < MAX_UNIT_ID) {
+    if (playAll && currentUnit < MAX_UNIT_ID) {
       currentUnit += 1;
       continue;
     }
