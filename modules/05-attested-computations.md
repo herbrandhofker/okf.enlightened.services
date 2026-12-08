@@ -56,7 +56,7 @@ Dat heeft drie voordelen:
 
 1. **Duidelijkheid.** Eén berekening hoort bij één uitvoeromgeving (bijvoorbeeld SQLite of BigQuery) en één lijst met invoervelden. Geen verwarring.
 2. **Hergebruik.** Meerdere rapporten en metrieken kunnen naar dezelfde berekening verwijzen. Je hoeft de SQL dus maar op één plek te onderhouden.
-3. **Eigen levensloop.** De omzetberekening kan door een mens zijn nagekeken, terwijl een andere berekening misschien verouderd is. Elk bestand heeft zijn eigen status.
+3. **Eigen levensloop.** De omzetberekening kan door een mens zijn nagekeken, terwijl een andere berekening misschien verouderd is. Elk concept heeft zijn eigen status.
 
 ### Waar staat dat bestand?
 

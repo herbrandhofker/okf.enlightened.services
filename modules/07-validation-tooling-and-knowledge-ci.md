@@ -94,7 +94,7 @@ Open `viz.html` daarna in je browser. Je ziet dan:
 - onderwerpen als gekleurde punten, gegroepeerd per soort;
 - pijltjes tussen onderwerpen die naar elkaar verwijzen;
 - in één oogopslag welke kennis verouderd of onbevestigd is;
-- een zoekvak en een voorbeeld van elk bestand.
+- een zoekvak en een voorbeeld van elk concept.
 
 Dit is vooral handig bij het nakijken van wijzigingen. Je ziet meteen of een nieuwe link ergens anders een gat slaat.
 

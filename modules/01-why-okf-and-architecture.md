@@ -75,7 +75,7 @@ Bij OKF hoeft dat allemaal niet: **de map met tekstbestanden ís zelf de complet
 
 ---
 
-## Deel 3: Het etiket bovenaan elk bestand (elk onderdeel uitgelegd)
+## Deel 3: Het etiket bovenaan elk kennisbestand (elk onderdeel uitgelegd)
 
 Eerst een misverstand uit de weg: **OKF is geen programma en geen database.** Het is een afspraak over hoe je gewone tekstbestanden en hun etiketten opbouwt. Je hebt dus geen nieuwe software nodig; je bestaande mappen, teksteditor en Git blijven gewoon werken. Alleen de vaste afspraken maken je kennis vindbaar en betrouwbaar.
 

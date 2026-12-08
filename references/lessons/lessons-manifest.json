@@ -625,7 +625,7 @@
           "badge": "LES 1 · STAP 3/9",
           "click": "#l1-okf",
           "hud": "<strong>De oplossing van OKF:</strong> geen programma of database, maar een afspraak: leesbare tekstbestanden met bovenaan een <strong>etiket</strong>. Een AI mag dat etiket invullen, maar nooit een menselijke goedkeuring verzinnen.",
-          "voice": "Precies daarvoor is het Open Knowledge Format, kortweg OKF, bedacht. OKF is geen programma en geen database, maar een afspraak: je bewaart kennis als een map met leesbare tekstbestanden en zet bovenaan elk bestand een duidelijk etiket. Dat etiket mag je zelf schrijven, of door een AI-hulp laten invullen. Maar het is geen keurmerk: het vermeldt eerlijk wie de tekst maakte, waar hij vandaan komt en wie hem controleerde. Een AI mag zichzelf nooit als menselijke controleur opvoeren."
+          "voice": "Precies daarvoor is het Open Knowledge Format, kortweg OKF, bedacht. OKF is geen programma en geen database, maar een afspraak: je bewaart kennis als een map met leesbare tekstbestanden en zet bovenaan elk kennisbestand een duidelijk etiket. Dat etiket mag je zelf schrijven, of door een AI-hulp laten invullen. Maar het is geen keurmerk: het vermeldt eerlijk wie de tekst maakte, waar hij vandaan komt en wie hem controleerde. Een AI mag zichzelf nooit als menselijke controleur opvoeren."
         },
         {
           "badge": "LES 1 · STAP 4/9",

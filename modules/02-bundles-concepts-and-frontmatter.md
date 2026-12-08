@@ -1,7 +1,7 @@
 ---
 type: Course Module
 title: "Les 2: Bundels, concepten en het etiket bovenaan"
-description: Hoe je een OKF-map overzichtelijk indeelt, welke bestanden meetellen, wat er bovenaan elk bestand staat en hoe index.md en log.md je helpen de weg te vinden.
+description: Hoe je een OKF-map overzichtelijk indeelt, welke bestanden meetellen, wat er bovenaan elk kennisbestand staat en hoe index.md en log.md je helpen de weg te vinden.
 tags: [bundelstructuur, frontmatter, index-md, log-md, nederlands]
 generated: { by: "opencode/deepseek-flash", at: "2026-12-07T21:05:00Z" }
 sources:
@@ -48,7 +48,7 @@ kennisbank/
 
 - **De hoofdmap** is de bundel (in dit voorbeeld `kennisbank/`). Alles daarbinnen hoort bij je kennisbank.
 - **De submappen** groeperen kennis per onderwerp, bijvoorbeeld `tabellen/`, `metrieken/` en `stappenplannen/`.
-- **De kennisbestanden** zijn de `.md`-bestanden met een etiket, zoals `klantabonnementen.md`. Elk bestand is één concept over één onderwerp.
+- **De kennisbestanden** zijn de `.md`-bestanden met een etiket, zoals `klantabonnementen.md`. Elk kennisbestand is één concept over één onderwerp.
 - **Een `index.md`** is de inhoudsopgave van een map. In de hoofdmap is hij sterk aanbevolen; in een submap is hij optioneel. Hij heeft zelf géén etiket.
 - **Een `log.md`** is het wijzigingsdagboek van een map: wat er is veranderd en wanneer. Ook dat is niet verplicht.
 - **Je kiest zelf de mapnamen.** Er is geen verplichte indeling, maar houd het rustig: drie tot vijf herkenbare hoofdmappen is meestal genoeg.
