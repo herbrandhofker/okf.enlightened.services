@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>OKF in één minuut — Introductie</title>
+<title>Maak uw eigen (bedrijfs)brein — OKF in één minuut</title>
+<meta name="description" content="In één minuut leren wat het Open Knowledge Format (OKF) is en hoe u met uw AI-agent een eigen (bedrijfs)kennisbank bouwt." />
+<link rel="canonical" href="https://okf.enlightened.services/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://okf.enlightened.services/" />
+<meta property="og:title" content="Maak uw eigen (bedrijfs)brein — OKF in één minuut" />
+<meta property="og:description" content="In één minuut leren wat het Open Knowledge Format (OKF) is en hoe u met uw AI-agent een eigen (bedrijfs)kennisbank bouwt." />
+<meta name="twitter:card" content="summary" />
 <link rel="icon" href="data:," />
 <style>
   :root { color-scheme: dark; }
@@ -15,6 +22,24 @@
     font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10;
+    padding: 10px 14px;
+    border-radius: 0 0 8px 0;
+    background: #38bdf8;
+    color: #062438;
+    font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 3px;
   }
   main {
     max-width: 720px;
@@ -29,25 +54,17 @@
     margin-bottom: 30px;
     font-size: 14px;
   }
-  a { color: #7dd3fc; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .kicker {
-    color: #7dd3fc;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
+
+  /* Hero */
+  .claim {
+    margin: 0 0 12px;
+    color: #f8fafc;
+    font-size: clamp(26px, 5.2vw, 36px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
   }
-  .provided-by {
-    margin: 0 0 28px;
-    color: #94a3b8;
-    font-size: 14px;
-  }
-  .provided-by a {
-    font-size: 16px;
-    font-weight: 700;
-  }
+  .claim .accent { color: #7dd3fc; }
   .brein-stack {
     position: relative;
     display: inline-grid;
@@ -82,6 +99,7 @@
     background: linear-gradient(90deg, #7dd3fc 0%, #a78bfa 100%);
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
     color: transparent;
     filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.22));
   }
@@ -103,7 +121,6 @@
   @media (prefers-reduced-motion: reduce) {
     .brein-stack .brand-tag { animation: none; }
   }
-  .brand-tag { margin: 0 0 14px; }
   .brand-tag a {
     display: inline-block;
     padding: 3px 10px;
@@ -117,25 +134,29 @@
     text-decoration: none;
   }
   .brand-tag a:hover { border-color: #7dd3fc; }
-  .claim {
-    margin: 0 0 30px;
-    color: #f8fafc;
-    font-size: clamp(26px, 5.2vw, 36px);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+  .lede {
+    margin: 0 0 18px;
+    color: #e2e8f0;
+    font-size: clamp(16px, 2.4vw, 18px);
+    line-height: 1.6;
   }
-  .claim .accent { color: #7dd3fc; }
-  h1 {
-    margin: 0 0 22px;
-    font-size: clamp(32px, 7vw, 46px);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    color: #f8fafc;
+  .lede strong { color: #7dd3fc; }
+  .provided-by {
+    margin: 0 0 26px;
+    color: #94a3b8;
+    font-size: 14px;
   }
+  .provided-by a {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Content */
+  p { margin: 0 0 14px; color: #cbd5e1; }
+  strong { color: #f8fafc; }
   h2 {
     margin: 42px 0 10px;
-    font-size: 18px;
+    font-size: 20px;
     color: #f8fafc;
   }
   h3 {
@@ -145,24 +166,14 @@
     font-size: 12px;
     font-weight: 600;
   }
-  p { margin: 0 0 14px; color: #cbd5e1; }
-  strong { color: #f8fafc; }
-  .prompt-title {
-    margin: 20px 0 10px;
-    padding-left: 10px;
-    border-left: 3px solid #38bdf8;
-    color: #f8fafc;
-    font-size: 15px;
-  }
-  .prompt-title span { color: #94a3b8; font-weight: 400; }
   .statement {
-    margin: 26px 0 8px;
+    margin: 28px 0 8px;
     padding: 18px 20px;
     border-left: 4px solid #38bdf8;
     background: #111827;
     border-radius: 0 8px 8px 0;
     color: #f8fafc;
-    font-size: clamp(21px, 3.4vw, 30px);
+    font-size: clamp(20px, 3.2vw, 26px);
     font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.02em;
@@ -176,10 +187,49 @@
     letter-spacing: 0;
   }
   .understatement {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 13px;
     margin: 0 0 20px;
   }
+
+  /* Quickstart */
+  .steps {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    counter-reset: step;
+  }
+  .steps > li {
+    position: relative;
+    margin: 0 0 26px;
+    padding-left: 48px;
+  }
+  .steps > li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #334155;
+    border-radius: 50%;
+    background: #111827;
+    color: #7dd3fc;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .steps h3 {
+    margin: 0 0 6px;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .steps p { margin: 0 0 10px; }
   pre {
     margin: 0 0 6px;
     padding: 14px 16px;
@@ -212,12 +262,41 @@
     cursor: pointer;
   }
   .copy:hover { color: #7dd3fc; border-color: #7dd3fc; }
+
+  /* Collapsible files */
+  .files {
+    margin: 8px 0 0;
+    padding: 0 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  .files summary {
+    padding: 14px 0;
+    color: #7dd3fc;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .files summary::-webkit-details-marker { display: none; }
+  .files summary::before {
+    content: "▸";
+    display: inline-block;
+    width: 1.2em;
+    color: #64748b;
+  }
+  .files[open] summary::before { content: "▾"; }
+  .files[open] { padding-bottom: 16px; }
+  .files h3:first-of-type { margin-top: 10px; }
+
+  /* Actions */
   .next-actions {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
     align-items: center;
-    margin-top: 32px;
+    margin: 24px 0 30px;
   }
   .btn {
     display: inline-flex;
@@ -228,8 +307,13 @@
     padding: 10px 16px;
     font-size: 14px;
     font-weight: 700;
+    transition: transform .15s ease, filter .15s ease;
   }
-  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn:hover {
+    text-decoration: none;
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
   .btn.primary { background: #38bdf8; color: #062438; }
   .btn.secondary { background: transparent; color: #7dd3fc; }
   footer {
@@ -237,28 +321,34 @@
     margin: 0 auto;
     padding: 20px 24px 32px;
     border-top: 1px solid #1e293b;
-    color: #64748b;
+    color: #94a3b8;
     font-size: 12px;
   }
-  footer a { color: #94a3b8; }
+  footer a { color: #cbd5e1; }
   @media (max-width: 600px) {
-    main { padding-top: 32px; }
-    nav { margin-bottom: 30px; }
+    main { padding-top: 24px; }
+    nav { margin-bottom: 24px; }
+    .brein-stack .brand-tag { transform: translateX(-34%) rotate(-2deg); }
+    .brand-tag a { font-size: 11px; padding: 2px 8px; }
+    .next-actions .btn { width: 100%; justify-content: center; }
+    .steps > li { padding-left: 42px; }
+    .steps > li::before { width: 28px; height: 28px; }
   }
 </style>
 </head>
 <body>
 
-<main>
-  <nav>
+<a class="skip" href="#main">Naar inhoud</a>
+
+<main id="main">
+  <nav aria-label="Hoofdnavigatie">
     <a href="references/lessons/course-overview.html">Naar cursus</a>
     <a href="viz.html">Kennisgraaf</a>
   </nav>
 
-  <p class="claim">Maak uw eigen <span class="accent">(bedrijfs)</span><span class="brein-stack"><span class="brand-tag"><a href="https://enlightened.services" target="_blank" rel="noopener">enlightened</a></span><span class="brein">brein</span></span></p>
+  <h1 class="claim">Maak uw eigen <span class="accent">(bedrijfs)</span><span class="brein-stack"><span class="brand-tag"><a href="https://enlightened.services" target="_blank" rel="noopener">enlightened</a></span><span class="brein">brein</span></span></h1>
 
-  <div class="kicker">Open Knowledge Format · OKF v0.3</div>
-  <h1>OKF in één minuut</h1>
+  <p class="lede"><strong>OKF in één minuut.</strong> Leer wat het Open Knowledge Format is — en hoe u er met uw AI-agent zelf een kennisbank mee bouwt.</p>
 
   <p class="provided-by">
     Deze introductie van Open Knowledge Format wordt u aangeboden door
@@ -274,40 +364,54 @@
     Zo kunnen uw medewerkers én uw AI-agents dezelfde kennis lezen, delen en actueel houden—zonder
     speciale SDK, database of leverancier.
   </p>
+
+  <p class="next-actions">
+    <a class="btn primary" href="references/lessons/course-studio.html?lesson=0">Start de cursus →</a>
+  </p>
+
   <p class="statement">
     AI doet tegenwoordig al het werk.<br />
     <span>Deze cursus geeft alleen achtergrondinformatie.</span>
   </p>
   <p class="understatement">Het is heel simpel en deze cursus is feitelijk overbodig.</p>
   <p>
-    <strong>Belangrijk:</strong> Na de initiële schoonmaak kan AI je helpen om de data goed te beheren.
+    <strong>Belangrijk:</strong> Na de initiële schoonmaak kan AI u helpen om de data goed te beheren.
   </p>
 
   <h2>Aan de slag</h2>
-  <p class="prompt-title"><strong>AI in de terminal?</strong><br /><span>Dan voer dit uit</span></p>
+  <p>U hebt alleen een AI-agent met toegang tot uw bestanden nodig.</p>
 
-  <div class="cmd">
-    <pre id="cmd-spec">ai&gt; Zie https://okf.md</pre>
-    <button class="copy" type="button" data-copy="cmd-spec" data-copy-text="Zie https://okf.md">Kopieer</button>
-  </div>
-
-  <p>Nu weet de AI wat OKF is en nu:</p>
-
-  <div class="cmd">
-    <pre id="cmd-bundle">ai&gt; Maak een nieuwe OKF-bundel met naam 'mijn-kennisbank'.</pre>
-    <button class="copy" type="button" data-copy="cmd-bundle" data-copy-text="Maak een nieuwe OKF-bundel met naam 'mijn-kennisbank'.">Kopieer</button>
-  </div>
+  <ol class="steps" role="list">
+    <li>
+      <h3>Stap 1 — Leer uw AI-agent wat OKF is</h3>
+      <p>Plak deze opdracht in uw AI-agent:</p>
+      <div class="cmd">
+        <pre id="cmd-spec">Zie https://okf.md</pre>
+        <button class="copy" type="button" data-copy="cmd-spec" data-copy-text="Zie https://okf.md" aria-live="polite">Kopieer</button>
+      </div>
+    </li>
+    <li>
+      <h3>Stap 2 — Laat uw AI-agent uw kennisbank maken</h3>
+      <p>Nu weet de AI wat OKF is. Laat de AI-agent uw eerste bundel aanmaken:</p>
+      <div class="cmd">
+        <pre id="cmd-bundle">Maak een nieuwe OKF-bundel met naam 'mijn-kennisbank'.</pre>
+        <button class="copy" type="button" data-copy="cmd-bundle" data-copy-text="Maak een nieuwe OKF-bundel met naam 'mijn-kennisbank'." aria-live="polite">Kopieer</button>
+      </div>
+    </li>
+  </ol>
 
   <h2>Resultaat</h2>
+  <p>Uw AI-agent maakt drie bestanden aan:</p>
   <pre>mijn-kennisbank/
 ├── index.md
 ├── log.md
 └── mijn-kennisbank.md</pre>
 
-  <h2>Inhoud van de bestanden</h2>
+  <details class="files">
+    <summary>Bekijk de inhoud van de drie bestanden</summary>
 
-  <h3>mijn-kennisbank/index.md</h3>
-  <pre>---
+    <h3>mijn-kennisbank/index.md</h3>
+    <pre>---
 okf_version: "0.3"
 title: Mijn kennisbank
 ---
@@ -316,22 +420,23 @@ title: Mijn kennisbank
 
 * [Dit is mijn kennisbank](mijn-kennisbank.md) - Mijn eerste OKF-concept.</pre>
 
-  <h3>mijn-kennisbank/log.md</h3>
-  <pre># Logboek
+    <h3>mijn-kennisbank/log.md</h3>
+    <pre># Logboek
 
 ## 2026-12-08
 * **Gestart**: Eerste concept toegevoegd.</pre>
 
-  <h3>mijn-kennisbank/mijn-kennisbank.md</h3>
-  <pre>---
+    <h3>mijn-kennisbank/mijn-kennisbank.md</h3>
+    <pre>---
 type: concept
 title: Dit is mijn kennisbank
 ---
 
 Hier verzamel ik kennis die mensen én AI kunnen lezen.</pre>
+  </details>
 
   <p class="next-actions">
-    <a class="btn secondary" href="references/lessons/course-studio.html?lesson=0">Start cursus →</a>
+    <a class="btn primary" href="references/lessons/course-studio.html?lesson=0">Start de cursus →</a>
   </p>
 </main>
 
@@ -364,9 +469,9 @@ Hier verzamel ik kennis die mensen én AI kunnen lezen.</pre>
       const original = button.textContent;
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = 'gekopieerd';
+        button.textContent = 'Gekopieerd';
       } catch {
-        button.textContent = legacyCopy(text) ? 'gekopieerd' : 'mislukt';
+        button.textContent = legacyCopy(text) ? 'Gekopieerd' : 'Mislukt';
       }
       setTimeout(() => { button.textContent = original; }, 1400);
     });
