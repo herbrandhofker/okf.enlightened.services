@@ -6,7 +6,7 @@
 
 Welcome! This repository is a **complete engineering course on the Open Knowledge Format (OKF v0.3)**—designed specifically for **software developers, data engineers, and AI engineers** building trustworthy knowledge bases and agentic systems.
 
-> **Online version:** the repository contains the full course, lessons, Course Studio, progress overview, and knowledge graph. Heavy local assets (`.playwright-demo/`, neural voices, and generated WAV audio) are intentionally excluded from Git; run the Voice Studio locally if you want spoken playback.
+> **Online version:** the repository contains the full course, lessons, Course Studio, progress overview, and knowledge graph. The course is text-first: each slide has a written explanation, and no audio or voice setup is required.
 
 > **Meta-Design: This course is itself a valid OKF v0.3 Knowledge Bundle.**
 > Every module, reference sheet, and case-study document in this repository adheres strictly to the OKF v0.3 specification. Notice that this `README.md` deliberately omits YAML frontmatter: under **OKF §3.2**, Markdown files without a `type` field are skipped by OKF consumers so repository documentation (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`) can coexist peacefully inside any bundle.

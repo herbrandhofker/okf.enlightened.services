@@ -203,13 +203,9 @@
 <li><a href="/references/scripts/build_html_en.py">Static HTML Lesson Builder</a> - Generates the indexable English HTML versions of the Markdown lessons, with navigation, metadata and structured data.</li>
 <li><a href="/references/executors/run_sqlite.py">Local SQLite Computation Executor</a> - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.</li>
 <li><a href="/references/attesters/sqlite_sql_attester.py">Deterministic SQLite SQL Attester</a> - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.</li>
-<li><a href="lessons/course-studio.html">Interactive Course Studio (Introduction + Lessons 1–7)</a> - Interactive visual course player covering all eight OKF v0.3 modules (Introduction and Lessons 1–7) with YAML inspectors, simulators, quizzes, readable/editable per-slide voice-over transcripts, and Pim/Nathalie audio playback.</li>
+<li><a href="lessons/course-studio.html">Interactive Course Studio (Introduction + Lessons 1–7)</a> - Interactive visual course player covering all eight OKF v0.3 modules (Introduction and Lessons 1–7) with YAML inspectors, simulators, quizzes, and readable per-slide explanation text.</li>
 <li><a href="lessons/course-overview.html">Course Overview &amp; Progress</a> - Overview of all lessons with local progress tracking, resume support, and direct links into the Course Studio.</li>
-<li><a href="lessons/lessons-manifest.json">Lessons Manifest &amp; Voice Script</a> - Declarative slide content, Playwright choreography, and English voice-over scripts for Introduction and Lessons 1–7.</li>
-<li><a href="/references/scripts/generate_voiceovers.py">Offline Neural Voice-Over Generator</a> - Synthesizes neural WAV voice-overs locally using Piper TTS (<code>nl_NL-pim-medium</code>); use <code>--lesson &lt;id&gt; --force</code> to regenerate one unit after editing its script.</li>
-<li><a href="/references/scripts/play_lesson.mjs">Playwright Voiced Course Presenter (Lessons 0–7)</a> - Automated Playwright live-demo presenter supporting custom recorded voice (<code>--voice custom</code>) and offline neural voices (<code>pim</code>, <code>nathalie</code>).</li>
-<li><a href="lessons/voice-recorder.html">Voice Recording Studio UI</a> - Browser-based teleprompter, live slide preview, and microphone recording studio for recording custom voice-overs.</li>
-<li><a href="/references/scripts/voice_studio.mjs">Voice Recording Studio Server</a> - Local studio launcher with automatic microphone permission, <code>ffmpeg</code> loudness normalization, and <code>--studio</code> to open the Course Studio with editable transcripts.</li>
+<li><a href="lessons/lessons-manifest.json">Lessons Manifest &amp; Slide Explanations</a> - Declarative slide content, Playwright choreography, and per-slide explanation text for Introduction and Lessons 1–7.</li>
 </ul>
 
   </article>

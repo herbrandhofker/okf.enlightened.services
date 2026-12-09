@@ -336,19 +336,19 @@
           "badge": "INTRODUCTIE · STAP 1/10",
           "click": "#l0-c-oud",
           "hud": "<strong>Introductie: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
-          "voice": "AI kan helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
+          "explanation": "AI kan helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
         },
         {
           "badge": "INTRODUCTIE · STAP 2/10",
           "click": "#l0-c-dubbel",
           "hud": "<strong>Probleem 2:</strong> Meerdere bijna-dezelfde versies zoals <code>DEFINITIEF</code> en <code>Sanne_nieuwste(1)</code>. Eén onderwerp hoort op <strong>één plek</strong>!",
-          "voice": "Het tweede grote probleem zijn dubbele en tegenstrijdige versies. Een AI kan niet voor jou beslissen of het oude Word-document of het mailtje van Sanne klopt. Vraag het één keer na, voeg alles samen tot één duidelijke waarheid en vermijd duplicatie. Dit is iets wat bij opstart met OKF nodig is. Daarna houdt AI uw data netjes"
+          "explanation": "Het tweede grote probleem zijn dubbele en tegenstrijdige versies. Een AI kan niet voor jou beslissen of het oude Word-document of het mailtje van Sanne klopt. Vraag het één keer na, voeg alles samen tot één duidelijke waarheid en vermijd duplicatie. Dit is iets wat bij opstart met OKF nodig is. Daarna houdt AI uw data netjes"
         },
         {
           "badge": "INTRODUCTIE · STAP 3/10",
           "click": "#l0-c-naam",
           "hud": "<strong>Probleem 3:</strong> Vermijd woorden als <code>nieuw</code>, <code>definitief</code> of <code>v3</code> in bestandsnamen—kies één tijdloze naam zoals <code>maandelijkse-omzet.md</code>.",
-          "voice": "En ten derde: geef bestanden schone, tijdloze namen met kleine letters en koppeltekens. Zet nooit woorden als nieuw of definitief in een bestandsnaam, want het blijft niet nieuw en het blijft niet definitief"
+          "explanation": "En ten derde: geef bestanden schone, tijdloze namen met kleine letters en koppeltekens. Zet nooit woorden als nieuw of definitief in een bestandsnaam, want het blijft niet nieuw en het blijft niet definitief"
         },
         {
           "badge": "INTRODUCTIE · STAP 4/10",
@@ -357,19 +357,19 @@
             "#l0-s2"
           ],
           "hud": "<strong>Het 4-stappenplan:</strong> Stap 1 is inventariseren; in Stap 2 laat je aantekeningen uit 2021 en oude Excel-lijsten gewoon weg.",
-          "voice": "Zo werkt de schoonmaak in vier stappen. Eerst inventariseer je wat je hebt. Daarna gooi je in stap twee de echt dode informatie weg. Minder bestanden van hoge kwaliteit verslaan altijd honderden twijfelgevallen."
+          "explanation": "Zo werkt de schoonmaak in vier stappen. Eerst inventariseer je wat je hebt. Daarna gooi je in stap twee de echt dode informatie weg. Minder bestanden van hoge kwaliteit verslaan altijd honderden twijfelgevallen."
         },
         {
           "badge": "INTRODUCTIE · STAP 5/10",
           "click": "#l0-s3",
           "hud": "<strong>Stap 3 (Ontdubbelen):</strong> Drie versies van de omzetuitleg worden samengevoegd tot één helder bestand, en andere pagina's linken daarheen.",
-          "voice": "In stap drie voeg je losse versies over hetzelfde onderwerp samen tot één bron van waarheid. Verandert de regel later? Dan hoef je het nog maar op één plek aan te passen."
+          "explanation": "In stap drie voeg je losse versies over hetzelfde onderwerp samen tot één bron van waarheid. Verandert de regel later? Dan hoef je het nog maar op één plek aan te passen."
         },
         {
           "badge": "INTRODUCTIE · STAP 6/10",
           "click": "#l0-s4",
           "hud": "<strong>Stap 4 (Structureren):</strong> Bouw een rustige ladekast met 3 tot 5 hoofdmappen in gewone platte tekst (<code>.md</code>), één onderwerp per bestand.",
-          "voice": "En in stap vier bouw je een rustige ladekast: drie tot vijf herkenbare hoofdmappen, één onderwerp per bestand, en geschreven in gewone platte tekst. Daarmee leg je de rode loper uit voor OKF.  Maar bij al deze stappen kan AI je helpen. Maak eerst een complete backup en ga dan deze acties doen"
+          "explanation": "En in stap vier bouw je een rustige ladekast: drie tot vijf herkenbare hoofdmappen, één onderwerp per bestand, en geschreven in gewone platte tekst. Daarmee leg je de rode loper uit voor OKF.  Maar bij al deze stappen kan AI je helpen. Maak eerst een complete backup en ga dan deze acties doen"
         },
         {
           "badge": "INTRODUCTIE · STAP 7/10",
@@ -378,7 +378,7 @@
             "#l0-tab-after"
           ],
           "hud": "<strong>Voor &amp; Na:</strong> Van een doolhof vol kopieën naar een strakke kennisbank—klaar om in <strong>Les 1</strong> het OKF-etiket op te plakken!",
-          "voice": "Kijk naar het verschil tussen het oude doolhof en de opgeschoonde ladekast. Je hebt nu al de helft van de winst binnen. In les één leer je hoe je deze schone map met OKF-etiketten ook op de lange termijn netjes houdt."
+          "explanation": "Kijk naar het verschil tussen het oude doolhof en de opgeschoonde ladekast. Je hebt nu al de helft van de winst binnen. In les één leer je hoe je deze schone map met OKF-etiketten ook op de lange termijn netjes houdt."
         },
         {
           "badge": "INTRODUCTIE · STAP 8/10",
@@ -387,7 +387,7 @@
             "#l0-okf-bron"
           ],
           "hud": "<strong>Waar OKF helpt:</strong> niet alleen als etiket achteraf—OKF houdt je inhoudsopgave, bronnen en onderlinge links netjes, ook als je mail, dossiers en personen aan elkaar koppelt.",
-          "voice": "En hier komt OKF om de hoek kijken. OKF is niet alleen een etiket dat je achteraf op een schone map plakt. Het helpt je ook om die schoonmaak vast te houden: één inhoudsopgave, één wijzigingsdagboek, één onderwerp per bestand en gewone links tussen dossiers, personen en je mailarchief. Je hoeft een mailbox met tienduizenden berichten niet te kopiëren; je verwijst ernaar en legt vast waar de informatie vandaan komt en of ze nog actueel is."
+          "explanation": "En hier komt OKF om de hoek kijken. OKF is niet alleen een etiket dat je achteraf op een schone map plakt. Het helpt je ook om die schoonmaak vast te houden: één inhoudsopgave, één wijzigingsdagboek, één onderwerp per bestand en gewone links tussen dossiers, personen en je mailarchief. Je hoeft een mailbox met tienduizenden berichten niet te kopiëren; je verwijst ernaar en legt vast waar de informatie vandaan komt en of ze nog actueel is."
         },
         {
           "badge": "INTRODUCTIE · STAP 9/10",
@@ -396,7 +396,7 @@
             "#l0-bron-ai"
           ],
           "hud": "<strong>Brondata blijft van jou:</strong> OKF verplaatst of verwijdert niets. Je werkt gewoon in je eigen programma's; OKF legt daarbovenop uit welke kennis er is en maakt die goed bereikbaar voor AI.",
-          "voice": "En dit is belangrijk: OKF raakt je brondata niet aan. Je mails, dossiers en spreadsheets blijven precies waar ze staan. Je voegt nieuwe bestanden toe of verwijdert ze zoals je gewend bent, in je eigen programma's. OKF legt daar bovenop een kennislaag aan: het beschrijft welke kennis er in de bronnen zit, waar je die kunt vinden en hoe betrouwbaar die is. Zo wordt de kennis goed bereikbaar voor AI, terwijl de brondata zelf onaangeroerd blijft."
+          "explanation": "En dit is belangrijk: OKF raakt je brondata niet aan. Je mails, dossiers en spreadsheets blijven precies waar ze staan. Je voegt nieuwe bestanden toe of verwijdert ze zoals je gewend bent, in je eigen programma's. OKF legt daar bovenop een kennislaag aan: het beschrijft welke kennis er in de bronnen zit, waar je die kunt vinden en hoe betrouwbaar die is. Zo wordt de kennis goed bereikbaar voor AI, terwijl de brondata zelf onaangeroerd blijft."
         },
         {
           "badge": "INTRODUCTIE · STAP 10/10",
@@ -408,7 +408,7 @@
             "#l0-q4-a"
           ],
           "hud": "🎉 <strong>Introductie afgerond!</strong> Kies hierna <strong>Les 1</strong> om te zien hoe het OKF-etiket deze schone kennisbank betrouwbaar houdt.",
-          "voice": "En deze korte zelfcheck vat les nul samen: eerst inventariseren, dan oude data opruimen, ontdubbelen naar één waarheid en tijdloze namen kiezen. Maak vooraf een backup en laat AI daarna helpen. Daarna ben je helemaal klaar voor les één!"
+          "explanation": "En deze korte zelfcheck vat les nul samen: eerst inventariseren, dan oude data opruimen, ontdubbelen naar één waarheid en tijdloze namen kiezen. Maak vooraf een backup en laat AI daarna helpen. Daarna ben je helemaal klaar voor les één!"
         }
       ]
     },
@@ -613,49 +613,49 @@
           "badge": "LES 1 · STAP 1/9",
           "click": "#l1-tool",
           "hud": "<strong>Les 1</strong>! Stel: iemand vraagt hoeveel klanten jullie vorige maand hadden, maar je ziet vier lijstjes die op elkaar lijken. Welke klopt?",
-          "voice": "Les één! Stel je voor: iemand vraagt hoeveel betalende klanten jullie vorige maand hadden, maar op de computer staan vier lijstjes die allemaal op elkaar lijken. Vaak zit de uitleg ergens weggestopt in een los programma of oude mailtjes, waardoor niemand het nog terugvindt."
+          "explanation": "Les één! Stel je voor: iemand vraagt hoeveel betalende klanten jullie vorige maand hadden, maar op de computer staan vier lijstjes die allemaal op elkaar lijken. Vaak zit de uitleg ergens weggestopt in een los programma of oude mailtjes, waardoor niemand het nog terugvindt."
         },
         {
           "badge": "LES 1 · STAP 2/9",
           "click": "#l1-notes",
           "hud": "Een gewone map met losse tekstbestandjes is al veel fijner—maar wie heeft die tekst geschreven, en klopt hij nog wel?",
-          "voice": "Een gewone map met simpele tekstbestandjes is al veel fijner, want die kan iedereen openen. Maar zodra zowel collega's als AI-hulpen teksten gaan aanpassen, zie je aan een kale tekst niet meer: heeft een mens dit gecontroleerd, of heeft een AI het zelf verzonnen?"
+          "explanation": "Een gewone map met simpele tekstbestandjes is al veel fijner, want die kan iedereen openen. Maar zodra zowel collega's als AI-hulpen teksten gaan aanpassen, zie je aan een kale tekst niet meer: heeft een mens dit gecontroleerd, of heeft een AI het zelf verzonnen?"
         },
         {
           "badge": "LES 1 · STAP 3/9",
           "click": "#l1-okf",
           "hud": "<strong>De oplossing van OKF:</strong> geen programma of database, maar een afspraak: leesbare tekstbestanden met bovenaan een <strong>etiket</strong>. Een AI mag dat etiket invullen, maar nooit een menselijke goedkeuring verzinnen.",
-          "voice": "Precies daarvoor is het Open Knowledge Format, kortweg OKF, bedacht. OKF is geen programma en geen database, maar een afspraak: je bewaart kennis als een map met leesbare tekstbestanden en zet bovenaan elk kennisbestand een duidelijk etiket. Dat etiket mag je zelf schrijven, of door een AI-hulp laten invullen. Maar het is geen keurmerk: het vermeldt eerlijk wie de tekst maakte, waar hij vandaan komt en wie hem controleerde. Een AI mag zichzelf nooit als menselijke controleur opvoeren."
+          "explanation": "Precies daarvoor is het Open Knowledge Format, kortweg OKF, bedacht. OKF is geen programma en geen database, maar een afspraak: je bewaart kennis als een map met leesbare tekstbestanden en zet bovenaan elk kennisbestand een duidelijk etiket. Dat etiket mag je zelf schrijven, of door een AI-hulp laten invullen. Maar het is geen keurmerk: het vermeldt eerlijk wie de tekst maakte, waar hij vandaan komt en wie hem controleerde. Een AI mag zichzelf nooit als menselijke controleur opvoeren."
         },
         {
           "badge": "LES 1 · STAP 4/9",
           "click": "#nav-2",
           "hud": "<strong>Het potje jam:</strong> Net als in de supermarkt laat het etiket direct zien <strong>uit welke bron</strong> de uitleg komt (<code>sources</code>).",
-          "voice": "Vergelijk dat etiket met een pot jam in de supermarkt. Zonder etiket weet je niet wie de jam gemaakt heeft of hoe oud hij is. Op een OKF-etiket zie je meteen op welk handboek of welke bron de uitleg is gebaseerd."
+          "explanation": "Vergelijk dat etiket met een pot jam in de supermarkt. Zonder etiket weet je niet wie de jam gemaakt heeft of hoe oud hij is. Op een OKF-etiket zie je meteen op welk handboek of welke bron de uitleg is gebaseerd."
         },
         {
           "badge": "LES 1 · STAP 5/9",
           "click": "#l1-q2",
           "hud": "<strong>Wie schreef het, en wie keek het na?</strong> Past een AI de tekst aan ná de controle van Sanne? Dan vervalt haar vinkje automatisch!",
-          "voice": "Ook zie je precies wie de tekst maakte, en wie hem heeft nagekeken, bijvoorbeeld Sanne van de administratie. En heel slim: past een AI-hulp de tekst een week later aan? Dan ziet iedereen aan de datum meteen dat Sanne die nieuwe versie nog even moet nakijken."
+          "explanation": "Ook zie je precies wie de tekst maakte, en wie hem heeft nagekeken, bijvoorbeeld Sanne van de administratie. En heel slim: past een AI-hulp de tekst een week later aan? Dan ziet iedereen aan de datum meteen dat Sanne die nieuwe versie nog even moet nakijken."
         },
         {
           "badge": "LES 1 · STAP 6/9",
           "click": "#l1-q4",
           "hud": "Komt er een nieuwe werkafspraak? Dan krijgt het oude bestand op zijn etiket een <strong>wegwijzer</strong> naar het nieuwe bestand.",
-          "voice": "En spreken jullie een nieuwe werkwijze af? Dan zet je op het etiket van het oude bestand simpelweg een wegwijzer naar het nieuwe bestand. Zo gebruikt niemand per ongeluk nog verouderde regels."
+          "explanation": "En spreken jullie een nieuwe werkwijze af? Dan zet je op het etiket van het oude bestand simpelweg een wegwijzer naar het nieuwe bestand. Zo gebruikt niemand per ongeluk nog verouderde regels."
         },
         {
           "badge": "LES 1 · STAP 7/9",
           "click": "#nav-3",
           "hud": "<strong>Zonder etiket:</strong> Een AI pakt al snel een oud tekstbestand en verzint zelf een optelsom waarin gratis proefklanten per ongeluk meetellen.",
-          "voice": "Kijk maar wat een verschil dat maakt bij een vraag over de maandelijkse omzet. Zonder etiket pakt een AI al snel een oud bestand van vorig jaar, en telt hij gratis proefklanten per ongeluk mee. Het antwoord klinkt heel zeker, maar klopt niet."
+          "explanation": "Kijk maar wat een verschil dat maakt bij een vraag over de maandelijkse omzet. Zonder etiket pakt een AI al snel een oud bestand van vorig jaar, en telt hij gratis proefklanten per ongeluk mee. Het antwoord klinkt heel zeker, maar klopt niet."
         },
         {
           "badge": "LES 1 · STAP 8/9",
           "click": "#l1-case-good",
           "hud": "<strong>Met OKF:</strong> De AI volgt de wegwijzer naar de uitleg van Sanne en gebruikt één vaste, goedgekeurde rekensom—zonder gokwerk!",
-          "voice": "Met OKF leest de AI eerst het etiket, volgt hij netjes de wegwijzer naar de nieuwe uitleg van Sanne, en gebruikt hij de vaste rekensom die daarvoor is afgesproken. Geen gokwerk meer, maar een getal dat echt klopt."
+          "explanation": "Met OKF leest de AI eerst het etiket, volgt hij netjes de wegwijzer naar de nieuwe uitleg van Sanne, en gebruikt hij de vaste rekensom die daarvoor is afgesproken. Geen gokwerk meer, maar een getal dat echt klopt."
         },
         {
           "badge": "LES 1 · STAP 9/9",
@@ -665,7 +665,7 @@
             "#l1-q2-a"
           ],
           "hud": "🎉 <strong>Klaar voor gebruik!</strong> Voorin de map zit een inhoudsopgave (<code>index.md</code>) zoals in een reisgids—en je kennis zit nooit opgesloten!",
-          "voice": "Tot slot vat deze korte check alles samen: je hebt geen dure of ingewikkelde software nodig om zo'n map met kennis te delen, en dankzij de etiketten blijft altijd duidelijk wat betrouwbaar is. Spreek deze les gerust in je eigen woorden in!"
+          "explanation": "Tot slot vat deze korte check alles samen: je hebt geen dure of ingewikkelde software nodig om zo'n map met kennis te delen, en dankzij de etiketten blijft altijd duidelijk wat betrouwbaar is. Spreek deze les gerust in je eigen woorden in!"
         }
       ]
     },
@@ -1031,7 +1031,7 @@
             "#l2-dir-sub"
           ],
           "hud": "<strong>We beginnen met de map:</strong> één hoofdmap (de bundel), submappen per onderwerp, en één concept per <code>.md</code>-bestand.",
-          "voice": "Les twee. We beginnen met de mapstructuur. Een bundel is een gewone map met submappen. De naam kennisbank is maar een voorbeeld; je mag zelf een naam kiezen. Bovenaan staan index punt M D voor de inhoudsopgave en log punt M D voor het wijzigingsdagboek. Daaronder maak je een paar herkenbare mappen, bijvoorbeeld tabellen, metrieken en stappenplannen. In tabellen staan tabeldefinities, in metrieken de KPI's en in stappenplannen de vaste procedures. In elke submap kan weer een index punt M D staan—niet verplicht, wel aanbevolen—en daarnaast de kennisbestanden zelf, zoals klantabonnementen punt M D. De structuur is hiërarchisch: een submap mag weer eigen submappen hebben, met op elk niveau een index. Elk bestand met een etiket is één concept. Houd het wel behapbaar: twee of drie niveaus is meestal genoeg."
+          "explanation": "Les twee. We beginnen met de mapstructuur. Een bundel is een gewone map met submappen. De naam kennisbank is maar een voorbeeld; je mag zelf een naam kiezen. Bovenaan staan index punt M D voor de inhoudsopgave en log punt M D voor het wijzigingsdagboek. Daaronder maak je een paar herkenbare mappen, bijvoorbeeld tabellen, metrieken en stappenplannen. In tabellen staan tabeldefinities, in metrieken de KPI's en in stappenplannen de vaste procedures. In elke submap kan weer een index punt M D staan—niet verplicht, wel aanbevolen—en daarnaast de kennisbestanden zelf, zoals klantabonnementen punt M D. De structuur is hiërarchisch: een submap mag weer eigen submappen hebben, met op elk niveau een index. Elk bestand met een etiket is één concept. Houd het wel behapbaar: twee of drie niveaus is meestal genoeg."
         },
         {
           "badge": "LES 2 · STAP 2/12",
@@ -1040,7 +1040,7 @@
             "#l2-b-yaml"
           ],
           "hud": "<strong>Nu de vier begrippen:</strong> Markdown (.md), bundel, concept en etiket (YAML).",
-          "voice": "Nu je de map hebt gezien, de vier begrippen—van klein naar groot. Een Markdown-bestand is gewone tekst met eenvoudige opmaak, zoals hekjes voor koppen en streepjes voor lijstjes. Een concept is één kennisbestand over één onderwerp, met bovenaan een etiket. Alle concepten samen in één map vormen de bundel. En dat etiket heet in de techniek frontmatter, maar we noemen het gewoon etiket. Het is geschreven in YAML: een paar regels met sleutel en waarde tussen drie streepjes. YAML is geen apart bestand; het etiket zit in het Markdown-bestand zelf. Waarom zo'n etiket? Omdat je anders de hele tekst moet lezen om te weten wat het is, waar het vandaan komt en of het nog klopt. Bekijk de twee voorbeelden op de dia: een tabel en een stappenplan."
+          "explanation": "Nu je de map hebt gezien, de vier begrippen—van klein naar groot. Een Markdown-bestand is gewone tekst met eenvoudige opmaak, zoals hekjes voor koppen en streepjes voor lijstjes. Een concept is één kennisbestand over één onderwerp, met bovenaan een etiket. Alle concepten samen in één map vormen de bundel. En dat etiket heet in de techniek frontmatter, maar we noemen het gewoon etiket. Het is geschreven in YAML: een paar regels met sleutel en waarde tussen drie streepjes. YAML is geen apart bestand; het etiket zit in het Markdown-bestand zelf. Waarom zo'n etiket? Omdat je anders de hele tekst moet lezen om te weten wat het is, waar het vandaan komt en of het nog klopt. Bekijk de twee voorbeelden op de dia: een tabel en een stappenplan."
         },
         {
           "badge": "LES 2 · STAP 3/12",
@@ -1049,7 +1049,7 @@
             "#l2-ex-table"
           ],
           "hud": "<strong>Drie voorbeelden:</strong> een tabel, een metriek en een stappenplan. Let op het etiket bovenaan en de inhoud eronder.",
-          "voice": "Bekijk nu drie volledige voorbeelden: een tabel, een metriek en een stappenplan. Bij alle drie staat bovenaan het etiket met type, title en description. Daaronder staat de inhoud: bij de tabel een schema, bij de metriek de definitie en berekening, en bij het stappenplan een lijst met stappen. Klik op de tabs om ze te vergelijken."
+          "explanation": "Bekijk nu drie volledige voorbeelden: een tabel, een metriek en een stappenplan. Bij alle drie staat bovenaan het etiket met type, title en description. Daaronder staat de inhoud: bij de tabel een schema, bij de metriek de definitie en berekening, en bij het stappenplan een lijst met stappen. Klik op de tabs om ze te vergelijken."
         },
         {
           "badge": "LES 2 · STAP 4/12",
@@ -1058,49 +1058,49 @@
             "#l2-yaml-list"
           ],
           "hud": "<strong>YAML</strong> is een eenvoudige opschrijfwijze: <code>sleutel: waarde</code>, lijstjes met streepjes en inspringing met twee spaties. OKF bepaalt welke sleutels betekenis hebben.",
-          "voice": "Nu de tussenstap: wat is YAML? YAML is een eenvoudige manier om gegevens op te schrijven als sleutel en waarde. Links staat de sleutel, bijvoorbeeld type, en rechts de waarde, bijvoorbeeld Tabel. Een lijstje maak je met streepjes, en met twee spaties inspringing geef je aan wat bij elkaar hoort. YAML is maar een opschrijfwijze; het weet zelf niet wat type of title betekent. OKF spreekt af welke sleutels meetellen. Bekijk de drie voorbeelden op de dia."
+          "explanation": "Nu de tussenstap: wat is YAML? YAML is een eenvoudige manier om gegevens op te schrijven als sleutel en waarde. Links staat de sleutel, bijvoorbeeld type, en rechts de waarde, bijvoorbeeld Tabel. Een lijstje maak je met streepjes, en met twee spaties inspringing geef je aan wat bij elkaar hoort. YAML is maar een opschrijfwijze; het weet zelf niet wat type of title betekent. OKF spreekt af welke sleutels meetellen. Bekijk de drie voorbeelden op de dia."
         },
         {
           "badge": "LES 2 · STAP 5/12",
           "click": "#l2-f-readme",
           "hud": "Welk bestand telt mee? Een <code>README.md</code> zonder etiket is geen kennisconcept; OKF slaat het netjes over.",
-          "voice": "Nu kijken we welk bestand meetelt. Niet elk bestand in je projectmap is een kennisconcept. Een gewoon document zoals README zonder etiket wordt door OKF netjes overgeslagen."
+          "explanation": "Nu kijken we welk bestand meetelt. Niet elk bestand in je projectmap is een kennisconcept. Een gewoon document zoals README zonder etiket wordt door OKF netjes overgeslagen."
         },
         {
           "badge": "LES 2 · STAP 6/12",
           "click": "#l2-f-asset",
           "hud": "Scripts, SQL en afbeeldingen zijn <strong>hulpmateriaal</strong>: wel linkbaar, geen kenniskaart. Verborgen systeemmappen doen niet mee.",
-          "voice": "Bestanden die geen Markdown zijn, zoals een Python-script of een afbeelding, zijn hulpmateriaal. Je kunt ernaar linken, maar OKF leest ze niet als kennis. Verborgen systeemmappen doen helemaal niet mee."
+          "explanation": "Bestanden die geen Markdown zijn, zoals een Python-script of een afbeelding, zijn hulpmateriaal. Je kunt ernaar linken, maar OKF leest ze niet als kennis. Verborgen systeemmappen doen helemaal niet mee."
         },
         {
           "badge": "LES 2 · STAP 7/12",
           "click": "#l2-f-concept",
           "hud": "Elk <code>.md</code>-bestand met een niet-lege <code>type</code> is een <strong>concept</strong>. <code>type</code> is het enige verplichte veld!",
-          "voice": "En dit is het hart: elk Markdown-bestand met bovenaan een niet-lege type is een concept. Het veld type is het enige verplichte veld. Titel, beschrijving en bronnen maken het nuttiger, maar zijn niet verplicht."
+          "explanation": "En dit is het hart: elk Markdown-bestand met bovenaan een niet-lege type is een concept. Het veld type is het enige verplichte veld. Titel, beschrijving en bronnen maken het nuttiger, maar zijn niet verplicht."
         },
         {
           "badge": "LES 2 · STAP 8/12",
           "click": "#nav-6",
           "hud": "<strong>Gereserveerde bestanden:</strong> Alleen de <code>index.md</code> in de hoofdmap mag een etiket hebben; in submappen nooit (foutcode <code>E004</code>)!",
-          "voice": "De bestandsnamen index punt M D en log punt M D zijn gereserveerd. Belangrijk detail: alleen de index in de hoofdmap mag een etiket bevatten; in submappen levert een etiket direct foutcode E nul nul vier op."
+          "explanation": "De bestandsnamen index punt M D en log punt M D zijn gereserveerd. Belangrijk detail: alleen de index in de hoofdmap mag een etiket bevatten; in submappen levert een etiket direct foutcode E nul nul vier op."
         },
         {
           "badge": "LES 2 · STAP 9/12",
           "click": "#l2-res-log",
           "hud": "<code>log.md</code> heeft óók nooit een etiket (<code>E006</code>) en zet ISO-datums (<code>## YYYY-MM-DD</code>) van nieuw naar oud.",
-          "voice": "Ook log punt M D heeft nooit een etiket, en groepeert wijzigingen van nieuw naar oud onder verplichte jaar-maand-dag datumkoppen."
+          "explanation": "Ook log punt M D heeft nooit een etiket, en groepeert wijzigingen van nieuw naar oud onder verplichte jaar-maand-dag datumkoppen."
         },
         {
           "badge": "LES 2 · STAP 10/12",
           "click": "#nav-7",
           "hud": "<strong>YAML 1.2 Valkuilen:</strong> Pas op voor ongeqoute versienummers (<code>0.3</code>), komma-strings bij <code>tags</code> en dubbele YAML-keys (<code>E007</code>)!",
-          "voice": "Let bij YAML goed op drie klassieke fouten: zet versienummers zoals nul punt drie altijd tussen aanhalingstekens, voorkom dubbele keys, en schrijf tags nooit als komma-gescheiden tekst."
+          "explanation": "Let bij YAML goed op drie klassieke fouten: zet versienummers zoals nul punt drie altijd tussen aanhalingstekens, voorkom dubbele keys, en schrijf tags nooit als komma-gescheiden tekst."
         },
         {
           "badge": "LES 2 · STAP 11/12",
           "click": "#l2-yaml-good",
           "hud": "Zo hoort het: <code>tags: [billing, mrr, tier-1]</code> als YAML-lijst, en eigen velden met de veilige <code>x-</code> prefix!",
-          "voice": "Gebruik voor tags altijd een echte YAML lijst tussen blokhaken, en geef eigen uitbreidingsvelden de prefix x streepje, zoals x streepje novapay streepje owner."
+          "explanation": "Gebruik voor tags altijd een echte YAML lijst tussen blokhaken, en geef eigen uitbreidingsvelden de prefix x streepje, zoals x streepje novapay streepje owner."
         },
         {
           "badge": "LES 2 · STAP 12/12",
@@ -1113,7 +1113,7 @@
             "#l2-q5-a"
           ],
           "hud": "🎉 <strong>Les 2 Voltooid!</strong> Je beheerst nu de mapstructuur, concepten, het etiket en de vaste bestanden.",
-          "voice": "En deze zelfcheck vat les twee samen: de mapstructuur, het verschil tussen een concept en een bundel, het etiket en de vaste bestanden. Daarmee ben je klaar voor les drie!"
+          "explanation": "En deze zelfcheck vat les twee samen: de mapstructuur, het verschil tussen een concept en een bundel, het etiket en de vaste bestanden. Daarmee ben je klaar voor les drie!"
         }
       ],
       "shortLabel": "Les 2"
@@ -1289,31 +1289,31 @@
           "badge": "LES 3 · STAP 1/7",
           "click": "#l3-edge-body",
           "hud": "<strong>Les 3</strong>! Een kennisnetwerk verbindt onderwerpen. Een <strong>OKF-link</strong> is gewoon een Markdown-link naar een ander bestand in de bundel.",
-          "voice": "Les drie: je kennis met elkaar verbinden. Een kennisnetwerk is een verzameling kennisonderwerpen die met elkaar verbonden zijn. De mappen zeggen waar iets staat; de links zeggen hoe het samenhangt. Een OKF-link is niets bijzonders: het is een gewone Markdown-link naar een ander bestand in de bundel. De zin eromheen vertelt waarom de twee onderwerpen bij elkaar horen."
+          "explanation": "Les drie: je kennis met elkaar verbinden. Een kennisnetwerk is een verzameling kennisonderwerpen die met elkaar verbonden zijn. De mappen zeggen waar iets staat; de links zeggen hoe het samenhangt. Een OKF-link is niets bijzonders: het is een gewone Markdown-link naar een ander bestand in de bundel. De zin eromheen vertelt waarom de twee onderwerpen bij elkaar horen."
         },
         {
           "badge": "LES 3 · STAP 2/7",
           "click": "#l3-edge-path",
           "hud": "Ook verwijzingen in het etiket, zoals <code>superseded_by</code> of <code>sources</code>, maken verbindingen tussen bestanden.",
-          "voice": "Ook verwijzingen in het etiket maken verbindingen. Denk aan superseded by, dat naar het vervangende bestand wijst, of sources, dat naar de bron verwijst. Zo ontstaan pijlen in het kennisnetwerk zonder dat je ze apart hoeft te tekenen."
+          "explanation": "Ook verwijzingen in het etiket maken verbindingen. Denk aan superseded by, dat naar het vervangende bestand wijst, of sources, dat naar de bron verwijst. Zo ontstaan pijlen in het kennisnetwerk zonder dat je ze apart hoeft te tekenen."
         },
         {
           "badge": "LES 3 · STAP 3/7",
           "click": "#l3-no-wiki",
           "hud": "Gewone Markdown-links werken overal. <code>[[wikilinks]]</code> zijn dubbelzinnig en werken niet op GitHub.",
-          "voice": "Gebruik dus gewone Markdown-links. Wikilinks tussen dubbele blokhaken zijn dubbelzinnig als twee mappen allebei een bestand users punt M D hebben, en ze werken niet op GitHub."
+          "explanation": "Gebruik dus gewone Markdown-links. Wikilinks tussen dubbele blokhaken zijn dubbelzinnig als twee mappen allebei een bestand users punt M D hebben, en ze werken niet op GitHub."
         },
         {
           "badge": "LES 3 · STAP 4/7",
           "click": "#nav-2",
           "hud": "<strong>De drie padregels:</strong> <code>https</code> is extern; <code>/</code> begint bij de hoofdmap van de bundel; een relatief pad bij de map van het bestand zelf.",
-          "voice": "OKF gebruikt drie eenvoudige padregels. Een link die met https of een ander schema begint, is extern. Een pad dat met een schuine streep begint, reken je vanaf de hoofdmap van de bundel. Een relatief pad reken je vanaf de map van het bestand zelf."
+          "explanation": "OKF gebruikt drie eenvoudige padregels. Een link die met https of een ander schema begint, is extern. Een pad dat met een schuine streep begint, reken je vanaf de hoofdmap van de bundel. Een relatief pad reken je vanaf de map van het bestand zelf."
         },
         {
           "badge": "LES 3 · STAP 5/7",
           "click": "#l3-res-sec",
           "hud": "<strong>Veiligheidsgrens:</strong> een pad of symlink buiten de hoofdmap wordt nooit gelezen.",
-          "voice": "En de veiligheidsregel: wijst een pad of symlink buiten de hoofdmap, zoals naar etc passwd, dan mag een lezer dat bestand nooit van de lokale schijf lezen."
+          "explanation": "En de veiligheidsregel: wijst een pad of symlink buiten de hoofdmap, zoals naar etc passwd, dan mag een lezer dat bestand nooit van de lokale schijf lezen."
         },
         {
           "badge": "LES 3 · STAP 6/7",
@@ -1326,14 +1326,14 @@
             "#l3-q5-a"
           ],
           "hud": "🎉 <strong>Les 3 Quiz geslaagd!</strong> Je kent het kennisnetwerk, OKF-links en de padregels.",
-          "voice": "En deze zelfcheck vat les drie samen: een kennisnetwerk bestaat uit onderwerpen die met links verbonden zijn. Een OKF-link is een gewone Markdown-link, een pad met een schuine streep begint bij de hoofdmap, en een link naar een nog niet geschreven bestand is geen fout."
+          "explanation": "En deze zelfcheck vat les drie samen: een kennisnetwerk bestaat uit onderwerpen die met links verbonden zijn. Een OKF-link is een gewone Markdown-link, een pad met een schuine streep begint bij de hoofdmap, en een link naar een nog niet geschreven bestand is geen fout."
         },
         {
           "badge": "LES 3 · STAP 7/7",
           "openViz": true,
           "vizNode": "showcase/tables/subscriptions",
           "hud": "🎉 <strong>Les 3 Voltooid!</strong> Kijk rechtsonder bij <code>Customer Subscriptions</code> naar de automatisch berekende <em>terugverwijzingen</em>.",
-          "voice": "In de live kennisgraaf zie je rechtsonder bij de tabel Customer Subscriptions hoe alle inkomende links automatisch als terugverwijzingen verschijnen. Les drie is compleet!"
+          "explanation": "In de live kennisgraaf zie je rechtsonder bij de tabel Customer Subscriptions hoe alle inkomende links automatisch als terugverwijzingen verschijnen. Les drie is compleet!"
         }
       ],
       "shortLabel": "Les 3"
@@ -1492,13 +1492,13 @@
           "badge": "LES 4 · STAP 1/7",
           "click": "#l4-actors",
           "hud": "<strong>Les 4: betrouwbaarheid.</strong> We beginnen met wie wie is: alleen <code>human:naam</code> telt als human-reviewed; team, process en tool zijn machine-confirmed.",
-          "voice": "Les vier. Deze les gaat over betrouwbaarheid: waar komt de informatie vandaan, wie schreef haar en wie keek haar na, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel? We beginnen met wie wie is. Alleen human: naam is een echt persoon en telt als human-reviewed. Een team, een automatische controle of een AI-tool telt als machine-confirmed, omdat niet vastligt welke persoon heeft getekend."
+          "explanation": "Les vier. Deze les gaat over betrouwbaarheid: waar komt de informatie vandaan, wie schreef haar en wie keek haar na, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel? We beginnen met wie wie is. Alleen human: naam is een echt persoon en telt als human-reviewed. Een team, een automatische controle of een AI-tool telt als machine-confirmed, omdat niet vastligt welke persoon heeft getekend."
         },
         {
           "badge": "LES 4 · STAP 2/7",
           "click": "#l4-prov-good",
           "hud": "<strong>Bronnen en voetnoten:</strong> <code>sources</code> bevat de bronnen; <code>[^id]</code> in de tekst verwijst naar de bron met dat <code>id</code>.",
-          "voice": "Nu de bronnen. Een bron is de plek waar de informatie oorspronkelijk vandaan komt: een document, dashboard, database of mail. In sources zet je per bron een vaste id, een link en een titel. Met een voetnoot zoals [^omzetbeleid] in de tekst verwijs je naar die bron. Gebruik een vaste naam, geen nummer, want een AI herschrijft teksten en dan blijft de verwijzing kloppen."
+          "explanation": "Nu de bronnen. Een bron is de plek waar de informatie oorspronkelijk vandaan komt: een document, dashboard, database of mail. In sources zet je per bron een vaste id, een link en een titel. Met een voetnoot zoals [^omzetbeleid] in de tekst verwijs je naar die bron. Gebruik een vaste naam, geen nummer, want een AI herschrijft teksten en dan blijft de verwijzing kloppen."
         },
         {
           "badge": "LES 4 · STAP 3/7",
@@ -1507,19 +1507,19 @@
             "#l4-t1"
           ],
           "hud": "<strong>Dag 1:</strong> de AI schrijft de tekst en vult eerlijk <code>generated</code> in. Er is nog geen <code>verified</code>, dus het vertrouwen is <code>unverified</code>.",
-          "voice": "We beginnen op dag één. Een AI schrijft een nieuw concept en vult eerlijk in dat zij de tekst heeft gemaakt. Er is nog geen controle door een mens. Daarom is het vertrouwen onbevestigd: unverified."
+          "explanation": "We beginnen op dag één. Een AI schrijft een nieuw concept en vult eerlijk in dat zij de tekst heeft gemaakt. Er is nog geen controle door een mens. Daarom is het vertrouwen onbevestigd: unverified."
         },
         {
           "badge": "LES 4 · STAP 4/7",
           "click": "#l4-t2",
           "hud": "<strong>Dag 2:</strong> Alice controleert de tekst. Haar controle is nieuwer dan de AI-tekst, dus het document is <code>human-reviewed</code>.",
-          "voice": "Op dag twee controleert Alice de tekst. Haar controle is nieuwer dan de AI-tekst van dag één. Daarom mag het document zich door een mens nagekeken noemen: human-reviewed."
+          "explanation": "Op dag twee controleert Alice de tekst. Haar controle is nieuwer dan de AI-tekst van dag één. Daarom mag het document zich door een mens nagekeken noemen: human-reviewed."
         },
         {
           "badge": "LES 4 · STAP 5/7",
           "click": "#l4-t3",
           "hud": "<strong>Dag 5:</strong> de AI past de tekst aan. Alice' controle is nu ouder, dus het vertrouwen zakt terug naar <code>unverified</code>.",
-          "voice": "Op dag vijf past de AI de tekst opnieuw aan. De controle van Alice is nu ouder dan de laatste wijziging. Haar goedkeuring blijft bewaard, maar geldt niet voor de nieuwe tekst. Het vertrouwen zakt dus automatisch terug naar onbevestigd."
+          "explanation": "Op dag vijf past de AI de tekst opnieuw aan. De controle van Alice is nu ouder dan de laatste wijziging. Haar goedkeuring blijft bewaard, maar geldt niet voor de nieuwe tekst. Het vertrouwen zakt dus automatisch terug naar onbevestigd."
         },
         {
           "badge": "LES 4 · STAP 6/7",
@@ -1531,7 +1531,7 @@
             "#l4-q3-b"
           ],
           "hud": "🎉 <strong>Les 4 Voltooid!</strong> Je weet nu hoe bronnen, vertrouwensniveaus, <code>status</code>, <code>superseded_by</code> en <code>stale_after</code> samenwerken.",
-          "voice": "En zo houd je kennis actueel: verouderde kennis gooi je niet weg, maar je markeert haar als deprecated en verwijst met superseded by naar de opvolger. Met stale after geef je aan wanneer iets opnieuw bekeken moet worden. Stale betekent niet fout, maar tijd voor een nieuwe controle."
+          "explanation": "En zo houd je kennis actueel: verouderde kennis gooi je niet weg, maar je markeert haar als deprecated en verwijst met superseded by naar de opvolger. Met stale after geef je aan wanneer iets opnieuw bekeken moet worden. Stale betekent niet fout, maar tijd voor een nieuwe controle."
         }
       ],
       "shortLabel": "Les 4"
@@ -1703,37 +1703,37 @@
           "badge": "LES 5 · STAP 1/7",
           "click": "#l5-c1",
           "hud": "<strong>Les 5 gaat over betrouwbare cijfers:</strong> de AI mag de berekening niet zelf bedenken, alleen de invoer invullen.",
-          "voice": "Les vijf. Deze les gaat over belangrijke cijfers. Vraag je een AI om de omzet, dan kan ze overtuigend antwoorden en er toch naast zitten. Daarom leg je de berekening één keer vast als een goedgekeurd concept. De AI mag alleen de invoer invullen, zoals de maand. Een programma voert de berekening uit en een controleprogramma bewijst dat precies het goedgekeurde recept is gebruikt."
+          "explanation": "Les vijf. Deze les gaat over belangrijke cijfers. Vraag je een AI om de omzet, dan kan ze overtuigend antwoorden en er toch naast zitten. Daarom leg je de berekening één keer vast als een goedgekeurd concept. De AI mag alleen de invoer invullen, zoals de maand. Een programma voert de berekening uit en een controleprogramma bewijst dat precies het goedgekeurde recept is gebruikt."
         },
         {
           "badge": "LES 5 · STAP 2/7",
           "click": "#l5-c2",
           "hud": "De gouden regel: het LLM mag <strong>alléén</strong> waarden invullen voor gedeclareerde <code>parameters</code>, nooit de code onder <code># Computation</code> wijzigen!",
-          "voice": "De gouden regel luidt: de AI agent mag uitsluitend waarden invullen voor gedeclareerde parameters, zoals billing month, en mag nooit zelf de SQL onder Computation aanpassen."
+          "explanation": "De gouden regel luidt: de AI agent mag uitsluitend waarden invullen voor gedeclareerde parameters, zoals billing month, en mag nooit zelf de SQL onder Computation aanpassen."
         },
         {
           "badge": "LES 5 · STAP 3/7",
           "click": "#l5-c4",
           "hud": "De <code>attester</code> is de <strong>controleur</strong>: code zonder AI die kijkt of het juiste recept is uitgevoerd en of het getal klopt.",
-          "voice": "De attester is de controleur. Het is pure code zonder taalmodel. Hij kijkt aan de hand van het ontvangstbewijs of precies de goedgekeurde berekening heeft gedraaid en of het getoonde getal klopt. De executor voert uit; de attester controleert."
+          "explanation": "De attester is de controleur. Het is pure code zonder taalmodel. Hij kijkt aan de hand van het ontvangstbewijs of precies de goedgekeurde berekening heeft gedraaid en of het getoonde getal klopt. De executor voert uit; de attester controleert."
         },
         {
           "badge": "LES 5 · STAP 4/7",
           "click": "#nav-2",
           "hud": "<strong>Scenario 1 — alles klopt:</strong> de goedgekeurde SQL draait, de attester geeft groen licht en het getal mag worden getoond.",
-          "voice": "In scenario één klopt alles. De executor draait precies de goedgekeurde SQL met de maand als invoer. De attester vergelijkt de gebruikte code en het resultaat. Alles komt overeen, dus het getal mag worden getoond."
+          "explanation": "In scenario één klopt alles. De executor draait precies de goedgekeurde SQL met de maand als invoer. De attester vergelijkt de gebruikte code en het resultaat. Alles komt overeen, dus het getal mag worden getoond."
         },
         {
           "badge": "LES 5 · STAP 5/7",
           "click": "#l5-run-sql",
           "hud": "<strong>Scenario 2 — SQL aangepast:</strong> de agent laat een filter weg. De attester ziet de afwijking en blokkeert het getal.",
-          "voice": "In scenario twee past de agent de SQL aan en laat het proefabonnement-filter weg. Daardoor komt er een ander bedrag uit. De attester ziet dat de uitgevoerde query niet overeenkomt met het goedgekeurde recept en blokkeert het getal."
+          "explanation": "In scenario twee past de agent de SQL aan en laat het proefabonnement-filter weg. Daardoor komt er een ander bedrag uit. De attester ziet dat de uitgevoerde query niet overeenkomt met het goedgekeurde recept en blokkeert het getal."
         },
         {
           "badge": "LES 5 · STAP 6/7",
           "click": "#l5-run-hal",
           "hud": "<strong>Scenario 3 — getal verzonnen:</strong> de SQL klopt, maar de AI noemt een ander getal. De attester blokkeert ook dat.",
-          "voice": "In scenario drie draait de juiste SQL en is de uitkomst goed, maar noemt de AI in haar antwoord een ander getal. De attester ziet dat het getoonde getal niet overeenkomt met de uitkomst en blokkeert ook dat."
+          "explanation": "In scenario drie draait de juiste SQL en is de uitkomst goed, maar noemt de AI in haar antwoord een ander getal. De attester ziet dat het getoonde getal niet overeenkomt met de uitkomst en blokkeert ook dat."
         },
         {
           "badge": "LES 5 · STAP 7/7",
@@ -1743,7 +1743,7 @@
             "#l5-q2-b"
           ],
           "hud": "🎉 <strong>Les 5 Voltooid!</strong> De showcase laat precies deze SQLite executor en attester in actie zien.",
-          "voice": "Onthoud het verschil: verified controleert de opgeslagen definitie, terwijl attestatie elke individuele uitvoering bewaakt. Daarmee is les vijf voltooid!"
+          "explanation": "Onthoud het verschil: verified controleert de opgeslagen definitie, terwijl attestatie elke individuele uitvoering bewaakt. Daarmee is les vijf voltooid!"
         }
       ],
       "shortLabel": "Les 5"
@@ -1947,19 +1947,19 @@
           "badge": "LES 6 · STAP 1/7",
           "click": "#l6-dump",
           "hud": "<strong>Les 6 gaat over de rol van de AI-agent:</strong> zuinig lezen, eerlijk antwoorden en zorgvuldig kennis aanvullen. We beginnen met zuinig lezen.",
-          "voice": "Les zes. Deze les gaat over de rol van de AI-agent. Een agent moet drie dingen goed doen: zuinig lezen, eerlijk antwoorden en zorgvuldig kennis aanvullen. We beginnen met zuinig lezen. Alle driehonderd bestanden in één prompt laden verspilt honderdduizenden tokens en veroorzaakt verwarring."
+          "explanation": "Les zes. Deze les gaat over de rol van de AI-agent. Een agent moet drie dingen goed doen: zuinig lezen, eerlijk antwoorden en zorgvuldig kennis aanvullen. We beginnen met zuinig lezen. Alle driehonderd bestanden in één prompt laden verspilt honderdduizenden tokens en veroorzaakt verwarring."
         },
         {
           "badge": "LES 6 · STAP 2/7",
           "click": "#l6-funnel",
           "hud": "<strong>Drie stappen:</strong> inhoudsopgave lezen ➔ etiketten scannen ➔ alleen de relevante concepten openen. Dat scheelt 99% tokens.",
-          "voice": "Gebruik daarom drie stappen. Lees eerst de inhoudsopgave van de bundel. Scan daarna alleen de etiketten, bijvoorbeeld met scan punt py. Open dan alleen de twee of drie relevante concepten. Zo gebruik je ongeveer drieduizend achthonderd tokens in plaats van vierhonderdtwintigduizend."
+          "explanation": "Gebruik daarom drie stappen. Lees eerst de inhoudsopgave van de bundel. Scan daarna alleen de etiketten, bijvoorbeeld met scan punt py. Open dan alleen de twee of drie relevante concepten. Zo gebruik je ongeveer drieduizend achthonderd tokens in plaats van vierhonderdtwintigduizend."
         },
         {
           "badge": "LES 6 · STAP 3/7",
           "click": "#l6-postel",
           "hud": "<strong>Tolerant lezen:</strong> een lezer mag nooit crashen op een onbekend type, een extra veld of een lege waarde.",
-          "voice": "Bouw een lezer altijd tolerant. Weiger nooit een bundel vanwege een onbekend type of een extra uitbreidingsveld. Lege waarden betekenen afwezig, een kapotte link sla je over, en tags splits je nooit op komma's."
+          "explanation": "Bouw een lezer altijd tolerant. Weiger nooit een bundel vanwege een onbekend type of een extra uitbreidingsveld. Lege waarden betekenen afwezig, een kapotte link sla je over, en tags splits je nooit op komma's."
         },
         {
           "badge": "LES 6 · STAP 4/7",
@@ -1968,19 +1968,19 @@
             "#l6-stuur-tools"
           ],
           "hud": "<strong>Sturen = instructie + gereedschap + controle.</strong> Een systeemprompt of Agent Skill, een MCP-server met beperkte tools, en validate.py/attester achteraf.",
-          "voice": "Een agent volgt je regels niet vanzelf. Je stuurt hem met drie dingen. Eerst een duidelijke instructie: lees de inhoudsopgave, scan de etiketten, open weinig concepten. De officiële okf consume skill is zo'n instructie. Dan beperkte gereedschappen: een MCP server met alleen zoeken, lezen en berekenen. En ten slotte controle: validate punt py, scan punt py en de attester maken fouten zichtbaar."
+          "explanation": "Een agent volgt je regels niet vanzelf. Je stuurt hem met drie dingen. Eerst een duidelijke instructie: lees de inhoudsopgave, scan de etiketten, open weinig concepten. De officiële okf consume skill is zo'n instructie. Dan beperkte gereedschappen: een MCP server met alleen zoeken, lezen en berekenen. En ten slotte controle: validate punt py, scan punt py en de attester maken fouten zichtbaar."
         },
         {
           "badge": "LES 6 · STAP 5/7",
           "click": "#nav-3",
           "hud": "<strong>Conflicten:</strong> vergelijk in vaste volgorde—status, vertrouwen, versheid, recentheid. De eerste stap waarin ze verschillen, beslist.",
-          "voice": "Spreken twee concepten elkaar tegen? Vergelijk dan in vier stappen. Eerst status: stable of draft wint van deprecated. Dan vertrouwen: human-reviewed wint van machine-confirmed en unverified. Dan versheid, en tot slot de nieuwste generated-datum. De eerste stap waarin ze verschillen, beslist. Meld altijd dat er een conflict was en waarom de winnaar won."
+          "explanation": "Spreken twee concepten elkaar tegen? Vergelijk dan in vier stappen. Eerst status: stable of draft wint van deprecated. Dan vertrouwen: human-reviewed wint van machine-confirmed en unverified. Dan versheid, en tot slot de nieuwste generated-datum. De eerste stap waarin ze verschillen, beslist. Meld altijd dat er een conflict was en waarom de winnaar won."
         },
         {
           "badge": "LES 6 · STAP 6/7",
           "click": "#nav-4",
           "hud": "<strong>Kennis aanvullen:</strong> eerst de technische bron, dan een beperkte lijst documenten. Alleen feiten met een bron; nooit zelf <code>verified</code> verzinnen.",
-          "voice": "Een schrijvende agent werkt in twee rondes. Eerst leest hij de technische bron en maakt een kaal concept. Daarna leest hij een beperkte lijst goedgekeurde documenten en vult het concept aan met bronnen en voetnoten. Daarbij gelden harde regels: alleen feiten met een bron, generated op je eigen naam, nooit zelf verified toevoegen, en berekeningen alleen kopiëren uit goedgekeurde bestanden.",
+          "explanation": "Een schrijvende agent werkt in twee rondes. Eerst leest hij de technische bron en maakt een kaal concept. Daarna leest hij een beperkte lijst goedgekeurde documenten en vult het concept aan met bronnen en voetnoten. Daarbij gelden harde regels: alleen feiten met een bron, generated op je eigen naam, nooit zelf verified toevoegen, en berekeningen alleen kopiëren uit goedgekeurde bestanden.",
           "extraClicks": [
             "#l6-producer"
           ]
@@ -1995,7 +1995,7 @@
             "#l6-q4-b"
           ],
           "hud": "🎉 <strong>Les 6 Voltooid!</strong> Je weet nu hoe een agent leest, gestuurd wordt, conflicten oplost en kennis aanvult.",
-          "voice": "En deze zelfcheck vat les zes samen: gericht lezen, sturen met instructie en tools, conflicten oplossen en kennis aanvullen zonder feiten te verzinnen. Daarmee is les zes compleet."
+          "explanation": "En deze zelfcheck vat les zes samen: gericht lezen, sturen met instructie en tools, conflicten oplossen en kennis aanvullen zonder feiten te verzinnen. Daarmee is les zes compleet."
         }
       ],
       "shortLabel": "Les 6"
@@ -2171,13 +2171,13 @@
             "#l7-overview-control"
           ],
           "hud": "<strong>Les 7 gaat over onderhoud:</strong> controleren met <code>validate.py</code>, opsporen met <code>scan.py</code>, bekijken met de kennisgraaf, en automatiseren in CI.",
-          "voice": "De laatste les. Een kennisbank is nooit af. Je leert vier dingen: controleren met validate punt py, opsporen met scan punt py, bekijken met de kennisgraaf, en automatiseren in je CI. Zo voorkom je dat fouten en verouderde kennis stilletjes blijven staan."
+          "explanation": "De laatste les. Een kennisbank is nooit af. Je leert vier dingen: controleren met validate punt py, opsporen met scan punt py, bekijken met de kennisgraaf, en automatiseren in je CI. Zo voorkom je dat fouten en verouderde kennis stilletjes blijven staan."
         },
         {
           "badge": "LES 7 · STAP 2/7",
           "click": "#nav-2",
           "hud": "<strong>Migratie:</strong> een oude v0.2-bundel heeft 4 fouten en 5 waarschuwingen. <code>validate.py</code> wijst ze aan.",
-          "voice": "We beginnen met een oude bundel. validate punt py vindt vier fouten en vijf waarschuwingen. De belangrijkste: een etiket op een submap-index, een etiket in log punt M D, een verkeerde datum, en een dubbele sleutel.",
+          "explanation": "We beginnen met een oude bundel. validate punt py vindt vier fouten en vijf waarschuwingen. De belangrijkste: een etiket op een submap-index, een etiket in log punt M D, een verkeerde datum, en een dubbele sleutel.",
           "extraClicks": [
             "#l7-mig-before"
           ]
@@ -2186,19 +2186,19 @@
           "badge": "LES 7 · STAP 3/7",
           "click": "#l7-mig-after",
           "hud": "Na het verwijderen van etiketten op submap-indexen en in <code>log.md</code> (<code>E004</code>/<code>E006</code>), samenvoegen van <code>tags</code> en toevoegen van <code>/</code> op padvelden slaagt <code>--strict</code>!",
-          "voice": "Na de reparatie is de bundel weer gezond. De etiketten staan alleen nog waar ze horen, de datum in log punt M D is goed, de paden beginnen met een schuine streep, en validate punt py slaagt in strict mode."
+          "explanation": "Na de reparatie is de bundel weer gezond. De etiketten staan alleen nog waar ze horen, de datum in log punt M D is goed, de paden beginnen met een schuine streep, en validate punt py slaagt in strict mode."
         },
         {
           "badge": "LES 7 · STAP 4/7",
           "click": "#nav-3",
           "hud": "<strong>Bij elke wijziging:</strong> <code>validate.py --strict</code> blokkeert fouten. Alleen <code>README.md</code> mag de W120-waarschuwing houden.",
-          "voice": "Bij elke voorgestelde wijziging draait validate punt py automatisch. Zijn er fouten, dan gaat de wijziging niet door. Alleen README punt M D mag die ene waarschuwing houden."
+          "explanation": "Bij elke voorgestelde wijziging draait validate punt py automatisch. Zijn er fouten, dan gaat de wijziging niet door. Alleen README punt M D mag die ene waarschuwing houden."
         },
         {
           "badge": "LES 7 · STAP 5/7",
           "click": "#l7-cli-audit",
           "hud": "<strong>Elke week:</strong> <code>scan.py --stale</code> en <code>--unverified</code> laten zien welke kennis om hercontrole vraagt.",
-          "voice": "En elke week scant scan punt py op verouderde en onbevestigde kennis. Zo zie je ook zonder wijzigingen welke onderwerpen om hercontrole vragen."
+          "explanation": "En elke week scant scan punt py op verouderde en onbevestigde kennis. Zo zie je ook zonder wijzigingen welke onderwerpen om hercontrole vragen."
         },
         {
           "badge": "LES 7 · STAP 6/7",
@@ -2210,14 +2210,14 @@
             "#l7-q4-a"
           ],
           "hud": "<strong>Eindquiz geslaagd!</strong> Nu openen we als finale de volledige interactieve kennisgraaf van de cursus.",
-          "voice": "Alle antwoorden kloppen! Laten we als afsluiting de volledige interactieve kennisgraaf van onze cursus openen."
+          "explanation": "Alle antwoorden kloppen! Laten we als afsluiting de volledige interactieve kennisgraaf van onze cursus openen."
         },
         {
           "badge": "LES 7 · STAP 7/7",
           "openViz": true,
           "vizNode": "showcase/computations/churn-rate-quarterly",
           "hud": "🎓 <strong>Alle 7 lessen voltooid!</strong> Rechts zie je <code>churn-rate-quarterly</code> met de oranje <strong>verouderd</strong>-badge.",
-          "voice": "Kijk rechts naar de oranje verouderd-badge op churn rate quarterly: precies zoals de validator voorspelde. Gefeliciteerd, je hebt alle zeven lessen voltooid!"
+          "explanation": "Kijk rechts naar de oranje verouderd-badge op churn rate quarterly: precies zoals de validator voorspelde. Gefeliciteerd, je hebt alle zeven lessen voltooid!"
         }
       ],
       "shortLabel": "Les 7"

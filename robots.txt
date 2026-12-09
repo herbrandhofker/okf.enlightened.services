@@ -8,7 +8,6 @@ Disallow: /en/log.md
 Disallow: /references/scripts/
 Disallow: /references/executors/
 Disallow: /references/attesters/
-Disallow: /references/lessons/voice-recorder.html
 Disallow: /references/lessons/lesson-01-interactive.html
 
 Sitemap: https://okf.enlightened.services/sitemap.xml

@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Voice verwijderd**: De Voice Studio, opnamepagina, TTS-generator en Playwright-presentator zijn verwijderd. De uitleg per dia blijft als tekst beschikbaar in de Course Studio; de `voice`-velden in de manifests heten nu `explanation`.
 * **Engelse editie**: De resterende Nederlandse voorbeelden en identifiers vertaald in Les 0, 1, 3 en 4, de Course Studio en `lessons-manifest.json`: map- en bestandsnamen, actor-ID's, bron-ID's, URL's, SQL-kolomnamen en voorbeeldbestanden.
 * **Engelse editie**: De Engelstalige introductie heeft nu een eigen slug (`00-cleanup-deduplicate-and-structure`); interne links, sitemap, `hreflang` en de taalwissel zijn bijgewerkt en de oude URL's verwijzen via nginx met een 301 door.
 * **Conformiteit**: Het YAML-etiket van `en/index.md` verwijderd. Een `index.md` onder de bundelroot is een submap-index en mag geen frontmatter hebben (`E004`); de Engelse editie is nu een vertaalde tak van dezelfde bundel. Daardoor verwijzen `/`-paden naar de gedeelde tooling en geeft `validate.py .` weer 0 fouten.

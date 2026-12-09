@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Voice removed**: Removed the Voice Studio, recording page, TTS generator and Playwright presenter. The per-slide explanation remains available as text in the Course Studio; manifest `voice` fields are now `explanation`.
 * **Localization**: Translated the remaining Dutch example names and identifiers in Lessons 0, 1, 3 and 4, the Course Studio and `lessons-manifest.json`: folder and file names, actor IDs, source IDs, URLs, SQL column names and example files.
 * **Slug**: The English Introduction now uses its own slug (`00-cleanup-deduplicate-and-structure`); internal links, sitemap, `hreflang` and the language switch were updated, and the old URLs redirect via nginx with a 301.
 * **Conformance**: Removed the YAML frontmatter from `en/index.md`. An `index.md` below the bundle root is a subdirectory index and must not have frontmatter (`E004`); the English edition is now a translated branch of the same bundle. As a result, `/`-rooted paths resolve to the shared tooling and `validate.py .` reports 0 errors again.

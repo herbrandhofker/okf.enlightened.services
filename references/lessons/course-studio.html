@@ -276,22 +276,22 @@
     font-family: inherit;
   }
 
-  .voice-script {
+  .explanation {
     margin-top: 18px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: rgba(15, 23, 42, 0.55);
     padding: 12px 16px;
   }
-  .voice-script summary {
+  .explanation summary {
     cursor: pointer;
     font-weight: 700;
     color: var(--accent);
     font-size: 13.5px;
     user-select: none;
   }
-  .voice-script .voice-step { margin-top: 12px; }
-  .voice-script .voice-step-badge {
+  .explanation .explanation-step { margin-top: 12px; }
+  .explanation .explanation-step-badge {
     display: inline-block;
     font-size: 10.5px;
     font-weight: 800;
@@ -300,86 +300,12 @@
     text-transform: uppercase;
     margin-bottom: 4px;
   }
-  .voice-script .voice-step p {
+  .explanation .explanation-step p {
     margin: 0;
     color: #cbd5e1;
     font-size: 14px;
     line-height: 1.6;
   }
-  .voice-step-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-  .voice-edit, .voice-play {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .voice-edit:hover, .voice-play:hover { border-color: var(--accent); color: var(--accent); }
-  .voice-play.playing { border-color: var(--green); color: var(--green); }
-  .voice-step-actions { display: flex; gap: 6px; }
-  .voice-bar {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .voice-select {
-    background: #151f32;
-    color: #cbd5e1;
-    border: 1px solid #334155;
-    border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .voice-edit-area {
-    width: 100%;
-    min-height: 96px;
-    background: #0b1120;
-    color: var(--text);
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-    padding: 10px;
-    font: inherit;
-    line-height: 1.55;
-    resize: vertical;
-  }
-  .voice-edit-actions { display: flex; gap: 8px; margin-top: 8px; }
-  .voice-save, .voice-cancel {
-    border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .voice-save {
-    background: linear-gradient(135deg, #0284c7, #38bdf8);
-    color: #082f49;
-    border: 0;
-  }
-  .voice-cancel {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-  .voice-edit-error {
-    color: var(--amber);
-    font-size: 12.5px;
-    line-height: 1.5;
-    margin-top: 8px;
-  }
-
   .ux-hint {
     display: flex;
     align-items: flex-start;
@@ -900,8 +826,8 @@ async function boot() {
     noticeEl.hidden = false;
   }
 
-  // Map every clickable slide element to its slide index, so each spoken
-  // voice-over step can be shown beside the slide it belongs to.
+  // Map every clickable slide element to its slide index, so each
+  // explanation can be shown beside the slide it belongs to.
   const idToSlide = new Map();
   lesson.slides.forEach((sl, idx) => {
     idToSlide.set(`nav-${idx + 1}`, idx);
@@ -924,66 +850,6 @@ async function boot() {
     if (!stepsBySlide.has(idx)) stepsBySlide.set(idx, []);
     stepsBySlide.get(idx).push({ step, stepIndex: stepIndex + 1 });
   });
-
-  function startVoiceEdit(button) {
-    const stepIdx = Number(button.dataset.step);
-    const step = lesson.steps[stepIdx - 1];
-    if (!step) return;
-    const holder = button.closest(".voice-step");
-    const paragraph = holder.querySelector(".voice-text");
-    const original = step.voice || "";
-
-    const area = document.createElement("textarea");
-    area.className = "voice-edit-area";
-    area.value = original;
-    paragraph.replaceWith(area);
-    button.style.display = "none";
-
-    const actions = document.createElement("div");
-    actions.className = "voice-edit-actions";
-    actions.innerHTML = `<button class="voice-save">💾 Opslaan</button><button class="voice-cancel">Annuleren</button>`;
-    area.after(actions);
-    area.focus();
-
-    const restore = (text) => {
-      const restored = document.createElement("p");
-      restored.className = "voice-text";
-      restored.textContent = text;
-      area.replaceWith(restored);
-      actions.remove();
-      button.style.display = "";
-    };
-
-    actions.querySelector(".voice-cancel").onclick = () => restore(original);
-
-    actions.querySelector(".voice-save").onclick = async () => {
-      const text = area.value.trim();
-      if (!text) { area.focus(); return; }
-      const saveBtn = actions.querySelector(".voice-save");
-      saveBtn.disabled = true;
-      saveBtn.textContent = "⏳ Opslaan...";
-      try {
-        const res = await fetch("/api/save-script", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lesson: lesson.id, step: stepIdx, voice: text }),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        step.voice = text;
-        restore(text);
-      } catch (err) {
-        saveBtn.disabled = false;
-        saveBtn.textContent = "💾 Opslaan";
-        let warning = holder.querySelector(".voice-edit-error");
-        if (!warning) {
-          warning = document.createElement("div");
-          warning.className = "voice-edit-error";
-          actions.after(warning);
-        }
-        warning.innerHTML = "Opslaan lukt niet via deze server. Start de Voice Studio met <code>node references/scripts/voice_studio.mjs --studio</code> en open de cursus daar.";
-      }
-    };
-  }
 
   const nav = document.getElementById("slide-nav");
   const root = document.getElementById("slides-root");
@@ -1079,15 +945,13 @@ async function boot() {
       inner += `<button class="cta-graph" onclick="window.goSlide(${sl.cta.slide})">${escapeHtml(sl.cta.label)}</button>`;
     }
 
-    const slideVoiceSteps = stepsBySlide.get(idx) || [];
-    if (slideVoiceSteps.length) {
-      inner += `<details class="voice-script"><summary>📖 Uitleg</summary>` +
-        slideVoiceSteps.map(({ step, stepIndex }) =>
-          `<div class="voice-step">
-             <div class="voice-step-head">
-               <span class="voice-step-badge">${escapeHtml(step.badge || "")}</span>
-             </div>
-             <p class="voice-text">${escapeHtml(step.voice || "")}</p>
+    const slideExplanations = stepsBySlide.get(idx) || [];
+    if (slideExplanations.length) {
+      inner += `<details class="explanation"><summary>📖 Uitleg bij deze dia</summary>` +
+        slideExplanations.map(({ step }) =>
+          `<div class="explanation-step">
+             <span class="explanation-step-badge">${escapeHtml(step.badge || "")}</span>
+             <p class="explanation-text">${escapeHtml(step.explanation || "")}</p>
            </div>`
         ).join("") +
         `</details>`;
