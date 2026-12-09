@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Caching**: Stable CSS/JS files now carry a content hash in the URL, so Cloudflare does not keep serving the old version after a deploy.
 * **Quiz & lessons**: Wrong-answer feedback with the correct answer, a “Retry quiz” button, and per-lesson learning objectives, duration and a “What you can do now” recap.
 * **Deploy**: Zero-downtime deployment with a temporary candidate container, health check before stopping the old container, rollback when the candidate is unhealthy, and a public HTTPS check.
 * **Glossary & copy**: Added a glossary with fixed terminology, carried out an English idiom pass across the modules, and kept `knowledge-base/` in the examples.

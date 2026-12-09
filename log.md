@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Caching**: Stabiele CSS/JS-bestanden krijgen een contenthash in de URL, zodat Cloudflare na een deploy niet de oude versie blijft serveren.
 * **Quiz & lessen**: Foutfeedback met het juiste antwoord, een knop “Quiz opnieuw doen”, en per les leerdoelen, duur en een “Wat je nu kunt”-samenvatting.
 * **Deploy**: Zero-downtime deploy met een tijdelijke candidate-container, healthcheck vóór de oude container stopt, rollback als de candidate niet gezond wordt en een publieke HTTPS-controle.
 * **Begrippen & showcase**: Een begrippenlijst toegevoegd met vaste termen (waarbij `kennisbank/` in de voorbeelden blijft staan). De NovaPay-showcase is naar het Nederlands vertaald; de Engelstalige referentiegidsen hebben nu een Nederlandse samenvatting en duidelijke taalmarkering. De Engelse modules zijn redactioneel aangescherpt.

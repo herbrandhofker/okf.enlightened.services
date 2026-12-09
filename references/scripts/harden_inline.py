@@ -17,6 +17,9 @@ SKIP_DIRS = {".git", ".github", ".playwright-demo", ".lab-workspace", ".venv", "
 STYLE_RE = re.compile(r"<style\b([^>]*)>(.*?)</style>", re.S | re.I)
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.S | re.I)
+STABLE_ASSET_RE = re.compile(
+    r"(/assets/(?:course-studio(?:\.en)?|course-overview|landing|privacy|site-footer|404|certificate)\.(?:css|js))(?:\?v=[a-f0-9]+)?"
+)
 
 
 def asset_name(kind: str, content: str) -> str:
@@ -31,6 +34,18 @@ def write_asset(kind: str, content: str) -> str:
     if not target.exists():
         target.write_text(content, encoding="utf-8")
     return f"/assets/inline/{name}"
+
+
+def fingerprint_assets(text: str) -> str:
+    def repl(match: re.Match) -> str:
+        rel = match.group(1)
+        asset = ROOT / rel.lstrip("/")
+        if not asset.is_file():
+            return rel
+        digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
+        return f"{rel}?v={digest}"
+
+    return STABLE_ASSET_RE.sub(repl, text)
 
 
 def process(path: Path, used: set[str]) -> None:
@@ -61,6 +76,7 @@ def process(path: Path, used: set[str]) -> None:
     text = STYLE_RE.sub(style_repl, text)
     text = SCRIPT_RE.sub(script_repl, text)
     text = re.sub(r"@@SVG(\d+)@@", lambda match: svgs[int(match.group(1))], text)
+    text = fingerprint_assets(text)
     used.update(ASSET_REF_RE.findall(text))
     if text != original:
         path.write_text(text, encoding="utf-8")
