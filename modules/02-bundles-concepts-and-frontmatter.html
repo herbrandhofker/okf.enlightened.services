@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" />
 <link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" />
 <link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" />
+<link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" />
 <meta property="og:title" content="Les 2: Bundels, concepten en het etiket bovenaan — OKF Cursus" />
@@ -169,22 +170,56 @@
   .site-footer {
     max-width: 760px;
     margin: 0 auto;
-    padding: 20px 24px 32px;
+    padding: 30px 24px 40px;
     border-top: 1px solid #1e293b;
     color: #94a3b8;
+    font-size: 13px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr);
+    gap: 18px 32px;
+    align-items: start;
+  }
+  .footer-brand a { color: #f8fafc; font-size: 15px; font-weight: 800; text-decoration: none; }
+  .footer-brand a:hover { color: #7dd3fc; }
+  .footer-brand p { margin: 6px 0 0; max-width: 36ch; line-height: 1.55; }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
+  .footer-nav a { color: #cbd5e1; text-decoration: none; }
+  .footer-nav a:hover { color: #7dd3fc; text-decoration: underline; }
+  .footer-meta {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
     font-size: 12px;
+  }
+  .footer-meta a { color: #94a3b8; }
+  .site-version {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 640px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 14px; }
+    .footer-nav { justify-content: flex-start; }
   }
   .source-note { color: #94a3b8; }
 </style>
 </head>
-<body>
+<body id="top">
 <header class="site-header">
   <a class="brand" href="/">OKF Cursus</a>
   <nav aria-label="Hoofdnavigatie">
     <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
     <a href="/references/lessons/course-studio.html">Course Studio</a>
     <a href="/viz.html">Kennisgraaf</a>
-    <a href="/en/modules/02-bundles-concepts-and-frontmatter.html" lang="en" hreflang="en">English</a>
+    <a href="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" lang="en" hreflang="en">English</a>
   </nav>
 </header>
 <main>
@@ -559,8 +594,21 @@
   </footer>
 </main>
 <footer class="site-footer">
-  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
-  · Licensed under CC-BY-4.0 · <a href="/privacy.html">Privacy</a>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/">OKF Cursus</a>
+      <p>Kennis vastleggen in gewone tekst, voor mensen en AI.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Voetnavigatie">
+      <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+      <a href="/references/lessons/course-studio.html">Course Studio</a>
+      <a href="/viz.html">Kennisgraaf</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" lang="en" hreflang="en">English</a>
+      <a href="#top">Naar boven ↑</a>
+    </nav>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <span class="site-version">v0.2</span></p>
+  </div>
 </footer>
 
 <!-- Cloudflare Web Analytics -->

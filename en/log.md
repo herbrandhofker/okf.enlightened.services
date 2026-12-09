@@ -1,6 +1,8 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Footer & version**: The site footer now has clear navigation, a language switch, a “back to top” link and a version badge. The version lives in `VERSION` (now **0.2**) and is stamped into every footer by `build_all.py`.
+* **Build & checks**: `build_all.py` rebuilds both editions, both knowledge graphs and the combined sitemap; `check_site.py` checks links, manifests, versions and sitemaps. The Dutch builder now also emits the `hreflang` links and language switch.
 * **Voice removed**: Removed the Voice Studio, recording page, TTS generator and Playwright presenter. The per-slide explanation remains available as text in the Course Studio; manifest `voice` fields are now `explanation`.
 * **Localization**: Translated the remaining Dutch example names and identifiers in Lessons 0, 1, 3 and 4, the Course Studio and `lessons-manifest.json`: folder and file names, actor IDs, source IDs, URLs, SQL column names and example files.
 * **Slug**: The English Introduction now uses its own slug (`00-cleanup-deduplicate-and-structure`); internal links, sitemap, `hreflang` and the language switch were updated, and the old URLs redirect via nginx with a 301.

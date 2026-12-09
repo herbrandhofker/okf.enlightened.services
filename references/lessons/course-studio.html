@@ -97,6 +97,18 @@
     flex-wrap: wrap;
   }
   .brand h1 { font-size: 16.5px; margin: 0; font-weight: 700; }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: 0 0 8px 0;
+    background: #38bdf8;
+    color: #062438;
+    font-weight: 700;
+  }
+  .skip:focus { left: 0; }
   .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
   .nav-pill {
     background: var(--panel-alt);
@@ -396,22 +408,35 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1px;
+    gap: 4px;
   }
-  .copyright {
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
     color: #64748b;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.02em;
-    text-decoration: none;
   }
-  .copyright:hover { color: var(--accent); }
+  .footer-links a { color: #94a3b8; text-decoration: none; }
+  .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-links .site-version {
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 0 5px;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
   .complete-btn {
     background: transparent;
     border: 1px solid var(--border);
     color: var(--muted);
     border-radius: 999px;
-    padding: 2px 9px;
-    font-size: 10.5px;
+    padding: 4px 12px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -533,6 +558,7 @@
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/references/lessons/course-studio.html" />
 <link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/references/lessons/course-studio.html" />
+<link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/references/lessons/course-studio.html" />
 <link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/references/lessons/course-studio.html" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://okf.enlightened.services/references/lessons/course-studio.html" />
@@ -568,7 +594,8 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Naar inhoud</a>
 <noscript>
   <div style="max-width:720px;margin:0 auto;padding:24px;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.7">
     <h1>OKF Cursus Studio</h1>
@@ -594,10 +621,10 @@
 
 <header>
   <div class="brand"><h1 id="lesson-title">Laden...</h1></div>
-  <nav class="nav-pills" id="slide-nav"></nav>
+  <nav class="nav-pills" id="slide-nav" aria-label="Dia's"></nav>
 </header>
 
-<main>
+<main id="main">
   <div class="lesson-notice" id="lesson-notice" role="note" hidden></div>
   <div class="ux-hint" id="ux-hint">
     <span>💡 <strong>Zo werkt het:</strong> kies een dia in de balk hierboven, of gebruik <strong>Volgende</strong> onderaan. Op de dia zelf kun je op kaarten, tabs en knoppen klikken voor meer uitleg.</span>
@@ -611,13 +638,18 @@
   <div class="footer-center">
     <span class="slide-progress" id="slide-progress">Dia 1</span>
     <button class="complete-btn" id="btn-complete" title="Markeer deze les als voltooid">Markeer als voltooid</button>
-    <a class="copyright" href="https://enlightened.services" target="_blank" rel="noopener">© 2026 enlightened.services</a>
-    · <a class="copyright" href="/privacy.html">Privacy</a>
+    <div class="footer-links">
+      <span>© 2026 enlightened.services</span>
+      <a href="course-overview.html">Cursusoverzicht</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="#top">↑ Naar boven</a>
+      <span class="site-version">v0.2</span>
+    </div>
   </div>
   <button id="btn-next">Volgende →</button>
 </footer>
 
-<div id="token-popup" class="token-popup" hidden></div>
+<div id="token-popup" class="token-popup" hidden role="dialog" aria-label="Uitleg" tabindex="-1"></div>
 
 <script>
 function escapeHtml(s) {
@@ -726,6 +758,7 @@ const TOKEN_INFO = {
 };
 
 const tokenPopup = document.getElementById("token-popup");
+let popupAnchor = null;
 
 function placePopup(anchor) {
   const rect = anchor.getBoundingClientRect();
@@ -744,6 +777,17 @@ function showPromptPopup(text, anchor) {
   tokenPopup.innerHTML = `<h4>Prompt</h4><p>${escapeHtml(text)}</p>`;
   tokenPopup.hidden = false;
   placePopup(anchor);
+  popupAnchor = anchor;
+  tokenPopup.focus({ preventScroll: true });
+}
+
+function closePopup() {
+  if (tokenPopup.hidden) return;
+  tokenPopup.hidden = true;
+  if (popupAnchor) {
+    popupAnchor.focus({ preventScroll: true });
+    popupAnchor = null;
+  }
 }
 
 document.addEventListener("click", (e) => {
@@ -756,12 +800,14 @@ document.addEventListener("click", (e) => {
       (info.example ? `<pre class="token-example">${escapeHtml(info.example)}</pre>` : "");
     tokenPopup.hidden = false;
     placePopup(tok);
+    popupAnchor = tok;
+    tokenPopup.focus({ preventScroll: true });
     return;
   }
-  if (!e.target.closest("#token-popup")) tokenPopup.hidden = true;
+  if (!e.target.closest("#token-popup")) closePopup();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") tokenPopup.hidden = true;
+  if (e.key === "Escape") closePopup();
 });
 
 async function boot() {
@@ -789,6 +835,7 @@ async function boot() {
     const baseLabel = l.shortLabel || (isLab ? `Lab ${l.id - 7}` : `Les ${l.id}`);
     const done = !!courseProgress[l.id]?.completed;
     a.className = "lesson-switch" + (isLab ? " lab-pill" : "") + (l.id === lessonId ? " current" : "") + (done ? " done" : "");
+    if (l.id === lessonId) a.setAttribute("aria-current", "page");
     a.dataset.label = baseLabel;
     a.textContent = baseLabel + (done ? " ✓" : "");
     a.title = l.title;
@@ -859,6 +906,7 @@ async function boot() {
     const pill = document.createElement("button");
     pill.className = "nav-pill" + (sNum === 1 ? " active" : "");
     pill.id = `nav-${sNum}`;
+    if (sNum === 1) pill.setAttribute("aria-current", "step");
     pill.textContent = sl.nav;
     pill.onclick = () => window.goSlide(sNum);
     nav.appendChild(pill);
@@ -1084,7 +1132,12 @@ async function boot() {
   window.goSlide = (n) => {
     const target = Math.max(1, Math.min(totalSlides, n));
     document.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("active", i + 1 === target));
-    document.querySelectorAll(".nav-pill").forEach((el, i) => el.classList.toggle("active", i + 1 === target));
+    document.querySelectorAll(".nav-pill").forEach((el, i) => {
+      const active = i + 1 === target;
+      el.classList.toggle("active", active);
+      if (active) el.setAttribute("aria-current", "step");
+      else el.removeAttribute("aria-current");
+    });
     markVisited(target);
     updateFooter(target);
   };

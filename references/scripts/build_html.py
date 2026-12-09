@@ -15,12 +15,14 @@ import posixpath
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 from string import Template
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 BASE = "https://okf.enlightened.services"
 CONTENT_DIRS = ("modules", "references", "showcase")
 SKIP_REL = {"index.md"}  # Root index.md would overwrite the custom landing page.
@@ -31,6 +33,12 @@ CORE_PAGES = [
     ("/viz.html", "0.6", "monthly"),
     ("/privacy.html", "0.3", "yearly"),
 ]
+
+# Dutch lesson slugs whose English translation uses a different filename.
+# Keep hreflang and the language switch pointing at the matching English page.
+EN_SLUG = {
+    "modules/00-opruimen-ontdubbelen-en-structureren.md": "modules/00-cleanup-deduplicate-and-structure.md",
+}
 
 CLOUDFLARE_BEACON = """<!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
@@ -46,6 +54,9 @@ PAGE_TEMPLATE = Template("""<!DOCTYPE html>
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="$canonical" />
+<link rel="alternate" hreflang="nl" href="$canonical" />
+<link rel="alternate" hreflang="en" href="$en_canonical" />
+<link rel="alternate" hreflang="x-default" href="$canonical" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="$canonical" />
 <meta property="og:title" content="$title — OKF Cursus" />
@@ -185,21 +196,56 @@ $json_ld
   .site-footer {
     max-width: 760px;
     margin: 0 auto;
-    padding: 20px 24px 32px;
+    padding: 30px 24px 40px;
     border-top: 1px solid #1e293b;
     color: #94a3b8;
+    font-size: 13px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr);
+    gap: 18px 32px;
+    align-items: start;
+  }
+  .footer-brand a { color: #f8fafc; font-size: 15px; font-weight: 800; text-decoration: none; }
+  .footer-brand a:hover { color: #7dd3fc; }
+  .footer-brand p { margin: 6px 0 0; max-width: 36ch; line-height: 1.55; }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
+  .footer-nav a { color: #cbd5e1; text-decoration: none; }
+  .footer-nav a:hover { color: #7dd3fc; text-decoration: underline; }
+  .footer-meta {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
     font-size: 12px;
+  }
+  .footer-meta a { color: #94a3b8; }
+  .site-version {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 640px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 14px; }
+    .footer-nav { justify-content: flex-start; }
   }
   .source-note { color: #94a3b8; }
 </style>
 </head>
-<body>
+<body id="top">
 <header class="site-header">
   <a class="brand" href="/">OKF Cursus</a>
   <nav aria-label="Hoofdnavigatie">
     <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
     <a href="/references/lessons/course-studio.html">Course Studio</a>
     <a href="/viz.html">Kennisgraaf</a>
+    <a href="$en_page" lang="en" hreflang="en">English</a>
   </nav>
 </header>
 <main>
@@ -215,8 +261,21 @@ $body
   </footer>
 </main>
 <footer class="site-footer">
-  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
-  · Licensed under CC-BY-4.0 · <a href="/privacy.html">Privacy</a>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/">OKF Cursus</a>
+      <p>Kennis vastleggen in gewone tekst, voor mensen en AI.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Voetnavigatie">
+      <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+      <a href="/references/lessons/course-studio.html">Course Studio</a>
+      <a href="/viz.html">Kennisgraaf</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="$en_page" lang="en" hreflang="en">English</a>
+      <a href="#top">Naar boven ↑</a>
+    </nav>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <span class="site-version">v$version</span></p>
+  </div>
 </footer>
 $mermaid_script
 $cloudflare_beacon
@@ -356,6 +415,7 @@ def mermaid_script_for(body_html: str) -> str:
 def build_page(rel: str, title: str, description: str, meta: dict, body_html: str,
                source_href: str, lesson_nav: str, mermaid_script: str) -> str:
     canonical = f"{BASE}/{rel[:-3]}.html"
+    en_canonical = f"{BASE}/en/{EN_SLUG.get(rel, rel)[:-3]}.html"
     page_type = str(meta.get("type", "")).strip()
     if page_type == "Course Module":
         ld_type = "LearningResource"
@@ -387,6 +447,9 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
         title=html.escape(title),
         description=html.escape(description, quote=True),
         canonical=canonical,
+        en_canonical=en_canonical,
+        en_page=en_canonical,
+        version=VERSION,
         base=BASE,
         json_ld=json.dumps(ld, ensure_ascii=False, indent=2),
         breadcrumb=breadcrumb,
@@ -409,6 +472,23 @@ def write_sitemap(generated_html: list[str]) -> None:
             priority, freq = "0.5", "monthly"
         entries[path] = (priority, freq)
 
+    # Include the English branch in the canonical sitemap. Exclude pages that
+    # robots.txt deliberately keeps out of the index.
+    skip_en = {"/en/references/lessons/lesson-01-interactive.html"}
+    for path in sorted((ROOT / "en").rglob("*.html")):
+        rel = path.relative_to(ROOT / "en").as_posix()
+        url = "/en/" if rel == "index.html" else f"/en/{rel}"
+        if url in skip_en:
+            continue
+        body = url[len("/en"):]
+        if body.startswith("/modules/"):
+            priority, freq = "0.8", "monthly"
+        elif body.startswith("/references/"):
+            priority, freq = "0.6", "monthly"
+        else:
+            priority, freq = "0.5", "monthly"
+        entries[url] = (priority, freq)
+
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -418,7 +498,7 @@ def write_sitemap(generated_html: list[str]) -> None:
         lines += [
             "  <url>",
             f"    <loc>{html.escape(BASE + path)}</loc>",
-            "    <lastmod>2026-12-08</lastmod>",
+            f"    <lastmod>{date.today().isoformat()}</lastmod>",
             f"    <changefreq>{freq}</changefreq>",
             f"    <priority>{priority}</priority>",
             "  </url>",

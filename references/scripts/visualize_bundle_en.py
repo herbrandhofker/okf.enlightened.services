@@ -147,6 +147,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <link rel="canonical" href="https://okf.enlightened.services/en/viz.html" />
 <link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/viz.html" />
 <link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/viz.html" />
+<link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/viz.html" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://okf.enlightened.services/en/viz.html" />
 <meta property="og:title" content="__TITLE__" />
@@ -192,6 +193,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   #copyright a { color: #94a3b8; text-decoration: none; }
   #copyright a:hover { color: #38bdf8; }
+  #copyright .site-version {
+    display: inline-block; margin-left: 4px; padding: 0 5px;
+    border: 1px solid #334155; border-radius: 999px; font-size: 10px;
+  }
   .toolbar-btn {
     background: #0f172a; color: #f8fafc; border: 1px solid #475569;
     border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
@@ -243,7 +248,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div id="detail">
       <p style="color:#94a3b8">Hover over a node to see its title. Click a node to view its knowledge card, status and sources. Turn on <b>Titles</b> to show all titles.</p>
     </div>
-    <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · <a href="/en/privacy.html">Privacy</a></div>
+    <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · <a href="/en/privacy.html">Privacy</a> · <span class="site-version">v0.2</span></div>
   </div>
   <div id="tooltip"></div>
 <script>

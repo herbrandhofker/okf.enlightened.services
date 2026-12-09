@@ -21,3 +21,5 @@ jobs:
         run: python3 -m pip install pyyaml
       - name: Validate the course bundle
         run: python3 references/scripts/validate.py .
+      - name: Check links, manifests and sitemaps
+        run: python3 references/scripts/check_site.py

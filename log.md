@@ -1,6 +1,8 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Footer & versie**: De sitefooter heeft nu duidelijke navigatie, een taalwissel, een “naar boven”-link en een versiebadge. De versie staat centraal in `VERSION` (nu **0.2**) en wordt door `build_all.py` automatisch in alle footers bijgewerkt.
+* **Bouw & controle**: `build_all.py` bouwt beide edities, beide kennisgrafen en de gecombineerde sitemap; `check_site.py` controleert links, manifests, versies en sitemaps. De Nederlandse builder genereert nu ook de `hreflang`-links en taalschakelaar.
 * **Voice verwijderd**: De Voice Studio, opnamepagina, TTS-generator en Playwright-presentator zijn verwijderd. De uitleg per dia blijft als tekst beschikbaar in de Course Studio; de `voice`-velden in de manifests heten nu `explanation`.
 * **Engelse editie**: De resterende Nederlandse voorbeelden en identifiers vertaald in Les 0, 1, 3 en 4, de Course Studio en `lessons-manifest.json`: map- en bestandsnamen, actor-ID's, bron-ID's, URL's, SQL-kolomnamen en voorbeeldbestanden.
 * **Engelse editie**: De Engelstalige introductie heeft nu een eigen slug (`00-cleanup-deduplicate-and-structure`); interne links, sitemap, `hreflang` en de taalwissel zijn bijgewerkt en de oude URL's verwijzen via nginx met een 301 door.

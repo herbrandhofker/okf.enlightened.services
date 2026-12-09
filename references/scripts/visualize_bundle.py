@@ -145,6 +145,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0f172a" />
 <link rel="canonical" href="https://okf.enlightened.services/viz.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/viz.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/viz.html" />
+<link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/viz.html" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://okf.enlightened.services/viz.html" />
 <meta property="og:title" content="__TITLE__" />
@@ -190,6 +193,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   #copyright a { color: #94a3b8; text-decoration: none; }
   #copyright a:hover { color: #38bdf8; }
+  #copyright .site-version {
+    display: inline-block; margin-left: 4px; padding: 0 5px;
+    border: 1px solid #334155; border-radius: 999px; font-size: 10px;
+  }
   .toolbar-btn {
     background: #0f172a; color: #f8fafc; border: 1px solid #475569;
     border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
@@ -240,7 +247,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div id="detail">
       <p style="color:#94a3b8">Beweeg over een punt voor de titel. Klik op een punt om de kenniskaart, status en bronnen te bekijken. Zet <b>Titels</b> aan om alle titels te tonen.</p>
     </div>
-    <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · <a href="/privacy.html">Privacy</a></div>
+    <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · <a href="/privacy.html">Privacy</a> · <span class="site-version">v0.2</span></div>
   </div>
   <div id="tooltip"></div>
 <script>
@@ -415,12 +422,15 @@ def main() -> int:
     parser.add_argument("bundle", type=Path, help="OKF bundle root directory")
     parser.add_argument("--out", type=Path, help="Output HTML file path (default: <bundle>/viz.html)")
     parser.add_argument("--name", help="Display title in the viewer header")
+    parser.add_argument("--exclude", action="append", default=[], metavar="PATH",
+                        help="skip a path relative to the bundle root (repeatable)")
     args = parser.parse_args()
 
     bundle_root = args.bundle.resolve()
     if not bundle_root.is_dir():
         print(f"Error: {bundle_root} is not a directory", file=sys.stderr)
         return 2
+    excludes = [(bundle_root / item).resolve() for item in args.exclude]
 
     now = datetime.now(timezone.utc)
     root_title = args.name or "OKF Cursus — Kennisgraaf"
@@ -429,6 +439,9 @@ def main() -> int:
     for path in sorted(bundle_root.rglob("*.md")):
         rel_parts = path.relative_to(bundle_root).parts
         if any(p.startswith(".") for p in rel_parts):
+            continue
+        resolved = path.resolve()
+        if any(resolved == item or item in resolved.parents for item in excludes):
             continue
         if path.name in ("index.md", "log.md"):
             continue

@@ -15,12 +15,14 @@ import posixpath
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 from string import Template
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2] / "en"
+VERSION = (ROOT.parent / "VERSION").read_text(encoding="utf-8").strip()
 BASE = "https://okf.enlightened.services"
 CONTENT_DIRS = ("modules", "references", "showcase")
 SKIP_REL = {"index.md"}  # Root index.md would overwrite the custom landing page.
@@ -55,6 +57,7 @@ PAGE_TEMPLATE = Template("""<!DOCTYPE html>
 <link rel="canonical" href="$canonical" />
 <link rel="alternate" hreflang="nl" href="$nl_canonical" />
 <link rel="alternate" hreflang="en" href="$canonical" />
+<link rel="alternate" hreflang="x-default" href="$nl_canonical" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="$canonical" />
 <meta property="og:title" content="$title — OKF Course" />
@@ -194,15 +197,49 @@ $json_ld
   .site-footer {
     max-width: 760px;
     margin: 0 auto;
-    padding: 20px 24px 32px;
+    padding: 30px 24px 40px;
     border-top: 1px solid #1e293b;
     color: #94a3b8;
+    font-size: 13px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr);
+    gap: 18px 32px;
+    align-items: start;
+  }
+  .footer-brand a { color: #f8fafc; font-size: 15px; font-weight: 800; text-decoration: none; }
+  .footer-brand a:hover { color: #7dd3fc; }
+  .footer-brand p { margin: 6px 0 0; max-width: 36ch; line-height: 1.55; }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
+  .footer-nav a { color: #cbd5e1; text-decoration: none; }
+  .footer-nav a:hover { color: #7dd3fc; text-decoration: underline; }
+  .footer-meta {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
     font-size: 12px;
+  }
+  .footer-meta a { color: #94a3b8; }
+  .site-version {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 640px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 14px; }
+    .footer-nav { justify-content: flex-start; }
   }
   .source-note { color: #94a3b8; }
 </style>
 </head>
-<body>
+<body id="top">
 <header class="site-header">
   <a class="brand" href="/en/">OKF Course</a>
   <nav aria-label="Main navigation">
@@ -225,8 +262,21 @@ $body
   </footer>
 </main>
 <footer class="site-footer">
-  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
-  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/en/">OKF Course</a>
+      <p>Capture knowledge in plain text, for people and AI.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/en/references/lessons/course-overview.html">Course overview</a>
+      <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+      <a href="/en/viz.html">Knowledge graph</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="$nl_page" lang="nl" hreflang="nl">Nederlands</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <span class="site-version">v$version</span></p>
+  </div>
 </footer>
 $mermaid_script
 $cloudflare_beacon
@@ -401,6 +451,7 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
         canonical=canonical,
         nl_canonical=nl_canonical,
         nl_page=nl_page,
+        version=VERSION,
         base=BASE,
         json_ld=json.dumps(ld, ensure_ascii=False, indent=2),
         breadcrumb=breadcrumb,
@@ -432,7 +483,7 @@ def write_sitemap(generated_html: list[str]) -> None:
         lines += [
             "  <url>",
             f"    <loc>{html.escape(BASE + path)}</loc>",
-            "    <lastmod>2026-12-08</lastmod>",
+            f"    <lastmod>{date.today().isoformat()}</lastmod>",
             f"    <changefreq>{freq}</changefreq>",
             f"    <priority>{priority}</priority>",
             "  </url>",

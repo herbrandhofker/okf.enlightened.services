@@ -41,11 +41,20 @@ python3 references/scripts/validate.py .
 # 3. Generate an interactive single-file HTML Knowledge Graph of this course
 python3 references/scripts/visualize_bundle.py . --out viz.html
 
-# 4. Generate static HTML versions of the lessons (after editing Markdown)
-python3 references/scripts/build_html.py
+# 4. Rebuild both editions, both knowledge graphs and the combined sitemap
+python3 references/scripts/build_all.py
 ```
 
+> The individual builders remain available as `build_html.py` (Dutch) and
+> `build_html_en.py` (English). Use `build_all.py` so the bilingual
+> `hreflang` links, language switches and sitemap stay in sync. The same
+> sequence is available as `make build`. The site version lives in
+> [`VERSION`](VERSION) and is stamped into every footer; bump that file when
+> you release a new version.
+
 > **Tip:** When you run `validate.py .`, you will see **0 errors**, **1 expected `W120` warning** pointing at `README.md` (`not a concept: the file has no frontmatter`), and **2 expected `I201` info findings** for the intentionally stale churn-rate showcase in both editions. You will explore why validators emit `W120` while consumers silently skip `README.md` in [Module 2](modules/02-bundles-concepts-and-frontmatter.md) and [Module 7](modules/07-validation-tooling-and-knowledge-ci.md).
+>
+> After changing the site, run `python3 references/scripts/check_site.py` (or `make check`) to catch broken internal links, invalid manifests and sitemap drift before committing.
 >
 > The English edition under [`/en/`](en/) is a translated branch of the **same** bundle, not a second bundle. Its `en/index.md` is therefore a subdirectory index without frontmatter, and `/`-rooted paths in the English concepts resolve to the shared tooling at the bundle root.
 
