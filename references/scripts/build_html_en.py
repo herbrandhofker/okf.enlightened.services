@@ -32,6 +32,7 @@ CORE_PAGES = [
     ("/en/references/lessons/course-studio.html", "0.9", "weekly"),
     ("/en/viz.html", "0.6", "monthly"),
     ("/en/privacy.html", "0.3", "yearly"),
+    ("/en/changelog.html", "0.4", "monthly"),
 ]
 
 # English lesson slugs that differ from the Dutch source filename. Used for the
@@ -231,7 +232,9 @@ $json_ld
     color: #94a3b8;
     font-size: 11px;
     font-variant-numeric: tabular-nums;
+    text-decoration: none;
   }
+  .site-version:hover { color: #7dd3fc; border-color: #38bdf8; text-decoration: none; }
   @media (max-width: 640px) {
     .footer-inner { grid-template-columns: 1fr; gap: 14px; }
     .footer-nav { justify-content: flex-start; }
@@ -272,10 +275,11 @@ $body
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
       <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
+      <a href="/en/changelog.html">Changelog</a>
       <a href="$nl_page" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
     </nav>
-    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <span class="site-version">v$version</span></p>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v$version</a></p>
   </div>
 </footer>
 $mermaid_script

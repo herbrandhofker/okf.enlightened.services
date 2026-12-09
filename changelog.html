@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wijzigingen — OKF Cursus</title>
+<meta name="description" content="Chronologisch overzicht van wijzigingen aan de OKF-cursus." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/changelog.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/changelog.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/changelog.html" />
+<link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/changelog.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/changelog.html" />
+<meta property="og:title" content="Wijzigingen — OKF Cursus" />
+<meta property="og:description" content="Chronologisch overzicht van wijzigingen aan de OKF-cursus." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Wijzigingen — OKF Cursus" />
+<meta name="twitter:description" content="Chronologisch overzicht van wijzigingen aan de OKF-cursus." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "Wijzigingen",
+  "headline": "Wijzigingen",
+  "description": "Chronologisch overzicht van wijzigingen aan de OKF-cursus.",
+  "url": "https://okf.enlightened.services/changelog.html",
+  "inLanguage": "nl",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  }
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 24px 40px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr);
+    gap: 18px 32px;
+    align-items: start;
+  }
+  .footer-brand a { color: #f8fafc; font-size: 15px; font-weight: 800; text-decoration: none; }
+  .footer-brand a:hover { color: #7dd3fc; }
+  .footer-brand p { margin: 6px 0 0; max-width: 36ch; line-height: 1.55; }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
+  .footer-nav a { color: #cbd5e1; text-decoration: none; }
+  .footer-nav a:hover { color: #7dd3fc; text-decoration: underline; }
+  .footer-meta {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    font-size: 12px;
+  }
+  .footer-meta a { color: #94a3b8; }
+  .site-version {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .site-version:hover { color: #7dd3fc; border-color: #38bdf8; text-decoration: none; }
+  @media (max-width: 640px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 14px; }
+    .footer-nav { justify-content: flex-start; }
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body id="top">
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/viz.html">Kennisgraaf</a>
+    <a href="https://okf.enlightened.services/en/changelog.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Wijzigingen</span></p>
+  <h1>Wijzigingen</h1>
+  <article>
+<h2 id="2026-12-09">2026-12-09</h2>
+<ul>
+<li><strong>Changelog</strong>: Publieke changelogpagina’s gegenereerd uit <code>log.md</code> en <code>en/log.md</code>; de versiebadge in de footer linkt er nu naar. De referentie-index noemt ook <code>build_all.py</code>, <code>check_site.py</code>, <code>build_changelog.py</code>, <code>Makefile</code> en <code>VERSION</code>.</li>
+<li><strong>404 &amp; toegankelijkheid</strong>: Eigen 404-pagina’s voor NL en EN met navigatie en footer; quizfeedback en dia-voortgang zijn nu <code>aria-live</code>-regio’s en de focus gaat bij diawissel naar de nieuwe kop. De deploy voert eerst <code>validate.py</code> en <code>check_site.py</code> uit.</li>
+<li><strong>Footer &amp; versie</strong>: De sitefooter heeft nu duidelijke navigatie, een taalwissel, een “naar boven”-link en een versiebadge. De versie staat centraal in <code>VERSION</code> (nu <strong>0.2</strong>) en wordt door <code>build_all.py</code> automatisch in alle footers bijgewerkt.</li>
+<li><strong>Bouw &amp; controle</strong>: <code>build_all.py</code> bouwt beide edities, beide kennisgrafen en de gecombineerde sitemap; <code>check_site.py</code> controleert links, manifests, versies en sitemaps. De Nederlandse builder genereert nu ook de <code>hreflang</code>-links en taalschakelaar.</li>
+<li><strong>Voice verwijderd</strong>: De Voice Studio, opnamepagina, TTS-generator en Playwright-presentator zijn verwijderd. De uitleg per dia blijft als tekst beschikbaar in de Course Studio; de <code>voice</code>-velden in de manifests heten nu <code>explanation</code>.</li>
+<li><strong>Engelse editie</strong>: De resterende Nederlandse voorbeelden en identifiers vertaald in Les 0, 1, 3 en 4, de Course Studio en <code>lessons-manifest.json</code>: map- en bestandsnamen, actor-ID's, bron-ID's, URL's, SQL-kolomnamen en voorbeeldbestanden.</li>
+<li><strong>Engelse editie</strong>: De Engelstalige introductie heeft nu een eigen slug (<code>00-cleanup-deduplicate-and-structure</code>); interne links, sitemap, <code>hreflang</code> en de taalwissel zijn bijgewerkt en de oude URL's verwijzen via nginx met een 301 door.</li>
+<li><strong>Conformiteit</strong>: Het YAML-etiket van <code>en/index.md</code> verwijderd. Een <code>index.md</code> onder de bundelroot is een submap-index en mag geen frontmatter hebben (<code>E004</code>); de Engelse editie is nu een vertaalde tak van dezelfde bundel. Daardoor verwijzen <code>/</code>-paden naar de gedeelde tooling en geeft <code>validate.py .</code> weer 0 fouten.</li>
+<li><strong>Naslag</strong>: De Engelse referentie-index verwijst voor de lesbouwer nu naar <code>build_html_en.py</code> in plaats van naar de Nederlandse <code>build_html.py</code>.</li>
+<li><strong>Linkfix</strong>: De verwijzing naar de verwijderde introductiepagina in dit logboek rechtgezet.</li>
+<li><strong>Engelse editie</strong>: Volledige Engelstalige versie toegevoegd onder <code>/en/</code>: landingspagina, privacy, alle acht lessen, referentiegidsen, NovaPay-showcase, Course Studio, cursusoverzicht, kennisgraaf, stemstudio en taalschakelaars tussen beide edities.</li>
+<li><strong>SEO</strong>: <code>hreflang</code>-alternatieven toegevoegd aan de Nederlandse en Engelse pagina's; de sitemap bevat nu beide talen.</li>
+<li><strong>Naslag</strong>: Engelse <code>llms.txt</code> toegevoegd en de Nederlandse <code>llms.txt</code> verwijst naar de Engelse editie.</li>
+</ul>
+<h2 id="2026-12-08">2026-12-08</h2>
+<ul>
+<li><strong>Creation</strong>: Added a Dutch introductie en installatie page (later merged into <a href="index.html">index.html</a>) based on <a href="https://okf.md">okf.md</a>, covering the three OKF rules, the official agent skill and <code>validate.sh</code>, what you need, the learning path, and an FAQ.</li>
+<li><strong>Verwijderd</strong>: De sectie "Zo start je" is verwijderd en de CTA's zijn hernoemd naar "Naar de cursus" / "Verder met de cursus", omdat de cursus al vanuit de Course Studio draait.</li>
+<li><strong>Navigation</strong>: Linked the introduction from the landing page, the Course Overview, the Course Studio topbar, the course index, and the README.</li>
+<li><strong>Intro</strong>: Kept only Google's motivation for OKF, the AI prompt under "U heeft AI in de terminal? Mogen we aannemen dat AI dan al het werk doet? Om te beginnen, doe dit commando:" split into two <code>ai&gt;</code> steps with "Nu weet de AI wat OKF is en nu:" in between, the resulting folder tree, and the contents of the three generated files.</li>
+<li><strong>Positionering</strong>: Intro opent nu met: "Het is heel simpel en deze cursus is feitelijk overbodig."</li>
+<li><strong>Correctie</strong>: De onjuiste zin "Elk bestand heeft bovenaan een etiket..." verwijderd; <code>index.md</code> en <code>log.md</code> zijn gereserveerd en niet elk bestand is een concept.</li>
+<li><strong>UX</strong>: Intro page redesigned: single centered column, genummerde stappen, terminalvensters met kopieerknoppen (alleen de twee <code>ai&gt;</code>-commando's, zonder prefix), responsive bestandskaarten en mobiele regelafbreking.</li>
+<li><strong>UX</strong>: Achtergrondkaart verwijderd; de twee OKF-paragrafen staan nu direct onder de kop, gevolgd door de "feitelijk overbodig"-regel.</li>
+<li><strong>Simplificatie</strong>: Intro teruggebracht tot één rustige kolom met platte tekst, twee commando's, resultaat en bestandsinhoud; decoratieve kaarten, stappen, chips en terminalvensters verwijderd.</li>
+<li><strong>Wording</strong>: "Laat de AI het werk doen; deze pagina..." vervangen door "AI doet al het werk, deze cursus geeft alleen achtergrondinformatie."</li>
+<li><strong>Wording</strong>: Startinstructie directer gemaakt: "AI in de terminal? Voer dit uit:"</li>
+<li><strong>UX</strong>: Kopieerlinks vervangen door een kleine kopieerknop in de codeblokken.</li>
+<li><strong>UX</strong>: "AI in de terminal? Dan voer dit uit" voorzien van een accentstreep, duidelijker hiërarchie en op twee regels gezet.</li>
+<li><strong>Structuur</strong>: De introductie staat nu op <a href="index.html">index.html</a>; de aparte introductiepagina is verwijderd en alle links zijn bijgewerkt.</li>
+<li><strong>UX</strong>: "AI doet al het werk, deze cursus geeft alleen achtergrondinformatie" prominent gemaakt als statement-blok met accentrand.</li>
+<li><strong>UX</strong>: "Naar Les 1"-knop boven "Aan de slag" verwijderd; de nadruk ligt nu op "Aan de slag".</li>
+<li><strong>Navigatie</strong>: Onderaan een prominente knop "Start cursus" toegevoegd; de "Naar Les 1"-knop is verwijderd.</li>
+<li><strong>Navigatie</strong>: "← Terug"-knop toegevoegd aan de kennisgraaf (<code>viz.html</code>) en aan de generator <code>visualize_bundle.py</code>.</li>
+<li><strong>Navigatie</strong>: Topnavigatie vereenvoudigd: "Cursusoverzicht" → "Naar cursus"; de dubbele "Start cursus"-link is verwijderd (de knop onderaan blijft).</li>
+<li><strong>Les 0</strong>: "Maak eventueel een grote backup voor je begint." toegevoegd aan de kaart, stap 2 en de geschreven les.</li>
+<li><strong>Les 0</strong>: "Vier bijna-dezelfde versies" veralgemeend naar "Meerdere bijna-dezelfde versies" (kaart, HUD en geschreven les).</li>
+<li><strong>Les 0</strong>: "Belangrijk: Na de initiële schoonmaak kan AI je helpen om de data goed te beheren." toegevoegd aan de geschreven les en de OKF-hulp-slide.</li>
+<li><strong>Les 0</strong>: "Op tafel leggen" hernoemd naar "Inventariseren"; nieuwe sectie en studio-slide "Laat AI helpen" met inventariseren, oude data opruimen, ontdubbelen en filenamen verbeteren.</li>
+<li><strong>Les 0</strong>: De vier AI-prompts staan nu direct op de kaarten zelf (en in de detailweergave).</li>
+<li><strong>Course Studio</strong>: Elke AI-kaart heeft een "Prompt"-knop die de prompt in een popup toont.</li>
+<li><strong>Course Studio</strong>: Ook de vier stappen van het 4-stappenplan (Les 0.2) hebben nu een "Prompt"-knop met popup.</li>
+<li><strong>Course Studio</strong>: Elke dia heeft nu een "Prompt"-knop; Les 0 heeft concrete prompts per dia, andere lessen een algemene prompt.</li>
+<li><strong>Course Studio</strong>: Alle kaarten in alle lessen hebben nu een "Prompt"-knop; specifieke prompts waar beschikbaar, anders een algemene prompt op basis van titel en samenvatting.</li>
+<li><strong>Les 0.7</strong>: Quiz uitgebreid met een vierde vraag over backup maken voordat AI oude data opruimt; intro, prompt en HUD bijgewerkt.</li>
+<li><strong>Les 1</strong>: Kaart "Tekstbestanden + Een Vast Etiket" bevat alleen uitleg; de prompt-knop daar is verwijderd.</li>
+<li><strong>Prompts</strong>: Alle AI-prompts in Les 0 aangescherpt; generieke fallback verwijderd—de Prompt-knop verschijnt alleen bij een specifieke, duidelijke prompt.</li>
+<li><strong>Index</strong>: Dezelfde belangrijke zin toegevoegd aan de introductietekst op <code>index.html</code>.</li>
+<li><strong>Course Studio</strong>: Transcript gepresenteerd als "📖 Uitleg bij deze dia"; voice-knoppen blijven voorlopig staan.</li>
+<li><strong>CLI</strong>: Added an optional section with the correct <code>okf-schema</code> commands (<code>init &lt;naam&gt;</code>, <code>validate --path &lt;bundel&gt;</code>), the v0.2 caveat, and the canonical repo's <code>skills/</code> and <code>samples/</code> locations.</li>
+<li><strong>Installatie</strong>: Documented the venv + symlink route for systems where <code>pip install --user</code> is blocked, including the <code>okf-schema: command not found</code> PATH troubleshooting.</li>
+<li><strong>Labs</strong>: De vijf hands-on labs zijn uit de actieve cursus verwijderd; de quizzen zijn nu de praktijkoefening. De labbestanden en lablessen zijn uit de repo verwijderd.</li>
+<li><strong>Naamgeving</strong>: Les 0 heet nu "Introductie"; badges, links, README en verwijzingen zijn bijgewerkt.</li>
+<li><strong>Voortgang</strong>: De voortgangsopslag is naar v2 gegaan; oude v1-data wordt verwijderd en dia-bezoeken worden opgeschoond.</li>
+<li><strong>SEO</strong>: robots.txt, sitemap.xml, llms.txt, OG-afbeelding, favicon, JSON-LD, canonical-URL's en statische HTML-versies van alle lessen toegevoegd. Raw Markdown krijgt <code>X-Robots-Tag: noindex</code>.</li>
+<li><strong>Tooling</strong>: <code>build_html.py</code> genereert de statische lespagina's; Mermaid-diagrammen renderen in de HTML-lessen.</li>
+<li><strong>Analytics &amp; privacy</strong>: Cloudflare Web Analytics toegevoegd aan alle publieke pagina's; een privacypagina en footerlinks toegevoegd.</li>
+</ul>
+<h2 id="2026-12-07">2026-12-07</h2>
+<ul>
+<li><strong>Leerervaring</strong>: Added local progress tracking, a "Markeer als voltooid" toggle, checkmarks in the lesson switcher, resume support, next-lesson navigation, and a new <a href="references/lessons/course-overview.html">Course Overview</a> page.</li>
+<li><strong>Consistentie</strong>: Standardised terms in the studio lessons (<code>etiket</code>, <code>lezer</code>, <code>hoofdmap</code>, <code>schrijvende agent</code>) and removed most remaining <code>§</code>/<code>consumer</code>/<code>frontmatter</code> jargon.</li>
+<li><strong>Branding</strong>: Added © 2026 enlightened.services to the course README/index, Course Studio footer, knowledge graph, and Voice Studio.</li>
+<li><strong>Update</strong>: Reworked the Les 7 final quiz (7.4) with four questions covering validation, weekly scanning, migration, and CI.</li>
+<li><strong>Clarification</strong>: Simplified Les 7.3 into two maintenance tasks: validate every change and scan weekly for stale/unverified knowledge.</li>
+<li><strong>Clarification</strong>: Simplified Les 7.2 migration into a clear before/after with plain-language error explanations.</li>
+<li><strong>Clarification</strong>: Made Les 7.1 more concrete with action-oriented card titles and example outputs.</li>
+<li><strong>Expansion</strong>: Added an overview slide to Les 7 covering validation, scanning, visualization, and CI before the migration section.</li>
+<li><strong>Update</strong>: Reworked the Les 6 quiz (6.5) with four questions covering reading, steering, conflicts, and honest enrichment.</li>
+<li><strong>Clarification</strong>: Added a concrete source-enrichment example to Les 6.4 and simplified the producer workflow.</li>
+<li><strong>Clarification</strong>: Added concrete examples to Les 6.3 showing when status wins and when trust wins in a conflict.</li>
+<li><strong>Restructure</strong>: Moved "Hoe stuur je een agent?" to Les 6.2, shifting conflicts and producer sections down.</li>
+<li><strong>Expansion</strong>: Added Les 6.4 "Hoe stuur je een agent?" covering system prompts/Agent Skills, MCP tools, and validation/attester controls.</li>
+<li><strong>Clarification</strong>: Simplified Les 6.1 with Dutch names, less jargon, concrete examples per card, and updated narration.</li>
+<li><strong>Restructure</strong>: Split Les 6's combined "Conflicten en Aanvullen" slide into "Conflicten oplossen" (reader) and "Kennis Aanvullen" (writer), keeping the lesson count.</li>
+<li><strong>Clarification</strong>: Added a clear purpose statement to Les 6: agents must read sparingly, answer honestly, and enrich carefully.</li>
+<li><strong>Clarification</strong>: Clarified that <code>attester</code> is a standard frontmatter key (not a reserved filename) and that the verification script's name is free.</li>
+<li><strong>Clarification</strong>: Rewrote Les 5.2 as three plain-language scenarios (correct, altered SQL, hallucinated value) without CLI/JSON noise, and updated narration.</li>
+<li><strong>Clarification</strong>: Explained that "uitvoeren" means running the approved code from <code># Computation</code> (or the <code>computation:</code> file), not navigating to a folder.</li>
+<li><strong>Clarification</strong>: Clarified that the attester is the controller/inspector (not the executor) in Les 5, with a "who does what" table and updated narration.</li>
+<li><strong>Clarification</strong>: Clarified the difference between <code>computations/</code> (knowledge), <code>executors/</code> (runs it), and <code>attesters/</code> (checks it) in Les 5, including annotated trees.</li>
+<li><strong>Clarification</strong>: Added a bundle tree showing where an Attested Computation lives, plus a clickable popup in Les 5.1.</li>
+<li><strong>Clarification</strong>: Added a clear purpose statement to Les 5: trustworthy numbers—the AI may not invent the calculation, only fill in the inputs.</li>
+<li><strong>Update</strong>: Rebuilt Les 4.3 with lifecycle/freshness cards and examples (<code>status</code>, <code>superseded_by</code>, <code>stale_after</code>) plus a matching three-question quiz.</li>
+<li><strong>UX</strong>: Added concrete frontmatter examples to the Dag 1, Dag 2, and Dag 5 cards in 4.2.</li>
+<li><strong>UX</strong>: Enlarged the popups to 600px and made examples wrap, removing scrollbars for normal content.</li>
+<li><strong>UX</strong>: Made the word "metriek" in 4.2 clickable with a popup showing a complete metric example.</li>
+<li><strong>Wording</strong>: Changed the Les 4.2 heading to "Hoe een lezer het vertrouwen vaststelt".</li>
+<li><strong>UX</strong>: Simplified 4.1.2 to one source and one footnote, and added clickable <code>id</code>, <code>resource</code>, <code>title</code>, and <code>[^id]</code> popups with examples.</li>
+<li><strong>Clarification</strong>: Rewrote Les 4.2 as a three-day story (AI writes, Alice reviews, AI edits) with plain-language trust outcomes and updated narration.</li>
+<li><strong>UX</strong>: Added clickable actor-form chips to 4.1 with popups explaining <code>human:</code>, <code>team:</code>, <code>process:</code>, and <code>tool/version</code>.</li>
+<li><strong>Clarification</strong>: Clarified that <code>human:</code>, <code>team:</code>, and <code>process:</code> are fixed actor forms, while the tool name in <code>tool/version</code> (e.g., <code>ai-hulp</code>) is free.</li>
+<li><strong>UX</strong>: Reordered the 4.1 tabs so "Wie is wie?" comes first, followed by "Bronnen en voetnoten"; updated the narration accordingly.</li>
+<li><strong>Clarification</strong>: Defined what a source is in Les 4.1 (the underlying document, dashboard, database, or mail—not the OKF file itself) and explained the two example sources.</li>
+<li><strong>Clarification</strong>: Expanded the 4.1 examples with step-by-step explanations for sources/footnotes and the four actor forms.</li>
+<li><strong>Clarification</strong>: Added a clear overview of Les 4: trustworthiness via four questions (origin, authorship/verification, trust level, freshness).</li>
+<li><strong>Clarification</strong>: Replaced "bewering" with the lighter "uitspraak" in Les 4, clarified the term, and updated the heading and narration.</li>
+<li><strong>Update</strong>: Reworked the Les 3 quiz (3.3) with five questions covering knowledge networks, OKF links, path rules, broken links, and the security boundary; updated narration.</li>
+<li><strong>Clarification</strong>: Rewrote Les 3.2 into four clear path examples (external, root-relative, relative, security boundary) with a building analogy.</li>
+<li><strong>UX</strong>: Added concrete link examples to the 3.1 cards (body links, label path fields, and wikilink ambiguity).</li>
+<li><strong>Clarification</strong>: Added a plain definition of an "OKF-link" (just a standard Markdown link to another bundle file) to Les 3 and updated the narration.</li>
+<li><strong>UX</strong>: Added concrete examples to the <code>index.md</code> and <code>log.md</code> popups in the Les 2 map tree.</li>
+<li><strong>Clarification</strong>: Added the "shared memory / brain of the company" metaphor to Les 3, with the nuance that OKF stores and connects knowledge while people and AI do the thinking.</li>
+<li><strong>Clarification</strong>: Added a plain-language definition of a knowledge network to Les 3, simplified the first slide's cards, and updated the narration for steps 1–6.</li>
+<li><strong>Naming</strong>: Updated Les 3–7 titles, kickers, slide navs, headings, and intros to plain Dutch, matching the written modules.</li>
+<li><strong>Update</strong>: Reworked the Les 2 quiz (2.8) with five questions covering bundles/concepts, file classification, subdirectory <code>index.md</code>, optional indexes, and YAML tags; updated narration.</li>
+<li><strong>UX</strong>: Added concrete file examples to the Les 2 "Welk Bestand Telt Mee?" cards; clicking a card now shows the example inline.</li>
+<li><strong>Clarification</strong>: Replaced "OKF-consumer" with "OKF-lezer (consumer)" in Les 2, added a plain-language definition, and updated the quiz wording.</li>
+<li><strong>Restructure</strong>: Moved the three examples to Les 2.3 and "Wat is YAML?" to 2.4 in both the studio and the written lesson; swapped the corresponding narration.</li>
+<li><strong>Expansion</strong>: Added a metrics example to the Les 2 examples slide and written lesson, so it now shows a table, a metric, and a step-by-step plan.</li>
+<li><strong>UX</strong>: Added a prominent "Bekijk de twee voorbeelden" button on the Les 2 basics slide that jumps directly to the examples slide.</li>
+<li><strong>UX</strong>: Moved the two full examples off the "De Basis" slide onto their own "Twee Voorbeelden" slide, so clicking a concept card no longer shows an unrelated example below; added narration and shifted the remaining steps.</li>
+<li><strong>Clarification</strong>: Clarified that <code>Stappenplan</code> is not a reserved word: OKF has no fixed type list, only <code>index.md</code>/<code>log.md</code> filenames are reserved; the course recommends one consistent <code>type</code> value per kind of knowledge.</li>
+<li><strong>Restructure</strong>: Made Les 2.1 and 2.2 more logical: the map structure now explains root → subfolders → concepts → index/log, and the basics go file → concept → bundle → label; the YAML extension explanation moved to 2.3.</li>
+<li><strong>Clarification</strong>: Clarified that nesting a bundle means removing the label only from the inner <code>index.md</code>; the concepts underneath keep their labels. To preserve a bundle's own metadata, keep it as a sibling root instead.</li>
+<li><strong>Clarification</strong>: Clarified that a bundle can physically sit inside another folder, but OKF treats it as one tree: a nested bundle's <code>index.md</code> cannot carry frontmatter (<code>E004</code>) and <code>/</code> paths resolve to the outer bundle root.</li>
+<li><strong>Clarification</strong>: Added a plain-language explanation of what an OKF bundle is and why it is called a bundle (a package or collection shared as one unit).</li>
+<li><strong>Clarification</strong>: Clarified the relationship between a process and a stappenplan/playbook, and that the OKF <code>type</code> name is free as long as it is used consistently.</li>
+<li><strong>Expansion</strong>: Added explanations for the example subfolders (<code>tabellen/</code>, <code>metrieken/</code>, <code>stappenplannen/</code>) in Les 2, including a "Wat staat waar?" button in the map slide and updated narration.</li>
+<li><strong>Clarification</strong>: Clarified that <code>index.md</code> is not required in every folder: the bundle-root <code>index.md</code> is strongly recommended (validator warning <code>W125</code> if missing), subdirectory indexes are optional but useful, and any subdirectory <code>index.md</code> must have no frontmatter.</li>
+<li><strong>UX</strong>: Highlighted <code>index.md</code> and <code>log.md</code> in the map tree and added clickable popups explaining their reserved meaning.</li>
+<li><strong>Clarification</strong>: Clarified that <code>kennisbank/</code> is only an example root folder name and that bundle directories are recursive/hierarchical, with the same <code>index.md</code> + concept rules at each level; added a nested example and narration.</li>
+<li><strong>Restructure</strong>: Les 2 now starts with the folder structure, followed by the four concepts, YAML, examples, and the remaining rules; the studio transcript is collapsed by default to reduce visual clutter.</li>
+<li><strong>UX</strong>: Added a persistent previous/next footer, slide progress counter, arrow-key navigation, and a dismissible "how it works" hint to the Course Studio.</li>
+<li><strong>Restructure</strong>: Reordered the written <a href="modules/02-bundles-concepts-and-frontmatter.md">Les 2</a> to match the studio: basis → map structure → YAML → examples → file classification → label rules → body → index/log → common YAML mistakes → exercise.</li>
+<li><strong>Restructure</strong>: Reordered <a href="modules/02-bundles-concepts-and-frontmatter.md">Les 2</a> into a clearer learning path: De Basis → De Mapstructuur → Wat is YAML? → Welk Bestand Telt Mee? → index.md &amp; log.md → Veelgemaakte YAML-fouten → Quiz; regenerated all lesson audio.</li>
+<li><strong>Expansion</strong>: Added a "De Mapstructuur" section and slide to <a href="modules/02-bundles-concepts-and-frontmatter.md">Les 2</a> with a complete bundle tree (root <code>index.md</code>/<code>log.md</code>, topic subfolders, per-folder <code>index.md</code>, and one concept per file); added narration and shifted the remaining slides/steps.</li>
+<li><strong>Expansion</strong>: Added a dedicated "Wat is YAML?" intermediate slide and section to <a href="modules/02-bundles-concepts-and-frontmatter.md">Les 2</a>, explaining key/value lines, lists, and indentation before presenting frontmatter; added matching narration and shifted the remaining slides/steps.</li>
+<li><strong>Expansion</strong>: Added a foundational "De Basis" slide and section to <a href="modules/02-bundles-concepts-and-frontmatter.md">Les 2</a> explaining Markdown, bundles, concepts, and YAML/frontmatter before the file-classification rules; added matching narration and shifted the remaining slides/steps.</li>
+<li><strong>Clarification</strong>: Simplified the Les 2 file-classification slide and its first three narration steps: a project folder contains many file types, but only <code>.md</code> files with a non-empty <code>type</code> are OKF concepts.</li>
+<li><strong>Clarification</strong>: Removed all Git references from Les 2 and its narration; OKF is explained as working in any folder, with no version-control tool required.</li>
+<li><strong>Clarification</strong>: Made explicit in <a href="modules/01-why-okf-and-architecture.md">Les 1</a> that OKF is not a program or database but an agreement about plain-text files and labels; updated the matching studio narration and audio.</li>
+<li><strong>Enhancement</strong>: Added a voice selector and per-step play buttons to <code>course-studio.html</code>, so the Pim, Nathalie, or custom narration can be played directly while reading the transcript.</li>
+<li><strong>Expansion</strong>: Added a "Je brondata blijven waar ze zijn" section to <a href="modules/00-opruimen-ontdubbelen-en-structureren.md">Les 0</a> and a matching "Brondata Blijft Staan" studio slide/step: OKF never moves, renames, or deletes source files; it only adds a knowledge layer that makes the knowledge reachable for AI.</li>
+<li><strong>Expansion</strong>: Added a "Waar OKF je bij deze schoonmaak mee helpt" section to <a href="modules/00-opruimen-ontdubbelen-en-structureren.md">Les 0</a>—covering <code>index.md</code>, <code>log.md</code>, source linking, and connecting mail archives, dossiers, and people—plus a matching fourth studio slide and step with new Dutch voice-overs.</li>
+<li><strong>Enhancement</strong>: Added a per-slide "Gesproken tekst" transcript panel to <code>course-studio.html</code>, so learners can read and edit the exact voice-over script while browsing any lesson. Edits save through the Voice Studio server (<code>voice_studio.mjs --studio</code>), and <code>generate_voiceovers.py --lesson &lt;id&gt; --force</code> regenerates that lesson's AI voice.</li>
+<li><strong>Update</strong>: Rewrote <a href="modules/02-bundles-concepts-and-frontmatter.md">Les 2</a> through <a href="modules/07-validation-tooling-and-knowledge-ci.md">Les 7</a> in plain Dutch, with fewer technical details and more everyday explanations, while keeping every normative rule, example, link, and lab reference intact.</li>
+<li><strong>Enhancement</strong>: Added interactive slides, choreography, and Dutch neural voice-overs (<code>pim</code> and <code>nathalie</code>) for <a href="modules/00-opruimen-ontdubbelen-en-structureren.md">Les 0: De Grote Schoonmaak</a> across <code>lessons-manifest.json</code>, <code>course-studio.html</code>, <code>voice-recorder.html</code>, and <code>play_lesson.mjs</code>, and regenerated <code>viz.html</code>.</li>
+<li><strong>Creation</strong>: Added <a href="modules/00-opruimen-ontdubbelen-en-structureren.md">Les 0: De Grote Schoonmaak</a> covering practical data cleanup, deduplication, and folder structuring prior to OKF adoption, and expanded <a href="modules/01-why-okf-and-architecture.md">Les 1</a> in plain Dutch.</li>
+<li><strong>Initialization</strong>: Created the OKF v0.3 developer course bundle root (<a href="index.md">index.md</a>) and student quickstart (<code>README.md</code>).</li>
+<li><strong>Creation</strong>: Added seven core modules under <a href="modules/">modules/</a> covering OKF architecture, YAML 1.2 frontmatter, graph linking, provenance/trust tiers, attested computations, AI agent patterns, and CI/CD tooling.</li>
+<li><strong>Creation</strong>: Added five hands-on engineering labs under <code>labs/</code> (since removed; the quizzes are now the practical exercises) and three technical quick-reference guides under <a href="references/">references/</a>.</li>
+<li><strong>Creation</strong>: Embedded the <a href="showcase/">NovaPay Showcase</a> domain concepts (<code>Table</code>, <code>Metric</code>, <code>Attested Computation</code>, and <code>Playbook</code>) together with working local SQLite executor and attester scripts in <code>references/</code>.</li>
+</ul>
+
+  </article>
+  
+  <footer class="page-footer">
+    <a href="/references/lessons/course-overview.html">← Terug naar het cursusoverzicht</a>
+    <span class="source-note"><a href="log.md">Bekijk de bron (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/">OKF Cursus</a>
+      <p>Kennis vastleggen in gewone tekst, voor mensen en AI.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Voetnavigatie">
+      <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+      <a href="/references/lessons/course-studio.html">Course Studio</a>
+      <a href="/viz.html">Kennisgraaf</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/changelog.html">Wijzigingen</a>
+      <a href="https://okf.enlightened.services/en/changelog.html" lang="en" hreflang="en">English</a>
+      <a href="#top">Naar boven ↑</a>
+    </nav>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v0.2</a></p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

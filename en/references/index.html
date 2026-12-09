@@ -202,7 +202,9 @@
     color: #94a3b8;
     font-size: 11px;
     font-variant-numeric: tabular-nums;
+    text-decoration: none;
   }
+  .site-version:hover { color: #7dd3fc; border-color: #38bdf8; text-decoration: none; }
   @media (max-width: 640px) {
     .footer-inner { grid-template-columns: 1fr; gap: 14px; }
     .footer-nav { justify-content: flex-start; }
@@ -236,11 +238,17 @@
 <li><a href="/references/scripts/scan.py">OKF v0.3 Frontmatter Scanner</a> - Scans frontmatter across an OKF bundle and filters concepts by type, tag, status, trust tier, or staleness.</li>
 <li><a href="/references/scripts/visualize_bundle.py">OKF Interactive Graph Visualizer</a> - Generates a single-file interactive HTML Knowledge Graph viewer (<code>viz.html</code>) for any OKF bundle.</li>
 <li><a href="/references/scripts/build_html_en.py">Static HTML Lesson Builder</a> - Generates the indexable English HTML versions of the Markdown lessons, with navigation, metadata and structured data.</li>
+<li><a href="/references/scripts/build_all.py">Site Builder (Both Editions)</a> - Rebuilds both language editions, both knowledge graphs and the combined sitemap.</li>
+<li><a href="/references/scripts/check_site.py">Site Checker</a> - Checks internal links, manifests, sitemaps and footer version consistency before committing or deploying.</li>
+<li><a href="/references/scripts/build_changelog.py">Changelog Builder</a> - Generates the public changelog pages from <code>log.md</code> and <code>en/log.md</code>.</li>
 <li><a href="/references/executors/run_sqlite.py">Local SQLite Computation Executor</a> - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.</li>
 <li><a href="/references/attesters/sqlite_sql_attester.py">Deterministic SQLite SQL Attester</a> - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.</li>
 <li><a href="lessons/course-studio.html">Interactive Course Studio (Introduction + Lessons 1–7)</a> - Interactive visual course player covering all eight OKF v0.3 modules (Introduction and Lessons 1–7) with YAML inspectors, simulators, quizzes, and readable per-slide explanation text.</li>
 <li><a href="lessons/course-overview.html">Course Overview &amp; Progress</a> - Overview of all lessons with local progress tracking, resume support, and direct links into the Course Studio.</li>
 <li><a href="lessons/lessons-manifest.json">Lessons Manifest &amp; Slide Explanations</a> - Declarative slide content, Playwright choreography, and per-slide explanation text for Introduction and Lessons 1–7.</li>
+<li><a href="../changelog.html">Changelog</a> - Chronological overview of changes to the course.</li>
+<li><a href="../../Makefile">Makefile</a> - Shortcuts for <code>build</code>, <code>validate</code>, <code>check</code> and <code>deploy</code>.</li>
+<li><a href="../../VERSION">Site Version</a> - Current release number, stamped into every footer.</li>
 </ul>
 
   </article>
@@ -261,10 +269,11 @@
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
       <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
+      <a href="/en/changelog.html">Changelog</a>
       <a href="https://okf.enlightened.services/references/index.html" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
     </nav>
-    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <span class="site-version">v0.2</span></p>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>
 

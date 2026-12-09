@@ -23,7 +23,7 @@ VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 SKIP_DIRS = {".git", ".github", ".playwright-demo", ".lab-workspace", ".venv", "node_modules", "__pycache__"}
 LINK_RE = re.compile(r'(?:href|src)="([^"#?]+)')
 LOC_RE = re.compile(r"<loc>https://okf\.enlightened\.services(/[^<]*)</loc>")
-VERSION_RE = re.compile(r'<span class="site-version">([^<]*)</span>')
+VERSION_RE = re.compile(r'<[^>]*class="site-version"[^>]*>([^<]*)</')
 MANIFESTS = [
     ROOT / "references/lessons/lessons-manifest.json",
     ROOT / "en/references/lessons/lessons-manifest.json",

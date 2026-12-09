@@ -12,8 +12,14 @@
 * [OKF v0.3 Frontmatter Scanner](scripts/scan.py) - Scans frontmatter across an OKF bundle and filters concepts by type, tag, status, trust tier, or staleness.
 * [OKF Interactive Graph Visualizer](scripts/visualize_bundle.py) - Generates a single-file interactive HTML Knowledge Graph viewer (`viz.html`) for any OKF bundle.
 * [Static HTML Lesson Builder](scripts/build_html.py) - Generates the indexable HTML versions of the Markdown lessons, with navigation, metadata and structured data.
+* [Site Builder (Both Editions)](scripts/build_all.py) - Rebuilds both language editions, both knowledge graphs and the combined sitemap.
+* [Site Checker](scripts/check_site.py) - Checks internal links, manifests, sitemaps and footer version consistency before committing or deploying.
+* [Changelog Builder](scripts/build_changelog.py) - Generates the public changelog pages from `log.md` and `en/log.md`.
 * [Local SQLite Computation Executor](executors/run_sqlite.py) - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.
 * [Deterministic SQLite SQL Attester](attesters/sqlite_sql_attester.py) - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.
 * [Interactive Course Studio (Introductie + Lessons 1–7)](lessons/course-studio.html) - Interactive visual course player covering all eight OKF v0.3 modules (Introductie and Lessons 1–7) with YAML inspectors, simulators, quizzes, and readable per-slide explanation text.
 * [Course Overview & Progress](lessons/course-overview.html) - Overview of all lessons with local progress tracking, resume support, and direct links into the Course Studio.
 * [Lessons Manifest & Slide Explanations](lessons/lessons-manifest.json) - Declarative slide content, Playwright choreography, and per-slide explanation text for Introductie and Lessons 1–7.
+* [Changelog](../changelog.html) - Chronological overview of changes to the course.
+* [Makefile](../Makefile) - Shortcuts for `build`, `validate`, `check` and `deploy`.
+* [Site Version](../VERSION) - Current release number, stamped into every footer.

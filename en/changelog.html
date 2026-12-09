@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Changelog — OKF Course</title>
+<meta name="description" content="Chronological overview of changes to the OKF course." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/changelog.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/changelog.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/changelog.html" />
+<link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/changelog.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/changelog.html" />
+<meta property="og:title" content="Changelog — OKF Course" />
+<meta property="og:description" content="Chronological overview of changes to the OKF course." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Changelog — OKF Course" />
+<meta name="twitter:description" content="Chronological overview of changes to the OKF course." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "Changelog",
+  "headline": "Changelog",
+  "description": "Chronological overview of changes to the OKF course.",
+  "url": "https://okf.enlightened.services/en/changelog.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  }
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 24px 40px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr);
+    gap: 18px 32px;
+    align-items: start;
+  }
+  .footer-brand a { color: #f8fafc; font-size: 15px; font-weight: 800; text-decoration: none; }
+  .footer-brand a:hover { color: #7dd3fc; }
+  .footer-brand p { margin: 6px 0 0; max-width: 36ch; line-height: 1.55; }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
+  .footer-nav a { color: #cbd5e1; text-decoration: none; }
+  .footer-nav a:hover { color: #7dd3fc; text-decoration: underline; }
+  .footer-meta {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    font-size: 12px;
+  }
+  .footer-meta a { color: #94a3b8; }
+  .site-version {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    color: #94a3b8;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .site-version:hover { color: #7dd3fc; border-color: #38bdf8; text-decoration: none; }
+  @media (max-width: 640px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 14px; }
+    .footer-nav { justify-content: flex-start; }
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body id="top">
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/changelog.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Changelog</span></p>
+  <h1>Changelog</h1>
+  <article>
+<h2 id="2026-12-09">2026-12-09</h2>
+<ul>
+<li><strong>Changelog</strong>: Public changelog pages generated from <code>log.md</code> and <code>en/log.md</code>; the footer version badge now links to them. The reference index also lists <code>build_all.py</code>, <code>check_site.py</code>, <code>build_changelog.py</code>, <code>Makefile</code> and <code>VERSION</code>.</li>
+<li><strong>404 &amp; accessibility</strong>: Language-specific 404 pages with navigation and footer; quiz feedback and slide progress are now <code>aria-live</code> regions and focus moves to the new heading on slide changes. Deployment now runs <code>validate.py</code> and <code>check_site.py</code> first.</li>
+<li><strong>Footer &amp; version</strong>: The site footer now has clear navigation, a language switch, a “back to top” link and a version badge. The version lives in <code>VERSION</code> (now <strong>0.2</strong>) and is stamped into every footer by <code>build_all.py</code>.</li>
+<li><strong>Build &amp; checks</strong>: <code>build_all.py</code> rebuilds both editions, both knowledge graphs and the combined sitemap; <code>check_site.py</code> checks links, manifests, versions and sitemaps. The Dutch builder now also emits the <code>hreflang</code> links and language switch.</li>
+<li><strong>Voice removed</strong>: Removed the Voice Studio, recording page, TTS generator and Playwright presenter. The per-slide explanation remains available as text in the Course Studio; manifest <code>voice</code> fields are now <code>explanation</code>.</li>
+<li><strong>Localization</strong>: Translated the remaining Dutch example names and identifiers in Lessons 0, 1, 3 and 4, the Course Studio and <code>lessons-manifest.json</code>: folder and file names, actor IDs, source IDs, URLs, SQL column names and example files.</li>
+<li><strong>Slug</strong>: The English Introduction now uses its own slug (<code>00-cleanup-deduplicate-and-structure</code>); internal links, sitemap, <code>hreflang</code> and the language switch were updated, and the old URLs redirect via nginx with a 301.</li>
+<li><strong>Conformance</strong>: Removed the YAML frontmatter from <code>en/index.md</code>. An <code>index.md</code> below the bundle root is a subdirectory index and must not have frontmatter (<code>E004</code>); the English edition is now a translated branch of the same bundle. As a result, <code>/</code>-rooted paths resolve to the shared tooling and <code>validate.py .</code> reports 0 errors again.</li>
+<li><strong>Reference</strong>: The English reference index now points to <code>build_html_en.py</code> for the lesson builder instead of the Dutch <code>build_html.py</code>.</li>
+</ul>
+<h2 id="2026-12-08">2026-12-08</h2>
+<ul>
+<li><strong>Creation</strong>: Added the English edition of the OKF course under <code>/en/</code>, including the introduction, all lessons, reference guides, showcase, Course Studio, course overview, knowledge graph, voice recorder and privacy page. The Dutch edition remains available at the site root.</li>
+<li><strong>Structure</strong>: The English edition mirrors the Dutch directory tree. Links to non-translated tooling (validators, executors, attesters and scripts) point at the original root paths.</li>
+<li><strong>SEO</strong>: Added <code>hreflang</code> alternates between the Dutch and English editions and included the English URLs in the sitemap.</li>
+</ul>
+<h2 id="2026-12-07">2026-12-07</h2>
+<ul>
+<li><strong>Course</strong>: Initial OKF v0.3 course with lessons, Course Studio, course overview and interactive knowledge graph.</li>
+<li><strong>Tooling</strong>: Added the bundle validator, frontmatter scanner, graph visualizer, static HTML lesson builder and local SQLite computation executor/attester.</li>
+</ul>
+<hr />
+<p>© 2026 <a href="https://enlightened.services">enlightened.services</a>. Licensed under CC-BY-4.0.</p>
+
+  </article>
+  
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="log.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/en/">OKF Course</a>
+      <p>Capture knowledge in plain text, for people and AI.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/en/references/lessons/course-overview.html">Course overview</a>
+      <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+      <a href="/en/viz.html">Knowledge graph</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="/en/changelog.html">Changelog</a>
+      <a href="https://okf.enlightened.services/changelog.html" lang="nl" hreflang="nl">Nederlands</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
