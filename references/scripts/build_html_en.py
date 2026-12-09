@@ -243,6 +243,7 @@ $json_ld
   <nav aria-label="Main navigation">
     <a href="/en/references/lessons/course-overview.html">Course overview</a>
     <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/references/lessons/course-overview.html#videos">Videos</a>
     <a href="/en/viz.html">Knowledge graph</a>
     <a href="$nl_page" lang="nl" hreflang="nl">Nederlands</a>
   </nav>

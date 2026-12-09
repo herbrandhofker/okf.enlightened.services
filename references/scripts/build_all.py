@@ -102,6 +102,48 @@ def add_search_links() -> None:
             path.write_text(updated, encoding="utf-8")
 
 
+def add_video_links() -> None:
+    """Give every page a link to the video overview in the header and footer."""
+    for path in ROOT.rglob("*.html"):
+        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+            continue
+        text = path.read_text(encoding="utf-8")
+        english = path.relative_to(ROOT).parts[0] == "en"
+        href = (
+            "/en/references/lessons/course-overview.html#videos"
+            if english
+            else "/references/lessons/course-overview.html#videos"
+        )
+        label = "Videos" if english else "Video's"
+
+        def insert(match: re.Match) -> str:
+            inner = match.group(2)
+            inner = re.sub(
+                r'\n?\s*<a href="(?:/)?(?:en/)?references/lessons/course-overview\.html#videos"[^>]*>[^<]*</a>',
+                "",
+                inner,
+            )
+            marker = re.search(r'<a [^>]*course-studio[^>]*>.*?</a>', inner, re.S)
+            if marker:
+                index = marker.end()
+            else:
+                language = re.search(r'<a [^>]*\blang="(?:en|nl)"', inner)
+                index = language.start() if language else len(inner)
+            before = inner[:index].rstrip()
+            after = inner[index:].strip()
+            updated = f'{before}\n    <a href="{href}">{label}</a>'
+            if after:
+                updated += f'\n    {after}'
+            updated += "\n  "
+            return f"{match.group(1)}{updated}{match.group(3)}"
+
+        updated = HEADER_NAV_RE.sub(insert, text)
+        updated = TOP_NAV_RE.sub(insert, updated)
+        updated = FOOTER_NAV_RE.sub(insert, updated)
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+
+
 def main() -> int:
     for command in COMMANDS:
         print(">>>", " ".join(command), flush=True)
@@ -109,6 +151,7 @@ def main() -> int:
     add_xdefault()
     stamp_version()
     add_search_links()
+    add_video_links()
     print("done: both editions, both knowledge graphs and sitemap.xml rebuilt")
     return 0
 

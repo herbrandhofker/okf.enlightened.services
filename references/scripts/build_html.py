@@ -255,6 +255,7 @@ $json_ld
   <nav aria-label="Hoofdnavigatie">
     <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
     <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/references/lessons/course-overview.html#videos">Video's</a>
     <a href="/viz.html">Kennisgraaf</a>
     <a href="$en_page" lang="en" hreflang="en">English</a>
   </nav>
