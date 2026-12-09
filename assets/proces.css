@@ -416,8 +416,6 @@ html:not(.js) .controls { display: none; }
   line-height: 1.6;
 }
 .tip strong { color: #fde68a; }
-.tool-tip { border-left-color: var(--violet); background: rgba(167, 139, 250, 0.07); }
-.tool-tip strong { color: #ddd6fe; }
 
 .controls {
   display: flex;
