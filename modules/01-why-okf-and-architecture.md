@@ -9,6 +9,10 @@ sources:
     resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md
     title: Open Knowledge Format (OKF) v0.3 Specificatie
     author: "team:okf-authors"
+  - id: coding-kitty-okf-v02
+    resource: https://www.youtube.com/watch?v=5IEXF_I-6jw
+    title: "Google OKF v0.2: Explained"
+    author: "team:coding-kitty"
 x-okfcourse-module: "01"
 x-okfcourse-duration: "45m"
 ---
@@ -52,7 +56,51 @@ Een ervaren collega zoals Sanne van de administratie weet dat uit haar hoofd (*"
 
 ---
 
-## Deel 2: Waarom zegt OKF *"If you can `cat` a file..."* en *"If you can `git clone`..."*?
+## Deel 2: Het probleem achter OKF — van YAML-hell naar een kennisgraaf
+
+Veel organisaties lopen tegen hetzelfde probleem aan. De kennis over systemen, metrieken en werkafspraken zit verspreid over:
+
+- eigen YAML-schema's per tool;
+- wiki's die na drie weken zijn vergeten;
+- verouderde codecomments;
+- de hoofden van een paar senior engineers.
+
+Daardoor moet een AI-agent bij een simpele vraag—*"hoe berekenen we de wekelijkse actieve gebruikers?"*—eerst een puzzel van losse, incompatibele bronnen leggen. Zonder vaste afspraken wordt dat onbetrouwbaar.
+
+### Waarom AI-agenten dit wél kunnen
+
+Andrej Karpathy merkte op dat taalmodellen zich niet vervelen, geen kruisverwijzingen vergeten en in één pass vijftien bestanden kunnen aanpassen. Het saaie boekhoudwerk waar mensen wiki's door laten verstoffen, is juist waar een LLM goed in is—mits je het een gestructureerd format geeft. OKF formaliseert dat als het **LLM-wiki-pattern**: een gewone map met Markdown-bestanden die mensen én agents samen kunnen onderhouden.
+
+### Wat OKF daaraan verandert
+
+- **Gewone Markdown + YAML-frontmatter.** Leesbaar met `cat`, geen SDK, database of leverancier nodig.[^okf-spec-v03]
+- **Bestandspad = identiteit.** `sales/tables/orders.md` is het concept; je hoeft geen apart ID te verzinnen.
+- **Gewone Markdown-links.** Doordat concepten naar elkaar linken, wordt je map een navigeerbare kennisgraaf.
+- **Strikte conventies.** Velden als `type`, `title` en `description` zorgen dat een wiki van het ene team zonder vertaalslag door een agent van een ander team te lezen is.
+
+### De vijf trust-vragen
+
+OKF v0.2 introduceerde vijf vragen die je in de frontmatter beantwoordt. Ze zijn ook in v0.3 de kern:
+
+| Vraag | Veld of mechanisme | Uitleg |
+| :--- | :--- | :--- |
+| **Herkomst:** waar komt dit vandaan? | `sources` | Verwijst naar de echte bron. |
+| **Vertrouwen:** wie heeft het nagekeken? | `generated` / `verified` | AI of mens, met datum. |
+| **Versheid:** is dit nog waar? | `stale_after` | Houdbaarheidsdatum. |
+| **Levensloop:** is dit de huidige versie? | `status` / `superseded_by` | Actief, verouderd of vervangen. |
+| **Attestatie:** is dit cijfer echt berekend? | `Attested Computation` | Goedgekeurd recept plus controle. |
+
+De filosofie verschuift van **beschrijven** naar **beslissen**: een agent leest eerst deze signalen en slaat onbetrouwbare of verouderde concepten over voordat hij dure tokens aan de volledige tekst besteedt.
+
+### Voorbeeld uit de praktijk
+
+Een agent genereert `revenue.md` met een omzetcijfer. De VP Finance controleert het en zet `verified`. Een agent die een directiedashboard bouwt, filtert op menselijk gecontroleerde concepten—zodat ongecontroleerde data de directie nooit bereikt. Gaat het om een dollarbedrag, dan dwingt `Attested Computation` af dat de agent het goedgekeurde queryrecept uitvoert; een deterministische attester controleert achteraf of de juiste SQL is gebruikt en blokkeert verzonnen tabellen of joins.[^coding-kitty-okf-v02]
+
+> **Versienoot:** de video hierboven behandelt OKF v0.2. Deze cursus volgt v0.3. De trust-signalen en het LLM-wiki-pattern zijn gebleven; controleer voor exacte veldnamen altijd de v0.3-specificatie.[^okf-spec-v03]
+
+---
+
+## Deel 3: Waarom zegt OKF *"If you can `cat` a file..."* en *"If you can `git clone`..."*?
 
 In de officiële handleiding van OKF vat Google Cloud de achterliggende gedachte samen in één beroemde Engelse zin:[^okf-spec-v03]
 
@@ -81,7 +129,7 @@ Bij OKF hoeft dat allemaal niet: **de map met tekstbestanden ís zelf de complet
 
 ---
 
-## Deel 3: Het etiket bovenaan elk kennisbestand (elk onderdeel uitgelegd)
+## Deel 4: Het etiket bovenaan elk kennisbestand (elk onderdeel uitgelegd)
 
 Eerst een misverstand uit de weg: **OKF is geen programma en geen database.** Het is een afspraak over hoe je gewone tekstbestanden en hun etiketten opbouwt. Je hebt dus geen nieuwe software nodig; je bestaande mappen, teksteditor en Git blijven gewoon werken. Alleen de vaste afspraken maken je kennis vindbaar en betrouwbaar.
 
@@ -135,7 +183,7 @@ In OKF leg je zo'n goedgekeurde rekensom vast in een apart bestand met `type: At
 
 ---
 
-## Deel 4: Hoe ziet een complete OKF-map eruit in de praktijk?
+## Deel 5: Hoe ziet een complete OKF-map eruit in de praktijk?
 
 Stel dat jullie kennisbank groeit naar vijftig of honderd bestanden. Hoe houd je daar overzicht in? Precies zoals in een goede **reisgids**:[^okf-spec-v03]
 
@@ -161,7 +209,7 @@ flowchart TD
 
 ---
 
-## Deel 5: Samenvatting & Korte Check
+## Deel 6: Samenvatting & Korte Check
 
 Laten we kort controleren of de hoofdgedachten van deze eerste les helder zijn:
 
@@ -183,3 +231,4 @@ Nu het totaalplaatje en het *waarom* duidelijk zijn, gaan we in [Module 2](02-bu
 - Je snapt waarom een latere AI-wijziging een menselijke controle kan laten vervallen.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie
+[^coding-kitty-okf-v02]: Coding Kitty, *Google OKF v0.2: Explained*, YouTube, https://www.youtube.com/watch?v=5IEXF_I-6jw.

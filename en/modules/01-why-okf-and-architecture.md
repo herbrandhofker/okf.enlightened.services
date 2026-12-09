@@ -9,6 +9,10 @@ sources:
     resource: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md
     title: Open Knowledge Format (OKF) v0.3 Specification
     author: "team:okf-authors"
+  - id: coding-kitty-okf-v02
+    resource: https://www.youtube.com/watch?v=5IEXF_I-6jw
+    title: "Google OKF v0.2: Explained"
+    author: "team:coding-kitty"
 x-okfcourse-module: "01"
 x-okfcourse-duration: "45m"
 ---
@@ -52,7 +56,51 @@ An experienced colleague like Sanne from accounting knows that off the top of he
 
 ---
 
-## Part 2: Why does OKF say *"If you can `cat` a file..."* and *"If you can `git clone`..."*?
+## Part 2: The problem behind OKF — from YAML hell to a knowledge graph
+
+Many organisations run into the same problem. Knowledge about systems, metrics and working agreements is scattered across:
+
+- bespoke YAML schemas per tool;
+- wikis that were abandoned after three weeks;
+- stale code comments;
+- the heads of a few senior engineers.
+
+So when an AI agent gets a simple question—*"how do we calculate weekly active users?"*—it first has to piece together a puzzle of loose, incompatible sources. Without fixed agreements, that becomes unreliable.
+
+### Why AI agents can actually do this
+
+Andrej Karpathy pointed out that language models don't get bored, don't forget cross-references, and can touch fifteen files in a single pass. The tedious bookkeeping that makes humans abandon wikis is exactly what an LLM is good at—provided you give it a structured format. OKF formalises this as the **LLM wiki pattern**: an ordinary folder of Markdown files that people and agents can maintain together.
+
+### What OKF changes
+
+- **Plain Markdown + YAML frontmatter.** Readable with `cat`; no SDK, database or vendor required.[^okf-spec-v03]
+- **File path = identity.** `sales/tables/orders.md` is the concept; you don't need to invent a separate ID.
+- **Normal Markdown links.** Because concepts link to each other, your folder becomes a navigable knowledge graph.
+- **Strict conventions.** Fields such as `type`, `title` and `description` let one team's wiki be read by another team's agent without a translation layer.
+
+### The five trust questions
+
+OKF v0.2 introduced five questions answered in the frontmatter. They remain central in v0.3:
+
+| Question | Field or mechanism | Meaning |
+| :--- | :--- | :--- |
+| **Provenance:** where did this come from? | `sources` | Points to the real source. |
+| **Trust:** who checked it? | `generated` / `verified` | AI or human, with timestamp. |
+| **Freshness:** is this still true? | `stale_after` | Expiry date. |
+| **Lifecycle:** is this the current version? | `status` / `superseded_by` | Active, deprecated or replaced. |
+| **Attestation:** was this number actually computed? | `Attested Computation` | Sanctioned recipe plus verification. |
+
+The philosophy shifts from **describing** to **deciding**: an agent reads these signals first and skips untrustworthy or stale concepts before spending expensive tokens on the full text.
+
+### A real-world example
+
+An agent generates `revenue.md` with a revenue figure. The VP of Finance reviews it and adds `verified`. An agent building an executive dashboard filters on human-reviewed concepts—so unreviewed data never reaches the executives. For a dollar figure, `Attested Computation` forces the agent to run the sanctioned query recipe; a deterministic attester checks afterwards that the correct SQL was used and blocks invented tables or joins.[^coding-kitty-okf-v02]
+
+> **Version note:** the video above covers OKF v0.2. This course follows v0.3. The trust signals and the LLM wiki pattern remain; always check the v0.3 specification for exact field names.[^okf-spec-v03]
+
+---
+
+## Part 3: Why does OKF say *"If you can `cat` a file..."* and *"If you can `git clone`..."*?
 
 In OKF's official manual, Google Cloud sums up the underlying idea in one famous English sentence:[^okf-spec-v03]
 
@@ -81,7 +129,7 @@ With OKF none of that is needed: **the folder of text files *is* the complete kn
 
 ---
 
-## Part 3: The label at the top of every knowledge file (every part explained)
+## Part 4: The label at the top of every knowledge file (every part explained)
 
 First, let's clear up a misunderstanding: **OKF is not a program and not a database.** It is an agreement about how you build ordinary text files and their labels. So you don't need new software; your existing folders, text editor and Git keep working as usual. Only the fixed agreements make your knowledge findable and reliable.
 
@@ -135,7 +183,7 @@ In OKF you record such an approved calculation in a separate file with `type: At
 
 ---
 
-## Part 4: What does a complete OKF folder look like in practice?
+## Part 5: What does a complete OKF folder look like in practice?
 
 Suppose your knowledge base grows to fifty or a hundred files. How do you keep an overview? Just like in a good **travel guide**:[^okf-spec-v03]
 
@@ -161,7 +209,7 @@ flowchart TD
 
 ---
 
-## Part 5: Summary & Quick Check
+## Part 6: Summary & Quick Check
 
 Let's briefly check whether the main ideas of this first lesson are clear:
 
@@ -183,3 +231,4 @@ Now that the big picture and the *why* are clear, in [Module 2](02-bundles-conce
 - You understand why a later AI edit can invalidate a human review.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification
+[^coding-kitty-okf-v02]: Coding Kitty, *Google OKF v0.2: Explained*, YouTube, https://www.youtube.com/watch?v=5IEXF_I-6jw.
