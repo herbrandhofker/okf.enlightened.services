@@ -1,6 +1,8 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Landing**: De “Start de cursus”-knoppen van de introductiepagina verwijderd; die pagina is zelf onderdeel van de cursus en de navigatie bovenaan blijft beschikbaar.
+* **Uitlegteksten**: De per-dia uitleg in de Course Studio is geredigeerd: spraaknotatie zoals “index punt M D” is vervangen door gewone notatie (`index.md`, `E004`, `0.3`) en typo's, dubbele spaties en Nederlands-Engelse wendingen zijn opgeschoond.
 * **Performance & toegankelijkheid**: Mermaid-diagrammen worden nu bij de build naar SVG gerenderd en gecachet; de browser laadt geen Mermaid meer. Axe-core controleert alle kernpagina’s in CI op WCAG 2.1 AA; de audit staat op 0 overtredingen.
 * **Course Studio & certificaat**: Quizscore per les, een knop naar de volgende onvoltooide les, sneltoetshints en een certificaat-/voortgangspagina met export en import van de lokale voortgang.
 * **Redactie**: De Nederlandse landing gebruikt nu consequent je/jouw, in lijn met de cursus. De Engelse editie is naar Brits Engels en natuurlijker idioom gebracht; de privacy-datum is bijgewerkt naar 9 december 2026.

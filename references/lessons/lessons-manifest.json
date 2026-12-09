@@ -336,7 +336,7 @@
           "badge": "INTRODUCTIE · STAP 1/10",
           "click": "#l0-c-oud",
           "hud": "<strong>Introductie: De Grote Schoonmaak</strong>! Voordat je OKF-etiketten plakt, ruim je eerst op—anders heb je alleen maar nette etiketten op oude rommel.",
-          "explanation": "AI kan helpen met  een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OFK labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
+          "explanation": "AI kan helpen met een grote schoonmaak! Als je een rommelige berg oude en dubbele bestanden voorziet van nette OKF-labels, heb je nog steeds rommel, alleen nu met een net label erop. Daarom beginnen we altijd met het weglaten van oude, achterhaalde ballast."
         },
         {
           "badge": "INTRODUCTIE · STAP 2/10",
@@ -369,7 +369,7 @@
           "badge": "INTRODUCTIE · STAP 6/10",
           "click": "#l0-s4",
           "hud": "<strong>Stap 4 (Structureren):</strong> Bouw een rustige ladekast met 3 tot 5 hoofdmappen in gewone platte tekst (<code>.md</code>), één onderwerp per bestand.",
-          "explanation": "En in stap vier bouw je een rustige ladekast: drie tot vijf herkenbare hoofdmappen, één onderwerp per bestand, en geschreven in gewone platte tekst. Daarmee leg je de rode loper uit voor OKF.  Maar bij al deze stappen kan AI je helpen. Maak eerst een complete backup en ga dan deze acties doen"
+          "explanation": "En in stap vier bouw je een rustige ladekast: drie tot vijf herkenbare hoofdmappen, één onderwerp per bestand, en geschreven in gewone platte tekst. Daarmee leg je de rode loper uit voor OKF. Maar bij al deze stappen kan AI je helpen. Maak eerst een complete backup en ga dan deze acties doen"
         },
         {
           "badge": "INTRODUCTIE · STAP 7/10",
@@ -1031,7 +1031,7 @@
             "#l2-dir-sub"
           ],
           "hud": "<strong>We beginnen met de map:</strong> één hoofdmap (de bundel), submappen per onderwerp, en één concept per <code>.md</code>-bestand.",
-          "explanation": "Les twee. We beginnen met de mapstructuur. Een bundel is een gewone map met submappen. De naam kennisbank is maar een voorbeeld; je mag zelf een naam kiezen. Bovenaan staan index punt M D voor de inhoudsopgave en log punt M D voor het wijzigingsdagboek. Daaronder maak je een paar herkenbare mappen, bijvoorbeeld tabellen, metrieken en stappenplannen. In tabellen staan tabeldefinities, in metrieken de KPI's en in stappenplannen de vaste procedures. In elke submap kan weer een index punt M D staan—niet verplicht, wel aanbevolen—en daarnaast de kennisbestanden zelf, zoals klantabonnementen punt M D. De structuur is hiërarchisch: een submap mag weer eigen submappen hebben, met op elk niveau een index. Elk bestand met een etiket is één concept. Houd het wel behapbaar: twee of drie niveaus is meestal genoeg."
+          "explanation": "Les twee. We beginnen met de mapstructuur. Een bundel is een gewone map met submappen. De naam kennisbank is maar een voorbeeld; je mag zelf een naam kiezen. Bovenaan staan index.md voor de inhoudsopgave en log.md voor het wijzigingsdagboek. Daaronder maak je een paar herkenbare mappen, bijvoorbeeld tabellen, metrieken en stappenplannen. In tabellen staan tabeldefinities, in metrieken de KPI's en in stappenplannen de vaste procedures. In elke submap kan weer een index.md staan—niet verplicht, wel aanbevolen—en daarnaast de kennisbestanden zelf, zoals klantabonnementen punt M D. De structuur is hiërarchisch: een submap mag weer eigen submappen hebben, met op elk niveau een index. Elk bestand met een etiket is één concept. Houd het wel behapbaar: twee of drie niveaus is meestal genoeg."
         },
         {
           "badge": "LES 2 · STAP 2/12",
@@ -1082,25 +1082,25 @@
           "badge": "LES 2 · STAP 8/12",
           "click": "#nav-6",
           "hud": "<strong>Gereserveerde bestanden:</strong> Alleen de <code>index.md</code> in de hoofdmap mag een etiket hebben; in submappen nooit (foutcode <code>E004</code>)!",
-          "explanation": "De bestandsnamen index punt M D en log punt M D zijn gereserveerd. Belangrijk detail: alleen de index in de hoofdmap mag een etiket bevatten; in submappen levert een etiket direct foutcode E nul nul vier op."
+          "explanation": "De bestandsnamen index.md en log.md zijn gereserveerd. Belangrijk detail: alleen de index in de hoofdmap mag een etiket bevatten; in submappen levert een etiket direct foutcode E004 op."
         },
         {
           "badge": "LES 2 · STAP 9/12",
           "click": "#l2-res-log",
           "hud": "<code>log.md</code> heeft óók nooit een etiket (<code>E006</code>) en zet ISO-datums (<code>## YYYY-MM-DD</code>) van nieuw naar oud.",
-          "explanation": "Ook log punt M D heeft nooit een etiket, en groepeert wijzigingen van nieuw naar oud onder verplichte jaar-maand-dag datumkoppen."
+          "explanation": "Ook log.md heeft nooit een etiket, en groepeert wijzigingen van nieuw naar oud onder verplichte jaar-maand-dag datumkoppen."
         },
         {
           "badge": "LES 2 · STAP 10/12",
           "click": "#nav-7",
           "hud": "<strong>YAML 1.2 Valkuilen:</strong> Pas op voor ongeqoute versienummers (<code>0.3</code>), komma-strings bij <code>tags</code> en dubbele YAML-keys (<code>E007</code>)!",
-          "explanation": "Let bij YAML goed op drie klassieke fouten: zet versienummers zoals nul punt drie altijd tussen aanhalingstekens, voorkom dubbele keys, en schrijf tags nooit als komma-gescheiden tekst."
+          "explanation": "Let bij YAML goed op drie klassieke fouten: zet versienummers zoals 0.3 altijd tussen aanhalingstekens, voorkom dubbele keys, en schrijf tags nooit als komma-gescheiden tekst."
         },
         {
           "badge": "LES 2 · STAP 11/12",
           "click": "#l2-yaml-good",
           "hud": "Zo hoort het: <code>tags: [billing, mrr, tier-1]</code> als YAML-lijst, en eigen velden met de veilige <code>x-</code> prefix!",
-          "explanation": "Gebruik voor tags altijd een echte YAML lijst tussen blokhaken, en geef eigen uitbreidingsvelden de prefix x streepje, zoals x streepje novapay streepje owner."
+          "explanation": "Gebruik voor tags altijd een echte YAML lijst tussen blokhaken, en geef eigen uitbreidingsvelden de prefix x-, zoals x- novapay streepje owner."
         },
         {
           "badge": "LES 2 · STAP 12/12",
@@ -1313,7 +1313,7 @@
           "badge": "LES 3 · STAP 5/7",
           "click": "#l3-res-sec",
           "hud": "<strong>Veiligheidsgrens:</strong> een pad of symlink buiten de hoofdmap wordt nooit gelezen.",
-          "explanation": "En de veiligheidsregel: wijst een pad of symlink buiten de hoofdmap, zoals naar etc passwd, dan mag een lezer dat bestand nooit van de lokale schijf lezen."
+          "explanation": "En de veiligheidsregel: wijst een pad of symlink buiten de hoofdmap, zoals naar etc/passwd, dan mag een lezer dat bestand nooit van de lokale schijf lezen."
         },
         {
           "badge": "LES 3 · STAP 6/7",
@@ -1492,7 +1492,7 @@
           "badge": "LES 4 · STAP 1/7",
           "click": "#l4-actors",
           "hud": "<strong>Les 4: betrouwbaarheid.</strong> We beginnen met wie wie is: alleen <code>human:naam</code> telt als human-reviewed; team, process en tool zijn machine-confirmed.",
-          "explanation": "Les vier. Deze les gaat over betrouwbaarheid: waar komt de informatie vandaan, wie schreef haar en wie keek haar na, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel? We beginnen met wie wie is. Alleen human: naam is een echt persoon en telt als human-reviewed. Een team, een automatische controle of een AI-tool telt als machine-confirmed, omdat niet vastligt welke persoon heeft getekend."
+          "explanation": "Les vier. Deze les gaat over betrouwbaarheid: waar komt de informatie vandaan, wie schreef de tekst en wie controleerde hem, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel? We beginnen met wie wie is. Alleen human: naam is een echt persoon en telt als human-reviewed. Een team, een automatische controle of een AI-tool telt als machine-confirmed, omdat niet vastligt welke persoon heeft getekend."
         },
         {
           "badge": "LES 4 · STAP 2/7",
@@ -1709,13 +1709,13 @@
           "badge": "LES 5 · STAP 2/7",
           "click": "#l5-c2",
           "hud": "De gouden regel: het LLM mag <strong>alléén</strong> waarden invullen voor gedeclareerde <code>parameters</code>, nooit de code onder <code># Computation</code> wijzigen!",
-          "explanation": "De gouden regel luidt: de AI agent mag uitsluitend waarden invullen voor gedeclareerde parameters, zoals billing month, en mag nooit zelf de SQL onder Computation aanpassen."
+          "explanation": "De gouden regel luidt: de AI-agent mag uitsluitend waarden invullen voor gedeclareerde parameters, zoals billing month, en mag nooit zelf de SQL onder Computation aanpassen."
         },
         {
           "badge": "LES 5 · STAP 3/7",
           "click": "#l5-c4",
           "hud": "De <code>attester</code> is de <strong>controleur</strong>: code zonder AI die kijkt of het juiste recept is uitgevoerd en of het getal klopt.",
-          "explanation": "De attester is de controleur. Het is pure code zonder taalmodel. Hij kijkt aan de hand van het ontvangstbewijs of precies de goedgekeurde berekening heeft gedraaid en of het getoonde getal klopt. De executor voert uit; de attester controleert."
+          "explanation": "De attester is de controleur. Het is pure code zonder taalmodel. Hij kijkt aan de hand van het ontvangstbewijs of precies de goedgekeurde berekening is uitgevoerd en of het getoonde getal klopt. De executor voert uit; de attester controleert."
         },
         {
           "badge": "LES 5 · STAP 4/7",
@@ -1953,7 +1953,7 @@
           "badge": "LES 6 · STAP 2/7",
           "click": "#l6-funnel",
           "hud": "<strong>Drie stappen:</strong> inhoudsopgave lezen ➔ etiketten scannen ➔ alleen de relevante concepten openen. Dat scheelt 99% tokens.",
-          "explanation": "Gebruik daarom drie stappen. Lees eerst de inhoudsopgave van de bundel. Scan daarna alleen de etiketten, bijvoorbeeld met scan punt py. Open dan alleen de twee of drie relevante concepten. Zo gebruik je ongeveer drieduizend achthonderd tokens in plaats van vierhonderdtwintigduizend."
+          "explanation": "Gebruik daarom drie stappen. Lees eerst de inhoudsopgave van de bundel. Scan daarna alleen de etiketten, bijvoorbeeld met scan.py. Open dan alleen de twee of drie relevante concepten. Zo gebruik je ongeveer drieduizend achthonderd tokens in plaats van vierhonderdtwintigduizend."
         },
         {
           "badge": "LES 6 · STAP 3/7",
@@ -1968,7 +1968,7 @@
             "#l6-stuur-tools"
           ],
           "hud": "<strong>Sturen = instructie + gereedschap + controle.</strong> Een systeemprompt of Agent Skill, een MCP-server met beperkte tools, en validate.py/attester achteraf.",
-          "explanation": "Een agent volgt je regels niet vanzelf. Je stuurt hem met drie dingen. Eerst een duidelijke instructie: lees de inhoudsopgave, scan de etiketten, open weinig concepten. De officiële okf consume skill is zo'n instructie. Dan beperkte gereedschappen: een MCP server met alleen zoeken, lezen en berekenen. En ten slotte controle: validate punt py, scan punt py en de attester maken fouten zichtbaar."
+          "explanation": "Een agent volgt je regels niet vanzelf. Je stuurt hem met drie dingen. Eerst een duidelijke instructie: lees de inhoudsopgave, scan de etiketten, open weinig concepten. De officiële OKF-consume-skill is zo'n instructie. Dan beperkte gereedschappen: een MCP server met alleen zoeken, lezen en berekenen. En ten slotte controle: validate.py, scan.py en de attester maken fouten zichtbaar."
         },
         {
           "badge": "LES 6 · STAP 5/7",
@@ -1980,7 +1980,7 @@
           "badge": "LES 6 · STAP 6/7",
           "click": "#nav-4",
           "hud": "<strong>Kennis aanvullen:</strong> eerst de technische bron, dan een beperkte lijst documenten. Alleen feiten met een bron; nooit zelf <code>verified</code> verzinnen.",
-          "explanation": "Een schrijvende agent werkt in twee rondes. Eerst leest hij de technische bron en maakt een kaal concept. Daarna leest hij een beperkte lijst goedgekeurde documenten en vult het concept aan met bronnen en voetnoten. Daarbij gelden harde regels: alleen feiten met een bron, generated op je eigen naam, nooit zelf verified toevoegen, en berekeningen alleen kopiëren uit goedgekeurde bestanden.",
+          "explanation": "Een schrijvende agent werkt in twee rondes. Eerst leest hij de technische bron en maakt een eerste concept. Daarna leest hij een beperkte lijst goedgekeurde documenten en vult het concept aan met bronnen en voetnoten. Daarbij gelden harde regels: alleen feiten met een bron, generated op je eigen naam, nooit zelf verified toevoegen, en berekeningen alleen kopiëren uit goedgekeurde bestanden.",
           "extraClicks": [
             "#l6-producer"
           ]
@@ -2171,13 +2171,13 @@
             "#l7-overview-control"
           ],
           "hud": "<strong>Les 7 gaat over onderhoud:</strong> controleren met <code>validate.py</code>, opsporen met <code>scan.py</code>, bekijken met de kennisgraaf, en automatiseren in CI.",
-          "explanation": "De laatste les. Een kennisbank is nooit af. Je leert vier dingen: controleren met validate punt py, opsporen met scan punt py, bekijken met de kennisgraaf, en automatiseren in je CI. Zo voorkom je dat fouten en verouderde kennis stilletjes blijven staan."
+          "explanation": "De laatste les. Een kennisbank is nooit af. Je leert vier dingen: controleren met validate.py, opsporen met scan.py, bekijken met de kennisgraaf, en automatiseren in je CI. Zo voorkom je dat fouten en verouderde kennis stilletjes blijven staan."
         },
         {
           "badge": "LES 7 · STAP 2/7",
           "click": "#nav-2",
           "hud": "<strong>Migratie:</strong> een oude v0.2-bundel heeft 4 fouten en 5 waarschuwingen. <code>validate.py</code> wijst ze aan.",
-          "explanation": "We beginnen met een oude bundel. validate punt py vindt vier fouten en vijf waarschuwingen. De belangrijkste: een etiket op een submap-index, een etiket in log punt M D, een verkeerde datum, en een dubbele sleutel.",
+          "explanation": "We beginnen met een oude bundel. validate.py vindt vier fouten en vijf waarschuwingen. De belangrijkste: een etiket op een submap-index, een etiket in log.md, een verkeerde datum, en een dubbele sleutel.",
           "extraClicks": [
             "#l7-mig-before"
           ]
@@ -2186,19 +2186,19 @@
           "badge": "LES 7 · STAP 3/7",
           "click": "#l7-mig-after",
           "hud": "Na het verwijderen van etiketten op submap-indexen en in <code>log.md</code> (<code>E004</code>/<code>E006</code>), samenvoegen van <code>tags</code> en toevoegen van <code>/</code> op padvelden slaagt <code>--strict</code>!",
-          "explanation": "Na de reparatie is de bundel weer gezond. De etiketten staan alleen nog waar ze horen, de datum in log punt M D is goed, de paden beginnen met een schuine streep, en validate punt py slaagt in strict mode."
+          "explanation": "Na de reparatie is de bundel weer gezond. De etiketten staan alleen nog waar ze horen, de datum in log.md is goed, de paden beginnen met een schuine streep, en validate.py slaagt in strict mode."
         },
         {
           "badge": "LES 7 · STAP 4/7",
           "click": "#nav-3",
           "hud": "<strong>Bij elke wijziging:</strong> <code>validate.py --strict</code> blokkeert fouten. Alleen <code>README.md</code> mag de W120-waarschuwing houden.",
-          "explanation": "Bij elke voorgestelde wijziging draait validate punt py automatisch. Zijn er fouten, dan gaat de wijziging niet door. Alleen README punt M D mag die ene waarschuwing houden."
+          "explanation": "Bij elke voorgestelde wijziging draait validate.py automatisch. Zijn er fouten, dan gaat de wijziging niet door. Alleen README punt M D mag die ene waarschuwing houden."
         },
         {
           "badge": "LES 7 · STAP 5/7",
           "click": "#l7-cli-audit",
           "hud": "<strong>Elke week:</strong> <code>scan.py --stale</code> en <code>--unverified</code> laten zien welke kennis om hercontrole vraagt.",
-          "explanation": "En elke week scant scan punt py op verouderde en onbevestigde kennis. Zo zie je ook zonder wijzigingen welke onderwerpen om hercontrole vragen."
+          "explanation": "En elke week scant scan.py op verouderde en onbevestigde kennis. Zo zie je ook zonder wijzigingen welke onderwerpen om hercontrole vragen."
         },
         {
           "badge": "LES 7 · STAP 6/7",
@@ -2217,7 +2217,7 @@
           "openViz": true,
           "vizNode": "showcase/computations/churn-rate-quarterly",
           "hud": "🎓 <strong>Alle 7 lessen voltooid!</strong> Rechts zie je <code>churn-rate-quarterly</code> met de oranje <strong>verouderd</strong>-badge.",
-          "explanation": "Kijk rechts naar de oranje verouderd-badge op churn rate quarterly: precies zoals de validator voorspelde. Gefeliciteerd, je hebt alle zeven lessen voltooid!"
+          "explanation": "Kijk rechts naar de oranje verouderd-badge op Quarterly Churn Rate: precies zoals de validator voorspelde. Gefeliciteerd, je hebt alle zeven lessen voltooid!"
         }
       ],
       "shortLabel": "Les 7"

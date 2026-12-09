@@ -148,6 +148,7 @@ $json_ld
     overflow-x: auto;
   }
   .mermaid-figure svg { max-width: 100%; height: auto; }
+  .mermaid-figure:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
   table {
     width: 100%;
     border-collapse: collapse;

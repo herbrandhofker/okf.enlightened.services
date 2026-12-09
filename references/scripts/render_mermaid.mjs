@@ -102,7 +102,7 @@ for (const file of files) {
     const hash = hashOf(raw);
     const svg = svgByHash.get(hash);
     if (!svg) throw new Error(`missing rendered SVG for ${hash}`);
-    return `<figure class="mermaid-figure">${svg}</figure>`;
+    return `<figure class="mermaid-figure" tabindex="0">${svg}</figure>`;
   });
   if (updated !== text) await writeFile(file, updated, "utf8");
 }

@@ -1,6 +1,8 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Landing**: Removed the “Start the course” buttons from the introduction page; the page is itself part of the course, and the top navigation remains available.
+* **Explanations**: Redacted the per-slide Course Studio explanations: speech notation such as “index dot M D” is replaced by normal notation (`index.md`, `E004`, `0.3`), and typos, double spaces and Dutch-English phrasing were cleaned up.
 * **Performance & accessibility**: Mermaid diagrams are now rendered to cached SVG at build time; the browser no longer loads Mermaid. Axe-core checks all key pages in CI against WCAG 2.1 AA; the audit currently reports 0 violations.
 * **Course Studio & certificate**: Per-lesson quiz score, a next-unfinished-lesson button, keyboard hints and a certificate/progress page with local progress export and import.
 * **Editing**: The Dutch landing page now consistently uses je/jouw, matching the course. The English edition was standardised to British English with more natural idioms; the privacy date was updated to 9 December 2026.

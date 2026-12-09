@@ -369,7 +369,7 @@
           "badge": "INTRODUCTION · STEP 6/10",
           "click": "#l0-s4",
           "hud": "<strong>Step 4 (Structure):</strong> Build a calm filing cabinet with 3 to 5 top-level folders in ordinary plain text (<code>.md</code>), one topic per file.",
-          "explanation": "And in step four you build a calm filing cabinet: three to five recognisable top-level folders, one topic per file, written in ordinary plain text. That rolls out the red carpet for OKF. But AI can help you with all these steps. Make a complete backup first, then carry out these actions."
+          "explanation": "And in step four you build a calm filing cabinet: three to five recognisable top-level folders, one topic per file, written in ordinary plain text. That lays a solid foundation for OKF. But AI can help you with all these steps. Make a complete backup first, then carry out these actions."
         },
         {
           "badge": "INTRODUCTION · STEP 7/10",
@@ -396,7 +396,7 @@
             "#l0-source-ai"
           ],
           "hud": "<strong>Source data stays yours:</strong> OKF moves or deletes nothing. You just work in your own programs; on top of that, OKF explains what knowledge exists and makes it easily accessible to AI.",
-          "explanation": "And this is important: OKF does not touch your source data. Your emails, case files and spreadsheets stay exactly where they are. You add new files or delete them as you are used to, in your own programs. On top of that, OKF adds a knowledge layer: it describes what knowledge the sources contain, where you can find it and how reliable it is. That makes the knowledge easily accessible to AI, while the source data itself remains untouched."
+          "explanation": "And this is important: OKF does not touch your source data. Your emails, case files and spreadsheets stay exactly where they are. You add new files or delete them as you normally would, in your own programs. On top of that, OKF adds a knowledge layer: it describes what knowledge the sources contain, where you can find it and how reliable it is. That makes the knowledge easily accessible to AI, while the source data itself remains untouched."
         },
         {
           "badge": "INTRODUCTION · STEP 10/10",
@@ -1031,7 +1031,7 @@
             "#l2-dir-sub"
           ],
           "hud": "<strong>We start with the folder:</strong> one root folder (the bundle), subfolders by topic, and one concept per <code>.md</code> file.",
-          "explanation": "Lesson two. We start with the folder structure. A bundle is an ordinary folder with subfolders. The name knowledge-base is just an example; you can choose a name yourself. At the top are index dot M D for the table of contents and log dot M D for the change log. Below that you create a few recognizable folders, for example tables, metrics and playbooks. tables holds table definitions, metrics holds the KPIs, and playbooks holds the fixed procedures. Each subfolder can have its own index dot M D—not required, but recommended—and next to it the knowledge files themselves, such as customer-subscriptions dot M D. The structure is hierarchical: a subfolder may have its own subfolders again, with an index at every level. Every file with a label is one concept. Keep it manageable: two or three levels is usually enough."
+          "explanation": "Lesson two. We start with the folder structure. A bundle is an ordinary folder with subfolders. The name knowledge-base is just an example; you can choose a name yourself. At the top are index.md for the table of contents and log.md for the change log. Below that you create a few recognizable folders, for example tables, metrics and playbooks. tables holds table definitions, metrics holds the KPIs, and playbooks holds the fixed procedures. Each subfolder can have its own index.md—not required, but recommended—and next to it the knowledge files themselves, such as customer-subscriptions dot M D. The structure is hierarchical: a subfolder may have its own subfolders again, with an index at every level. Every file with a label is one concept. Keep it manageable: two or three levels is usually enough."
         },
         {
           "badge": "LESSON 2 · STEP 2/12",
@@ -1082,25 +1082,25 @@
           "badge": "LESSON 2 · STEP 8/12",
           "click": "#nav-6",
           "hud": "<strong>Reserved files:</strong> Only the <code>index.md</code> in the root folder may have a label; in subfolders never (error code <code>E004</code>)!",
-          "explanation": "The file names index dot M D and log dot M D are reserved. Important detail: only the index in the root folder may contain a label; in subfolders a label immediately produces error code E zero zero four."
+          "explanation": "The file names index.md and log.md are reserved. Important detail: only the index in the root folder may contain a label; in subfolders a label immediately produces error code E004."
         },
         {
           "badge": "LESSON 2 · STEP 9/12",
           "click": "#l2-res-log",
           "hud": "<code>log.md</code> also never has a label (<code>E006</code>) and lists ISO dates (<code>## YYYY-MM-DD</code>) from newest to oldest.",
-          "explanation": "log dot M D also never has a label, and groups changes from newest to oldest under required year-month-day date headings."
+          "explanation": "log.md also never has a label, and groups changes from newest to oldest under required year-month-day date headings."
         },
         {
           "badge": "LESSON 2 · STEP 10/12",
           "click": "#nav-7",
           "hud": "<strong>YAML 1.2 pitfalls:</strong> Watch out for unquoted version numbers (<code>0.3</code>), comma strings in <code>tags</code> and duplicate YAML keys (<code>E007</code>)!",
-          "explanation": "Watch for three classic YAML mistakes: always put version numbers such as zero point three in quotes, avoid duplicate keys, and never write tags as comma-separated text."
+          "explanation": "Watch for three classic YAML mistakes: always put version numbers such as 0.3 in quotes, avoid duplicate keys, and never write tags as comma-separated text."
         },
         {
           "badge": "LESSON 2 · STEP 11/12",
           "click": "#l2-yaml-good",
           "hud": "This is how it should be: <code>tags: [billing, mrr, tier-1]</code> as a YAML list, and custom fields with the safe <code>x-</code> prefix!",
-          "explanation": "Always use a real YAML list in square brackets for tags, and give custom extension fields the prefix x dash, such as x dash novapay dash owner."
+          "explanation": "Always use a real YAML list in square brackets for tags, and give custom extension fields the prefix x-, such as x- novapay dash owner."
         },
         {
           "badge": "LESSON 2 · STEP 12/12",
@@ -1492,7 +1492,7 @@
           "badge": "LESSON 4 · STEP 1/7",
           "click": "#l4-actors",
           "hud": "<strong>Lesson 4: reliability.</strong> We start with who is who: only <code>human:name</code> counts as human-reviewed; team, process and tool are machine-confirmed.",
-          "explanation": "Lesson four. This lesson is about reliability: where does the information come from, who wrote it and who reviewed it, how much trust can you place in it, and is it still current? We start with who is who. Only human: name is a real person and counts as human-reviewed. A team, an automated check or an AI tool counts as machine-confirmed, because it is not fixed which person signed off."
+          "explanation": "Lesson four. This lesson is about reliability: where does the information come from, who wrote it and who reviewed it, how much trust can you place in it, and is it still current? We start with who is who. Only human:name is a real person and counts as human-reviewed. A team, an automated check or an AI tool counts as machine-confirmed, because it is not fixed which person signed off."
         },
         {
           "badge": "LESSON 4 · STEP 2/7",
@@ -1756,7 +1756,7 @@
         {
           "nav": "1. Targeted Search",
           "heading": "Why you never put all files in a single prompt",
-          "intro": "This lesson is about the role of the AI agent. An agent must do three things well: read frugally (not everything in the prompt), answer honestly (with sources and what it does not know), and add knowledge carefully (without inventing facts). We start with frugal reading.",
+          "intro": "This lesson is about the role of the AI agent. An agent must do three things well: read sparingly (not everything in the prompt), answer honestly (with sources and what it does not know), and add knowledge carefully (without inventing facts). We start with frugal reading.",
           "cards": [
             {
               "id": "l6-dump",
@@ -1854,7 +1854,7 @@
             {
               "id": "l6-producer",
               "label": "1. How it works",
-              "code": "Step 1: read the technical source\n  → columns, types, provenance\n  → create a bare concept\n\nStep 2: read a limited list of approved documents\n  → add sources and [^id] footnotes\n\nHard rules:\n- write only facts with a source\n- set generated to your own tool name\n- never add verified yourself\n- copy computations only from approved files",
+              "code": "Step 1: read the technical source\n  → columns, types, provenance\n  → create a first draft\n\nStep 2: read a limited list of approved documents\n  → add sources and [^id] footnotes\n\nHard rules:\n- write only facts with a source\n- set generated to your own tool name\n- never add verified yourself\n- copy computations only from approved files",
               "note": "That way you prevent the knowledge base from filling up with convincingly sounding untruths. The official skills help, but the habits matter more."
             },
             {
@@ -1947,13 +1947,13 @@
           "badge": "LESSON 6 · STEP 1/7",
           "click": "#l6-dump",
           "hud": "<strong>Lesson 6 is about the role of the AI agent:</strong> reading frugally, answering honestly and adding knowledge carefully. We start with frugal reading.",
-          "explanation": "Lesson six. This lesson is about the role of the AI agent. An agent must do three things well: read frugally, answer honestly and add knowledge carefully. We start with frugal reading. Loading all three hundred files in one prompt wastes hundreds of thousands of tokens and causes confusion."
+          "explanation": "Lesson six. This lesson is about the role of the AI agent. An agent must do three things well: read sparingly, answer honestly and add knowledge carefully. We start with frugal reading. Loading all three hundred files in one prompt wastes hundreds of thousands of tokens and causes confusion."
         },
         {
           "badge": "LESSON 6 · STEP 2/7",
           "click": "#l6-funnel",
           "hud": "<strong>Three steps:</strong> read the table of contents ➔ scan labels ➔ open only the relevant concepts. That saves 99% of tokens.",
-          "explanation": "So use three steps. First read the bundle's table of contents. Then scan only the labels, for example with scan.py. Then open only the two or three relevant concepts. That way you use about three thousand eight hundred tokens instead of four hundred twenty thousand."
+          "explanation": "So use three steps. First read the bundle's table of contents. Then scan only the labels, for example with scan.py. Then open only the two or three relevant concepts. That way you use about about 3,800 tokens instead of four hundred twenty thousand."
         },
         {
           "badge": "LESSON 6 · STEP 3/7",
@@ -1968,7 +1968,7 @@
             "#l6-steer-tools"
           ],
           "hud": "<strong>Steering = instruction + tools + check.</strong> A system prompt or Agent Skill, an MCP server with limited tools, and validate.py/attester afterwards.",
-          "explanation": "An agent does not follow your rules by itself. You steer it with three things. First a clear instruction: read the table of contents, scan the labels, open few concepts. The official okf consume skill is one such instruction. Then limited tools: an MCP server with only search, read and compute. And finally a check: validate.py, scan.py and the attester make errors visible."
+          "explanation": "An agent does not follow your rules by itself. You steer it with three things. First a clear instruction: read the table of contents, scan the labels, open few concepts. The official OKF consume skill is one such instruction. Then limited tools: an MCP server with only search, read and compute. And finally a check: validate.py, scan.py and the attester make errors visible."
         },
         {
           "badge": "LESSON 6 · STEP 5/7",
@@ -1980,7 +1980,7 @@
           "badge": "LESSON 6 · STEP 6/7",
           "click": "#nav-4",
           "hud": "<strong>Adding knowledge:</strong> first the technical source, then a limited list of documents. Only facts with a source; never invent <code>verified</code> yourself.",
-          "explanation": "A writing agent works in two rounds. First it reads the technical source and creates a bare concept. Then it reads a limited list of approved documents and adds sources and footnotes to the concept. Hard rules apply: only facts with a source, generated in your own name, never add verified yourself, and copy computations only from approved files.",
+          "explanation": "A writing agent works in two rounds. First it reads the technical source and creates a first draft. Then it reads a limited list of approved documents and adds sources and footnotes to the concept. Hard rules apply: only facts with a source, generated in your own name, never add verified yourself, and copy computations only from approved files.",
           "extraClicks": [
             "#l6-producer"
           ]
@@ -2217,7 +2217,7 @@
           "openViz": true,
           "vizNode": "showcase/computations/churn-rate-quarterly",
           "hud": "🎓 <strong>All 7 lessons completed!</strong> On the right you see <code>churn-rate-quarterly</code> with the orange <strong>stale</strong> badge.",
-          "explanation": "Look on the right at the orange stale badge on churn rate quarterly: exactly as the validator predicted. Congratulations, you have completed all seven lessons!"
+          "explanation": "Look on the right at the orange stale badge on Quarterly Churn Rate: exactly as the validator predicted. Congratulations, you have completed all seven lessons!"
         }
       ],
       "shortLabel": "Lesson 7"
