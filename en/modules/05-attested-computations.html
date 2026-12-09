@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson 5: Important figures that an AI must not make up itself — OKF Course</title>
+<meta name="description" content="How you record a sanctioned computation as a kind of sealed recipe, so that an AI may only fill in the input and a check program afterwards proves that the f..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/05-attested-computations.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/05-attested-computations.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/05-attested-computations.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/05-attested-computations.html" />
+<meta property="og:title" content="Lesson 5: Important figures that an AI must not make up itself — OKF Course" />
+<meta property="og:description" content="How you record a sanctioned computation as a kind of sealed recipe, so that an AI may only fill in the input and a check program afterwards proves that the f..." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lesson 5: Important figures that an AI must not make up itself — OKF Course" />
+<meta name="twitter:description" content="How you record a sanctioned computation as a kind of sealed recipe, so that an AI may only fill in the input and a check program afterwards proves that the f..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lesson 5: Important figures that an AI must not make up itself",
+  "headline": "Lesson 5: Important figures that an AI must not make up itself",
+  "description": "How you record a sanctioned computation as a kind of sealed recipe, so that an AI may only fill in the input and a check program afterwards proves that the f...",
+  "url": "https://okf.enlightened.services/en/modules/05-attested-computations.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner to advanced"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/modules/05-attested-computations.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Lesson 5: Important figures that an AI must not make up itself</span></p>
+  <h1>Lesson 5: Important figures that an AI must not make up itself</h1>
+  <article>
+<p>In short, this lesson is about <strong>reliable figures</strong>: the AI must not invent the computation itself—it may only fill in the input.</p>
+<h2 id="what-this-lesson-covers">What this lesson covers</h2>
+<p>Ask an AI: <em>"What was our revenue last month?"</em> And you often get a beautiful, convincing answer. But is it correct?</p>
+<p>A language model is good at language, not at arithmetic. It may easily forget a filter, pick the wrong month or round a number that must not be rounded. For important figures that is unacceptable.</p>
+<p>OKF solves this with an <strong>Attested Computation</strong>: a sanctioned computation that is fixed like a sealed recipe. The AI may only fill in the ingredients—the month, for example. It must not touch the computation itself. A check program verifies afterwards that exactly the sanctioned recipe was used.</p>
+<hr />
+<h2 id="part-1-the-problem-with-just-write-a-query">Part 1: The problem with "just write a query"</h2>
+<p>Suppose an AI writes its own SQL query for monthly revenue every time. Then this happens:</p>
+<ul>
+<li>On Tuesday it writes <code>status = 'active'</code>, but forgets to exclude trial subscriptions.</li>
+<li>On Wednesday it divides annual subscriptions by 12, but rounds halfway through.</li>
+<li>On Thursday it misreads the outcome and mentions a different number in its answer.</li>
+</ul>
+<p>Every time the answer looks convincing. And every time it can be just a little different.</p>
+<p>The solution is simple: <strong>record the computation once, approve it, and let the AI only point to it afterwards.</strong></p>
+<blockquote>
+<p><strong>The golden rule:</strong> the AI may only fill in values for the input fields that were agreed in advance. It may not modify the computation, add filters or invent a different query. A check program—without AI—verifies that the correct computation was executed and that the displayed figure matches the outcome.</p>
+</blockquote>
+<p>Note: OKF does not execute any code itself. OKF only records the agreement between the computation, the program that executes it and the program that checks it.</p>
+<hr />
+<h2 id="part-2-one-computation-one-file-of-its-own">Part 2: One computation, one file of its own</h2>
+<p>You don't stuff five SQL queries into one metric file. Instead you get:</p>
+<ul>
+<li>A <strong>metric file</strong> that explains what revenue is and why it matters.</li>
+<li>A <strong>separate computation file</strong> containing the sanctioned recipe.</li>
+</ul>
+<p>That has three advantages:</p>
+<ol type="1">
+<li><strong>Clarity.</strong> One computation belongs to one execution environment (for example SQLite or BigQuery) and one list of input fields. No confusion.</li>
+<li><strong>Reuse.</strong> Multiple reports and metrics can point to the same computation. So you only have to maintain the SQL in one place.</li>
+<li><strong>Its own lifecycle.</strong> The revenue computation may have been reviewed by a human, while another computation may be outdated. Every concept has its own status.</li>
+</ol>
+<h3 id="where-does-that-file-live">Where does that file live?</h3>
+<p>An Attested Computation is an ordinary <code>.md</code> file in your bundle, usually in a folder <code>computations/</code>:</p>
+<pre class="text"><code>knowledge-base/
+├── index.md
+├── computations/                      ← knowledge: the sanctioned computation
+│   ├── index.md
+│   └── monthly-recurring-revenue.md
+├── metrics/                           ← knowledge: the business definition
+│   └── mrr.md                         ← links to the computation
+└── references/                        ← tools: scripts
+    ├── executors/run_sqlite.py        ← executes the computation
+    └── attesters/sqlite_sql_attester.py ← checks the execution</code></pre>
+<p>The <strong>computation</strong> is the knowledge: a text file with a label that describes the sanctioned recipe. The <strong>executor</strong> and <strong>attester</strong> are <strong>tools</strong>: scripts that execute and check the computation. That's why they live separately under <code>references/</code>. One executor or attester can be used by multiple computations. The computation itself is and remains a knowledge file with a label.</p>
+<hr />
+<h2 id="part-3-what-does-such-a-computation-look-like">Part 3: What does such a computation look like?</h2>
+<p>A simplified example:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Attested Computation</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Normalized MRR for a billing month</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">runtime:</span><span class="co"> sqlite</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">parameters:</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  - { name: billing_month, type: string, required: true }</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="an">executor:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  resource: /references/executors/run_sqlite.py</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="an">attester:</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">  resource: /references/attesters/sqlite_sql_attester.py</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu"># Computation</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>SELECT ROUND(SUM(</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  CASE billing_interval</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    WHEN &#39;annual&#39; THEN amount_cents / 12.0 / 100.0</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    WHEN &#39;monthly&#39; THEN amount_cents / 100.0</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  END</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>), 2) AS mrr</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>FROM subscriptions</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>WHERE status = &#39;active&#39;</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  AND is_trial = 0</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  AND active_month = :billing_month</span></code></pre></div>
+<p>The most important parts:</p>
+<ul>
+<li><strong><code>runtime</code></strong> — where the computation runs, for example <code>sqlite</code>, <code>bigquery</code> or <code>python</code>.</li>
+<li><strong><code>parameters</code></strong> — which input the AI may fill in. Here: only the month.</li>
+<li><strong><code>executor</code></strong> — the program that <strong>executes</strong> the computation and produces a receipt. It reads the code from the <code># Computation</code> block (or the file behind <code>computation:</code>), fills in the parameters and runs the code in the chosen <code>runtime</code>.</li>
+<li><strong><code>attester</code></strong> — the <strong>checker</strong>: the program that afterwards verifies whether the correct code was executed and whether the displayed figure is correct.</li>
+</ul>
+<p>The computation itself sits under the heading <strong><code># Computation</code></strong>. For long queries you may also point to a separate file, for example <code>computation: /references/sql/mrr.sql</code>.</p>
+<h3 id="who-does-what">Who does what?</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">What does it do?</th>
+<th style="text-align: left;">Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Executor</strong></td>
+<td style="text-align: left;">Executes the computation.</td>
+<td style="text-align: left;">The cook.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Attester</strong></td>
+<td style="text-align: left;">Checks whether the recipe and the result are correct.</td>
+<td style="text-align: left;">The inspector.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>AI</strong></td>
+<td style="text-align: left;">Only fills in the input.</td>
+<td style="text-align: left;">The waiter who passes on the order.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Metric</strong></td>
+<td style="text-align: left;">Describes the figure and links to the computation.</td>
+<td style="text-align: left;">The menu.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>attester is therefore the checker</strong>, not the executor. It calculates nothing itself; it checks the evidence that the executor has produced.</p>
+<p>Note: <code>attester</code> is a <strong>fixed key</strong> in the frontmatter of an Attested Computation, not a reserved file name. You may name the script it points to yourself, for example <code>check_mrr.py</code>.</p>
+<hr />
+<h2 id="part-4-how-it-works-in-practice">Part 4: How it works in practice</h2>
+<p>When a user asks about November's revenue, this happens:</p>
+<ol type="1">
+<li><strong>Search.</strong> The AI looks for the right computation file.</li>
+<li><strong>Load.</strong> It reads the sanctioned recipe.</li>
+<li><strong>Fill in.</strong> It fills in only the agreed input: <code>{ "billing_month": "2026-11" }</code>.</li>
+<li><strong>Execute.</strong> The execution program reads the sanctioned code from <code># Computation</code> (or the file behind <code>computation:</code>), fills in the input and runs the code in the chosen runtime. Then it creates a receipt with the code used and the outcome.</li>
+<li><strong>Check.</strong> The check program compares the executed code with the sanctioned recipe and compares the outcome with the number the AI wants to show.</li>
+<li><strong>Show or block.</strong> Is the check good? Then the figure may be shown, with a note that it has been checked. Is the check not good? Then the figure must <strong>not</strong> appear anywhere—not even in an apology sentence.</li>
+</ol>
+<p>And if something is missing? Then the following applies:</p>
+<ul>
+<li>No <code>runtime</code> or no <code>attester</code>? Then the result must never be called "checked".</li>
+<li>No access to the database? Then the AI does <strong>not</strong> invent a replacement query. It honestly says that the computation was not executed.</li>
+<li>Is the knowledge outdated? Then it shows the figure only with a clear warning.</li>
+</ul>
+<hr />
+<h2 id="part-5-sanctioned-recipe-versus-well-executed-meal">Part 5: Sanctioned recipe versus well-executed meal</h2>
+<p>People often confuse two kinds of checking with each other. The difference is as follows:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;"><code>verified</code> (approval)</th>
+<th style="text-align: left;">Check after execution (attestation)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>What is checked?</strong></td>
+<td style="text-align: left;">Does the written recipe match company policy?</td>
+<td style="text-align: left;">Was <em>this</em> computation, by <em>this</em> question, really executed with that recipe?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>When?</strong></td>
+<td style="text-align: left;">Occasionally, for example during a review.</td>
+<td style="text-align: left;">Every time someone requests a figure.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Where stored?</strong></td>
+<td style="text-align: left;">In the file itself.</td>
+<td style="text-align: left;">Only in the temporary receipt.</td>
+</tr>
+</tbody>
+</table>
+<p>So a recipe can be sanctioned and still need to be checked again every time. Otherwise a cunning question could still tempt the AI to secretly change a filter.</p>
+<hr />
+<h2 id="try-it-yourself">Try it yourself</h2>
+<p>The showcase contains a working executor and attester. Take a look at the <a href="../showcase/computations/monthly-recurring-revenue.html">example computation</a> and optionally run it locally with <code>references/executors/run_sqlite.py</code>.</p>
+<p>After that, in <a href="06-ai-agents-producing-and-consuming-okf.html">Lesson 6</a> we'll look at how to let an AI agent use knowledge like this properly—and add to it.</p>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="04-provenance-trust-and-lifecycle.html">← Lesson 4: Where does the knowledge come from — and can it still be trusted?</a><a href="06-ai-agents-producing-and-consuming-okf.html">Lesson 6: An AI agent that reads knowledge and adds to it properly →</a></nav>
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="05-attested-computations.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

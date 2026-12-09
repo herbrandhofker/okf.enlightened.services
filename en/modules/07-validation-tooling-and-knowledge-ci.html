@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson 7: Checking, cleaning up and automated monitoring — OKF Course</title>
+<meta name="description" content="How to keep a knowledge bundle error-free with a validation script, how to track down outdated knowledge and how to safely migrate an old bundle to the lates..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/07-validation-tooling-and-knowledge-ci.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/07-validation-tooling-and-knowledge-ci.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/07-validation-tooling-and-knowledge-ci.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/07-validation-tooling-and-knowledge-ci.html" />
+<meta property="og:title" content="Lesson 7: Checking, cleaning up and automated monitoring — OKF Course" />
+<meta property="og:description" content="How to keep a knowledge bundle error-free with a validation script, how to track down outdated knowledge and how to safely migrate an old bundle to the lates..." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lesson 7: Checking, cleaning up and automated monitoring — OKF Course" />
+<meta name="twitter:description" content="How to keep a knowledge bundle error-free with a validation script, how to track down outdated knowledge and how to safely migrate an old bundle to the lates..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lesson 7: Checking, cleaning up and automated monitoring",
+  "headline": "Lesson 7: Checking, cleaning up and automated monitoring",
+  "description": "How to keep a knowledge bundle error-free with a validation script, how to track down outdated knowledge and how to safely migrate an old bundle to the lates...",
+  "url": "https://okf.enlightened.services/en/modules/07-validation-tooling-and-knowledge-ci.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner to advanced"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/modules/07-validation-tooling-and-knowledge-ci.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Lesson 7: Checking, cleaning up and automated monitoring</span></p>
+  <h1>Lesson 7: Checking, cleaning up and automated monitoring</h1>
+  <article>
+<h2 id="what-this-lesson-is-about">What this lesson is about</h2>
+<p>A knowledge base is never "finished". People add knowledge, AI helpers fill in gaps, and meanwhile information goes out of date. Without validation, clutter builds up on its own.</p>
+<p>Fortunately, you don't have to do that by hand. In this lesson you'll learn three simple tools:</p>
+<ol type="1">
+<li>A <strong>validation program</strong> that tracks down errors in your files.</li>
+<li>A <strong>scanner</strong> that quickly shows which knowledge is outdated or unconfirmed.</li>
+<li>A <strong>map</strong> of your knowledge base, so you can see with your own eyes how everything fits together.</li>
+</ol>
+<p>After that, we'll set up automated validation so that new errors don't quietly slip in.</p>
+<hr />
+<h2 id="part-1-check-first-share-later">Part 1: Check first, share later</h2>
+<p>OKF readers are deliberately tolerant: they'd rather skip a broken file than reject the whole bundle. That's great for users, but dangerous for authors. A typo goes unnoticed that way.</p>
+<p>That's why there's a separate validation program: <strong><code>validate.py</code></strong>. It takes a strict look at your bundle before you share it.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Normal validation</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/validate.py .</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Strict validation: warnings count as errors too</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/validate.py . <span class="at">--strict</span></span></code></pre></div>
+<p>You get three kinds of messages:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">What it means</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Error (<code>E</code>)</strong></td>
+<td style="text-align: left;">The bundle doesn't comply. You have to fix this.</td>
+<td style="text-align: left;">An <code>index.md</code> in a subfolder still has a label.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Warning (<code>W</code>)</strong></td>
+<td style="text-align: left;">It works, but it's sloppy or risky.</td>
+<td style="text-align: left;">A link to a file that doesn't exist.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Info (<code>I</code>)</strong></td>
+<td style="text-align: left;">A useful observation, not an error.</td>
+<td style="text-align: left;">This knowledge is past its expiry date.</td>
+</tr>
+</tbody>
+</table>
+<p>You can find the full list of codes and explanations in the <a href="../references/validator-and-consumer-rules.html">reference on validator codes</a>. You don't have to memorise them; the program tells you exactly where to look.</p>
+<hr />
+<h2 id="part-2-quickly-see-how-healthy-your-knowledge-base-is">Part 2: Quickly see how healthy your knowledge base is</h2>
+<p>The validation program mainly looks at structural errors. With <strong><code>scan.py</code></strong> you ask different questions: which knowledge is outdated? What hasn't been reviewed yet? Which topics do I actually have?</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># List everything</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py .</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Only outdated knowledge</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py . <span class="at">--stale</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Only knowledge that hasn&#39;t been reviewed (yet)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py . <span class="at">--unverified</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter by type and keyword</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/scan.py . <span class="at">--type</span> <span class="st">&quot;Attested Computation&quot;</span> <span class="at">--tag</span> finance</span></code></pre></div>
+<p>Because the scanner only reads the labels at the top, it's lightning fast—even with thousands of files.</p>
+<hr />
+<h2 id="part-3-viewing-your-knowledge-base-as-a-map">Part 3: Viewing your knowledge base as a map</h2>
+<p>People understand a network faster when they can see it. That's why you can turn any bundle into an interactive map:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> references/scripts/visualize_bundle.py . <span class="at">--out</span> viz.html</span></code></pre></div>
+<p>Then open <code>viz.html</code> in your browser. You'll see:</p>
+<ul>
+<li>topics as coloured dots, grouped by type;</li>
+<li>arrows between topics that reference each other;</li>
+<li>at a glance which knowledge is outdated or unconfirmed;</li>
+<li>a search box and a preview of each concept.</li>
+</ul>
+<p>This is especially handy when reviewing changes. You immediately see whether a new link leaves a gap somewhere else.</p>
+<hr />
+<h2 id="part-4-migrating-an-old-bundle">Part 4: Migrating an old bundle</h2>
+<p>Maybe you already have a knowledge base in an older OKF version. You don't have to throw it away. With a few targeted adjustments you can bring it up to date:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Old situation</th>
+<th style="text-align: left;">What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">At the top there's only a date, without saying who wrote it.</td>
+<td style="text-align: left;">Replace it with <code>generated</code> with an honest name and date.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sources are listed at the bottom of the text.</td>
+<td style="text-align: left;">Move them to the top under <code>sources</code>, with a fixed <code>id</code>, and reference them in the text with <code>[^id]</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Paths start without <code>/</code>.</td>
+<td style="text-align: left;">Put a <code>/</code> in front of paths that count from the root folder of the bundle.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dates are incomplete or have no timezone.</td>
+<td style="text-align: left;">Write complete dates with time, for example <code>2026-06-20T14:00:00Z</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Old approvals still apply.</td>
+<td style="text-align: left;">Have them reviewed again; after a change, an old check no longer counts.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The root folder has no description.</td>
+<td style="text-align: left;">Add <code>okf_version</code>, <code>title</code>, <code>description</code> and <code>license</code> to the <code>index.md</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>After the migration, run <code>validate.py</code> once more. That way you immediately see what you forgot.</p>
+<hr />
+<h2 id="part-5-automated-monitoring">Part 5: Automated monitoring</h2>
+<p>The best validation is one that happens by itself. So connect your knowledge base to your code platform (for example GitHub). On every proposed change—a <em>pull request</em>—the following then runs automatically:</p>
+<ol type="1">
+<li><strong>The validation.</strong> Are there errors or unwanted warnings? Then the change doesn't go through.</li>
+<li><strong>The summary.</strong> The scanner shows which knowledge is outdated or unconfirmed, so the reviewer sees that right away.</li>
+<li><strong>The weekly sweep.</strong> Even without changes, a validation run happens, because time moves on. That way you know exactly when a <code>stale_after</code> date passes.</li>
+</ol>
+<p>One exception is common: an ordinary <code>README.md</code> without a label may keep that one warning. All real knowledge files must be error-free.</p>
+<hr />
+<h2 id="done-with-the-theory">Done with the theory!</h2>
+<p>You've now had all seven lessons. The quizzes in the lessons show whether you've mastered the material. That completes the course.</p>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="06-ai-agents-producing-and-consuming-okf.html">← Lesson 6: An AI agent that reads knowledge and adds to it properly</a></nav>
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="07-validation-tooling-and-knowledge-ci.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

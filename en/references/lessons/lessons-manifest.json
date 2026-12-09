@@ -1,0 +1,2226 @@
+{
+  "lessons": [
+    {
+      "id": 0,
+      "shortLabel": "Introduction",
+      "title": "Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure",
+      "kicker": "Introduction · Preparation before you use OKF",
+      "slides": [
+        {
+          "nav": "1. Tidy Up First",
+          "heading": "Why Does Every Knowledge Base Start with the Great Clean-Up?",
+          "intro": "If you put tidy OKF labels on a messy pile of old and duplicate files, you still have a mess—only now with a neat label on top. Click on the three pitfalls we solve first:",
+          "prompt": "Inventory the folder I give you. Point out the three biggest problems: old baggage, duplicate versions and messy file names. For each problem, give two concrete example files.",
+          "cards": [
+            {
+              "id": "l0-c-oud",
+              "badge": "Problem 1",
+              "badgeTone": "red",
+              "title": "Old Baggage Stays Behind",
+              "summary": "Notes from 2021 or manuals for systems that were switched off long ago.",
+              "detailTitle": "What Doesn't Come Along Can't Go Wrong",
+              "detailBody": "Many teams are afraid to leave anything out. But what is truly outdated should not come with you to your new knowledge base—otherwise a new colleague or AI assistant will still mistake it for a current working agreement. Make a large backup before you start if needed.",
+              "prompt": "AI: find old, unused files. Point out which ones do not need to come to my new knowledge base. Look at the last modification date and the content. Do not delete anything yet; give the file name and the reason for each file."
+            },
+            {
+              "id": "l0-c-dubbel",
+              "badge": "Problem 2",
+              "badgeTone": "amber",
+              "title": "Several Nearly Identical Versions",
+              "summary": "Omzet_v2, Omzet_DEFINITIEF and Omzet_Sanne_nieuwste(1) contradict each other.",
+              "detailTitle": "One Topic = One Place (Single Source of Truth)",
+              "detailBody": "An AI cannot choose between the Word document and Sanne's email on its own. Check once with the owner what is correct today, merge everything into one truth and refer onwards with clickable links.",
+              "prompt": "Point out duplicate or nearly duplicate documents and propose one definitive version per topic. Compare the content and give the differences and your recommendation for each group."
+            },
+            {
+              "id": "l0-c-naam",
+              "badge": "Problem 3",
+              "badgeTone": "blue",
+              "title": "Messy File Names",
+              "summary": "Words like 'nieuw', 'definitief' and '(1)' in file names go out of date straight away.",
+              "detailTitle": "Timeless Names & a Calm Filing Cabinet",
+              "detailBody": "Use lowercase letters with hyphens, such as maandelijkse-omzet.md, in 3 to 5 clear top-level folders. Never put 'nieuw' or 'v3' in a file name: klanten-nieuw.md will be out of date in two years' time anyway!",
+              "prompt": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
+            }
+          ]
+        },
+        {
+          "nav": "2. 4-Step Plan",
+          "heading": "From Chaos on the Drive to a Calm Filing Cabinet",
+          "intro": "Work through these four practical steps before you stick OKF labels on anything in Lesson 1. Click on each step on the left to see what happens:",
+          "prompt": "Work through the four steps on my knowledge base: inventory, clean up old data, deduplicate and structure. Work step by step, stop after each step and ask for my approval. Do not delete anything without permission.",
+          "codeInspector": {
+            "lines": [
+              {
+                "text": "Gedeelde-Map/                               # Step 1: Inventory",
+                "grp": "l0-s1"
+              },
+              {
+                "text": "├── Aantekeningen_overleg_maart_2021.txt    # ❌ Step 2: Outdated -> leave it out!",
+                "grp": "l0-s2"
+              },
+              {
+                "text": "├── Klantenlijst_2022_OUD.xlsx              # ❌ Step 2: Dead archive -> leave it out!",
+                "grp": "l0-s2"
+              },
+              {
+                "text": "├── Uitleg_Omzet_v2.docx                    # ⚠️ Step 3: 3 versions -> 1 truth!",
+                "grp": "l0-s3"
+              },
+              {
+                "text": "├── Uitleg_Omzet_v2_DEFINITIEF.docx         # ⚠️ Step 3: Agree with Sanne",
+                "grp": "l0-s3"
+              },
+              {
+                "text": "└── Uitleg_Omzet_Sanne_nieuwste(1).docx     # ⚠️ Step 3: One topic = one place",
+                "grp": "l0-s3"
+              },
+              {
+                "text": "",
+                "grp": ""
+              },
+              {
+                "text": "kennisbank/                                 # Step 4: Calm filing cabinet in .md!",
+                "grp": "l0-s4"
+              },
+              {
+                "text": "├── begrippen/maandelijkse-omzet.md         # ✅ Timeless name, 1 topic",
+                "grp": "l0-s4"
+              },
+              {
+                "text": "├── tabellen/klanten.md                     # ✅ Recognisable top-level folder",
+                "grp": "l0-s4"
+              },
+              {
+                "text": "└── stappenplannen/nieuwe-klant.md          # ✅ Plain text for people & AI",
+                "grp": "l0-s4"
+              }
+            ],
+            "buttons": [
+              {
+                "id": "l0-s1",
+                "label": "Step 1: Inventory",
+                "note": "Just like an overfull pantry, you start by taking inventory: what is floating around on network drives, in Drive or in loose emails?",
+                "prompt": "Go through all the files in this folder and create an overview of topic, type, last modification and possible duplicates. Return the result as a table with one row per file."
+              },
+              {
+                "id": "l0-s2",
+                "label": "Step 2: Leave out old baggage",
+                "note": "Fewer high-quality files beat hundreds of doubtful ones. Leave truly dead information outside your clean knowledge base—at most, keep a short forwarding note for very recently renamed concepts. Make a large backup before you start if needed.",
+                "prompt": "Point out files that are demonstrably outdated or no longer used, and suggest which ones not to bring to the new knowledge base. Do not delete anything; give the reason for each file and ask for confirmation."
+              },
+              {
+                "id": "l0-s3",
+                "label": "Step 3: Deduplicate to one truth",
+                "note": "Group by topic, resolve contradictions once with the owner and never write the same explanation in three places again.",
+                "prompt": "Point out duplicate or nearly duplicate documents and propose one definitive version per topic. Compare the content and give the differences and your recommendation for each group."
+              },
+              {
+                "id": "l0-s4",
+                "label": "Step 4: Structure calmly in .md",
+                "note": "Create 3 to 5 top-level folders by type, put one topic per file and choose clean names without version numbers—ready to stick the OKF label on in Lesson 1!",
+                "prompt": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
+              }
+            ]
+          }
+        },
+        {
+          "nav": "3. Before & After",
+          "heading": "In Practice: What Does a Clean Folder Look Like?",
+          "intro": "Compare an overgrown maze on a shared drive with a tidied filing cabinet that is ready for OKF:",
+          "prompt": "Analyse my current folder and suggest a cleaner folder structure. Give a before/after tree and briefly explain why for each change.",
+          "tabs": [
+            {
+              "id": "l0-tab-before",
+              "label": "❌ Before the introduction: Maze on the Network Drive",
+              "code": "Gedeelde-Map/\n├── Klantenlijst_2022_OUD.xlsx\n├── Uitleg_Omzet_v2.docx\n├── Uitleg_Omzet_v2_DEFINITIEF.docx\n├── Uitleg_Omzet_Sanne_nieuwste(1).docx\n├── Kopie van Werkinstructie_Facturen.pdf\n├── Aantekeningen_overleg_maart_2021.txt\n└── Diverse_losse_notities/\n\nResult: an AI cannot see that 'DEFINITIEF' is older than 'Sanne_nieuwste(1)',\nand uses the 2021 meeting notes as if they still applied today.",
+              "note": "An AI cannot sniff out the difference between outdated and current copies when everything is mixed together in one messy folder."
+            },
+            {
+              "id": "l0-tab-after",
+              "label": "✅ After the introduction: Clean Filing Cabinet (Ready for Lesson 1!)",
+              "code": "kennisbank/\n├── begrippen/\n│   ├── maandelijkse-omzet.md       (1 clear explanation, agreed with Sanne)\n│   └── actieve-klant.md            (1 timeless file name)\n├── tabellen/\n│   └── klanten.md                  (fixed place, no copies)\n└── stappenplannen/\n    └── facturen-opstellen.md       (links to klanten.md)\n\nResult: 50% of the gain is already in! In Lesson 1 we stick the OKF label\non these clean files so they stay clean in six months' time too.",
+              "note": "With clean plain text (.md), one topic per file and clear top-level folders, you roll out the perfect red carpet for OKF."
+            }
+          ]
+        },
+        {
+          "nav": "4. Where OKF Helps",
+          "heading": "OKF Also Helps After the Clean-Up",
+          "intro": "Tidying is step one. OKF makes sure your cleaned-up knowledge does not silt up again—and after the initial clean-up, AI can help you manage the data well. Click on the three ways it helps:",
+          "prompt": "Explain how OKF helps my cleaned-up knowledge base with index.md, log.md and source links. Use a concrete example from my own knowledge base.",
+          "cards": [
+            {
+              "id": "l0-okf-index",
+              "badge": "Help 1",
+              "badgeTone": "blue",
+              "title": "One Table of Contents",
+              "summary": "index.md shows which topics exist—without opening every file.",
+              "detailTitle": "An Overview That Grows With You",
+              "detailBody": "A new colleague or AI reads the table of contents first and opens only what is needed. Even with hundreds of files, your knowledge base stays calm and predictable."
+            },
+            {
+              "id": "l0-okf-bron",
+              "badge": "Help 2",
+              "badgeTone": "green",
+              "title": "Sources Stay Visible",
+              "summary": "Link to an email, case file or PDF instead of copying everything.",
+              "detailTitle": "Provenance and Currency",
+              "detailBody": "OKF records where information comes from, who wrote it and whether someone has already checked it. You can link to an email archive or original document without duplicating it."
+            },
+            {
+              "id": "l0-okf-link",
+              "badge": "Help 3",
+              "badgeTone": "amber",
+              "title": "Everything Stays Connected",
+              "summary": "Case files, people and email archives point to each other with ordinary links.",
+              "detailTitle": "One Knowledge Network",
+              "detailBody": "A case file refers to the person, the person to the email archive, and the archive to the right search index. That way an AI finds the context without you storing everything twice."
+            }
+          ]
+        },
+        {
+          "nav": "5. Source Data Stays Put",
+          "heading": "OKF Does Not Touch Your Source Data",
+          "intro": "OKF is not a new storage location, but a knowledge layer on top of your existing data. In short: OKF stays away from your source data. You just work the way you are used to—and the knowledge becomes easily accessible to AI.",
+          "prompt": "Check that my source data remains unchanged and only add a knowledge layer on top of the existing folders. Do not make copies and do not change source files; only add .md knowledge cards and refer to the originals.",
+          "cards": [
+            {
+              "id": "l0-bron-blijft",
+              "badge": "Principle 1",
+              "badgeTone": "blue",
+              "title": "Nothing Gets Moved",
+              "summary": "Your emails, case files and PDFs stay exactly where they are.",
+              "detailTitle": "No Copy, No Move",
+              "detailBody": "OKF does not move, rename or delete source files. The source remains in charge of the content; OKF only describes what knowledge it contains."
+            },
+            {
+              "id": "l0-bron-werk",
+              "badge": "Principle 2",
+              "badgeTone": "green",
+              "title": "You Work as Usual",
+              "summary": "You add new files or delete old ones in your own programs.",
+              "detailTitle": "The Usual Way of Working Stays",
+              "detailBody": "Deleting an email, creating a case file or updating a spreadsheet works exactly as always. OKF does not come in between and changes nothing about your source data."
+            },
+            {
+              "id": "l0-bron-ai",
+              "badge": "Principle 3",
+              "badgeTone": "amber",
+              "title": "Knowledge Accessible to AI",
+              "summary": "OKF records what knowledge the source contains, where it is and how reliable it is.",
+              "detailTitle": "A Catalogue, Not New Storage",
+              "detailBody": "OKF creates cards, a table of contents and a change log. That makes the knowledge in your sources easy to find for AI—while the source data itself remains untouched."
+            }
+          ]
+        },
+        {
+          "nav": "6. Let AI Help",
+          "heading": "Ask AI to Do the Clean-Up",
+          "intro": "After your first inventory, AI can carry out the same four tasks systematically. Use these prompts—and ask for a backup first.",
+          "prompt": "Carry out the four AI tasks: inventory, clean up old data, deduplicate and improve file names. Make a backup first, work step by step and ask permission before you delete anything.",
+          "cards": [
+            {
+              "id": "l0-ai-inventaris",
+              "badge": "AI 1",
+              "badgeTone": "blue",
+              "title": "Inventory",
+              "summary": "Go through all the files in this folder and create an overview of topic, type, last modification and possible duplicates. Return the result as a table with one row per file.",
+              "detailTitle": "Prompt",
+              "detailBody": "Go through all the files in this folder and create an overview of topic, type, last modification and possible duplicates. Return the result as a table with one row per file."
+            },
+            {
+              "id": "l0-ai-oud",
+              "badge": "AI 2",
+              "badgeTone": "red",
+              "title": "Clean up old, unused data",
+              "summary": "Point out files that are demonstrably outdated or no longer used, and suggest which ones not to bring to the new knowledge base. Do not delete anything; give the reason for each file and ask for confirmation.",
+              "detailTitle": "Prompt",
+              "detailBody": "Point out files that are demonstrably outdated or no longer used, and suggest which ones not to bring to the new knowledge base. Do not delete anything; give the reason for each file and ask for confirmation."
+            },
+            {
+              "id": "l0-ai-dubbel",
+              "badge": "AI 3",
+              "badgeTone": "amber",
+              "title": "Deduplicate",
+              "summary": "Point out duplicate or nearly duplicate documents and propose one definitive version per topic. Compare the content and give the differences and your recommendation for each group.",
+              "detailTitle": "Prompt",
+              "detailBody": "Point out duplicate or nearly duplicate documents and propose one definitive version per topic. Compare the content and give the differences and your recommendation for each group."
+            },
+            {
+              "id": "l0-ai-namen",
+              "badge": "AI 4",
+              "badgeTone": "green",
+              "title": "Improve file names",
+              "summary": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name.",
+              "detailTitle": "Prompt",
+              "detailBody": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
+            }
+          ]
+        },
+        {
+          "nav": "7. Introduction Quiz",
+          "heading": "Quick Self-Check of the Introduction",
+          "intro": "Check whether you have mastered the great clean-up and the AI help before you move on to Lesson 1.",
+          "prompt": "Ask me four multiple-choice questions to check whether I understand the introduction: one about inventorying, one about tidying up, one about deduplicating and one about file names. Give brief feedback after each answer.",
+          "quiz": [
+            {
+              "q": "1. Why is it pointless to stick OKF labels straight onto an untidy drive full of old documents?",
+              "options": [
+                {
+                  "id": "l0-q1-a",
+                  "text": "Because you first have to buy an expensive database.",
+                  "correct": false
+                },
+                {
+                  "id": "l0-q1-b",
+                  "text": "Because contradictory and outdated information with a neat label on it still produces confusing and wrong answers.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Exactly! Mess with a neat label on it is still mess—tidying and deduplicating always come first."
+            },
+            {
+              "q": "2. You find three documents that all explain what an 'Active Customer' is in a slightly different way. What do you do in the introduction?",
+              "options": [
+                {
+                  "id": "l0-q2-a",
+                  "text": "You check with the subject-matter owner what is correct today, merge it into one file (actieve-klant.md) and throw away the duplicate versions.",
+                  "correct": true
+                },
+                {
+                  "id": "l0-q2-b",
+                  "text": "You keep all three and let the AI decide later which one sounds best.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Absolutely right! One topic = one place (Single Source of Truth)."
+            },
+            {
+              "q": "3. Why is 'omzet-definitief-v3.md' an awkward file name?",
+              "options": [
+                {
+                  "id": "l0-q3-a",
+                  "text": "Because a computer cannot read numbers in file names.",
+                  "correct": false
+                },
+                {
+                  "id": "l0-q3-b",
+                  "text": "Because version numbers and words like 'definitief' go out of date and invite copies (v4, v5); rather use one timeless name such as maandelijkse-omzet.md.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Correct! Timeless file names keep your filing cabinet calm and predictable."
+            },
+            {
+              "q": "4. You want to ask AI to clean up old, unused files. What do you do first?",
+              "options": [
+                {
+                  "id": "l0-q4-a",
+                  "text": "You first make a large backup, so you can always go back.",
+                  "correct": true
+                },
+                {
+                  "id": "l0-q4-b",
+                  "text": "You let AI delete everything straight away without checking.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Exactly! Backup first, then tidy up."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "badge": "INTRODUCTION · STEP 1/10",
+          "click": "#l0-c-oud",
+          "hud": "<strong>Introduction: The Great Clean-Up</strong>! Before you stick on OKF labels, tidy up first—otherwise you only have neat labels on old mess.",
+          "voice": "AI can help with a big clean-up! If you put neat OKF labels on a messy pile of old and duplicate files, you still have a mess, only now with a neat label on it. That is why we always start by leaving out old, outdated baggage."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 2/10",
+          "click": "#l0-c-dubbel",
+          "hud": "<strong>Problem 2:</strong> Several nearly identical versions such as <code>DEFINITIEF</code> and <code>Sanne_nieuwste(1)</code>. One topic belongs in <strong>one place</strong>!",
+          "voice": "The second big problem is duplicate and contradictory versions. An AI cannot decide for you whether the old Word document or Sanne's email is correct. Check it once, merge everything into one clear truth and avoid duplication. This is something you need when starting with OKF. After that, AI keeps your data tidy."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 3/10",
+          "click": "#l0-c-naam",
+          "hud": "<strong>Problem 3:</strong> Avoid words like <code>nieuw</code>, <code>definitief</code> or <code>v3</code> in file names—choose one timeless name such as <code>maandelijkse-omzet.md</code>.",
+          "voice": "And third: give files clean, timeless names with lowercase letters and hyphens. Never put words like 'nieuw' or 'definitief' in a file name, because it will not stay new and it will not stay final."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 4/10",
+          "click": "#nav-2",
+          "extraClicks": [
+            "#l0-s2"
+          ],
+          "hud": "<strong>The 4-step plan:</strong> Step 1 is inventorying; in Step 2 you simply leave out notes from 2021 and old Excel lists.",
+          "voice": "This is how the clean-up works in four steps. First you inventory what you have. Then, in step two, you throw away the truly dead information. Fewer high-quality files always beat hundreds of doubtful ones."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 5/10",
+          "click": "#l0-s3",
+          "hud": "<strong>Step 3 (Deduplicate):</strong> Three versions of the revenue explanation are merged into one clear file, and other pages link to it.",
+          "voice": "In step three you merge separate versions about the same topic into one source of truth. If the rule changes later, you only have to update it in one place."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 6/10",
+          "click": "#l0-s4",
+          "hud": "<strong>Step 4 (Structure):</strong> Build a calm filing cabinet with 3 to 5 top-level folders in ordinary plain text (<code>.md</code>), one topic per file.",
+          "voice": "And in step four you build a calm filing cabinet: three to five recognisable top-level folders, one topic per file, written in ordinary plain text. That rolls out the red carpet for OKF. But AI can help you with all these steps. Make a complete backup first, then carry out these actions."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 7/10",
+          "click": "#nav-3",
+          "extraClicks": [
+            "#l0-tab-after"
+          ],
+          "hud": "<strong>Before &amp; After:</strong> From a maze full of copies to a tidy knowledge base—ready to stick the OKF label on in <strong>Lesson 1</strong>!",
+          "voice": "Look at the difference between the old maze and the cleaned-up filing cabinet. You have already gained half the benefit. In lesson one you will learn how to keep this clean folder neat in the long term with OKF labels."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 8/10",
+          "click": "#nav-4",
+          "extraClicks": [
+            "#l0-okf-bron"
+          ],
+          "hud": "<strong>Where OKF helps:</strong> not only as a label added afterwards—OKF keeps your table of contents, sources and internal links tidy, even when you connect emails, case files and people to each other.",
+          "voice": "And this is where OKF comes in. OKF is not just a label that you stick on a clean folder afterwards. It also helps you maintain that clean-up: one table of contents, one change log, one topic per file and ordinary links between case files, people and your email archive. You do not have to copy a mailbox with tens of thousands of messages; you refer to it and record where the information comes from and whether it is still current."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 9/10",
+          "click": "#nav-5",
+          "extraClicks": [
+            "#l0-bron-ai"
+          ],
+          "hud": "<strong>Source data stays yours:</strong> OKF moves or deletes nothing. You just work in your own programs; on top of that, OKF explains what knowledge exists and makes it easily accessible to AI.",
+          "voice": "And this is important: OKF does not touch your source data. Your emails, case files and spreadsheets stay exactly where they are. You add new files or delete them as you are used to, in your own programs. On top of that, OKF adds a knowledge layer: it describes what knowledge the sources contain, where you can find it and how reliable it is. That makes the knowledge easily accessible to AI, while the source data itself remains untouched."
+        },
+        {
+          "badge": "INTRODUCTION · STEP 10/10",
+          "click": "#nav-7",
+          "extraClicks": [
+            "#l0-q1-b",
+            "#l0-q2-a",
+            "#l0-q3-b",
+            "#l0-q4-a"
+          ],
+          "hud": "🎉 <strong>Introduction complete!</strong> Next, choose <strong>Lesson 1</strong> to see how the OKF label keeps this clean knowledge base reliable.",
+          "voice": "And this short self-check sums up lesson zero: first inventory, then clean up old data, deduplicate to one truth and choose timeless names. Make a backup beforehand and let AI help afterwards. Then you are fully ready for lesson one!"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "shortLabel": "Lesson 1",
+      "title": "Lesson 1: Introduction to the Open Knowledge Format (OKF)",
+      "kicker": "Lesson 1 of 7 · Storing knowledge in plain human language",
+      "slides": [
+        {
+          "nav": "1. Four Lists",
+          "heading": "Imagine: \"How many paying customers did we have last month?\"",
+          "intro": "You look at your team's computer—or let a smart AI assistant look with you—and you see four files: klanten, klanten_nieuw, klanten_oud and klanten_definitief. Which one is correct? Click on the three ways organisations store such knowledge.",
+          "cards": [
+            {
+              "id": "l1-tool",
+              "badge": "Way 1",
+              "badgeTone": "red",
+              "title": "Hidden in Separate Programs",
+              "summary": "The explanation sits somewhere deep in an intranet, a separate online tool or old emails.",
+              "detailTitle": "Nobody Updates It and You Cannot Take It With You",
+              "detailBody": "Handy for typing something in once, but far from where the work happens. If something changes, the explanation quickly falls behind—and you cannot simply copy it as one tidy folder or have an AI read it."
+            },
+            {
+              "id": "l1-notes",
+              "badge": "Way 2",
+              "badgeTone": "amber",
+              "title": "A Folder with Loose Text Files",
+              "summary": "Ordinary text files that anyone can open, but without fixed agreements.",
+              "detailTitle": "Nice and Simple, But Who Actually Checked This?",
+              "detailBody": "Plain text files are great because you can open them anywhere and simply send them on as a zip folder. But as soon as colleagues and AI assistants start editing texts, you can no longer tell from the text: did a human check this, or did an AI make it up last night?"
+            },
+            {
+              "id": "l1-okf",
+              "badge": "The OKF Solution",
+              "badgeTone": "green",
+              "title": "Text Files + A Fixed Label",
+              "summary": "Simply a folder with readable text files, with a clear label at the top of every concept.",
+              "detailTitle": "As Easy as Copying a Folder, But Reliable",
+              "detailBody": "Open Knowledge Format (OKF) captures knowledge in ordinary Markdown files that you can simply open, copy or email. The source itself stays where it is—a document, dashboard, database or email. For that source material, OKF creates its own concept file in the knowledge bundle, with a small, fixed label at the top: which source it refers to, who checked the explanation and whether it is still valid."
+            }
+          ]
+        },
+        {
+          "nav": "2. The Jam Jar",
+          "heading": "Compare It to the Label on a Jam Jar",
+          "intro": "Without a label you only see red jam, but you do not know who made it or how long it keeps. At the top of every OKF concept there is a label with a few fixed English keywords (just like on a washing label), next to your own explanation in plain language. For important amounts, the text also refers to one fixed, sanctioned recipe:",
+          "codeInspector": {
+            "lines": [
+              {
+                "text": "---",
+                "grp": ""
+              },
+              {
+                "text": "type: Concept",
+                "grp": ""
+              },
+              {
+                "text": "title: Monthly Revenue",
+                "grp": ""
+              },
+              {
+                "text": "status: stable                        # Does this agreement apply now, or is it outdated?",
+                "grp": "l1-q4"
+              },
+              {
+                "text": "# superseded_by: /omzet-nieuw.md      # Signpost if there is a new version!",
+                "grp": "l1-q4"
+              },
+              {
+                "text": "generated: { by: \"ai-hulp/versie-4\", at: \"2026-12-01T09:00:00Z\" }",
+                "grp": "l1-q2"
+              },
+              {
+                "text": "verified:  { by: \"human:sanne\",      at: \"2026-12-02T14:30:00Z\" }",
+                "grp": "l1-q2"
+              },
+              {
+                "text": "stale_after: \"2027-06-30\"             # Best-before date: check again after this",
+                "grp": "l1-q3"
+              },
+              {
+                "text": "sources:",
+                "grp": "l1-q1"
+              },
+              {
+                "text": "  - id: handboek-admin",
+                "grp": "l1-q1"
+              },
+              {
+                "text": "    resource: https://intranet.voorbeeld.nl/omzetregels",
+                "grp": "l1-q1"
+              },
+              {
+                "text": "    title: Administration Manual 2026",
+                "grp": "l1-q1"
+              },
+              {
+                "text": "---",
+                "grp": ""
+              },
+              {
+                "text": "# And for important amounts: always use the same sanctioned recipe:",
+                "grp": "l1-q5"
+              },
+              {
+                "text": "Always use the [Fixed Revenue Calculation](../computations/monthly-recurring-revenue.md).",
+                "grp": "l1-q5"
+              }
+            ],
+            "buttons": [
+              {
+                "id": "l1-q1",
+                "label": "1. Where does it come from? (sources)",
+                "note": "You can see straight away which manual or overview the explanation is based on. Nobody has to guess where a rule comes from."
+              },
+              {
+                "id": "l1-q2",
+                "label": "2. Who wrote it, and who checked it? (generated & verified)",
+                "note": "You can see who made the text (e.g. an AI) and who checked it (Sanne). Clever detail: if an AI edits the text again later, Sanne's check mark is automatically invalidated until she looks again!"
+              },
+              {
+                "id": "l1-q3",
+                "label": "3. Is it still fresh? (stale_after = best-before date)",
+                "note": "Agree a date on which someone checks whether the explanation still holds—just like a 'best before' date."
+              },
+              {
+                "id": "l1-q4",
+                "label": "4. Is there already a newer jar? (signpost)",
+                "note": "An old jar of jam stays where it is, but the label says: 'outdated—see the newest jar.' That way nobody accidentally picks up the old jam."
+              },
+              {
+                "id": "l1-q5",
+                "label": "5. According to which sanctioned recipe? (fixed calculation)",
+                "note": "Important amounts do not come from a guess of its own, but from one fixed, sanctioned recipe. The AI only fills in the month and is not allowed to make up the sum itself."
+              }
+            ]
+          }
+        },
+        {
+          "nav": "3. Guessing vs. Label",
+          "heading": "In Practice: \"How much revenue did we have in November?\"",
+          "intro": "See the difference between an AI that searches through loose texts without labels and an AI that works with OKF labels:",
+          "tabs": [
+            {
+              "id": "l1-case-bad",
+              "label": "❌ Without a Label: The AI Starts Guessing",
+              "code": "1. The AI searches for the word 'omzet' and accidentally picks up an old text file from last year.\n2. From that bare text you cannot tell that the old agreement was replaced long ago.\n3. The AI makes up a sum of its own and accidentally counts free trial customers.\n\n--> The AI's answer: \"€ 17,099\" (it sounds very confident, but it is € 2,249 off!)",
+              "note": "Without labels, an AI assistant often sounds very convincing, while it leans on outdated information or its own guesswork."
+            },
+            {
+              "id": "l1-case-good",
+              "label": "✅ With OKF: Read the Label & Follow the Signpost",
+              "code": "1. The AI first looks at the label of the old file and sees: 'outdated -> go to the new file!'\n2. On the new label it sees that Sanne from administration checked this explanation (see lesson 4).\n3. It takes the fixed, sanctioned calculation and fills in only 'November 2026'.\n\n--> The AI's answer: \"€ 14,850\" (checked by Sanne and demonstrably calculated correctly!)",
+              "note": "The files themselves remain simple text that you can open just like that, while the labels provide calm and reliability. An AI may fill in those labels, but it must never invent a human approval. More about verification and trust? <a href='course-studio.html?lesson=4'>See lesson 4</a>."
+            }
+          ]
+        },
+        {
+          "nav": "4. Travel Guide & Questions",
+          "heading": "Clear as a Travel Guide (and a Quick Test Too!)",
+          "intro": "You keep a folder with a hundred files clear with a table of contents at the front (index.md) and a short log of changes (log.md)—exactly like a good travel guide.",
+          "quiz": [
+            {
+              "q": "1. Sanne checks a text file on Monday. On Tuesday an AI assistant changes a paragraph. Does Sanne's approval check mark still count on Wednesday?",
+              "options": [
+                {
+                  "id": "l1-q1-a",
+                  "text": "Sure, her name is still on the label, after all.",
+                  "correct": false
+                },
+                {
+                  "id": "l1-q1-b",
+                  "text": "No, it automatically no longer counts because Tuesday's text is newer than her check!",
+                  "correct": true
+                }
+              ],
+              "feedback": "Exactly! Anyone can see straight away from the dates on the label that Sanne has not yet seen Tuesday's change."
+            },
+            {
+              "q": "2. Do you need a special server or complicated software to share an OKF knowledge bundle with someone?",
+              "options": [
+                {
+                  "id": "l1-q2-a",
+                  "text": "No! It is simply a folder with readable text files that you can copy, download or zip.",
+                  "correct": true
+                },
+                {
+                  "id": "l1-q2-b",
+                  "text": "Yes, it only works in one special paid computer program.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Absolutely right! Your knowledge is never locked into a single program."
+            }
+          ],
+          "showVizButton": true
+        }
+      ],
+      "steps": [
+        {
+          "badge": "LESSON 1 · STEP 1/9",
+          "click": "#l1-tool",
+          "hud": "<strong>Lesson 1</strong>! Imagine: someone asks how many customers you had last month, but you see four lists that look alike. Which one is correct?",
+          "voice": "Lesson one! Imagine: someone asks how many paying customers you had last month, but the computer has four lists that all look alike. Often the explanation is tucked away somewhere in a separate program or old emails, so nobody can find it any more."
+        },
+        {
+          "badge": "LESSON 1 · STEP 2/9",
+          "click": "#l1-notes",
+          "hud": "A normal folder with loose little text files is already much nicer—but who wrote that text, and is it still correct?",
+          "voice": "A normal folder with simple little text files is already much nicer, because anyone can open it. But as soon as both colleagues and AI assistants start editing texts, you can no longer tell from a bare text: did a human check this, or did an AI make it up itself?"
+        },
+        {
+          "badge": "LESSON 1 · STEP 3/9",
+          "click": "#l1-okf",
+          "hud": "<strong>The OKF solution:</strong> no program or database, but an agreement: readable text files with a <strong>label</strong> at the top. An AI may fill in that label, but must never invent human approval.",
+          "voice": "That is exactly what the Open Knowledge Format, OKF for short, was invented for. OKF is not a program or a database, but an agreement: you store knowledge as a folder of readable text files and put a clear label at the top of every knowledge file. You can write that label yourself, or have an AI assistant fill it in. But it is not a quality seal: it honestly states who made the text, where it comes from and who checked it. An AI must never present itself as a human checker."
+        },
+        {
+          "badge": "LESSON 1 · STEP 4/9",
+          "click": "#nav-2",
+          "hud": "<strong>The jam jar:</strong> Just like in the supermarket, the label immediately shows <strong>which source</strong> the explanation comes from (<code>sources</code>).",
+          "voice": "Compare that label to a jar of jam in the supermarket. Without a label you do not know who made the jam or how old it is. On an OKF label you can see straight away which manual or source the explanation is based on."
+        },
+        {
+          "badge": "LESSON 1 · STEP 5/9",
+          "click": "#l1-q2",
+          "hud": "<strong>Who wrote it, and who checked it?</strong> If an AI changes the text after Sanne's check, her check mark is automatically invalidated!",
+          "voice": "You can also see exactly who made the text, and who checked it, for example Sanne from administration. And very clever: if an AI assistant changes the text a week later, everyone can see from the date that Sanne still needs to check that new version."
+        },
+        {
+          "badge": "LESSON 1 · STEP 6/9",
+          "click": "#l1-q4",
+          "hud": "Is there a new working agreement? Then the old file gets a <strong>signpost</strong> on its label pointing to the new file.",
+          "voice": "And if you agree on a new way of working? Then you simply put a signpost on the label of the old file pointing to the new file. That way nobody accidentally uses outdated rules."
+        },
+        {
+          "badge": "LESSON 1 · STEP 7/9",
+          "click": "#nav-3",
+          "hud": "<strong>Without a label:</strong> An AI quickly picks up an old text file and makes up a sum in which free trial customers are accidentally included.",
+          "voice": "Just look at the difference that makes for a question about monthly revenue. Without a label, an AI quickly picks up an old file from last year, and accidentally counts free trial customers. The answer sounds very certain, but it is wrong."
+        },
+        {
+          "badge": "LESSON 1 · STEP 8/9",
+          "click": "#l1-case-good",
+          "hud": "<strong>With OKF:</strong> The AI follows the signpost to Sanne's explanation and uses one fixed, sanctioned calculation—no guesswork!",
+          "voice": "With OKF, the AI first reads the label, neatly follows the signpost to Sanne's new explanation, and uses the fixed calculation agreed for that purpose. No more guesswork, but a number that is actually correct."
+        },
+        {
+          "badge": "LESSON 1 · STEP 9/9",
+          "click": "#nav-4",
+          "extraClicks": [
+            "#l1-q1-b",
+            "#l1-q2-a"
+          ],
+          "hud": "🎉 <strong>Ready to use!</strong> At the front of the folder there is a table of contents (<code>index.md</code>) like in a travel guide—and your knowledge is never locked in!",
+          "voice": "Finally, this short check sums everything up: you do not need expensive or complicated software to share a folder of knowledge like this, and thanks to the labels it always remains clear what is reliable. Feel free to record this lesson in your own words!"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Lesson 2: Bundles, concepts and the label at the top",
+      "kicker": "Lesson 2 of 7 · Bundles, concepts and the label",
+      "slides": [
+        {
+          "nav": "1. The Folder Structure",
+          "heading": "Where Are the Files? The Folder Structure of a Bundle",
+          "intro": "This is the folder structure of a bundle—the package containing all your knowledge. The root folder is the bundle; the knowledge files inside it are concepts. The name kennisbank/ is just an example, and subfolders may have their own subfolders again. Click the parts—or the colored index.md and log.md—for an explanation:",
+          "codeInspector": {
+            "lines": [
+              {
+                "text": "kennisbank/                         # the bundle (root folder)",
+                "grp": "l2-dir-root"
+              },
+              {
+                "text": "├── index.md                        # table of contents of the bundle",
+                "grp": "l2-dir-root"
+              },
+              {
+                "text": "├── log.md                          # change log",
+                "grp": "l2-dir-root"
+              },
+              {
+                "text": "├── tabellen/",
+                "grp": "l2-dir-soort"
+              },
+              {
+                "text": "│   ├── index.md                    # table of contents of this folder",
+                "grp": "l2-dir-sub"
+              },
+              {
+                "text": "│   └── klantabonnementen.md        # one concept (table)",
+                "grp": "l2-dir-concept"
+              },
+              {
+                "text": "├── metrieken/",
+                "grp": "l2-dir-soort"
+              },
+              {
+                "text": "│   ├── index.md",
+                "grp": "l2-dir-sub"
+              },
+              {
+                "text": "│   └── maandelijkse-omzet.md       # one concept (metric)",
+                "grp": "l2-dir-concept"
+              },
+              {
+                "text": "└── stappenplannen/",
+                "grp": "l2-dir-soort"
+              },
+              {
+                "text": "    ├── index.md",
+                "grp": "l2-dir-sub"
+              },
+              {
+                "text": "    └── nieuwe-klant-aanmelden.md  # one concept (playbook)",
+                "grp": "l2-dir-concept"
+              }
+            ],
+            "buttons": [
+              {
+                "id": "l2-dir-root",
+                "label": "The root folder: the bundle",
+                "note": "The root folder is the bundle. At the top are index.md (table of contents) and log.md (change log). Do not put a second bundle with its own label index in this folder: OKF sees one tree. If you still want to include the inner folder, remove only the label from the inner index.md; the concepts below it keep their label."
+              },
+              {
+                "id": "l2-dir-sub",
+                "label": "Subfolders by topic",
+                "note": "Group knowledge into three to five recognizable folders, such as tabellen/, metrieken/ and stappenplannen/. A subfolder preferably has its own index.md—it is not required—and may have its own subfolders again; the same rules apply at every level."
+              },
+              {
+                "id": "l2-dir-soort",
+                "label": "What goes where?",
+                "note": "tabellen/ contains table definitions (example type: Table), metrieken/ KPI definitions (Metric)—KPI stands for key performance indicator: an important measurable number—and stappenplannen/ procedures (Playbook). Those type names are not reserved words: OKF has no fixed list of types. Choose one set—Dutch or English—and keep it consistent. Only Attested Computation has a fixed meaning."
+              },
+              {
+                "id": "l2-dir-concept",
+                "label": "One concept per file",
+                "note": "Every .md file with a label is one knowledge card. The file name is also the path to that concept."
+              }
+            ]
+          }
+        },
+        {
+          "nav": "2. The Basics",
+          "heading": "The Basics: Markdown, Concept, Bundle and Label",
+          "intro": "Now that you have seen the folder, here are the four terms—from small to large. Click each term. The three complete examples are on slide 3.",
+          "cards": [
+            {
+              "id": "l2-b-md",
+              "badge": "File type",
+              "badgeTone": "blue",
+              "title": "Markdown (.md)",
+              "summary": "Plain text with simple formatting: headings, lists and links.",
+              "detailTitle": "Readable for humans and machines",
+              "detailBody": "An .md file is not a Word or PDF file. It is plain text with a few characters for formatting, such as # for a heading. Any editor and any AI can read it. Why Markdown? Because it works everywhere, needs no expensive program or license, and lets you see exactly which line changed."
+            },
+            {
+              "id": "l2-b-concept",
+              "badge": "One card",
+              "badgeTone": "amber",
+              "title": "Concept",
+              "summary": "One knowledge file about one topic, with a label at the top.",
+              "detailTitle": "One topic per file",
+              "detailBody": "A concept describes one thing: a table, a metric, a person or a playbook. Several concepts together make up the bundle."
+            },
+            {
+              "id": "l2-b-bundel",
+              "badge": "The folder",
+              "badgeTone": "green",
+              "title": "Bundle",
+              "summary": "The whole folder with all your knowledge: root folders, subfolders and files.",
+              "detailTitle": "Copy, zip or clone",
+              "detailBody": "All concepts together in one folder form the bundle. You can copy that folder, send it as a zip, or put it on a shared drive—without a database or special program. Why 'bundle'? Because all knowledge files together form one package that you copy or share as a whole."
+            },
+            {
+              "id": "l2-b-yaml",
+              "badge": "The label",
+              "badgeTone": "blue",
+              "title": "The Label (YAML)",
+              "summary": "The lines between --- at the top of the file: key: value.",
+              "detailTitle": "Label, not content",
+              "detailBody": "The label sits at the top of the file, between the dashes. Its technical name is frontmatter. It contains, for example, type, title or description. The regular text below it is the content. Without a label, an .md file is not a concept. YAML is not a separate file, but the way the label is written."
+            }
+          ],
+          "cta": {
+            "label": "📄 View the three examples (slide 3) →",
+            "slide": 3
+          }
+        },
+        {
+          "nav": "3. Three Examples",
+          "heading": "Three Simple OKF Files",
+          "intro": "Look at three complete examples: a table, a metric and a playbook. Pay attention to the label at the top and the content below it. Click the tabs to compare them:",
+          "tabs": [
+            {
+              "id": "l2-ex-table",
+              "label": "Example 1: Table",
+              "code": "---\ntype: Table\ntitle: Customer Subscriptions\ndescription: One row per customer subscription.\n---\n\n# Schema\n\n| Column | Meaning |\n| :--- | :--- |\n| klant_id | Unique customer |\n| bedrag | Monthly amount in euros |",
+              "note": "The label sits between the dashes; the table is below it. This is one table concept in the bundle."
+            },
+            {
+              "id": "l2-ex-metric",
+              "label": "Example 2: Metric",
+              "code": "---\ntype: Metric\ntitle: Monthly Revenue\ndescription: The revenue from all active subscriptions in one month.\n---\n\n# Definition\n\nMonthly revenue is the total of the monthly amounts of all active subscriptions.\n\n# Calculation\n\nAdd up the monthly amounts. Free trial months do not count.",
+              "note": "A metric describes one measurable number: what it means and how you calculate it. In this example: monthly revenue."
+            },
+            {
+              "id": "l2-ex-playbook",
+              "label": "Example 3: Playbook",
+              "code": "---\ntype: Playbook\ntitle: Onboarding a New Customer\ndescription: The fixed steps for entering a new customer.\n---\n\n# Steps\n\n1. Check the customer's details.\n2. Create the customer in the system.\n3. Send the welcome email.",
+              "note": "This is also an ordinary .md file. Only the lines at the top are YAML; the steps below them are Markdown."
+            }
+          ]
+        },
+        {
+          "nav": "4. What Is YAML?",
+          "heading": "What Is YAML? The Stepping Stone to a Label",
+          "intro": "YAML is a simple way to write data as a key and a value. OKF uses it only for the label at the top. Look at the three examples:",
+          "tabs": [
+            {
+              "id": "l2-yaml-simple",
+              "label": "1. Key and value",
+              "code": "type: Table\ntitle: Customer Subscriptions\ndescription: One row per customer subscription.",
+              "note": "The key is on the left, the value on the right. A simple label is no more than that. In technical terms this label is called 'frontmatter'."
+            },
+            {
+              "id": "l2-yaml-list",
+              "label": "2. A list",
+              "code": "tags:\n  - invoicing\n  - subscriptions",
+              "note": "You make a list with dashes. The two spaces of indentation show that the list belongs to tags."
+            },
+            {
+              "id": "l2-yaml-nested",
+              "label": "3. Nested data",
+              "code": "sources:\n  - id: handboek\n    title: Administration Handbook",
+              "note": "Under a dash you can put keys again. The indentation determines what belongs together."
+            }
+          ]
+        },
+        {
+          "nav": "5. Which File Counts?",
+          "heading": "How an OKF Reader Classifies Each File in a Folder",
+          "intro": "An OKF reader is any program or AI that reads a bundle. It looks at each file: is this a knowledge concept, a supporting file, or something else? Click the three examples:",
+          "cards": [
+            {
+              "id": "l2-f-readme",
+              "badge": "Not a concept",
+              "badgeTone": "amber",
+              "title": "README.md / AGENTS.md",
+              "summary": "Plain Markdown without a label at the top.",
+              "detailTitle": "Regular documentation can stay",
+              "detailBody": "OKF skips files without a label. You do not need to rename or delete them; they do not interfere with the knowledge base.",
+              "example": "# Our Project\n\nThis is the README of our project.\nThere is no label at the top."
+            },
+            {
+              "id": "l2-f-asset",
+              "badge": "Supporting material",
+              "badgeTone": "blue",
+              "title": "Scripts, SQL and images",
+              "summary": "Files that are not .md, for example a Python script or an image.",
+              "detailTitle": "Linkable, but not a knowledge card",
+              "detailBody": "You can reference such a file from a knowledge card, but OKF does not read it as knowledge. Hidden system folders do not count at all.",
+              "example": "-- mrr.sql\nSELECT SUM(bedrag)\nFROM abonnementen;"
+            },
+            {
+              "id": "l2-f-concept",
+              "badge": "OKF-concept",
+              "badgeTone": "green",
+              "title": "An .md file with a label",
+              "summary": "A Markdown file with a non-empty type at the top.",
+              "detailTitle": "Only a type is required",
+              "detailBody": "A file with only 'type: Metric' is already valid. Title, description, sources and tags make it more useful, but they are not required.",
+              "example": "---\ntype: Metric\ntitle: Monthly Revenue\ndescription: The revenue from all active subscriptions in one month.\n---\n\n# Calculation\nAdd up the monthly amounts."
+            }
+          ]
+        },
+        {
+          "nav": "6. index.md & log.md",
+          "heading": "The two reserved files: index.md and log.md",
+          "intro": "The file names index.md and log.md are reserved at every folder level and are never treated as concepts.",
+          "tabs": [
+            {
+              "id": "l2-res-index",
+              "label": "📂 Root vs. subfolder index.md (Watch out for E004!)",
+              "code": "# Root index.md (label IS allowed):\n---\nokf_version: \"0.3\"\ntitle: NovaPay Analytics Bundle\ndescription: Billing tables and SaaS metrics. Use it for MRR questions.\nlicense: CC-BY-4.0\n---\n# Metrics\n* [Monthly Recurring Revenue](showcase/metrics/mrr.md) - Normalized MRR...\n\n# SUBFOLDER showcase/metrics/index.md (NO label! Otherwise error E004!):\n# NovaPay Metrics\n* [Monthly Recurring Revenue](mrr.md) - Normalized MRR...",
+              "note": "Progressive disclosure: an AI agent first reads the root <code>index.md</code> and opens only relevant subfolders instead of 500 files at once."
+            },
+            {
+              "id": "l2-res-log",
+              "label": "🕓 log.md Rules (E005, E006, W118)",
+              "code": "# Directory Update Log\n\n## 2026-12-07\n* **Deprecation**: Retired [Legacy MRR](showcase/metrics/mrr-legacy.md).\n\n## 2026-11-20\n* **Initialization**: Bootstrapped NovaPay bundle.",
+              "note": "Three hard rules for <code>log.md</code>: 1) NEVER a label (<code>E006</code>), 2) headings must be <code>## YYYY-MM-DD</code> (<code>E005</code>), 3) newest date at the top (<code>W118</code>)."
+            }
+          ]
+        },
+        {
+          "nav": "7. Common YAML Mistakes",
+          "heading": "Common YAML Mistakes (if you want to go deeper)",
+          "intro": "You mainly run into these mistakes when you write YAML by hand. Click the mistakes to see what goes wrong:",
+          "tabs": [
+            {
+              "id": "l2-yaml-bad",
+              "label": "❌ 3 Classic YAML Mistakes (E007, W110, W117)",
+              "code": "---\nokf_version: 0.3                  # W117: YAML reads float 0.3 instead of a string!\n--- (in concept file:)\n---\ntype: Table\ntitle: Incident Response: Lag     # E002: unquoted colon breaks YAML!\ntags: billing, mrr                # W110: becomes one single tag \"billing, mrr\"!\ntags: tier-1                      # E007: duplicate key 'tags' is forbidden!\ncustom_owner: finance             # I203: use the x- prefix for extensions!\n---",
+              "note": "Note: a reader never splits a string in <code>tags</code> on commas, and PyYAML normally overwrites duplicate keys silently!"
+            },
+            {
+              "id": "l2-yaml-good",
+              "label": "✅ Error-free OKF v0.3 YAML 1.2",
+              "code": "---\ntype: Table\ntitle: \"Incident Response: Lag\"   # Strings with ': ' or numbers neatly in quotes\ndescription: One concise sentence used by index.md and scan.py.\ntags: [billing, mrr, tier-1]      # A real YAML list without duplicate keys\nx-novapay-owner: finance          # Guaranteed future-proof with the x- prefix\n---",
+              "note": "OKF promises that future specification versions will never introduce standard fields with an <code>x-</code> prefix."
+            }
+          ]
+        },
+        {
+          "nav": "8. Lesson 2 Quiz",
+          "heading": "A quick self-check for Lesson 2",
+          "intro": "Test your knowledge of the folder structure, concepts, the label and the reserved files.",
+          "quiz": [
+            {
+              "q": "1. What is a concept?",
+              "options": [
+                {
+                  "id": "l2-q1-a",
+                  "text": "The whole folder with all the knowledge.",
+                  "correct": false
+                },
+                {
+                  "id": "l2-q1-b",
+                  "text": "One .md file about one topic, with a label at the top.",
+                  "correct": true
+                },
+                {
+                  "id": "l2-q1-c",
+                  "text": "A script that validates the bundle.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! The whole folder is the bundle; one knowledge file is a concept."
+            },
+            {
+              "q": "2. Which file is an OKF concept?",
+              "options": [
+                {
+                  "id": "l2-q2-a",
+                  "text": "A README.md without a label.",
+                  "correct": false
+                },
+                {
+                  "id": "l2-q2-b",
+                  "text": "tabellen/klantabonnementen.md with type: Table.",
+                  "correct": true
+                },
+                {
+                  "id": "l2-q2-c",
+                  "text": "scripts/validate.py.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Only an .md file with a non-empty type is a concept."
+            },
+            {
+              "q": "3. What happens if you add a label to an index.md in a subfolder?",
+              "options": [
+                {
+                  "id": "l2-q3-a",
+                  "text": "That is required for every index.md.",
+                  "correct": false
+                },
+                {
+                  "id": "l2-q3-b",
+                  "text": "Error E004: an index.md in a subfolder may not have a label.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Correct! Only the index.md in the root folder may have a label."
+            },
+            {
+              "q": "4. Is an index.md required in every subfolder?",
+              "options": [
+                {
+                  "id": "l2-q4-a",
+                  "text": "Yes, every subfolder must have one.",
+                  "correct": false
+                },
+                {
+                  "id": "l2-q4-b",
+                  "text": "No, it is optional; useful when there are multiple topics.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Right! The index.md in the root folder is strongly recommended; in subfolders it is optional."
+            },
+            {
+              "q": "5. How does an OKF reader interpret 'tags: sales, finance'?",
+              "options": [
+                {
+                  "id": "l2-q5-a",
+                  "text": "As one tag with the literal text 'sales, finance'.",
+                  "correct": true
+                },
+                {
+                  "id": "l2-q5-b",
+                  "text": "Automatically as two separate tags.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! That is why you should always write a real YAML list: tags: [sales, finance]."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "badge": "LESSON 2 · STEP 1/12",
+          "click": "#nav-1",
+          "extraClicks": [
+            "#l2-dir-sub"
+          ],
+          "hud": "<strong>We start with the folder:</strong> one root folder (the bundle), subfolders by topic, and one concept per <code>.md</code> file.",
+          "voice": "Lesson two. We start with the folder structure. A bundle is an ordinary folder with subfolders. The name kennisbank is just an example; you can choose a name yourself. At the top are index dot M D for the table of contents and log dot M D for the change log. Below that you create a few recognizable folders, for example tabellen, metrieken and stappenplannen. tabellen holds table definitions, metrieken holds the KPIs, and stappenplannen holds the fixed procedures. Each subfolder can have its own index dot M D—not required, but recommended—and next to it the knowledge files themselves, such as klantabonnementen dot M D. The structure is hierarchical: a subfolder may have its own subfolders again, with an index at every level. Every file with a label is one concept. Keep it manageable: two or three levels is usually enough."
+        },
+        {
+          "badge": "LESSON 2 · STEP 2/12",
+          "click": "#nav-2",
+          "extraClicks": [
+            "#l2-b-yaml"
+          ],
+          "hud": "<strong>Now the four terms:</strong> Markdown (.md), bundle, concept and label (YAML).",
+          "voice": "Now that you have seen the folder, here are the four terms—from small to large. A Markdown file is plain text with simple formatting, such as hashes for headings and dashes for lists. A concept is one knowledge file about one topic, with a label at the top. All concepts together in one folder make up the bundle. And that label is called frontmatter in technical terms, but we simply call it a label. It is written in YAML: a few lines with a key and a value between three dashes. YAML is not a separate file; the label lives inside the Markdown file itself. Why such a label? Because otherwise you would have to read the whole text to know what it is, where it came from, and whether it is still accurate. Look at the two examples on the slide: a table and a playbook."
+        },
+        {
+          "badge": "LESSON 2 · STEP 3/12",
+          "click": "#nav-3",
+          "extraClicks": [
+            "#l2-ex-table"
+          ],
+          "hud": "<strong>Three examples:</strong> a table, a metric and a playbook. Pay attention to the label at the top and the content below it.",
+          "voice": "Now look at three complete examples: a table, a metric and a playbook. All three have the label at the top with type, title and description. Below it is the content: a schema for the table, the definition and calculation for the metric, and a list of steps for the playbook. Click the tabs to compare them."
+        },
+        {
+          "badge": "LESSON 2 · STEP 4/12",
+          "click": "#nav-4",
+          "extraClicks": [
+            "#l2-yaml-list"
+          ],
+          "hud": "<strong>YAML</strong> is a simple way of writing things down: <code>key: value</code>, lists with dashes and indentation with two spaces. OKF determines which keys have meaning.",
+          "voice": "Now the stepping stone: what is YAML? YAML is a simple way to write data as a key and a value. The key is on the left, for example type, and the value on the right, for example Table. You make a list with dashes, and with two spaces of indentation you show what belongs together. YAML is only a way of writing things down; it does not itself know what type or title means. OKF defines which keys count. Look at the three examples on the slide."
+        },
+        {
+          "badge": "LESSON 2 · STEP 5/12",
+          "click": "#l2-f-readme",
+          "hud": "Which file counts? A <code>README.md</code> without a label is not a knowledge concept; OKF skips it.",
+          "voice": "Now we look at which file counts. Not every file in your project folder is a knowledge concept. A regular document like README without a label is simply skipped by OKF."
+        },
+        {
+          "badge": "LESSON 2 · STEP 6/12",
+          "click": "#l2-f-asset",
+          "hud": "Scripts, SQL and images are <strong>supporting material</strong>: linkable, but not knowledge cards. Hidden system folders do not count.",
+          "voice": "Files that are not Markdown, such as a Python script or an image, are supporting material. You can link to them, but OKF does not read them as knowledge. Hidden system folders do not count at all."
+        },
+        {
+          "badge": "LESSON 2 · STEP 7/12",
+          "click": "#l2-f-concept",
+          "hud": "Every <code>.md</code> file with a non-empty <code>type</code> is a <strong>concept</strong>. <code>type</code> is the only required field!",
+          "voice": "And this is the heart of it: every Markdown file with a non-empty type at the top is a concept. The type field is the only required field. Title, description and sources make it more useful, but they are not required."
+        },
+        {
+          "badge": "LESSON 2 · STEP 8/12",
+          "click": "#nav-6",
+          "hud": "<strong>Reserved files:</strong> Only the <code>index.md</code> in the root folder may have a label; in subfolders never (error code <code>E004</code>)!",
+          "voice": "The file names index dot M D and log dot M D are reserved. Important detail: only the index in the root folder may contain a label; in subfolders a label immediately produces error code E zero zero four."
+        },
+        {
+          "badge": "LESSON 2 · STEP 9/12",
+          "click": "#l2-res-log",
+          "hud": "<code>log.md</code> also never has a label (<code>E006</code>) and lists ISO dates (<code>## YYYY-MM-DD</code>) from newest to oldest.",
+          "voice": "log dot M D also never has a label, and groups changes from newest to oldest under required year-month-day date headings."
+        },
+        {
+          "badge": "LESSON 2 · STEP 10/12",
+          "click": "#nav-7",
+          "hud": "<strong>YAML 1.2 pitfalls:</strong> Watch out for unquoted version numbers (<code>0.3</code>), comma strings in <code>tags</code> and duplicate YAML keys (<code>E007</code>)!",
+          "voice": "Watch for three classic YAML mistakes: always put version numbers such as zero point three in quotes, avoid duplicate keys, and never write tags as comma-separated text."
+        },
+        {
+          "badge": "LESSON 2 · STEP 11/12",
+          "click": "#l2-yaml-good",
+          "hud": "This is how it should be: <code>tags: [billing, mrr, tier-1]</code> as a YAML list, and custom fields with the safe <code>x-</code> prefix!",
+          "voice": "Always use a real YAML list in square brackets for tags, and give custom extension fields the prefix x dash, such as x dash novapay dash owner."
+        },
+        {
+          "badge": "LESSON 2 · STEP 12/12",
+          "click": "#nav-8",
+          "extraClicks": [
+            "#l2-q1-b",
+            "#l2-q2-b",
+            "#l2-q3-b",
+            "#l2-q4-b",
+            "#l2-q5-a"
+          ],
+          "hud": "🎉 <strong>Lesson 2 Complete!</strong> You now have a handle on the folder structure, concepts, the label and the reserved files.",
+          "voice": "And this self-check sums up lesson two: the folder structure, the difference between a concept and a bundle, the label and the reserved files. With that, you are ready for lesson three!"
+        }
+      ],
+      "shortLabel": "Lesson 2"
+    },
+    {
+      "id": 3,
+      "title": "Lesson 3: Connecting your knowledge",
+      "kicker": "Lesson 3 of 7 · Links, paths and safety",
+      "slides": [
+        {
+          "nav": "1. Tree and Network",
+          "heading": "From folders to a knowledge network",
+          "intro": "A knowledge network is a collection of knowledge topics that are connected to each other. The folders say where something is; the links say how it fits together. An OKF link is simply a Markdown link to another file in the bundle. Click the three kinds of connections:",
+          "cards": [
+            {
+              "id": "l3-edge-body",
+              "badge": "Connection 1",
+              "badgeTone": "blue",
+              "title": "Links in the text",
+              "summary": "A link such as [Subscriptions](../showcase/tables/subscriptions.md) in a sentence.",
+              "detailTitle": "The sentence tells you what the link means",
+              "detailBody": "A link is an arrow between two topics. The sentence around it explains why they are connected, for example: 'We get revenue from the subscriptions table.'",
+              "example": "We get revenue from\n[the subscriptions table](../tables/subscriptions.md).\n\nThe calculation is in\n[monthly-recurring-revenue.md](../computations/monthly-recurring-revenue.md)."
+            },
+            {
+              "id": "l3-edge-path",
+              "badge": "Connection 2",
+              "badgeTone": "green",
+              "title": "References in the label",
+              "summary": "For example superseded_by, sources or computation.",
+              "detailTitle": "The label creates connections too",
+              "detailBody": "A reference such as superseded_by or sources[].resource points to another file. That automatically creates an arrow in the knowledge network.",
+              "example": "---\ntype: Metric\ntitle: Old MRR\nstatus: deprecated\nsuperseded_by: /showcase/metrics/mrr.md\nsources:\n  - id: abonnementen\n    resource: /showcase/tables/subscriptions.md\n---"
+            },
+            {
+              "id": "l3-no-wiki",
+              "badge": "Note",
+              "badgeTone": "red",
+              "title": "No [[wikilinks]]",
+              "summary": "Why [[users]] is not a regular Markdown link.",
+              "detailTitle": "Regular Markdown links work everywhere",
+              "detailBody": "[[users]] is ambiguous if two folders both have users.md, and it does not work on GitHub. Regular links such as [users](gebruikers/users.md) are unambiguous.",
+              "example": "auth/users.md\nbilling/users.md\n\n[[users]]                 ← which of the two?\n[users](../auth/users.md) ← clear"
+            }
+          ]
+        },
+        {
+          "nav": "2. Paths and Safety",
+          "heading": "How does OKF read a path?",
+          "intro": "From the file showcase/metrics/mrr.md we look at four kinds of references. The first three stay inside the bundle; the fourth tries to escape. Think of it as a building: / is the front door, a relative path starts from the room you are standing in.",
+          "tabs": [
+            {
+              "id": "l3-res-ext",
+              "label": "1. External link",
+              "code": "https://wiki.novapay.example/omzetregels",
+              "note": "Starts with https:, s3: or another scheme. This is an address outside the bundle; OKF never reads it from your disk."
+            },
+            {
+              "id": "l3-res-root",
+              "label": "2. Path from the root folder",
+              "code": "From showcase/metrics/mrr.md:\n\n/showcase/tables/subscriptions.md\n\n→ showcase/tables/subscriptions.md",
+              "note": "A path that starts with / is calculated from the bundle's root folder. Not from your computer's root folder."
+            },
+            {
+              "id": "l3-res-rel",
+              "label": "3. Relative path",
+              "code": "From showcase/metrics/mrr.md:\n\n../tables/subscriptions.md\n\n→ showcase/tables/subscriptions.md",
+              "note": "A relative path is calculated from the folder containing the file. ../ means: one folder up."
+            },
+            {
+              "id": "l3-res-sec",
+              "label": "4. Safety boundary",
+              "code": "computation: ../../../../etc/passwd\n\n→ outside the bundle\n→ NEVER read",
+              "note": "Does a path point outside the root folder? Then the reader refuses it. A symlink pointing outside is ignored too."
+            }
+          ]
+        },
+        {
+          "nav": "3. Quiz",
+          "heading": "A quick self-check for Lesson 3",
+          "intro": "Test your knowledge of the knowledge network, OKF links, paths and broken links.",
+          "quiz": [
+            {
+              "q": "1. What is a knowledge network?",
+              "options": [
+                {
+                  "id": "l3-q1-a",
+                  "text": "A collection of knowledge topics that are connected to each other.",
+                  "correct": true
+                },
+                {
+                  "id": "l3-q1-b",
+                  "text": "A folder with files that have no connection to each other.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! The folders say where something is; the links say how it fits together."
+            },
+            {
+              "q": "2. What is an OKF link?",
+              "options": [
+                {
+                  "id": "l3-q2-a",
+                  "text": "A regular Markdown link to another file in the bundle.",
+                  "correct": true
+                },
+                {
+                  "id": "l3-q2-b",
+                  "text": "A [[wikilink]] between double square brackets.",
+                  "correct": false
+                },
+                {
+                  "id": "l3-q2-c",
+                  "text": "A link that only works on GitHub.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Right! An OKF link is nothing special: regular Markdown, with a path to the target file."
+            },
+            {
+              "q": "3. Where does a path that starts with '/' begin?",
+              "options": [
+                {
+                  "id": "l3-q3-a",
+                  "text": "At the root folder of the bundle.",
+                  "correct": true
+                },
+                {
+                  "id": "l3-q3-b",
+                  "text": "At the root folder of your computer (/).",
+                  "correct": false
+                }
+              ],
+              "feedback": "Exactly! It is the bundle's root folder, not the Linux root."
+            },
+            {
+              "q": "4. What happens with a link to a file that does not exist yet?",
+              "options": [
+                {
+                  "id": "l3-q4-a",
+                  "text": "The reader accepts the link; the validator warns.",
+                  "correct": true
+                },
+                {
+                  "id": "l3-q4-b",
+                  "text": "The entire bundle is invalid.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! A broken link points to knowledge that still needs to be written."
+            },
+            {
+              "q": "5. What does OKF do with a path that points outside the bundle?",
+              "options": [
+                {
+                  "id": "l3-q5-a",
+                  "text": "The reader refuses it and never reads it.",
+                  "correct": true
+                },
+                {
+                  "id": "l3-q5-b",
+                  "text": "The reader still reads the file if it exists.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! Paths and symlinks outside the root folder are always refused."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "badge": "LESSON 3 · STEP 1/7",
+          "click": "#l3-edge-body",
+          "hud": "<strong>Lesson 3</strong>! A knowledge network connects topics. An <strong>OKF link</strong> is simply a Markdown link to another file in the bundle.",
+          "voice": "Lesson three: connecting your knowledge. A knowledge network is a collection of knowledge topics that are connected to each other. The folders say where something is; the links say how it fits together. An OKF link is nothing special: it is a regular Markdown link to another file in the bundle. The sentence around it tells you why the two topics belong together."
+        },
+        {
+          "badge": "LESSON 3 · STEP 2/7",
+          "click": "#l3-edge-path",
+          "hud": "References in the label, such as <code>superseded_by</code> or <code>sources</code>, also create connections between files.",
+          "voice": "References in the label create connections too. Think of superseded by, which points to the replacement file, or sources, which points to the source. That is how arrows appear in the knowledge network without you having to draw them separately."
+        },
+        {
+          "badge": "LESSON 3 · STEP 3/7",
+          "click": "#l3-no-wiki",
+          "hud": "Regular Markdown links work everywhere. <code>[[wikilinks]]</code> are ambiguous and do not work on GitHub.",
+          "voice": "So use regular Markdown links. Wikilinks between double square brackets are ambiguous if two folders both have a users dot M D file, and they do not work on GitHub."
+        },
+        {
+          "badge": "LESSON 3 · STEP 4/7",
+          "click": "#nav-2",
+          "hud": "<strong>The three path rules:</strong> <code>https</code> is external; <code>/</code> starts at the bundle's root folder; a relative path starts at the file's own folder.",
+          "voice": "OKF uses three simple path rules. A link that starts with https or another scheme is external. A path that starts with a slash is calculated from the bundle's root folder. A relative path is calculated from the file's own folder."
+        },
+        {
+          "badge": "LESSON 3 · STEP 5/7",
+          "click": "#l3-res-sec",
+          "hud": "<strong>Safety boundary:</strong> a path or symlink outside the root folder is never read.",
+          "voice": "And the safety rule: if a path or symlink points outside the root folder, for example to etc passwd, a reader must never read that file from the local disk."
+        },
+        {
+          "badge": "LESSON 3 · STEP 6/7",
+          "click": "#nav-3",
+          "extraClicks": [
+            "#l3-q1-a",
+            "#l3-q2-a",
+            "#l3-q3-a",
+            "#l3-q4-a",
+            "#l3-q5-a"
+          ],
+          "hud": "🎉 <strong>Lesson 3 Quiz passed!</strong> You know the knowledge network, OKF links and the path rules.",
+          "voice": "And this self-check sums up lesson three: a knowledge network consists of topics connected by links. An OKF link is a regular Markdown link, a path with a slash starts at the root folder, and a link to a file that has not been written yet is not an error."
+        },
+        {
+          "badge": "LESSON 3 · STEP 7/7",
+          "openViz": true,
+          "vizNode": "showcase/tables/subscriptions",
+          "hud": "🎉 <strong>Lesson 3 Complete!</strong> Look in the bottom right at <code>Customer Subscriptions</code> for the automatically computed <em>backlinks</em>.",
+          "voice": "In the live knowledge graph you can see in the bottom right, at the Customer Subscriptions table, how all incoming links automatically appear as backlinks. Lesson three is complete!"
+        }
+      ],
+      "shortLabel": "Lesson 3"
+    },
+    {
+      "id": 4,
+      "title": "Lesson 4: Where does the knowledge come from — and can it still be trusted?",
+      "kicker": "Lesson 4 of 7 · Provenance, trust and lifecycle",
+      "slides": [
+        {
+          "nav": "1. Provenance and Sources",
+          "heading": "Where does this information come from?",
+          "intro": "A source is the place where the information originally comes from: a policy document, a dashboard, a database or an email. The OKF file only points to that source. Look at two examples: how you record sources and footnotes, and who may act as author or checker.",
+          "tabs": [
+            {
+              "id": "l4-actors",
+              "label": "1. Who is who? The four actor forms",
+              "code": "human:alice            → a person\nteam:finance           → a team\nprocess:nachtcontrole  → an automated check\nai-hulp/versie-4       → an AI or script",
+              "note": "<ol><li><b><code>human:name</code></b> — a real person. Only this counts as <b>human-reviewed</b>.</li><li><b><code>team:name</code></b> — a team. Useful, but not a person who signs off; counts as <b>machine-confirmed</b>.</li><li><b><code>process:name</code></b> — an automated check; also machine-confirmed.</li><li><b><code>tool/version</code></b> — an AI or script; machine-confirmed.</li></ol><p>Why? A team name does not record which person actually reviewed the text.</p><p><b>Fixed or free?</b> <code>human:</code>, <code>team:</code> and <code>process:</code> are fixed actor forms. The name before the slash—such as <code>ai-hulp</code>—is free: it is simply the name of your tool or model.</p><p><b>Click on a form for an explanation and an example:</b></p><div class=\"actor-chips\"><button type=\"button\" class=\"tok tok-human\" data-tok=\"human\">human:name</button><button type=\"button\" class=\"tok tok-team\" data-tok=\"team\">team:name</button><button type=\"button\" class=\"tok tok-process\" data-tok=\"process\">process:name</button><button type=\"button\" class=\"tok tok-tool\" data-tok=\"tool\">ai-hulp/versie-4</button></div>"
+            },
+            {
+              "id": "l4-prov-good",
+              "label": "2. Sources and footnotes",
+              "code": "---\nsources:\n  - id: omzetbeleid\n    resource: https://wiki.novapay.example/omzetbeleid\n    title: Revenue policy v4\n---\n\nThe normalized MRR leaves out one-off costs.[^omzetbeleid]\n\n[^omzetbeleid]: Revenue policy v4",
+              "note": "<ol><li><b><code>sources</code></b> is the source list. Here it holds one source: the revenue policy.</li><li><b><code>id: omzetbeleid</code></b> is the short, fixed name. You use it in the footnote.</li><li><b><code>resource</code></b> says where the source lives: a link or a path.</li><li><b><code>title</code></b> is the readable name for people.</li><li>In the text, <code>[^omzetbeleid]</code> points to the source with that <code>id</code>. The footnote text is at the bottom.</li></ol><p><b>Why a fixed name instead of a number?</b> An AI rewrites texts. <code>[^1]</code> can then point to the wrong source; <code>[^omzetbeleid]</code> stays correct.</p><p>Optional: <code>author</code>, <code>last_modified</code> and <code>usage_count</code> show who maintains the source and whether it is recent or heavily used.</p><p><b>Click on a part for an explanation:</b></p><div class=\"actor-chips\"><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-id\">id</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-resource\">resource</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-title\">title</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-footnote\">[^id]</button></div>"
+            }
+          ]
+        },
+        {
+          "nav": "2. Trust levels",
+          "heading": "How a reader determines trust",
+          "intro": "Suppose an AI writes a <button type=\"button\" class=\"tok tok-inline\" data-tok=\"metric-example\">metric</button>. Then Alice looks at it. Later the AI edits the text again. What happens to the trust? The rule is simple: only a check that is newer than the last change counts. Click on the three days—or on the word 'metric' for an example.",
+          "cards": [
+            {
+              "id": "l4-t1",
+              "badge": "Day 1 · AI writes",
+              "badgeTone": "amber",
+              "title": "Unconfirmed (unverified)",
+              "summary": "The AI writes the text on 1 December. Nobody has reviewed it yet.",
+              "detailTitle": "The AI is honest about what it did",
+              "detailBody": "The label says: <code>generated</code> by the AI on 1 December. There is no <code>verified</code> yet. An AI may never invent an approval itself. The document is usable, but its trust is <strong>unconfirmed</strong>.",
+              "example": "---\ntype: Metriek\ntitle: Monthly revenue\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-01T09:00:00Z\n---"
+            },
+            {
+              "id": "l4-t2",
+              "badge": "Day 2 · Alice looks",
+              "badgeTone": "green",
+              "title": "Checked by a human (human-reviewed)",
+              "summary": "Alice checks the text on 2 December. Her check is newer than the AI text.",
+              "detailTitle": "A real person has looked",
+              "detailBody": "Because Alice's check (<code>human:alice</code>) on 2 December comes after the AI text of 1 December, the document may call itself <strong>checked by a human</strong>. That is the highest trust level.",
+              "example": "---\ntype: Metriek\ntitle: Monthly revenue\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-01T09:00:00Z\nverified:\n  - by: human:alice\n    at: 2026-12-02T14:30:00Z\n---"
+            },
+            {
+              "id": "l4-t3",
+              "badge": "Day 5 · AI edits",
+              "badgeTone": "red",
+              "title": "Unconfirmed again",
+              "summary": "The AI edits the text on 5 December. Alice looked at the version of 2 December.",
+              "detailTitle": "The old check no longer applies",
+              "detailBody": "The AI text is now newer than Alice's check. Her approval is kept as history, but does not apply to the new text. Trust automatically drops back to <strong>unconfirmed</strong> until someone looks again.",
+              "example": "---\ntype: Metriek\ntitle: Monthly revenue\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-05T10:00:00Z\nverified:\n  - by: human:alice\n    at: 2026-12-02T14:30:00Z\n---"
+            }
+          ]
+        },
+        {
+          "nav": "3. Lifecycle and Quiz",
+          "heading": "Replacing old knowledge and keeping it fresh",
+          "intro": "Knowledge changes. You do not throw old knowledge away—you mark it as outdated and point to the successor. And you indicate when something must be reviewed again. Click on the three cards.",
+          "quiz": [
+            {
+              "q": "1. What does status: deprecated mean?",
+              "options": [
+                {
+                  "id": "l4-q1-a",
+                  "text": "The knowledge has been removed.",
+                  "correct": false
+                },
+                {
+                  "id": "l4-q1-b",
+                  "text": "The knowledge has been replaced, but is kept so old links keep working.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Right! You keep the old file and use superseded_by to point to the successor."
+            },
+            {
+              "q": "2. What does stale_after mean?",
+              "options": [
+                {
+                  "id": "l4-q2-a",
+                  "text": "The knowledge is false and may no longer be read.",
+                  "correct": false
+                },
+                {
+                  "id": "l4-q2-b",
+                  "text": "The knowledge must be checked again; the reader is warned.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Exactly! Stale means: time for a re-check, not unusable."
+            },
+            {
+              "q": "3. A team checks the text after the last change. Which trust level does that give?",
+              "options": [
+                {
+                  "id": "l4-q3-a",
+                  "text": "human-reviewed.",
+                  "correct": false
+                },
+                {
+                  "id": "l4-q3-b",
+                  "text": "machine-confirmed.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Correct! Only human:name gives human-reviewed; a team counts as machine-confirmed."
+            }
+          ],
+          "cards": [
+            {
+              "id": "l4-status",
+              "badge": "Status",
+              "badgeTone": "blue",
+              "title": "stable / draft / deprecated",
+              "summary": "Is this knowledge current, in draft or replaced?",
+              "detailTitle": "Three statuses",
+              "detailBody": "<b>stable</b> = use it normally. <b>draft</b> = still being written. <b>deprecated</b> = replaced, but kept so old links keep working.",
+              "example": "status: deprecated\nsuperseded_by: /showcase/metrics/mrr.md"
+            },
+            {
+              "id": "l4-vervang",
+              "badge": "Replaced",
+              "badgeTone": "green",
+              "title": "superseded_by",
+              "summary": "Points to the new file that replaces this knowledge.",
+              "detailTitle": "The old link keeps working",
+              "detailBody": "The old file stays in place with <code>status: deprecated</code> and uses <code>superseded_by</code> to point to the successor. That way no link ever dead-ends.",
+              "example": "status: deprecated\nsuperseded_by: /showcase/metrics/mrr.md"
+            },
+            {
+              "id": "l4-stale",
+              "badge": "Shelf life",
+              "badgeTone": "amber",
+              "title": "stale_after",
+              "summary": "When must someone review this knowledge again?",
+              "detailTitle": "Outdated does not mean wrong",
+              "detailBody": "If the date has passed, the reader gets a warning. The knowledge stays readable, but must be checked again.",
+              "example": "stale_after: \"2027-03-31\""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "badge": "LESSON 4 · STEP 1/7",
+          "click": "#l4-actors",
+          "hud": "<strong>Lesson 4: reliability.</strong> We start with who is who: only <code>human:name</code> counts as human-reviewed; team, process and tool are machine-confirmed.",
+          "voice": "Lesson four. This lesson is about reliability: where does the information come from, who wrote it and who reviewed it, how much trust can you place in it, and is it still current? We start with who is who. Only human: name is a real person and counts as human-reviewed. A team, an automated check or an AI tool counts as machine-confirmed, because it is not fixed which person signed off."
+        },
+        {
+          "badge": "LESSON 4 · STEP 2/7",
+          "click": "#l4-prov-good",
+          "hud": "<strong>Sources and footnotes:</strong> <code>sources</code> holds the sources; <code>[^id]</code> in the text points to the source with that <code>id</code>.",
+          "voice": "Now the sources. A source is the place where the information originally comes from: a document, dashboard, database or email. In sources you give each source a fixed id, a link and a title. With a footnote such as [^omzetbeleid] in the text you point to that source. Use a fixed name, not a number, because an AI rewrites texts and then the reference stays correct."
+        },
+        {
+          "badge": "LESSON 4 · STEP 3/7",
+          "click": "#nav-2",
+          "extraClicks": [
+            "#l4-t1"
+          ],
+          "hud": "<strong>Day 1:</strong> the AI writes the text and honestly fills in <code>generated</code>. There is no <code>verified</code> yet, so the trust is <code>unverified</code>.",
+          "voice": "We start on day one. An AI writes a new concept and honestly records that it produced the text. There is no human check yet. That is why the trust is unconfirmed: unverified."
+        },
+        {
+          "badge": "LESSON 4 · STEP 4/7",
+          "click": "#l4-t2",
+          "hud": "<strong>Day 2:</strong> Alice checks the text. Her check is newer than the AI text, so the document is <code>human-reviewed</code>.",
+          "voice": "On day two Alice checks the text. Her check is newer than the AI text from day one. That is why the document may call itself checked by a human: human-reviewed."
+        },
+        {
+          "badge": "LESSON 4 · STEP 5/7",
+          "click": "#l4-t3",
+          "hud": "<strong>Day 5:</strong> the AI edits the text. Alice's check is now older, so trust drops back to <code>unverified</code>.",
+          "voice": "On day five the AI edits the text again. Alice's check is now older than the last change. Her approval is kept, but does not apply to the new text. So trust automatically drops back to unconfirmed."
+        },
+        {
+          "badge": "LESSON 4 · STEP 6/7",
+          "click": "#nav-3",
+          "extraClicks": [
+            "#l4-status",
+            "#l4-q1-b",
+            "#l4-q2-b",
+            "#l4-q3-b"
+          ],
+          "hud": "🎉 <strong>Lesson 4 Complete!</strong> You now know how sources, trust levels, <code>status</code>, <code>superseded_by</code> and <code>stale_after</code> work together.",
+          "voice": "And that is how you keep knowledge current: you do not throw outdated knowledge away, but you mark it as deprecated and use superseded by to point to the successor. With stale after you indicate when something must be reviewed again. Stale does not mean wrong, but time for a new check."
+        }
+      ],
+      "shortLabel": "Lesson 4"
+    },
+    {
+      "id": 5,
+      "title": "Lesson 5: Important figures that an AI must not make up itself",
+      "kicker": "Lesson 5 of 7 · Sanctioned computations",
+      "notice": "<span class='notice-label'>Note</span> Never build this yourself — let AI generate it. <strong>This applies to every lesson in the course!</strong>",
+      "slides": [
+        {
+          "nav": "1. The Contract",
+          "heading": "Why every computation is its own concept",
+          "intro": "This lesson is about important numbers. If you ask an AI for revenue, it can answer convincingly—and still be wrong. That is why you record the computation once as a sanctioned concept. Such an <button type=\"button\" class=\"tok tok-inline\" data-tok=\"attested-location\">Attested Computation</button> is an ordinary .md file in your bundle, usually in a computations/ folder. The AI only fills in the input; a program runs the computation and a checking program proves that the right recipe was used.",
+          "codeInspector": {
+            "lines": [
+              {
+                "text": "---",
+                "grp": ""
+              },
+              {
+                "text": "type: Attested Computation",
+                "grp": "l5-c1"
+              },
+              {
+                "text": "runtime: sqlite                 # REQUIRED (bigquery, dbt, sqlite, postgres...)",
+                "grp": "l5-c1"
+              },
+              {
+                "text": "parameters:",
+                "grp": "l5-c2"
+              },
+              {
+                "text": "  - { name: billing_month, type: string, required: true }",
+                "grp": "l5-c2"
+              },
+              {
+                "text": "executor:",
+                "grp": "l5-c3"
+              },
+              {
+                "text": "  resource: /references/executors/run_sqlite.py",
+                "grp": "l5-c3"
+              },
+              {
+                "text": "  receipt: [run_id, db_path, executed_sql, bound_parameters, result]",
+                "grp": "l5-c3"
+              },
+              {
+                "text": "attester:",
+                "grp": "l5-c4"
+              },
+              {
+                "text": "  resource: /references/attesters/sqlite_sql_attester.py",
+                "grp": "l5-c4"
+              },
+              {
+                "text": "---",
+                "grp": ""
+              },
+              {
+                "text": "# Computation",
+                "grp": "l5-c2"
+              },
+              {
+                "text": "```sql",
+                "grp": "l5-c2"
+              },
+              {
+                "text": "SELECT ROUND(SUM(...), 2) FROM subscriptions WHERE status='active' AND is_trial=0 AND active_month=:billing_month",
+                "grp": "l5-c2"
+              },
+              {
+                "text": "```",
+                "grp": "l5-c2"
+              }
+            ],
+            "buttons": [
+              {
+                "id": "l5-c1",
+                "label": "1. Own Concept + Required runtime",
+                "note": "Every computation has its own trust state and runtime, and can be reused by multiple Metric and Report concepts."
+              },
+              {
+                "id": "l5-c2",
+                "label": "2. Typed Parameters + # Computation",
+                "note": "The AI agent may ONLY supply values for declared parameters—never modify the SQL itself or add WHERE filters!"
+              },
+              {
+                "id": "l5-c3",
+                "label": "3. Executor — runs the computation",
+                "note": "The executor reads the code from # Computation (or the file behind computation:), fills in the parameters and runs the query in the chosen runtime. Then it produces a receipt."
+              },
+              {
+                "id": "l5-c4",
+                "label": "4. Attester — checks the execution",
+                "note": "The attester is the checker: pure code without AI. It verifies whether exactly the sanctioned query ran and whether the number shown is correct. Note: attester is a fixed key in the label, not a reserved file name; the script name is free."
+              }
+            ]
+          }
+        },
+        {
+          "nav": "2. The Check",
+          "heading": "What does the attester do?",
+          "intro": "Three scenarios on the same MRR computation. Once it goes well; twice the attester intervenes. Click on the tabs.",
+          "tabs": [
+            {
+              "id": "l5-run-ok",
+              "label": "1. Everything checks out — green light",
+              "code": "Computation: the sanctioned SQL\nInput:       2026-11\nResult:      € 14,850\n\nCheck:       the same SQL, the same number\nOutcome:     ✅ show",
+              "note": "The executor ran exactly the sanctioned recipe. The attester compares the SQL used and the number with the computation. Everything matches, so the number may be shown."
+            },
+            {
+              "id": "l5-run-sql",
+              "label": "2. SQL modified — blocked",
+              "code": "Agent omits 'is_trial = 0'\nResult:      € 15,849\n\nCheck:       the SQL deviates from the sanctioned recipe\nOutcome:     ❌ block — do not show the number",
+              "note": "Even one removed filter changes the number. The attester sees that the executed SQL no longer matches the sanctioned recipe and blocks the result."
+            },
+            {
+              "id": "l5-run-hal",
+              "label": "3. Number invented — blocked",
+              "code": "SQL:         sanctioned, result € 14,850\nAI says:     € 15,000\n\nCheck:       the number shown deviates from the result\nOutcome:     ❌ block — do not show the number",
+              "note": "The computation itself was correct, but the AI mentioned a different number. Even then the attester intervenes: the number may not appear anywhere."
+            }
+          ]
+        },
+        {
+          "nav": "3. Quiz",
+          "heading": "Quick self-check for Lesson 5",
+          "intro": "Why do you need both document approval and a check after execution?",
+          "quiz": [
+            {
+              "q": "1. If Alice verified the SQL in monthly-recurring-revenue.md yesterday (human-reviewed), is runtime attestation still needed?",
+              "options": [
+                {
+                  "id": "l5-q1-a",
+                  "text": "Yes! 'verified' confirms the stored definition; attestation proves on every single call that the agent executed that exact query.",
+                  "correct": true
+                },
+                {
+                  "id": "l5-q1-b",
+                  "text": "No, human-reviewed already guarantees that every future agent run is correct.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Exactly! Without runtime attestation, an agent can still ignore the sanctioned SQL for a specific question."
+            },
+            {
+              "q": "2. What should a reader do if the attester returns { \"ok\": false }?",
+              "options": [
+                {
+                  "id": "l5-q2-a",
+                  "text": "Show the number anyway with a small footnote.",
+                  "correct": false
+                },
+                {
+                  "id": "l5-q2-b",
+                  "text": "Not show the number in any form and report the failure reason from the verdict.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Correct! Hard gating prevents unreliable numbers from ever reaching decision-makers."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "badge": "LESSON 5 · STEP 1/7",
+          "click": "#l5-c1",
+          "hud": "<strong>Lesson 5 is about reliable numbers:</strong> the AI may not invent the computation, only fill in the input.",
+          "voice": "Lesson five. This lesson is about important numbers. If you ask an AI for revenue, it can answer convincingly and still be wrong. That is why you record the computation once as a sanctioned concept. The AI may only fill in the input, such as the month. A program runs the computation and a checking program proves that exactly the sanctioned recipe was used."
+        },
+        {
+          "badge": "LESSON 5 · STEP 2/7",
+          "click": "#l5-c2",
+          "hud": "The golden rule: the LLM may <strong>only</strong> supply values for declared <code>parameters</code>, never modify the code under <code># Computation</code>!",
+          "voice": "The golden rule is: the AI agent may only supply values for declared parameters, such as billing month, and may never modify the SQL under Computation itself."
+        },
+        {
+          "badge": "LESSON 5 · STEP 3/7",
+          "click": "#l5-c4",
+          "hud": "The <code>attester</code> is the <strong>checker</strong>: code without AI that verifies whether the right recipe was executed and whether the number is correct.",
+          "voice": "The attester is the checker. It is pure code without a language model. Using the receipt, it verifies whether exactly the sanctioned computation ran and whether the number shown is correct. The executor executes; the attester checks."
+        },
+        {
+          "badge": "LESSON 5 · STEP 4/7",
+          "click": "#nav-2",
+          "hud": "<strong>Scenario 1 — everything checks out:</strong> the sanctioned SQL runs, the attester gives green light and the number may be shown.",
+          "voice": "In scenario one everything checks out. The executor runs exactly the sanctioned SQL with the month as input. The attester compares the code used and the result. Everything matches, so the number may be shown."
+        },
+        {
+          "badge": "LESSON 5 · STEP 5/7",
+          "click": "#l5-run-sql",
+          "hud": "<strong>Scenario 2 — SQL modified:</strong> the agent omits a filter. The attester sees the deviation and blocks the number.",
+          "voice": "In scenario two the agent modifies the SQL and omits the trial-subscription filter. That produces a different amount. The attester sees that the executed query does not match the sanctioned recipe and blocks the number."
+        },
+        {
+          "badge": "LESSON 5 · STEP 6/7",
+          "click": "#l5-run-hal",
+          "hud": "<strong>Scenario 3 — number invented:</strong> the SQL is correct, but the AI mentions a different number. The attester blocks that too.",
+          "voice": "In scenario three the right SQL runs and the result is correct, but the AI mentions a different number in its answer. The attester sees that the number shown does not match the result and blocks that too."
+        },
+        {
+          "badge": "LESSON 5 · STEP 7/7",
+          "click": "#nav-3",
+          "extraClicks": [
+            "#l5-q1-a",
+            "#l5-q2-b"
+          ],
+          "hud": "🎉 <strong>Lesson 5 Complete!</strong> The showcase shows exactly this SQLite executor and attester in action.",
+          "voice": "Remember the difference: verified checks the stored definition, while attestation guards every individual execution. That completes lesson five!"
+        }
+      ],
+      "shortLabel": "Lesson 5"
+    },
+    {
+      "id": 6,
+      "title": "Lesson 6: An AI agent that reads knowledge and adds to it properly",
+      "kicker": "Lesson 6 of 7 · AI agents, conflicts and MCP",
+      "slides": [
+        {
+          "nav": "1. Targeted Search",
+          "heading": "Why you never put all files in a single prompt",
+          "intro": "This lesson is about the role of the AI agent. An agent must do three things well: read frugally (not everything in the prompt), answer honestly (with sources and what it does not know), and add knowledge carefully (without inventing facts). We start with frugal reading.",
+          "cards": [
+            {
+              "id": "l6-dump",
+              "badge": "Avoid this",
+              "badgeTone": "red",
+              "title": "Everything in the prompt at once",
+              "summary": "300 files = about 420,000 tokens per question.",
+              "detailTitle": "Slow, expensive, and the AI loses track",
+              "detailBody": "If an agent gets old and current files together in one huge prompt, it gets distracted and the costs go up.",
+              "example": "300 files\n× ~1,400 tokens per file\n= ~420,000 tokens per question"
+            },
+            {
+              "id": "l6-funnel",
+              "badge": "Better",
+              "badgeTone": "green",
+              "title": "Three steps: one layer deeper each time",
+              "summary": "Table of contents ➔ scan labels ➔ open 2-3 concepts.",
+              "detailTitle": "99% fewer tokens, much more targeted",
+              "detailBody": "1) Read the bundle's index.md. 2) Scan only the labels, for example with scan.py. 3) Open only the two or three relevant concepts and follow their links.",
+              "example": "1. read index.md\n2. scan labels\n3. open 2-3 concepts\n= ~3,800 tokens"
+            },
+            {
+              "id": "l6-postel",
+              "badge": "Rule",
+              "badgeTone": "blue",
+              "title": "Tolerant reading",
+              "summary": "Never reject a bundle because of an unknown type, extra field or broken link.",
+              "detailTitle": "What a reader must ignore",
+              "detailBody": "Unknown types and x-fields are not an error. Empty values mean 'absent'. You skip a broken link. And you never split tags on commas.",
+              "example": "Unknown type?    → keep reading\nExtra x-field?    → ignore\nEmpty value?      → treat as absent\nBroken link?      → skip"
+            }
+          ]
+        },
+        {
+          "nav": "2. How do you steer an agent?",
+          "heading": "You cannot force an agent—but you can steer it",
+          "intro": "An agent does not follow your rules by itself. You steer it with three things: a clear instruction, limited tools, and a check afterwards.",
+          "cards": [
+            {
+              "id": "l6-stuur-instructie",
+              "badge": "1. Instruction",
+              "badgeTone": "blue",
+              "title": "Tell it how to read",
+              "summary": "A system prompt or Agent Skill with the reading rules.",
+              "detailTitle": "Put the rules in the assignment",
+              "detailBody": "Lay it down: read index.md first, then scan only the labels, open at most three concepts, name sources and say what you do not know. The official okf-consume-skill is one such ready-made instruction.",
+              "example": "System prompt:\n- Read index.md first.\n- Scan labels only.\n- Open at most 3 concepts.\n- Name sources and gaps."
+            },
+            {
+              "id": "l6-stuur-tools",
+              "badge": "2. Tools",
+              "badgeTone": "green",
+              "title": "Give it only the right tools",
+              "summary": "An MCP server with search, read and compute.",
+              "detailTitle": "Limit what the agent can do",
+              "detailBody": "Give the agent only the tools you want: search labels, read one concept, and run a sanctioned computation. That way it cannot secretly load the whole bundle.",
+              "example": "MCP tools:\nokf_scan()\nokf_read_concept(id)\nokf_run_computation(id, params)"
+            },
+            {
+              "id": "l6-stuur-controle",
+              "badge": "3. Check",
+              "badgeTone": "amber",
+              "title": "Check the result",
+              "summary": "Validator, CI and attester make errors visible.",
+              "detailTitle": "Trust is good, checking is better",
+              "detailBody": "Run validate.py and scan.py after changes. For computations, the attester blocks a wrong number. That way you immediately see what an agent did wrong.",
+              "example": "validate.py . --strict\nscan.py . --stale\nattester → ok: false → block"
+            }
+          ]
+        },
+        {
+          "nav": "3. Resolving conflicts",
+          "heading": "What if two sources contradict each other?",
+          "intro": "A reader can find two conflicting definitions. It does not choose by gut feeling, but follows four fixed steps. The first step where they differ decides.",
+          "tabs": [
+            {
+              "id": "l6-conflict",
+              "label": "1. The four steps",
+              "code": "1. Status:       stable / draft beats deprecated\n2. Trust:        human-reviewed > machine-confirmed > unverified\n3. Freshness:    not stale beats stale\n4. Recency:      newer generated.at wins",
+              "note": "The first step where the two differ decides. Status comes before trust: a stale concept does not beat a current concept. Trust comes before freshness: an old definition checked by a human can be better than a fresh, unconfirmed one."
+            },
+            {
+              "id": "l6-conflict-example",
+              "label": "2. Example: who wins?",
+              "code": "Example 1 — status differs\nA: deprecated, human-reviewed\nB: stable, unverified\n→ B wins (step 1: status)\n\nExample 2 — status equal, trust differs\nA: stable, human-reviewed, stale\nB: stable, unverified, fresh\n→ A wins (step 2: trust)\n   with a warning: A is stale",
+              "note": "Always report that there was a conflict and why the winner won. For example: 'I use A, because a human checked it. Note: A is stale. B was newer, but not checked.'"
+            }
+          ]
+        },
+        {
+          "nav": "4. Adding Knowledge",
+          "heading": "How an agent adds knowledge without inventing facts",
+          "intro": "A writing agent may add to a bundle, but only with sources and honest provenance. That way you prevent the knowledge base from filling up with convincingly sounding untruths.",
+          "tabs": [
+            {
+              "id": "l6-producer",
+              "label": "1. How it works",
+              "code": "Step 1: read the technical source\n  → columns, types, provenance\n  → create a bare concept\n\nStep 2: read a limited list of approved documents\n  → add sources and [^id] footnotes\n\nHard rules:\n- write only facts with a source\n- set generated to your own tool name\n- never add verified yourself\n- copy computations only from approved files",
+              "note": "That way you prevent the knowledge base from filling up with convincingly sounding untruths. The official skills help, but the habits matter more."
+            },
+            {
+              "id": "l6-producer-example",
+              "label": "2. Example: adding a source",
+              "code": "---\ntype: Table\ntitle: Customer subscriptions\ndescription: One row per subscription.\nsources:\n  - id: handbook\n    resource: https://wiki.novapay.example/handboek\n    title: Administration Manual\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-07T10:00:00Z\n---\n\nThe 'amount' column is the monthly amount in euros.[^handbook]\n\n[^handbook]: Administration Manual",
+              "note": "The agent adds a source and a footnote. It sets generated to its own name and does not invent a verified line. That way it stays visible who did what."
+            }
+          ]
+        },
+        {
+          "nav": "5. Quiz",
+          "heading": "Quick self-check for Lesson 6",
+          "intro": "Test your knowledge of targeted reading, steering, resolving conflicts and adding knowledge.",
+          "quiz": [
+            {
+              "q": "1. How does an agent best read a large knowledge base?",
+              "options": [
+                {
+                  "id": "l6-q1-a",
+                  "text": "Load all files in one prompt.",
+                  "correct": false
+                },
+                {
+                  "id": "l6-q1-b",
+                  "text": "Read index.md first, then scan labels, then open 2-3 concepts.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Correct! That saves tokens, time and confusion."
+            },
+            {
+              "q": "2. How do you best steer an agent?",
+              "options": [
+                {
+                  "id": "l6-q2-a",
+                  "text": "Just give it a good prompt.",
+                  "correct": false
+                },
+                {
+                  "id": "l6-q2-b",
+                  "text": "Instruction + limited tools (MCP) + a check afterwards.",
+                  "correct": true
+                },
+                {
+                  "id": "l6-q2-c",
+                  "text": "Give the agent full access to all files.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Right! A prompt alone is not enough; tools and checks make it reliable."
+            },
+            {
+              "q": "3. Two concepts contradict each other: A is human-reviewed but stale; B is unverified but fresh. Who wins?",
+              "options": [
+                {
+                  "id": "l6-q3-a",
+                  "text": "A, because trust weighs more heavily—with a warning that A is stale.",
+                  "correct": true
+                },
+                {
+                  "id": "l6-q3-b",
+                  "text": "B, because it is fresher.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! The order is status → trust → freshness → recency. Trust comes before freshness."
+            },
+            {
+              "q": "4. May an agent add verified: human:... itself?",
+              "options": [
+                {
+                  "id": "l6-q4-a",
+                  "text": "Yes, if the user asks for it.",
+                  "correct": false
+                },
+                {
+                  "id": "l6-q4-b",
+                  "text": "No, never. Only a real human can do that.",
+                  "correct": true
+                }
+              ],
+              "feedback": "Correct! An agent may only set generated to its own name."
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "badge": "LESSON 6 · STEP 1/7",
+          "click": "#l6-dump",
+          "hud": "<strong>Lesson 6 is about the role of the AI agent:</strong> reading frugally, answering honestly and adding knowledge carefully. We start with frugal reading.",
+          "voice": "Lesson six. This lesson is about the role of the AI agent. An agent must do three things well: read frugally, answer honestly and add knowledge carefully. We start with frugal reading. Loading all three hundred files in one prompt wastes hundreds of thousands of tokens and causes confusion."
+        },
+        {
+          "badge": "LESSON 6 · STEP 2/7",
+          "click": "#l6-funnel",
+          "hud": "<strong>Three steps:</strong> read the table of contents ➔ scan labels ➔ open only the relevant concepts. That saves 99% of tokens.",
+          "voice": "So use three steps. First read the bundle's table of contents. Then scan only the labels, for example with scan.py. Then open only the two or three relevant concepts. That way you use about three thousand eight hundred tokens instead of four hundred twenty thousand."
+        },
+        {
+          "badge": "LESSON 6 · STEP 3/7",
+          "click": "#l6-postel",
+          "hud": "<strong>Tolerant reading:</strong> a reader must never crash on an unknown type, an extra field or an empty value.",
+          "voice": "Always build a reader to be tolerant. Never reject a bundle because of an unknown type or an extra extension field. Empty values mean absent, you skip a broken link, and you never split tags on commas."
+        },
+        {
+          "badge": "LESSON 6 · STEP 4/7",
+          "click": "#nav-2",
+          "extraClicks": [
+            "#l6-stuur-tools"
+          ],
+          "hud": "<strong>Steering = instruction + tools + check.</strong> A system prompt or Agent Skill, an MCP server with limited tools, and validate.py/attester afterwards.",
+          "voice": "An agent does not follow your rules by itself. You steer it with three things. First a clear instruction: read the table of contents, scan the labels, open few concepts. The official okf consume skill is one such instruction. Then limited tools: an MCP server with only search, read and compute. And finally a check: validate.py, scan.py and the attester make errors visible."
+        },
+        {
+          "badge": "LESSON 6 · STEP 5/7",
+          "click": "#nav-3",
+          "hud": "<strong>Conflicts:</strong> compare in a fixed order—status, trust, freshness, recency. The first step where they differ decides.",
+          "voice": "If two concepts contradict each other, compare them in four steps. First status: stable or draft beats deprecated. Then trust: human-reviewed beats machine-confirmed and unverified. Then freshness, and finally the newest generated date. The first step where they differ decides. Always report that there was a conflict and why the winner won."
+        },
+        {
+          "badge": "LESSON 6 · STEP 6/7",
+          "click": "#nav-4",
+          "hud": "<strong>Adding knowledge:</strong> first the technical source, then a limited list of documents. Only facts with a source; never invent <code>verified</code> yourself.",
+          "voice": "A writing agent works in two rounds. First it reads the technical source and creates a bare concept. Then it reads a limited list of approved documents and adds sources and footnotes to the concept. Hard rules apply: only facts with a source, generated in your own name, never add verified yourself, and copy computations only from approved files.",
+          "extraClicks": [
+            "#l6-producer"
+          ]
+        },
+        {
+          "badge": "LESSON 6 · STEP 7/7",
+          "click": "#nav-5",
+          "extraClicks": [
+            "#l6-q1-b",
+            "#l6-q2-b",
+            "#l6-q3-a",
+            "#l6-q4-b"
+          ],
+          "hud": "🎉 <strong>Lesson 6 Complete!</strong> You now know how an agent reads, is steered, resolves conflicts and adds knowledge.",
+          "voice": "And this self-check summarizes lesson six: targeted reading, steering with instructions and tools, resolving conflicts and adding knowledge without inventing facts. That completes lesson six."
+        }
+      ],
+      "shortLabel": "Lesson 6"
+    },
+    {
+      "id": 7,
+      "title": "Lesson 7: Checking, cleaning up and automated monitoring",
+      "kicker": "Lesson 7 of 7 · Validation, migration and Knowledge CI",
+      "slides": [
+        {
+          "nav": "1. What is Lesson 7 about?",
+          "heading": "Keeping your knowledge base healthy",
+          "intro": "A knowledge base is never finished. People and AI add knowledge, and information goes stale. In this lesson you learn four maintenance tasks: checking, detecting, viewing and automating. Click the cards.",
+          "cards": [
+            {
+              "id": "l7-overview-control",
+              "badge": "1. Checking",
+              "badgeTone": "blue",
+              "title": "Checking: validate.py",
+              "summary": "Finds errors and warnings before you share.",
+              "detailTitle": "Check first, then share",
+              "detailBody": "validate.py goes through your bundle: are the labels, dates and links correct? You must fix errors; warnings are a signal.",
+              "example": "python3 references/scripts/validate.py .\n\n5 files checked: 0 errors, 1 warning"
+            },
+            {
+              "id": "l7-overview-scan",
+              "badge": "2. Detecting",
+              "badgeTone": "green",
+              "title": "Detecting: scan.py",
+              "summary": "Shows which knowledge is stale or unconfirmed.",
+              "detailTitle": "Quick insight into health",
+              "detailBody": "The scanner reads only the labels and shows in milliseconds which concepts need attention.",
+              "example": "python3 references/scripts/scan.py . --stale\npython3 references/scripts/scan.py . --unverified"
+            },
+            {
+              "id": "l7-overview-viz",
+              "badge": "3. Viewing",
+              "badgeTone": "amber",
+              "title": "Viewing: the knowledge graph",
+              "summary": "Create an interactive map of your knowledge network.",
+              "detailTitle": "See how everything connects",
+              "detailBody": "Open viz.html and view the relationships, statuses and stale topics at a glance.",
+              "example": "python3 references/scripts/visualize_bundle.py . --out viz.html"
+            },
+            {
+              "id": "l7-overview-ci",
+              "badge": "4. Automating",
+              "badgeTone": "blue",
+              "title": "Automating: CI",
+              "summary": "Check every change and every week.",
+              "detailTitle": "Knowledge as production code",
+              "detailBody": "Connect validate.py to GitHub Actions. Errors block the change; a weekly check detects stale knowledge.",
+              "example": "GitHub Actions:\nvalidate.py . --strict\nscan.py . --stale"
+            }
+          ]
+        },
+        {
+          "nav": "2. Migration",
+          "heading": "Updating an old bundle to OKF v0.3",
+          "intro": "Old bundles used different conventions. You do not have to throw them away—you update them step by step. validate.py points out what is wrong.",
+          "tabs": [
+            {
+              "id": "l7-mig-before",
+              "label": "1. Before: what is wrong?",
+              "code": "validate.py finds:\n\nE004  tables/index.md has a label\nE006  log.md has a label\nE005  date in log.md is not YYYY-MM-DD\nE007  duplicate key in tables/orders.md\n\nW117  okf_version is not in quotes\nW118  log.md dates are not newest-first\nW119  path is missing a leading /",
+              "note": "The main errors: a label on a subdirectory index, a label in log.md, a wrong date, and a duplicate key. The warnings are about quotes, date order and paths without /."
+            },
+            {
+              "id": "l7-mig-after",
+              "label": "2. After: the bundle is healthy again",
+              "code": "1. tables/index.md: label removed\n2. log.md: label removed, date as 2026-05-15,\n   newest date at the top\n3. tables/orders.md: duplicate tags merged\n4. paths: leading / added\n\nvalidate.py --strict\n5 files checked: 0 errors, 0 warnings, 0 info",
+              "note": "This is the same bundle after the repair, with validate.py as the checker."
+            }
+          ]
+        },
+        {
+          "nav": "3. Automatic Monitoring",
+          "heading": "Monitoring your knowledge base automatically",
+          "intro": "You cannot check manually every day. Let the computer do two things: check every change, and detect stale knowledge weekly.",
+          "tabs": [
+            {
+              "id": "l7-ci-yaml",
+              "label": "1. On every change",
+              "code": "On every pull request:\n\n1. validate.py . --strict\n2. errors? → block the change\n3. only README.md may keep the W120 warning\n\nGitHub Actions runs this automatically.",
+              "note": "That way no faulty knowledge gets in through a change. The validator is the gatekeeper."
+            },
+            {
+              "id": "l7-cli-audit",
+              "label": "2. Every week",
+              "code": "Every Monday:\n\npython3 references/scripts/scan.py . --stale\npython3 references/scripts/scan.py . --unverified\n\n→ list of knowledge that needs rechecking",
+              "note": "That way you also see, without any changes, that knowledge is going stale. Send the list to the owner."
+            }
+          ]
+        },
+        {
+          "nav": "4. Final quiz",
+          "heading": "Lesson 7 Final Quiz and the full knowledge graph",
+          "intro": "Test your knowledge of checking, migrating and automatic monitoring. Then open the full knowledge graph.",
+          "quiz": [
+            {
+              "q": "1. What does validate.py do?",
+              "options": [
+                {
+                  "id": "l7-q1-a",
+                  "text": "It checks the bundle for errors and warnings.",
+                  "correct": true
+                },
+                {
+                  "id": "l7-q1-b",
+                  "text": "It writes new knowledge for you.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! validate.py is the checker, not the writer."
+            },
+            {
+              "q": "2. Why is there a weekly scan in addition to the pull-request check?",
+              "options": [
+                {
+                  "id": "l7-q2-a",
+                  "text": "Because stale_after dates expire, even without new changes.",
+                  "correct": true
+                },
+                {
+                  "id": "l7-q2-b",
+                  "text": "Because YAML files change by themselves.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Exactly! Time passes, even when nobody changes anything."
+            },
+            {
+              "q": "3. What is the most important repair for old path fields in v0.3?",
+              "options": [
+                {
+                  "id": "l7-q3-a",
+                  "text": "Add a leading /, so the path counts from the root directory.",
+                  "correct": true
+                },
+                {
+                  "id": "l7-q3-b",
+                  "text": "Change the .py extension to .md.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! Without /, v0.3 searches from the file's own directory."
+            },
+            {
+              "q": "4. What happens in Knowledge CI when there is an error in a pull request?",
+              "options": [
+                {
+                  "id": "l7-q4-a",
+                  "text": "The change is blocked.",
+                  "correct": true
+                },
+                {
+                  "id": "l7-q4-b",
+                  "text": "The error is automatically ignored.",
+                  "correct": false
+                }
+              ],
+              "feedback": "Correct! The validator is the gatekeeper."
+            }
+          ],
+          "showVizButton": true
+        }
+      ],
+      "steps": [
+        {
+          "badge": "LESSON 7 · STEP 1/7",
+          "click": "#nav-1",
+          "extraClicks": [
+            "#l7-overview-control"
+          ],
+          "hud": "<strong>Lesson 7 is about maintenance:</strong> checking with <code>validate.py</code>, detecting with <code>scan.py</code>, viewing with the knowledge graph, and automating in CI.",
+          "voice": "The final lesson. A knowledge base is never finished. You learn four things: checking with validate.py, detecting with scan.py, viewing with the knowledge graph, and automating in your CI. That way you prevent errors and stale knowledge from quietly lingering."
+        },
+        {
+          "badge": "LESSON 7 · STEP 2/7",
+          "click": "#nav-2",
+          "hud": "<strong>Migration:</strong> an old v0.2 bundle has 4 errors and 5 warnings. <code>validate.py</code> points them out.",
+          "voice": "We start with an old bundle. validate.py finds four errors and five warnings. The main ones: a label on a subdirectory index, a label in log.md, a wrong date, and a duplicate key.",
+          "extraClicks": [
+            "#l7-mig-before"
+          ]
+        },
+        {
+          "badge": "LESSON 7 · STEP 3/7",
+          "click": "#l7-mig-after",
+          "hud": "After removing labels on subdirectory indexes and in <code>log.md</code> (<code>E004</code>/<code>E006</code>), merging <code>tags</code> and adding <code>/</code> to path fields, <code>--strict</code> passes!",
+          "voice": "After the repair the bundle is healthy again. The labels are only where they belong, the date in log.md is correct, the paths start with a slash, and validate.py passes in strict mode."
+        },
+        {
+          "badge": "LESSON 7 · STEP 4/7",
+          "click": "#nav-3",
+          "hud": "<strong>On every change:</strong> <code>validate.py --strict</code> blocks errors. Only <code>README.md</code> may keep the W120 warning.",
+          "voice": "On every proposed change, validate.py runs automatically. If there are errors, the change does not go through. Only README.md may keep that one warning."
+        },
+        {
+          "badge": "LESSON 7 · STEP 5/7",
+          "click": "#l7-cli-audit",
+          "hud": "<strong>Every week:</strong> <code>scan.py --stale</code> and <code>--unverified</code> show which knowledge needs rechecking.",
+          "voice": "And every week scan.py scans for stale and unconfirmed knowledge. That way you see, even without changes, which topics need rechecking."
+        },
+        {
+          "badge": "LESSON 7 · STEP 6/7",
+          "click": "#nav-4",
+          "extraClicks": [
+            "#l7-q1-a",
+            "#l7-q2-a",
+            "#l7-q3-a",
+            "#l7-q4-a"
+          ],
+          "hud": "<strong>Final quiz passed!</strong> Now, as the finale, we open the full interactive knowledge graph of the course.",
+          "voice": "All answers are correct! As a conclusion, let us open the full interactive knowledge graph of our course."
+        },
+        {
+          "badge": "LESSON 7 · STEP 7/7",
+          "openViz": true,
+          "vizNode": "showcase/computations/churn-rate-quarterly",
+          "hud": "🎓 <strong>All 7 lessons completed!</strong> On the right you see <code>churn-rate-quarterly</code> with the orange <strong>stale</strong> badge.",
+          "voice": "Look on the right at the orange stale badge on churn rate quarterly: exactly as the validator predicted. Congratulations, you have completed all seven lessons!"
+        }
+      ],
+      "shortLabel": "Lesson 7"
+    }
+  ]
+}

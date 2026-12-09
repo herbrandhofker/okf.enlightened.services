@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKF Course — Overview</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/references/lessons/course-overview.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/references/lessons/course-overview.html" />
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #151f32;
+    --panel-alt: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 30px 24px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; max-width: 640px; line-height: 1.55; }
+  header p a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  header p a:hover { text-decoration: underline; }
+  main { max-width: 1120px; margin: 0 auto; padding: 10px 24px 40px; }
+  .progress-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .progress-top strong { color: var(--text); font-size: 14px; }
+  .bar {
+    height: 8px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+  }
+  .bar > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #0284c7, #34d399);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .bar.small { height: 5px; margin: 12px 0 14px; }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #082f49;
+    border: 0;
+  }
+  .btn.primary:hover { color: #082f49; filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--muted); }
+  .btn.small { padding: 6px 12px; font-size: 12px; }
+  h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 26px 0 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card.done { border-color: rgba(52, 211, 153, 0.65); }
+  .card.started { border-color: rgba(56, 189, 248, 0.55); }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .status {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .status.done { color: var(--green); }
+  .status.started { color: var(--accent); }
+  .card h3 { margin: 0; font-size: 15.5px; line-height: 1.35; }
+  .card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; min-height: 34px; }
+  .card .btn { margin-top: auto; align-self: flex-start; }
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #1e293b;
+  }
+  footer a { color: #94a3b8; text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @media (max-width: 640px) {
+    header { padding-top: 20px; }
+    header h1 { font-size: 21px; }
+    main { padding: 0 16px 30px; }
+  }
+  .reading-list { margin-top: 38px; }
+  .reading-list ul { margin: 0; padding-left: 20px; }
+  .reading-list li { margin: 8px 0; }
+  .reading-list a { color: var(--accent); }
+</style>
+<meta name="description" content="Course overview of the OKF course: 8 English-language lessons on the Open Knowledge Format (OKF v0.3), with quizzes and progress." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/references/lessons/course-overview.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://okf.enlightened.services/en/references/lessons/course-overview.html" />
+<meta property="og:title" content="OKF Course — Overview of all lessons" />
+<meta property="og:description" content="All 8 English-language lessons on the Open Knowledge Format (OKF v0.3), with quizzes and progress." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<meta name="twitter:title" content="OKF Course — Overview of all lessons" />
+<meta name="twitter:description" content="All 8 English-language lessons on the Open Knowledge Format (OKF v0.3), with quizzes and progress." />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "OKF Course — Overview",
+  "description": "Course overview of the OKF course: 8 English-language lessons on the Open Knowledge Format (OKF v0.3), with quizzes and progress.",
+  "url": "https://okf.enlightened.services/en/references/lessons/course-overview.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/#website"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure",
+        "url": "https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.md"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Lesson 1: Introduction to the Open Knowledge Format (OKF)",
+        "url": "https://okf.enlightened.services/en/modules/01-why-okf-and-architecture.md"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Lesson 2: Bundles, concepts and the label at the top",
+        "url": "https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.md"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Lesson 3: Connecting your knowledge",
+        "url": "https://okf.enlightened.services/en/modules/03-graphs-links-and-path-resolution.md"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Lesson 4: Where does the knowledge come from — and can it still be trusted?",
+        "url": "https://okf.enlightened.services/en/modules/04-provenance-trust-and-lifecycle.md"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Lesson 5: Important figures that an AI must not make up itself",
+        "url": "https://okf.enlightened.services/en/modules/05-attested-computations.md"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Lesson 6: An AI agent that reads knowledge and adds to it properly",
+        "url": "https://okf.enlightened.services/en/modules/06-ai-agents-producing-and-consuming-okf.md"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Lesson 7: Checking, cleaning up and automated monitoring",
+        "url": "https://okf.enlightened.services/en/modules/07-validation-tooling-and-knowledge-ci.md"
+      }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>OKF Course — Overview</h1>
+    <p>Pick a lesson, or continue where you left off. Your progress is stored locally in this browser. New here? Start with the <a href="../../index.html">introduction</a>.</p>
+  </div>
+  <div class="actions" style="margin-top:0">
+    <a class="btn primary" href="../../index.html">Start with the introduction →</a>
+    <a class="btn" href="course-studio.html?lesson=0">Go to Introduction →</a>
+  </div>
+</header>
+
+<main>
+  <section class="progress-card">
+    <div class="progress-top">
+      <span>Overall progress</span>
+      <strong id="progress-label">0 / 8</strong>
+    </div>
+    <div class="bar"><div id="progress-bar"></div></div>
+    <div class="actions">
+      <a id="resume" class="btn primary" hidden>Continue where you left off →</a>
+      <button id="reset" class="btn ghost" type="button">Clear progress</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lessons</h2>
+    <div id="lessons" class="grid"></div>
+  </section>
+  <section class="reading-list">
+    <h2>All lessons as text</h2>
+    <p>Prefer reading over the interactive studio? Open the written lesson:</p>
+    <ul>
+      <li><a href="../../modules/00-opruimen-ontdubbelen-en-structureren.html">Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure</a></li>
+      <li><a href="../../modules/01-why-okf-and-architecture.html">Lesson 1: Introduction to the Open Knowledge Format (OKF)</a></li>
+      <li><a href="../../modules/02-bundles-concepts-and-frontmatter.html">Lesson 2: Bundles, concepts and the label at the top</a></li>
+      <li><a href="../../modules/03-graphs-links-and-path-resolution.html">Lesson 3: Connecting your knowledge</a></li>
+      <li><a href="../../modules/04-provenance-trust-and-lifecycle.html">Lesson 4: Where does the knowledge come from — and can it still be trusted?</a></li>
+      <li><a href="../../modules/05-attested-computations.html">Lesson 5: Important figures that an AI must not make up itself</a></li>
+      <li><a href="../../modules/06-ai-agents-producing-and-consuming-okf.html">Lesson 6: An AI agent that reads knowledge and adds to it properly</a></li>
+      <li><a href="../../modules/07-validation-tooling-and-knowledge-ci.html">Lesson 7: Checking, cleaning up and automated monitoring</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a> · <a href="/references/lessons/course-overview.html" lang="nl" hreflang="nl">Nederlands</a>
+</footer>
+
+<script>
+const PROGRESS_KEY = "okf-course-progress-en-v2";
+const LEGACY_PROGRESS_KEY = "okf-course-progress-en-v1";
+try { localStorage.removeItem(LEGACY_PROGRESS_KEY); } catch {}
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch { return {}; }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function unitLabel(unit) {
+  return unit.shortLabel || `Lesson ${unit.id}`;
+}
+
+function statusFor(unit, progress) {
+  const p = progress[unit.id] || {};
+  const visited = Array.isArray(p.visited)
+    ? new Set(p.visited.map(Number).filter(n => Number.isInteger(n) && n > 0)).size
+    : 0;
+  const slides = unit.slides.length || 1;
+  const pct = Math.min(100, Math.round(visited / slides * 100));
+  if (p.completed) return { text: "✓ Completed", pct: 100, cls: "done" };
+  if (visited > 0) return { text: `${pct}% viewed`, pct, cls: "started" };
+  return { text: "Not started", pct: 0, cls: "" };
+}
+
+function cardFor(unit, progress) {
+  const status = statusFor(unit, progress);
+  const p = progress[unit.id];
+  const slideParam = p && p.lastSlide && !p.completed ? `&slide=${p.lastSlide}` : "";
+  const href = `course-studio.html?lesson=${unit.id}${slideParam}`;
+  const action = status.cls === "done" ? "Review" : (status.pct > 0 ? "Continue" : "Start");
+
+  const card = document.createElement("article");
+  card.className = "card " + status.cls;
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="label">${escapeHtml(unitLabel(unit))}</span>
+      <span class="status ${status.cls}">${escapeHtml(status.text)}</span>
+    </div>
+    <h3>${escapeHtml(unit.title)}</h3>
+    <p>${escapeHtml(unit.kicker || "")}</p>
+    <div class="bar small"><div style="width:${status.pct}%"></div></div>
+    <a class="btn small" href="${href}">${action} →</a>
+  `;
+  return card;
+}
+
+(async function boot() {
+  const progress = loadProgress();
+  const response = await fetch("lessons-manifest.json");
+  const manifest = await response.json();
+  const units = manifest.lessons;
+  const lessons = units;
+
+  const lessonsEl = document.getElementById("lessons");
+  lessons.forEach(u => lessonsEl.appendChild(cardFor(u, progress)));
+
+  const completed = lessons.filter(u => progress[u.id] && progress[u.id].completed).length;
+  const total = lessons.length;
+  document.getElementById("progress-label").textContent = `${completed} / ${total} completed`;
+  document.getElementById("progress-bar").style.width = `${Math.round(completed / total * 100)}%`;
+
+  const lastLesson = Number(progress.lastLesson);
+  if (Number.isFinite(lastLesson) && progress.lastSlide) {
+    const resume = document.getElementById("resume");
+    resume.href = `course-studio.html?lesson=${lastLesson}&slide=${progress.lastSlide}`;
+    resume.hidden = false;
+  }
+
+  document.getElementById("reset").onclick = () => {
+    if (confirm("Are you sure you want to clear all your progress?")) {
+      localStorage.removeItem(PROGRESS_KEY);
+      location.reload();
+    }
+  };
+})();
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

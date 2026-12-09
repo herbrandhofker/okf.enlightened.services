@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson 1: Introduction to the Open Knowledge Format (OKF) — OKF Course</title>
+<meta name="description" content="Why and how we build an open, reliable knowledge base for people and AI with OKF, including a clear explanation of cat, git clone and every part of an OKF file." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/01-why-okf-and-architecture.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/01-why-okf-and-architecture.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/01-why-okf-and-architecture.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/01-why-okf-and-architecture.html" />
+<meta property="og:title" content="Lesson 1: Introduction to the Open Knowledge Format (OKF) — OKF Course" />
+<meta property="og:description" content="Why and how we build an open, reliable knowledge base for people and AI with OKF, including a clear explanation of cat, git clone and every part of an OKF file." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lesson 1: Introduction to the Open Knowledge Format (OKF) — OKF Course" />
+<meta name="twitter:description" content="Why and how we build an open, reliable knowledge base for people and AI with OKF, including a clear explanation of cat, git clone and every part of an OKF file." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lesson 1: Introduction to the Open Knowledge Format (OKF)",
+  "headline": "Lesson 1: Introduction to the Open Knowledge Format (OKF)",
+  "description": "Why and how we build an open, reliable knowledge base for people and AI with OKF, including a clear explanation of cat, git clone and every part of an OKF file.",
+  "url": "https://okf.enlightened.services/en/modules/01-why-okf-and-architecture.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner to advanced"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/modules/01-why-okf-and-architecture.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Lesson 1: Introduction to the Open Knowledge Format (OKF)</span></p>
+  <h1>Lesson 1: Introduction to the Open Knowledge Format (OKF)</h1>
+  <article>
+<h2 id="start-of-the-course">Start of the course!</h2>
+<p>In this course you will learn step by step how to work with the <strong>Open Knowledge Format</strong>, or <strong>OKF</strong> for short.</p>
+<p>Before we look at examples or files, first the most important question: <strong>what are we actually doing in this course, and why is this so important right now?</strong></p>
+<h3 id="what-are-we-going-to-work-with">What are we going to work with?</h3>
+<p>We're going to learn how to write down the knowledge within an organisation, team or project—think of working agreements, concepts, table overviews and fixed calculation rules—in one clear, open way. Not in a complicated or expensive system, but in such a way that <strong>both ordinary people and smart AI helpers</strong> (such as ChatGPT, Claude or your own company assistant) can read, trust and jointly maintain that knowledge effortlessly.</p>
+<h3 id="why-are-we-doing-this">Why are we doing this?</h3>
+<p>Almost everyone uses some form of AI at work these days. Such an AI can summarise beautifully, write texts and think along, but has one big blind spot: <strong>an AI knows nothing at all about <em>your</em> organisation on its own.</strong></p>
+<p>Imagine a recognisable situation on Monday morning. Someone asks:</p>
+<blockquote>
+<p><em>"How many paying customers did we have last month, and what was our revenue?"</em></p>
+</blockquote>
+<p>On the company computer there are four files that all look alike:</p>
+<ul>
+<li><code>klanten</code></li>
+<li><code>klanten_nieuw</code></li>
+<li><code>klanten_oud</code></li>
+<li><code>klanten_definitief</code></li>
+</ul>
+<p>Which list is the right one? And do people with a free trial month actually count? An experienced colleague like Sanne from accounting knows that off the top of her head (<em>"<code>klanten_nieuw</code> was a little test from 2024, and trial months never count!"</em>). But if that explanation isn't properly recorded, two things happen:</p>
+<ol type="1">
+<li><strong>Is knowledge hidden away in separate programs, intranets or old emails?</strong> Then everyone forgets to update it, your knowledge is locked inside that one program, and an AI helper can't get to it.</li>
+<li><strong>Do you put everything in a folder with loose text files and no rules?</strong> That's already much more open, but as soon as both colleagues and AI helpers start adding to and rewriting texts, you can no longer tell from bare text: <em>who wrote this, has anyone checked it, or is this rule long outdated?</em></li>
+</ol>
+<p><strong>The goal of OKF</strong> is to combine the best of both worlds: the simplicity and freedom of ordinary text files in folders, supplemented with a few smart, fixed agreements for reliability.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<hr />
+<h2 id="part-2-why-does-okf-say-if-you-can-cat-a-file-and-if-you-can-git-clone">Part 2: Why does OKF say <em>"If you can <code>cat</code> a file..."</em> and <em>"If you can <code>git clone</code>..."</em>?</h2>
+<p>In OKF's official manual, Google Cloud sums up the underlying idea in one famous English sentence:<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<blockquote>
+<p><em>"If you can <code>cat</code> a file, you can read OKF. If you can <code>git clone</code> a repository, you can ship it."</em></p>
+</blockquote>
+<p>What exactly do those two computer terms mean, and <strong>why</strong> did the makers choose this comparison?</p>
+<h3 id="1-why-cat-your-knowledge-is-never-locked-in">1. Why <code>cat</code>? <em>(Your knowledge is never locked in)</em></h3>
+<p>On Linux and Mac computers, <code>cat</code> is the simplest basic command to let the raw contents of a file roll directly onto your screen—even simpler than Notepad. <code>cat</code> understands no markup codes, no Word documents, no Excel sheets and no databases.</p>
+<ul>
+<li><strong>Try opening a Word file (<code>.docx</code>) or database file with <code>cat</code>?</strong> Then you see only unreadable characters and computer code; you absolutely need Microsoft Word or that specific database to read your own text back.</li>
+<li><strong>Open an OKF file with <code>cat</code>?</strong> Then your complete text and all the information at the top of the file appear clearly and readably on your screen!</li>
+</ul>
+<p><strong>The deeper idea behind <code>cat</code>:</strong> Because OKF consists 100% of ordinary plain text, your knowledge is <strong>never locked in with a software vendor</strong> (<em>no vendor lock-in</em>). Every computer program, every text editor, every person and every AI model—now and twenty years from now—can read it without special tools.</p>
+<h3 id="2-what-does-git-clone-mean-and-why-is-it-there-sharing-with-a-smart-time-machine">2. What does <code>git clone</code> mean (and why is it there)? <em>(Sharing with a smart time machine)</em></h3>
+<p>Many people outside the software world know <code>cat</code> or ordinary text files, but rightly wonder: <strong>what exactly is <code>git clone</code>?</strong></p>
+<ul>
+<li><strong>What is Git?</strong> Think of <strong>Git</strong> as a smart, shared project folder (a bit like Dropbox or Google Drive, widely used through sites like GitHub or GitLab) with one superpower: <strong>a built-in time machine and logbook</strong>. Every time someone—a colleague or an AI helper—changes a sentence in a file, Git remembers exactly <em>which line</em> changed, <em>who</em> did it and <em>when</em>. If something goes wrong? You roll it back with one click, and colleagues can calmly review each other's changes before they become final.</li>
+<li><strong>What does <code>git clone</code> do?</strong> The word <em>clone</em> literally means <em>cloning</em> or <em>copying</em>. With the <code>git clone</code> command you tell your computer: <em>"Fetch a complete copy of that whole shared folder onto my own computer."</em></li>
+</ul>
+<p><strong>Why does OKF say <em>"If you can <code>git clone</code>, you can ship it"</em> (<em>then you can deliver it</em>)?</strong> In classic knowledge systems (such as a large corporate wiki or data catalogue), all knowledge is fixed in a central database on a server. If another department or an AI assistant wants to use that knowledge, you have to set up servers, connect passwords and build special connections. With OKF none of that is needed: <strong>the folder of text files <em>is</em> the complete knowledge base.</strong> As soon as you copy that folder—via <code>git clone</code>, or just as easily by packing the folder into a <strong><code>.zip</code> file</strong> or putting it on a USB stick!—you have the complete, working knowledge base right in your hands.</p>
+<blockquote>
+<p><strong>Honest nuance:</strong> With <code>cat</code> and a copy of the folder you can always <em>open and distribute</em> any OKF file. To also automatically check whether a text is still fresh or has been approved by a human, you read the <strong>label</strong> at the top of the file with clear rules (or a small check script). That label is exactly what we're looking at now!</p>
+</blockquote>
+<hr />
+<h2 id="part-3-the-label-at-the-top-of-every-knowledge-file-every-part-explained">Part 3: The label at the top of every knowledge file (every part explained)</h2>
+<p>First, let's clear up a misunderstanding: <strong>OKF is not a program and not a database.</strong> It is an agreement about how you build ordinary text files and their labels. So you don't need new software; your existing folders, text editor and Git keep working as usual. Only the fixed agreements make your knowledge findable and reliable.</p>
+<p>The label may be written by a human, a script or an AI helper. But it is <strong>not a seal of approval</strong>: it records who made the text, where the information comes from and who checked it. So an AI may fill in the label, but never pretend that a human approved the text.</p>
+<p>How does OKF ensure that both people and AI systems know whether a text file is trustworthy?</p>
+<p>Compare it to a <strong>jar of strawberry jam in the supermarket</strong>. Without a label you only see red jam in glass, but you don't know who made it, what ingredients are in it or when it expires.</p>
+<p>That's why every topic in OKF starts with a small <strong>label</strong> between two lines of three dashes (<code>---</code>). On that label are fixed English field names (just like on the care label in clothing, so every program worldwide recognises the same words), followed by your information:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> Concept</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Maandelijkse Omzet</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> How we calculate our fixed monthly subscription revenue, without free trial months.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> stable</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">generated</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;ai-hulp/versie-4&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-01T09:00:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">verified</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;human:sanne&quot;</span><span class="kw">,</span><span class="at">      </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-02T14:30:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">stale_after</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2027-06-30&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> handboek-admin</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://intranet.voorbeeld.nl/administratie/omzetregels</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Administration Handbook 2026</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
+<p>Let's go through <strong>each part of this label</strong> calmly:</p>
+<h3 id="1-what-kind-of-file-is-this-type-title-and-description">1. What kind of file is this? (<code>type</code>, <code>title</code> and <code>description</code>)</h3>
+<ul>
+<li><strong><code>type</code> <em>(the only required field!)</em>:</strong> Tells in one or two words what kind of knowledge this file contains. Is it a <code>Concept</code>, a <code>Table</code>, a <code>Playbook</code>, or an <code>Attested Computation</code>? That way a reader or AI immediately knows what they're looking at.</li>
+<li><strong><code>title</code> and <code>description</code>:</strong> The readable title and one short summary sentence. That one sentence is worth gold: with it a table of contents or AI can see in a flash what the file is about, without having to open ten pages of text first.</li>
+</ul>
+<h3 id="2-where-does-this-information-come-from-sources">2. Where does this information come from? (<code>sources</code>)</h3>
+<ul>
+<li>Under <strong><code>sources</code></strong> you list which real documents, handbooks or overviews this explanation is based on.</li>
+<li>In the running text you can even use a footnote (such as <code>[^handboek-admin]</code>) to point out per sentence which source a statement comes from. That way no line comes out of thin air.</li>
+</ul>
+<h3 id="3-who-wrote-it-and-who-checked-it-generated-versus-verified">3. Who wrote it, and who checked it? (<code>generated</code> versus <code>verified</code>)</h3>
+<p>This is one of the smartest parts of OKF when you work together with AI:</p>
+<ul>
+<li><strong><code>generated</code> <em>(made by)</em>:</strong> Honestly shows who wrote the current text and when (for example last night by an AI helper, or by a colleague).</li>
+<li><strong><code>verified</code> <em>(checked by)</em>:</strong> Shows who then checked that the content is really correct (for example <code>human:sanne</code> on 2 December).</li>
+<li><strong>The built-in safety brake:</strong> Suppose Sanne reviews and approves the file on <strong>2 December</strong>. A week later, on <strong>9 December</strong>, an automatic AI helper fills in a new paragraph; the date under <code>generated</code> jumps to 9 December. Every reading program compares the two dates and immediately sees: <em>the text of 9 December is newer than Sanne's check on 2 December!</em> Sanne's approval tick therefore automatically stops counting until she reviews the new text again.</li>
+</ul>
+<h3 id="4-does-this-text-still-apply-and-is-it-still-fresh-status-superseded_by-and-stale_after">4. Does this text still apply, and is it still fresh? (<code>status</code>, <code>superseded_by</code> and <code>stale_after</code>)</h3>
+<ul>
+<li><strong><code>stale_after</code> <em>(expiry date)</em>:</strong> With this you put a date on the label on which someone should briefly check whether the working agreement still holds. Has that date passed? Then the text is not immediately forbidden, but everyone gets a clear warning: <em>"Careful, time for a new check!"</em></li>
+<li><strong><code>status</code> and <code>superseded_by</code> <em>(signpost for when something becomes outdated)</em>:</strong> Is an old calculation rule replaced by a new one? Then don't just throw the old file away (otherwise old links die), but set <code>status: deprecated</code> (<em>outdated</em>) on the label, together with <code>superseded_by: /nieuwe-uitleg.md</code>. Every reader and every AI is then sent straight to the new agreement, as if by a traffic sign!</li>
+</ul>
+<h3 id="5-fixed-calculation-recipes-for-important-numbers-attested-computation">5. Fixed calculation recipes for important numbers (<code>Attested Computation</code>)</h3>
+<p>For important figures—such as monthly revenue or profit—you <strong>never</strong> want an AI assistant to invent a calculation on the fly. In OKF you record such an approved calculation in a separate file with <code>type: Attested Computation</code>. The AI may not change the sum and may only fill in the requested month number; a small check script then verifies afterwards whether the exact approved recipe was really used.</p>
+<hr />
+<h2 id="part-4-what-does-a-complete-okf-folder-look-like-in-practice">Part 4: What does a complete OKF folder look like in practice?</h2>
+<p>Suppose your knowledge base grows to fifty or a hundred files. How do you keep an overview? Just like in a good <strong>travel guide</strong>:<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<pre class="mermaid"><code>flowchart TD
+    Root[&quot;Root folder of the knowledge bundle&quot;] --&gt; Index[&quot;index.md&lt;br/&gt;(The table of contents up front)&quot;]
+    Root --&gt; Log[&quot;log.md&lt;br/&gt;(The change log by date)&quot;]
+    Root --&gt; Map1[&quot;Subfolder: begrippen/&quot;]
+    Root --&gt; Map2[&quot;Subfolder: tabellen/&quot;]
+    Root --&gt; Map3[&quot;Subfolder: stappenplannen/&quot;]
+
+    Map1 --&gt; B1[&quot;omzet.md (Current, checked by Sanne)&quot;]
+    Map1 --&gt; B2[&quot;omzet-oud.md (Outdated -&gt; points to omzet.md)&quot;]
+    Map2 --&gt; T1[&quot;klanten.md (Which columns does it contain?)&quot;]
+
+    B1 -- &quot;Clickable reference in the text&quot; --&gt; T1
+    B2 -- &quot;Signpost in the label&quot; --&gt; B1</code></pre>
+<ol type="1">
+<li><strong>The table of contents (<a href="../index.html">index.md</a>):</strong> Sits at the front of the root folder (and in every subfolder). A human or AI first reads this short table of contents and then opens only the two or three files needed for the question.</li>
+<li><strong>The change log (<a href="../log.md">log.md</a>):</strong> A chronological overview so you can see at a glance which topics have recently been added or declared outdated.</li>
+<li><strong>Mutual references form a knowledge network:</strong> Because files point to each other with ordinary clickable links (<em>"We get the monthly revenue from the overview <code>klanten.md</code>"</em>), a coherent web of knowledge arises automatically that you can also view visually as a map in <a href="../viz.html">viz.html</a>.</li>
+</ol>
+<hr />
+<h2 id="part-5-summary--quick-check">Part 5: Summary &amp; Quick Check</h2>
+<p>Let's briefly check whether the main ideas of this first lesson are clear:</p>
+<ol type="1">
+<li><strong>Why does OKF mention the <code>cat</code> command?</strong> <em>Because <code>cat</code> can only show unformatted plain text. That proves that OKF files are never locked inside a special computer program and can be read directly by every person and every AI.</em></li>
+<li><strong>What is meant by <code>git clone</code>?</strong> <em>Git is a shared project folder with version history, and <code>git clone</code> simply means: fetch one complete copy of that whole folder onto your own computer (though you can just as easily share an OKF folder as an ordinary <code>.zip</code> file).</em></li>
+<li><strong>Why does Sanne's approval tick automatically lapse when an AI updates the text later?</strong> <em>Because the modification date under <code>generated</code> then becomes newer than Sanne's check date under <code>verified</code>—so everyone immediately sees that Sanne has not yet reviewed the latest change.</em></li>
+</ol>
+<h3 id="what-are-we-going-to-do-in-the-next-lessons">What are we going to do in the next lessons?</h3>
+<p>Now that the big picture and the <em>why</em> are clear, in <a href="02-bundles-concepts-and-frontmatter.html">Module 2</a> we'll take a close look at how to build such a label and such a table of contents (<code>index.md</code> and <code>log.md</code>) yourself, without errors!</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="00-opruimen-ontdubbelen-en-structureren.html">← Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure</a><a href="02-bundles-concepts-and-frontmatter.html">Lesson 2: Bundles, concepts and the label at the top →</a></nav>
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="01-why-okf-and-architecture.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'dark',
+  themeVariables: {
+    background: '#0f172a',
+    mainBkg: '#111827',
+    primaryColor: '#111827',
+    primaryTextColor: '#e5e7eb',
+    primaryBorderColor: '#38bdf8',
+    lineColor: '#64748b',
+    secondaryColor: '#1e293b',
+    tertiaryColor: '#0f172a',
+    fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
+  }
+});
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

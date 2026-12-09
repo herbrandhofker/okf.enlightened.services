@@ -4,6 +4,8 @@
 
 Live: https://okf.enlightened.services
 
+English edition: https://okf.enlightened.services/en/ (llms.txt: https://okf.enlightened.services/en/llms.txt)
+
 ## Lessen
 
 - [Introductie: De Grote Schoonmaak](https://okf.enlightened.services/modules/00-opruimen-ontdubbelen-en-structureren.md): eerst oude ballast, dubbele bestanden en rommelige namen opruimen.

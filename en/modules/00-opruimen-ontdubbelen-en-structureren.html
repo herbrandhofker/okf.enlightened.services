@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure — OKF Course</title>
+<meta name="description" content="Why a reliable knowledge base always starts with ditching old baggage, merging duplicate documents and organising them logically—and how OKF helps you keep t..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/00-opruimen-ontdubbelen-en-structureren.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html" />
+<meta property="og:title" content="Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure — OKF Course" />
+<meta property="og:description" content="Why a reliable knowledge base always starts with ditching old baggage, merging duplicate documents and organising them logically—and how OKF helps you keep t..." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure — OKF Course" />
+<meta name="twitter:description" content="Why a reliable knowledge base always starts with ditching old baggage, merging duplicate documents and organising them logically—and how OKF helps you keep t..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure",
+  "headline": "Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure",
+  "description": "Why a reliable knowledge base always starts with ditching old baggage, merging duplicate documents and organising them logically—and how OKF helps you keep t...",
+  "url": "https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner to advanced"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/modules/00-opruimen-ontdubbelen-en-structureren.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure</span></p>
+  <h1>Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure</h1>
+  <article>
+<h2 id="why-we-start-with-the-introduction-before-we-look-at-okf">Why we start with the introduction (BEFORE we look at OKF!)</h2>
+<p>Anyone who sets up a knowledge base for people and AI in practice discovers one golden truth on the very first afternoon:</p>
+<blockquote>
+<p><strong>If you stick neat labels on a messy pile of old and duplicate files, you still have a mess—just with a neat label on it now.</strong></p>
+</blockquote>
+<p>Before you put even a single file into the <strong>Open Knowledge Format (OKF)</strong>, there is an essential preparatory step: <strong>the great cleanup of your existing information</strong>.</p>
+<p>In this <strong>introduction</strong> we walk through exactly that practical process in four clear steps:</p>
+<ol type="1">
+<li><strong>Take inventory</strong> <em>(what is lying around)</em></li>
+<li><strong>Get rid of old baggage</strong> <em>(what is truly outdated or dead, you leave behind)</em></li>
+<li><strong>Deduplicate</strong> <em>(from several nearly identical versions to one clear truth)</em></li>
+<li><strong>Structure it well</strong> <em>(build a calm folder and naming structure)</em></li>
+</ol>
+<hr />
+<h2 id="step-1-take-inventory-what-is-actually-floating-around">Step 1: Take inventory (What is actually floating around?)</h2>
+<p>In almost every team, information grows organically into a maze over the years. Think of a shared network drive, Google Drive or SharePoint folder full of files like:</p>
+<pre class="text"><code>Gedeelde-Map/
+├── Klantenlijst_2022_OUD.xlsx
+├── Uitleg_Omzet_v2.docx
+├── Uitleg_Omzet_v2_DEFINITIEF.docx
+├── Uitleg_Omzet_Sanne_nieuwste(1).docx
+├── Kopie van Werkinstructie_Facturen.pdf
+├── Aantekeningen_overleg_maart_2021.txt
+└── Diverse_losse_notities/</code></pre>
+<p>If you let a new colleague—or an AI helper such as ChatGPT—loose on this folder, it will go wrong, guaranteed. The AI does not know that <code>DEFINITIEF</code> is older than <code>Sanne_nieuwste(1)</code>, and treats an outdated meeting report from 2021 as if it were still policy today.</p>
+<p>Just like when you're cleaning out an overfull pantry, you therefore start by <strong>first taking inventory of what you have</strong>.</p>
+<hr />
+<h2 id="step-2-get-rid-of-old-data-and-outdated-baggage">Step 2: Get rid of old data and outdated baggage</h2>
+<p>Many teams never dare throw anything away, for fear someone might need it someday. The result is that 60% of a knowledge base consists of information about systems, products or working agreements that no longer exist and haven't for years.</p>
+<p>Make a large backup before you start, if needed.</p>
+<p>At the <strong>start</strong> of your new knowledge base, you therefore draw a sharp distinction:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Type of old information</th>
+<th style="text-align: left;">What do you do with it in the introduction?</th>
+<th style="text-align: left;">Why?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Truly dead &amp; outdated</strong> <em>(e.g. a manual for software that was switched off in 2022, old drafts, expired temporary promotions)</em></td>
+<td style="text-align: left;"><strong>Leave it out of your new knowledge base!</strong> <em>(At most, put it out of sight in a separate historical archive folder, never among your active knowledge.)</em></td>
+<td style="text-align: left;">What isn't in there can never accidentally be mistaken for current truth by a colleague or an AI.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>A recently replaced concept that people still search for</strong> <em>(e.g. an old department name or calculation method that changed last month)</em></td>
+<td style="text-align: left;"><strong>Keep a short reference note</strong> <em>(later in OKF with a signpost to the new page).</em></td>
+<td style="text-align: left;">Only keep it if people or old links still search for the old term; otherwise just delete it!</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of thumb:</strong> If you doubt whether something will still be relevant in six months, and nobody uses it now, do <strong>not</strong> take it into your clean knowledge base. Fewer high-quality files always beat hundreds of doubtful cases.</p>
+<hr />
+<h2 id="step-3-deduplicate--from-several-versions-to-one-source-of-truth">Step 3: Deduplicate — From several versions to one source of truth</h2>
+<p>After throwing away old junk, you run into the second big problem: <strong>duplicate and almost-identical information</strong>.</p>
+<p>Often the same topic is described in three or four places:</p>
+<ul>
+<li>A Word document from two years ago says the monthly revenue is <em>inclusive</em> of onboarding costs.</li>
+<li>In an email from last autumn, Sanne writes that onboarding costs <em>no longer</em> count.</li>
+<li>A wiki page contains half of both stories.</li>
+</ul>
+<h3 id="how-do-you-deduplicate-properly">How do you deduplicate properly?</h3>
+<ol type="1">
+<li><strong>Group by topic, not by file:</strong> Put all the loose pieces about <em>"Maandelijkse Omzet"</em> side by side.</li>
+<li><strong>Resolve contradictions now, with people:</strong> An AI cannot decide for you whether the Word document or Sanne's email is right. Ask the owner (Sanne!) once, establish what the one correct agreement is today, and write it down clearly.</li>
+<li><strong>Apply the rule: one topic = one place (<em>Single Source of Truth</em>):</strong> Never write the same explanation again on three different pages. If three work processes all use the same customer list, you create <strong>one page</strong> about that customer list, and link to that one page from the three work processes with a clickable link.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Does the customer list change later? Then you only need to update it in one place!</li>
+</ol>
+<hr />
+<h2 id="step-4-structure-it-well--building-a-calm-chest-of-drawers">Step 4: Structure it well — Building a calm chest of drawers</h2>
+<p>Now that you only have current and deduplicated topics left, you give them a logical, predictable structure. Think of a well-organised chest of drawers: each drawer holds one kind of information, and every folder has a clear name.</p>
+<pre class="mermaid"><code>flowchart LR
+    Chaos[&quot;Chaos before the introduction:&lt;br/&gt;• Omzet_v2_DEF.docx&lt;br/&gt;• Kopie omzet(1).txt&lt;br/&gt;• Oud_systeem_2021.pdf&lt;br/&gt;• Klanten_nieuwste.xlsx&quot;] --&gt; Clean[&quot;Introduction: cleanup:&lt;br/&gt;1. Old baggage gone&lt;br/&gt;2. Duplicate versions merged&lt;br/&gt;3. One file per topic&quot;]
+    Clean --&gt; Neat[&quot;Clean Structure (Ready for Lesson 1!):&lt;br/&gt;kennisbank/&lt;br/&gt;├── begrippen/maandelijkse-omzet.md&lt;br/&gt;├── tabellen/klanten.md&lt;br/&gt;└── stappenplannen/nieuwe-klant.md&quot;]</code></pre>
+<h3 id="four-practical-agreements-for-a-tight-structure">Four practical agreements for a tight structure</h3>
+<ol type="1">
+<li><strong>Split into a few recognisable main folders:</strong> Don't make it too deep or complicated. Three to five clear folders by type—such as <code>begrippen/</code>, <code>tabellen/</code>, <code>stappenplannen/</code> and <code>rekenregels/</code>—are almost always enough.</li>
+<li><strong>One topic per text file:</strong> Don't cram twenty loose topics into one endless forty-page collection document. Small, well-scoped files about one topic are much easier to maintain and much more precise for an AI to read.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></li>
+<li><strong>Clean, timeless file names:</strong>
+<ul>
+<li>Use lowercase and hyphens: <code>maandelijkse-omzet.md</code> instead of <code>Maandelijkse Omzet (Definitief v3)!!.md</code>.</li>
+<li><strong>Do not put version numbers or words like <code>nieuw</code> or <code>definitief</code></strong> in a file name—because <code>klanten-nieuw.md</code> will be old by itself in two years!</li>
+</ul></li>
+<li><strong>Choose plain text (Markdown <code>.md</code>) right away:</strong> By converting Word and PDF silos into simple readable text with headings and lists, you roll out the perfect red carpet for OKF.</li>
+</ol>
+<hr />
+<h2 id="let-ai-help">Let AI help</h2>
+<p>After the first inventory, you can ask AI to do the same work again systematically. That is no replacement for your own review, but a quick second round. For example, use these four prompts:</p>
+<ol type="1">
+<li><strong>Take inventory:</strong> <em>"Go through all the files in this folder and make an overview of topic, type, last modification and possible duplicates."</em></li>
+<li><strong>Clean up old, unused data:</strong> <em>"Point out files that are demonstrably outdated or no longer used, and suggest which ones not to take to the new knowledge base."</em></li>
+<li><strong>Deduplicate:</strong> <em>"Point out duplicate or near-duplicate documents and propose one definitive version per topic."</em></li>
+<li><strong>Improve file names:</strong> <em>"Suggest timeless file names without 'new', 'definitive' or version numbers."</em></li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> ask the AI to make a backup first, or to delete nothing without your approval.</p>
+</blockquote>
+<hr />
+<h2 id="how-okf-helps-you-with-this-cleanup">How OKF helps you with this cleanup</h2>
+<p>You might think: OKF is only the last step—the label you stick on a tidy folder. But OKF also helps to <strong>preserve the result of the cleanup</strong>.</p>
+<ul>
+<li><strong>One table of contents (<code>index.md</code>).</strong> A new colleague or AI helper immediately sees which topics exist and opens only what is needed. That way your cleaned-up folder stays clear even after a hundred files.</li>
+<li><strong>One change log (<code>log.md</code>).</strong> At a glance you see what is new, what has changed and what has been declared outdated. Cleanup thus becomes not a one-off action, but something you maintain.</li>
+<li><strong>One topic per file, with ordinary links.</strong> A case file points to the right person, a person to the right email archive, and a metric to the table it comes from. You never write anything twice.</li>
+<li><strong>You don't have to copy sources.</strong> From a knowledge card you can point to an email archive, a case file or an original PDF document. OKF records where the information comes from and whether someone has already checked it.</li>
+<li><strong>You can connect email, case files and people.</strong> An archive with tens of thousands of emails need not be duplicated in your knowledge base. There is one card that explains where the archive is, how to search it and which case files and people belong to it. The emails stay where they are; OKF records the connection and the provenance.</li>
+</ul>
+<blockquote>
+<p><strong>Practical example:</strong> Suppose you want to unlock all your business email. You don't make a copy of every email. You make a card about the email archive, point to the search index and link the most important case files and people. An AI can then search in a targeted way, while you can see exactly where every answer comes from.</p>
+</blockquote>
+<p>Important: OKF does not take over the human decision. <strong>You</strong> determine what is outdated and what the correct working agreement is. OKF ensures that decision remains visible, so a colleague or AI can find and check it later.</p>
+<p><strong>Important:</strong> After the initial cleanup, AI can help you manage the data well.</p>
+<h3 id="your-source-data-stays-where-it-is">Your source data stays where it is</h3>
+<p>OKF is not a new storage location for your files. It is a <strong>knowledge layer on top of your source data</strong>. In short: <strong>OKF stays out of your source data.</strong></p>
+<ul>
+<li>Your email archive, case files, spreadsheets and PDFs stay exactly where they are.</li>
+<li>OKF does not move, rename or delete anything.</li>
+<li>You add new files or remove old ones in your own programs, just as you're used to.</li>
+<li>OKF only records <strong>what knowledge</strong> those sources contain, where to find it and how reliable it is—and makes that knowledge easily accessible for AI.</li>
+</ul>
+<p>Think of it as a catalogue in a library: the books stay on the shelf, but the catalogue tells you which book you need and where it is. If a book's content changes, you update the catalogue—you don't need to move the book.</p>
+<p>That's why you can keep working the way you're used to. Add a new case file? You make a knowledge card and put it in the table of contents. Remove a source? You mark the card as outdated or remove it. The source data itself stays untouched.</p>
+<hr />
+<h2 id="the-bridge-to-lesson-1-cleaned-upand-how-do-you-keep-it-clean-now">The bridge to Lesson 1: Cleaned up—and how do you <em>keep</em> it clean now?</h2>
+<p>If you've completed these four steps of the <strong>introduction</strong> (exactly as you'd do first in practice!), you already have 50% of the win: the old junk is gone, duplicates are resolved and everything is neatly organised by topic.</p>
+<p>But then comes the next challenge: <strong>how do you prevent this clean folder from becoming a cluttered mess again in six months—especially when colleagues and AI assistants write in and read from it every day?</strong></p>
+<p>That's exactly where <a href="01-why-okf-and-architecture.html">Lesson 1: Introduction to the Open Knowledge Format (OKF)</a> takes over: by sticking a smart, fixed <strong>OKF label</strong> on each of your cleaned-up files!</p>
+<hr />
+<h2 id="quick-self-check-of-the-introduction">Quick self-check of the introduction</h2>
+<ol type="1">
+<li><strong>Why is there no point in sticking OKF labels straight onto an uncleaned drive full of old documents?</strong> <em>Because contradictory and outdated information with a neat label on it still produces confusing and wrong answers—for both people and AI.</em></li>
+<li><strong>You find three documents that all explain what an 'Active Customer' is in a slightly different way. What do you do in the introduction?</strong> <em>You agree with the content owner what the one correct definition is today, merge it into one file (<code>actieve-klant.md</code>), and throw away the duplicate versions.</em></li>
+<li><strong>Why is <code>omzet-definitief-v3.md</code> an awkward file name?</strong> <em>Because version numbers and words like 'definitive' in file names become outdated and lead to new copies (<code>v4</code>, <code>v5</code>); instead, use one stable topic name such as <code>maandelijkse-omzet.md</code>.</em></li>
+<li><strong>You want to ask AI to clean up old, unused files. What do you do first?</strong> <em>You first make a large backup, so you can always go back. Then you let AI take inventory, point out old data, deduplicate and suggest better file names.</em></li>
+</ol>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="01-why-okf-and-architecture.html">Lesson 1: Introduction to the Open Knowledge Format (OKF) →</a></nav>
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="00-opruimen-ontdubbelen-en-structureren.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'dark',
+  themeVariables: {
+    background: '#0f172a',
+    mainBkg: '#111827',
+    primaryColor: '#111827',
+    primaryTextColor: '#e5e7eb',
+    primaryBorderColor: '#38bdf8',
+    lineColor: '#64748b',
+    secondaryColor: '#1e293b',
+    tertiaryColor: '#0f172a',
+    fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
+  }
+});
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

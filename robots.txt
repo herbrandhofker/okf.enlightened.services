@@ -4,6 +4,7 @@ Allow: /
 # Repository-documentatie en hulpmiddelen horen niet in de zoekindex.
 Disallow: /README.md
 Disallow: /log.md
+Disallow: /en/log.md
 Disallow: /references/scripts/
 Disallow: /references/executors/
 Disallow: /references/attesters/

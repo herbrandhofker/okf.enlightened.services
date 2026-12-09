@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson 3: Connecting your knowledge — OKF Course</title>
+<meta name="description" content="How ordinary links in your text and references at the top of a file together make a knowledge network, how to read paths and why you should never look outsid..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/03-graphs-links-and-path-resolution.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/03-graphs-links-and-path-resolution.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/03-graphs-links-and-path-resolution.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/03-graphs-links-and-path-resolution.html" />
+<meta property="og:title" content="Lesson 3: Connecting your knowledge — OKF Course" />
+<meta property="og:description" content="How ordinary links in your text and references at the top of a file together make a knowledge network, how to read paths and why you should never look outsid..." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lesson 3: Connecting your knowledge — OKF Course" />
+<meta name="twitter:description" content="How ordinary links in your text and references at the top of a file together make a knowledge network, how to read paths and why you should never look outsid..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lesson 3: Connecting your knowledge",
+  "headline": "Lesson 3: Connecting your knowledge",
+  "description": "How ordinary links in your text and references at the top of a file together make a knowledge network, how to read paths and why you should never look outsid...",
+  "url": "https://okf.enlightened.services/en/modules/03-graphs-links-and-path-resolution.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner to advanced"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/modules/03-graphs-links-and-path-resolution.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Lesson 3: Connecting your knowledge</span></p>
+  <h1>Lesson 3: Connecting your knowledge</h1>
+  <article>
+<h2 id="what-this-lesson-is-about">What this lesson is about</h2>
+<p>Loose knowledge files are like loose chapters from a book. Only when they refer to each other does a story emerge.</p>
+<p>After this lesson you will know:</p>
+<ol type="1">
+<li>How to make a knowledge network with ordinary links.</li>
+<li>How to read references that start with <code>/</code> or that are relative.</li>
+<li>Why a link to a file that has not been written yet is not a disaster.</li>
+<li>Why you should never let an AI read outside your own folder just like that.</li>
+</ol>
+<hr />
+<h2 id="part-1-a-folder-is-not-yet-a-knowledge-network">Part 1: A folder is not yet a knowledge network</h2>
+<p>Knowledge rarely fits neatly into one tree structure. A table with subscriptions belongs in the <code>tables/</code> folder, but in terms of content it also belongs with customers, with the revenue metric and with the playbook for payment problems.</p>
+<p>OKF lets those two things exist side by side:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<ul>
+<li><strong>The folder tree</strong> says where a file is.</li>
+<li><strong>The links</strong> say how knowledge hangs together.</li>
+</ul>
+<p>So a table can live in <code>tables/</code> and at the same time link to a metric in <code>metrics/</code> and to a playbook in <code>playbooks/</code>. Together all those links form a <strong>knowledge graph</strong>: a map of topics that point at each other.</p>
+<p>Metaphorically you could call this the <strong>shared memory of the company</strong>—the "brain" in which the knowledge is stored. Important distinction: people and AI do the thinking; OKF stores and connects the knowledge.</p>
+<p>An <strong>OKF link</strong> is nothing special: it is an <strong>ordinary Markdown link</strong> to another file in the bundle, such as <code>[Customer subscriptions](../tables/subscriptions.md)</code>. The link text is for humans; the path between the parentheses points to the file. The sentence around it tells why the two topics belong together.</p>
+<p>There are two ways to make such a connection:</p>
+<ol type="1">
+<li><strong>An ordinary link in the text</strong>, for example: <em>"We get the revenue from <a href="../showcase/tables/subscriptions.html">the subscriptions table</a>."</em></li>
+<li><strong>A reference at the top of the file</strong>, for example in <code>superseded_by</code> (which newer file replaces this one) or in <code>sources</code> (where the information comes from).</li>
+</ol>
+<p>That is all there is to it. No separate link language, no required labels such as "depends on" or "is part of". The sentence around the link tells you what is intended.</p>
+<h3 id="why-not-wikilinks">Why not <code>[[wikilinks]]</code>?</h3>
+<p>Programs such as Obsidian use <code>[[subscriptions]]</code>. That is short, but it only works well inside that one program.</p>
+<p>OKF therefore uses ordinary Markdown links: <code>[Customer subscriptions](../tables/subscriptions.md)</code>. Those work on GitHub, in GitLab, in any text editor and in any AI environment. And they stay unambiguous when two departments both have a file called <code>users.md</code>.</p>
+<hr />
+<h2 id="part-2-how-do-you-read-a-reference">Part 2: How do you read a reference?</h2>
+<p>You come across three kinds of references. You only have to look at the beginning:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Start of the reference</th>
+<th style="text-align: left;">What it means</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>https:</code>, <code>s3:</code>, <code>bigquery:</code></td>
+<td style="text-align: left;"><strong>External.</strong> Somewhere on the internet or in another service. OKF never reads this from your own disk.</td>
+<td style="text-align: left;"><code>https://wiki.novapay.example/omzetregels</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>/</code></td>
+<td style="text-align: left;"><strong>From the root folder of the bundle.</strong> So not from the root folder of your computer.</td>
+<td style="text-align: left;"><code>/showcase/computations/monthly-recurring-revenue.md</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Anything else</td>
+<td style="text-align: left;"><strong>Relative.</strong> From the folder that contains the file with the link.</td>
+<td style="text-align: left;"><code>../tables/subscriptions.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>A handy habit:</p>
+<ul>
+<li><strong>In running text you use relative links.</strong> Those also work if someone views your bundle on GitHub or places it in a larger project.</li>
+<li><strong>At the top of a file you are better off with a <code>/</code> path.</strong> Then it is immediately clear that you mean from the root folder of the bundle, however deep the file sits.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> in older OKF versions (v0.2) a path without <code>/</code> was still read from the bundle folder. In v0.3 that has changed: without <code>/</code>, the folder of the file itself counts. When migrating old bundles this is a common mistake.</p>
+</blockquote>
+<hr />
+<h2 id="part-3-spaces-capitals-and-broken-links">Part 3: Spaces, capitals and broken links</h2>
+<p>A few small habits prevent a lot of misery:</p>
+<ul>
+<li><strong>Do not use spaces in file names.</strong> Call a file <code>sales-metrics.md</code> instead of <code>sales metrics.md</code>. Lowercase and dashes work best everywhere.</li>
+<li><strong>Watch the capitals.</strong> <code>Tables/Orders.md</code> and <code>tables/orders.md</code> are two different files. Never create two files that differ only in capitals.</li>
+<li><strong>A link with a jump is handy.</strong> <code>[MRR exclusions](../metrics/mrr.md#exclusions)</code> takes the reader straight to the right heading.</li>
+</ul>
+<h3 id="a-link-to-something-that-does-not-exist-yet">A link to something that does not exist yet</h3>
+<p>Suppose: you write in a table that the shipping details are in <code>shipments.md</code>, but that file has not been written yet. Is your bundle broken now?</p>
+<p><strong>No.</strong> In a living knowledge base such a link is actually useful: it marks a gap you want to fill later. A reader skips over it; a validator only warns so that you do not overlook a real typo.</p>
+<hr />
+<h2 id="part-4-never-read-outside-your-own-folder">Part 4: Never read outside your own folder</h2>
+<p>AI agents often receive knowledge bundles from other teams or organizations. You cannot trust those blindly.</p>
+<p>Suppose that somewhere in a file it says:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">computation</span><span class="kw">:</span><span class="at"> ../../../../etc/passwd</span></span></code></pre></div>
+<p>Then that reference points to an important system file outside the bundle. A good OKF reader <strong>refuses</strong> that. It treats such a path as "external" and never reads it from your computer.</p>
+<p>The same applies to shortcuts (symbolic links) that point outside the bundle. Those are not followed.</p>
+<p>This is not a detail for security experts. As soon as you read in a bundle from someone else, this is the difference between "reading knowledge" and "accidentally opening up your whole disk".</p>
+<hr />
+<h2 id="part-5-where-do-you-keep-scripts-and-helper-files">Part 5: Where do you keep scripts and helper files?</h2>
+<p>Sometimes your knowledge comes with a script, a SQL file or a copy of a policy document. For that OKF uses the agreed folder <strong><code>references/</code></strong>.</p>
+<p>That is not a magic folder: a knowledge file in <code>references/</code> with a <code>type</code> is just a concept, like the <a href="../references/frontmatter-cheatsheet.html">cheat sheet</a>. And a script without <code>.md</code>, such as <a href="/references/attesters/sqlite_sql_attester.py">sqlite_sql_attester.py</a>, is a helper file.</p>
+<p>By putting everything supportive under <code>references/</code>, your domain folders <code>tables/</code>, <code>metrics/</code> and <code>playbooks/</code> stay nicely organized.</p>
+<hr />
+<h2 id="quick-check">Quick check</h2>
+<ol type="1">
+<li>A file is in <code>bundles/finance/metrics/gross-margin.md</code>. Which file does <code>superseded_by: net-margin.md</code> point to, and which file does <code>superseded_by: /metrics/net-margin.md</code> point to? <em>(Answer: both point to <code>bundles/finance/metrics/net-margin.md</code>. The first from the folder of the file itself, the second from the root folder of the bundle.)</em></li>
+<li>Why does OKF use ordinary Markdown links instead of <code>[[wikilinks]]</code>? <em>(Because ordinary links work everywhere and do not depend on one program or on unique file names.)</em></li>
+<li>Run <code>python3 references/scripts/visualize_bundle.py . --out viz.html</code> and look at the map of this course.</li>
+</ol>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="02-bundles-concepts-and-frontmatter.html">← Lesson 2: Bundles, concepts and the label at the top</a><a href="04-provenance-trust-and-lifecycle.html">Lesson 4: Where does the knowledge come from — and can it still be trusted? →</a></nav>
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="03-graphs-links-and-path-resolution.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,33 @@
+# OKF Course (English)
+
+> English course on the Open Knowledge Format (OKF v0.3): capturing knowledge in ordinary Markdown files, with labels for provenance, reliability and freshness. For developers, data engineers and AI engineers.
+
+Live: https://okf.enlightened.services/en/
+
+## Lessons
+
+- [Introduction: The Great Cleanup](https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.md): first remove old ballast, duplicate files and messy names.
+- [Lesson 1: Introduction to OKF](https://okf.enlightened.services/en/modules/01-why-okf-and-architecture.md): why OKF, plain text, labels and the idea behind the standard.
+- [Lesson 2: Bundles, concepts and frontmatter](https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.md): folders, concepts, YAML and `index.md`/`log.md`.
+- [Lesson 3: Connecting knowledge](https://okf.enlightened.services/en/modules/03-graphs-links-and-path-resolution.md): links, paths and the knowledge network.
+- [Lesson 4: Provenance, trust and lifecycle](https://okf.enlightened.services/en/modules/04-provenance-trust-and-lifecycle.md): sources, verified, trust tiers, status and stale_after.
+- [Lesson 5: Attested Computations](https://okf.enlightened.services/en/modules/05-attested-computations.md): capture important figures as an approved computation.
+- [Lesson 6: AI agents and OKF](https://okf.enlightened.services/en/modules/06-ai-agents-producing-and-consuming-okf.md): agents that read knowledge, resolve conflicts and enrich it.
+- [Lesson 7: Validation, tooling and CI](https://okf.enlightened.services/en/modules/07-validation-tooling-and-knowledge-ci.md): validate, visualize, migrate and monitor.
+
+## Course
+
+- [Course overview](https://okf.enlightened.services/en/references/lessons/course-overview.html): all lessons, progress and start links.
+- [Course Studio](https://okf.enlightened.services/en/references/lessons/course-studio.html): interactive lessons with examples and quizzes.
+- [Knowledge graph](https://okf.enlightened.services/en/viz.html): interactive visualization of the course bundle.
+
+## Reference
+
+- [Frontmatter cheat sheet](https://okf.enlightened.services/en/references/frontmatter-cheatsheet.md)
+- [Validator and consumer rules](https://okf.enlightened.services/en/references/validator-and-consumer-rules.md)
+- [OKF vs. RAG, MCP and semantic layers](https://okf.enlightened.services/en/references/okf-vs-rag-architecture.md)
+- [NovaPay showcase](https://okf.enlightened.services/en/showcase/index.md)
+
+## Dutch edition
+
+- [Nederlandstalige cursus](https://okf.enlightened.services/)

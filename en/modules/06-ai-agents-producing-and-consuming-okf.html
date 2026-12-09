@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson 6: An AI agent that reads knowledge and adds to it properly — OKF Course</title>
+<meta name="description" content="How to get an AI agent to search narrowly and purposefully, what it should do when two sources contradict each other, and how it adds new knowledge without i..." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/06-ai-agents-producing-and-consuming-okf.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/06-ai-agents-producing-and-consuming-okf.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/06-ai-agents-producing-and-consuming-okf.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/06-ai-agents-producing-and-consuming-okf.html" />
+<meta property="og:title" content="Lesson 6: An AI agent that reads knowledge and adds to it properly — OKF Course" />
+<meta property="og:description" content="How to get an AI agent to search narrowly and purposefully, what it should do when two sources contradict each other, and how it adds new knowledge without i..." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lesson 6: An AI agent that reads knowledge and adds to it properly — OKF Course" />
+<meta name="twitter:description" content="How to get an AI agent to search narrowly and purposefully, what it should do when two sources contradict each other, and how it adds new knowledge without i..." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lesson 6: An AI agent that reads knowledge and adds to it properly",
+  "headline": "Lesson 6: An AI agent that reads knowledge and adds to it properly",
+  "description": "How to get an AI agent to search narrowly and purposefully, what it should do when two sources contradict each other, and how it adds new knowledge without i...",
+  "url": "https://okf.enlightened.services/en/modules/06-ai-agents-producing-and-consuming-okf.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner to advanced"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/modules/06-ai-agents-producing-and-consuming-okf.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Lesson 6: An AI agent that reads knowledge and adds to it properly</span></p>
+  <h1>Lesson 6: An AI agent that reads knowledge and adds to it properly</h1>
+  <article>
+<p>In short: an agent must <strong>read sparingly, answer honestly and add knowledge carefully</strong>.</p>
+<h2 id="what-this-lesson-is-about">What this lesson is about</h2>
+<p>A knowledge base only becomes useful once an AI agent handles it sensibly. That means three things:</p>
+<ol type="1">
+<li><strong>Read sparingly.</strong> Don't cram all three hundred files into the prompt at once; search with focus instead.</li>
+<li><strong>Answer honestly.</strong> Say what it knows, where that came from, and what it does <em>not</em> know.</li>
+<li><strong>Write carefully.</strong> Add knowledge without inventing facts or overwriting someone else's work.</li>
+</ol>
+<p>This lesson shows you how to do that. The technical details are in the spec; here it's all about the habits that make the difference.</p>
+<hr />
+<h2 id="part-1-never-read-everything-at-once">Part 1: Never read everything at once</h2>
+<p>Imagine asking a new colleague: <em>"What's our revenue?"</em> And he immediately gets all 300 of the company's folders and files dumped on his desk. He gets lost. An AI does the same.</p>
+<p>That's why a good agent works in three steps:</p>
+<ol type="1">
+<li><strong>Pick the right bundle.</strong> Read the short description at the top of the <code>index.md</code> of each candidate. One sentence is enough to know whether this is the right knowledge base.</li>
+<li><strong>Narrow the search space.</strong> Browse the table of contents, or have a scanning tool read only the labels—not the full text. Search wide enough that you also find outdated or competing definitions.</li>
+<li><strong>Open only what you need.</strong> Read the two or three relevant files, follow their links to tables or computations, and then build the answer.</li>
+</ol>
+<p>That's called <strong>progressive disclosure</strong>: you open one more layer at a time, only when it's needed. It saves tokens, but more importantly, the AI doesn't get distracted by irrelevant information.</p>
+<h3 id="what-a-good-answer-includes">What a good answer includes</h3>
+<p>An agent that takes its work seriously also mentions:</p>
+<ul>
+<li><strong>Which knowledge it used</strong>, along with the status: is it stable or outdated, has a human reviewed it or not, and has a computation been checked?</li>
+<li><strong>Where the claims come from</strong>, with the title and link of each source.</li>
+<li><strong>What it doesn't know</strong>, when the question partly falls outside the knowledge base. Then it says so honestly instead of making something up.</li>
+</ul>
+<hr />
+<h2 id="part-2-what-if-two-sources-contradict-each-other">Part 2: What if two sources contradict each other?</h2>
+<p>In a large organisation it happens: one department states the revenue one way, the other another way. Which definition wins?</p>
+<p>A good agent doesn't choose on gut feeling, but follows four fixed steps. The first step where the two differ decides:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">What it looks at</th>
+<th style="text-align: left;">Wins</th>
+<th style="text-align: left;">Loses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: left;">Is the knowledge still in use?</td>
+<td style="text-align: left;"><code>stable</code> or <code>draft</code></td>
+<td style="text-align: left;"><code>deprecated</code> or another outdated status</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;">How well has it been reviewed?</td>
+<td style="text-align: left;"><code>human-reviewed</code> &gt; <code>machine-confirmed</code> &gt; <code>unverified</code></td>
+<td style="text-align: left;">Lower trust level</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: left;">Is the knowledge still fresh?</td>
+<td style="text-align: left;">Not outdated</td>
+<td style="text-align: left;">Past <code>stale_after</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;">Which is more recent?</td>
+<td style="text-align: left;">Newer <code>generated.at</code></td>
+<td style="text-align: left;">Older or missing date</td>
+</tr>
+</tbody>
+</table>
+<p>And then the most important rule: <strong>don't hide the conflict.</strong> The agent answers with the winning definition, but also mentions that another version existed and why it didn't win. That way the user can always judge for themselves whether the answer is right.</p>
+<hr />
+<h2 id="part-3-adding-new-knowledge-without-inventing-anything">Part 3: Adding new knowledge without inventing anything</h2>
+<p>Suppose you have a data warehouse with two hundred tables. You don't want someone writing two hundred descriptions by hand. An agent can help—but only with clear rules.</p>
+<p>The proven approach is <strong>two rounds</strong>:</p>
+<ol type="1">
+<li><strong>Round 1: the facts.</strong> The agent reads the technical source: which columns does a table have, what type are they, where does the table live? It produces a first, bare description. No fancy stories, only what's certain.</li>
+<li><strong>Round 2: the explanation.</strong> The agent reads a limited list of approved documents—not the whole internet. Where it finds something useful, it expands the description and records which source it came from. Anything irrelevant, it skips.</li>
+</ol>
+<p>After that it validates the bundle and updates the table of contents and the change log.</p>
+<h3 id="six-rules-every-writing-agent-must-follow">Six rules every writing agent must follow</h3>
+<ol type="1">
+<li><strong>Invent nothing.</strong> Write only what a traceable source supports. No made-up columns, owners, links or check dates.</li>
+<li><strong>Name your source.</strong> Every claim that comes from a document gets a source and a footnote.</li>
+<li><strong>Be honest about who wrote it.</strong> Put your own name and timestamp in <code>generated</code>. Only update that date when the meaning changes—not for a space or a link fix.</li>
+<li><strong>Never invent an approval.</strong> An agent never adds a <code>verified</code> line itself, and never infers a person's name from the computer settings.</li>
+<li><strong>Never invent a computation.</strong> Copy approved SQL verbatim from a checked file. Is a query not reviewed yet? Then store it as an ordinary reference with <code>status: draft</code>, not as an <code>Attested Computation</code>.</li>
+<li><strong>Leave other people's work alone.</strong> Existing <code>x-</code> fields, old approvals, the frontmatter of the main <code>index.md</code> and human-written text stay untouched.</li>
+</ol>
+<p>These rules are not a formality. They keep a knowledge base from slowly filling up with convincingly worded untruths.</p>
+<hr />
+<h2 id="part-4-making-knowledge-available-to-other-tools">Part 4: Making knowledge available to other tools</h2>
+<p>Sometimes an AI agent can't reach your Git folder. Then you can put the knowledge base behind a small counter, as it were: an <strong>MCP server</strong> (Model Context Protocol). It gives other tools exactly three capabilities:</p>
+<ul>
+<li><strong>Search</strong> the labels, for example by type, tag or keyword.</li>
+<li><strong>Read one concept</strong>, safely within the bundle, with its status and freshness included.</li>
+<li><strong>Run a computation</strong> with the agreed input, after which validation is mandatory.</li>
+</ul>
+<p>An agent doesn't need more than that. And because the counter is read-only, a wrong question can never ruin your entire knowledge base.</p>
+<p>Many programming environments can also install the official OKF helpers directly. That saves work, but the habits above remain more important than the tool.</p>
+<hr />
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li>Want to see the architectures side by side? Read the <a href="../references/okf-vs-rag-architecture.html">guide to OKF, RAG and MCP</a>.</li>
+<li>Ready for the final part? Go to <a href="07-validation-tooling-and-knowledge-ci.html">Lesson 7: checking, cleaning up and automated monitoring</a>.</li>
+</ul>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="05-attested-computations.html">← Lesson 5: Important figures that an AI must not make up itself</a><a href="07-validation-tooling-and-knowledge-ci.html">Lesson 7: Checking, cleaning up and automated monitoring →</a></nav>
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="06-ai-agents-producing-and-consuming-okf.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

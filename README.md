@@ -1,6 +1,8 @@
 # Engineering Knowledge for AI Agents: The Open Knowledge Format (OKF) Course
 
 > **Live course:** [https://okf.enlightened.services](https://okf.enlightened.services)
+>
+> **English edition:** [https://okf.enlightened.services/en/](https://okf.enlightened.services/en/)
 
 Welcome! This repository is a **complete engineering course on the Open Knowledge Format (OKF v0.3)**—designed specifically for **software developers, data engineers, and AI engineers** building trustworthy knowledge bases and agentic systems.
 

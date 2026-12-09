@@ -1,5 +1,10 @@
 # Directory Update Log
 
+## 2026-12-09
+* **Engelse editie**: Volledige Engelstalige versie toegevoegd onder `/en/`: landingspagina, privacy, alle acht lessen, referentiegidsen, NovaPay-showcase, Course Studio, cursusoverzicht, kennisgraaf, stemstudio en taalschakelaars tussen beide edities.
+* **SEO**: `hreflang`-alternatieven toegevoegd aan de Nederlandse en Engelse pagina's; de sitemap bevat nu beide talen.
+* **Naslag**: Engelse `llms.txt` toegevoegd en de Nederlandse `llms.txt` verwijst naar de Engelse editie.
+
 ## 2026-12-08
 * **Creation**: Added a Dutch [introductie en installatie](references/lessons/introductie.html) page based on [okf.md](https://okf.md), covering the three OKF rules, the official agent skill and `validate.sh`, what you need, the learning path, and an FAQ.
 * **Verwijderd**: De sectie "Zo start je" is verwijderd en de CTA's zijn hernoemd naar "Naar de cursus" / "Verder met de cursus", omdat de cursus al vanuit de Course Studio draait.

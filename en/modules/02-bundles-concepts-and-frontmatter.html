@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson 2: Bundles, concepts and the label at the top — OKF Course</title>
+<meta name="description" content="How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" />
+<meta property="og:title" content="Lesson 2: Bundles, concepts and the label at the top — OKF Course" />
+<meta property="og:description" content="How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lesson 2: Bundles, concepts and the label at the top — OKF Course" />
+<meta name="twitter:description" content="How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lesson 2: Bundles, concepts and the label at the top",
+  "headline": "Lesson 2: Bundles, concepts and the label at the top",
+  "description": "How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way.",
+  "url": "https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  },
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner to advanced"
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/modules/02-bundles-concepts-and-frontmatter.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Lesson 2: Bundles, concepts and the label at the top</span></p>
+  <h1>Lesson 2: Bundles, concepts and the label at the top</h1>
+  <article>
+<h2 id="what-this-lesson-is-about">What this lesson is about</h2>
+<p>In Lesson 1 you saw what an OKF file looks like: an ordinary text file with a label at the top. Now we look at the folder around it.</p>
+<p>After this lesson you will know:</p>
+<ol type="1">
+<li>Which files in an OKF folder are <strong>knowledge</strong> and which are not.</li>
+<li>What sits at the top of a knowledge file, and why that matters so much.</li>
+<li>How an <code>index.md</code> and a <code>log.md</code> keep things clear, even when you have a hundred files.</li>
+</ol>
+<hr />
+<h2 id="the-folder-structure">The folder structure</h2>
+<p>A bundle is an ordinary folder with subfolders. The root folder is the bundle; the knowledge files inside it are concepts. The name <code>knowledge-base/</code> is just an example—you can pick your own. It might look like this:</p>
+<pre class="text"><code>knowledge-base/
+├── index.md                          # table of contents for the whole bundle
+├── log.md                            # change log
+├── tables/
+│   ├── index.md                      # table of contents for this subfolder
+│   └── customer-subscriptions.md     # one concept (table)
+├── metrics/
+│   ├── index.md
+│   └── monthly-revenue.md            # one concept (metric)
+└── playbooks/
+    ├── index.md
+    └── new-customer-signup.md        # one concept (playbook)</code></pre>
+<ul>
+<li><strong>The root folder</strong> is the bundle (in this example <code>knowledge-base/</code>). Everything inside it belongs to your knowledge base.</li>
+<li><strong>The subfolders</strong> group knowledge by topic, for example <code>tables/</code>, <code>metrics/</code> and <code>playbooks/</code>.</li>
+<li><strong>The knowledge files</strong> are the <code>.md</code> files with a label, such as <code>customer-subscriptions.md</code>. Each knowledge file is one concept about one topic.</li>
+<li><strong>An <code>index.md</code></strong> is the table of contents for a folder. In the root folder it is strongly recommended; in a subfolder it is optional. It has no label of its own.</li>
+<li><strong>A <code>log.md</code></strong> is the change log of a folder: what changed and when. That is not required either.</li>
+<li><strong>You choose the folder names yourself.</strong> There is no mandatory layout, but keep it calm: three to five recognizable top-level folders is usually enough.</li>
+</ul>
+<p>The structure is <strong>hierarchical</strong>: a subfolder may have subfolders of its own. The same rules apply at every level—an <code>index.md</code> as the table of contents and the knowledge files as concepts. Keep it manageable though: two or three levels is usually enough.</p>
+<p>You can also go deeper:</p>
+<pre class="text"><code>knowledge-base/
+├── index.md
+├── customers/
+│   ├── index.md
+│   ├── consumer/
+│   │   ├── index.md
+│   │   └── subscriptions.md
+│   └── business/
+│       ├── index.md
+│       └── contracts.md
+└── log.md</code></pre>
+<p>The rule stays the same at every level: an <code>index.md</code> as the table of contents, and the <code>.md</code> files with a label as concepts.</p>
+<h3 id="what-goes-in-which-subfolder">What goes in which subfolder?</h3>
+<p>The names above are examples. You choose the folders that fit your topic. In this course we use:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Subfolder</th>
+<th style="text-align: left;">Example <code>type</code></th>
+<th style="text-align: left;">What goes in it?</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>tables/</code></td>
+<td style="text-align: left;"><code>Table</code></td>
+<td style="text-align: left;">Definitions of tables and datasets: which columns, which type, where the data comes from.</td>
+<td style="text-align: left;"><code>customer-subscriptions.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>metrics/</code></td>
+<td style="text-align: left;"><code>Metric</code></td>
+<td style="text-align: left;">Definitions and computations of KPIs (key performance indicators): what does the measure mean, how do you calculate it?</td>
+<td style="text-align: left;"><code>monthly-revenue.md</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>playbooks/</code></td>
+<td style="text-align: left;"><code>Playbook</code></td>
+<td style="text-align: left;">Fixed procedures or processes: step by step what you do for a recurring task.</td>
+<td style="text-align: left;"><code>new-customer-signup.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>process</strong> is the whole of the steps; a <strong>playbook</strong> is the described route through it. In OKF the <code>type</code> is free: you can use <code>Playbook</code>, <code>Process</code> or <code>Procedure</code>. Pick one term and keep it consistent.</p>
+<blockquote>
+<p><strong>What is a KPI?</strong> KPI stands for <em>Key Performance Indicator</em>: a measurable number that shows how well you are doing against a goal. Examples: monthly revenue, churn rate, customer satisfaction. Not every number is a KPI—only the numbers you deliberately track because they matter to your goal.</p>
+</blockquote>
+<blockquote>
+<p><strong>Are <code>Table</code>, <code>Metric</code> and <code>Playbook</code> reserved words?</strong> No. OKF has <strong>no fixed list of types</strong>. You may use <code>Table</code>, <code>Dataset</code>, <code>Metric</code>, <code>KPI</code>, <code>Playbook</code>, <code>Process</code> or something else. Only the file names <code>index.md</code> and <code>log.md</code> are reserved—not the value of <code>type</code>. Do pick one set of terms and use it everywhere, otherwise a tool cannot filter reliably. The showcase uses the English names (<code>Table</code>, <code>Metric</code>, <code>Playbook</code>); the Dutch edition of these lessons uses the Dutch ones (<code>Tabel</code>, <code>Metriek</code>, <code>Stappenplan</code>).</p>
+</blockquote>
+<blockquote>
+<p><strong>One exception:</strong> <code>Attested Computation</code> is not a free name. That type has a fixed meaning in OKF: it comes with a <code>runtime</code>, <code>executor</code> and <code>attester</code> (see Lesson 5).</p>
+</blockquote>
+<p>Other layouts are allowed too—think of <code>people/</code>, <code>dossiers/</code>, <code>sources/</code> or <code>policy/</code>. The most important thing is that the names are predictable and that you keep one kind of knowledge per folder.</p>
+<blockquote>
+<p><strong>A bundle inside a bundle?</strong> Physically it is possible, but OKF sees it as <strong>one tree</strong>. The <code>index.md</code> of the inner bundle is then a subfolder index and may not have a label (<code>E004</code>). Paths that start with <code>/</code> refer to the <strong>outer</strong> bundle. Still want to include the inner folder? Then remove <strong>only the label from the inner <code>index.md</code></strong>—the concepts below it keep their label. Want to keep the inner bundle standalone? Put it <strong>next to</strong> the other bundle instead of inside it.</p>
+</blockquote>
+<p>A bundle may be the root folder of a project of its own, but it can also live inside a zip file or deep inside a larger project.</p>
+<p>The bundle contains only the knowledge cards. Your source data—emails, dossiers, PDFs—stays outside it, exactly as you saw in the introduction.</p>
+<hr />
+<h2 id="the-basics-four-words-you-keep-coming-across">The basics: four words you keep coming across</h2>
+<p>Now that you have seen the folder, four terms are useful—from small to large:</p>
+<ul>
+<li><strong>Markdown (<code>.md</code>)</strong> — Ordinary plain text with simple formatting. A hash <code>#</code> makes a heading, a dash <code>-</code> makes a list, and <code>[text](link)</code> makes a link. You do not need Word or PDF; every editor and every AI can read it. <strong>Why Markdown?</strong> Because it works everywhere, needs no expensive program or license, and lets you see exactly which line changed.</li>
+<li><strong>Concept</strong> — One knowledge file about one topic, with a label at the top. For example a table, a metric, a person or a playbook. Several concepts together make up the bundle.</li>
+<li><strong>Bundle</strong> — All concepts together in one folder, with subfolders, <code>index.md</code> and <code>log.md</code>. You can copy that folder, send it as a zip or put it on a shared drive. The name says it all: a package that you copy or share as a whole.</li>
+<li><strong>The label (YAML / frontmatter)</strong> — The label at the top of a concept, between two lines of three dashes (<code>---</code>). It consists of lines such as <code>type: Table</code> and <code>title: Customer subscriptions</code>. The ordinary text below it is the content. The technical name for this label is <strong>frontmatter</strong>; in this course we mostly just say "label".</li>
+</ul>
+<p><strong>Why a label?</strong> Without a label you have to read the whole text to know what a file is, where it came from and whether it is still correct. With the label, a human or a program sees that at a glance. Tools can also filter on it quickly—without opening the text. That way you find all tables, all outdated topics or all knowledge that a human has checked in seconds.</p>
+<p>A small example makes it concrete:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Table</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Customer subscriptions</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> One row per subscription of a customer.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Schema</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>This is where the explanation of the columns goes.</span></code></pre></div>
+<p>The block between the dashes is the <strong>label</strong>. The text below it is the <strong>content</strong>. This file is one <strong>concept</strong> in the <strong>bundle</strong> <code>knowledge-base/</code>.</p>
+<h2 id="three-simple-examples">Three simple examples</h2>
+<p><strong>Example 1 — a table:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Table</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Customer subscriptions</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> One row per subscription of a customer.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Schema</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Column <span class="pp">|</span> Meaning <span class="pp">|</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="pp">| :---</span> <span class="pp">| :---</span> <span class="pp">|</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> customer_id <span class="pp">|</span> Unique customer <span class="pp">|</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> amount <span class="pp">|</span> Monthly amount in euros <span class="pp">|</span></span></code></pre></div>
+<p><strong>Example 2 — a metric:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Metric</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Monthly revenue</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> The revenue of all active subscriptions in one month.</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Definition</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>The monthly revenue is the total of the monthly amounts</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>of all active subscriptions.</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu"># Computation</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>Add up the monthly amounts. Free trial months do not count.</span></code></pre></div>
+<p><strong>Example 3 — a playbook:</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Playbook</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Register a new customer</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> The fixed steps for entering a new customer.</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Steps</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Check the customer&#39;s details.</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Create the customer in the system.</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Send the welcome email.</span></code></pre></div>
+<p>In all three files:</p>
+<ul>
+<li><strong>Between the dashes</strong> is the label: <code>type</code>, <code>title</code> and <code>description</code>.</li>
+<li><strong>Below it</strong> is the content: the table, the metric or the playbook.</li>
+<li>The file is just <strong>Markdown</strong> (<code>.md</code>); the label is a <strong>YAML block</strong> inside that file.</li>
+</ul>
+<h2 id="what-is-yaml">What is YAML?</h2>
+<p>YAML is a simple way to write down data. You always write <code>key: value</code>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> Table</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Customer subscriptions</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> One row per subscription of a customer.</span></span></code></pre></div>
+<ul>
+<li>Left of the colon is the <strong>key</strong> (<code>type</code>), right is the <strong>value</strong> (<code>Table</code>).</li>
+<li>With dashes you make a list:</li>
+</ul>
+<div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tags</span><span class="kw">:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> invoicing</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> subscriptions</span></span></code></pre></div>
+<ul>
+<li>With indentation (two spaces) you indicate what belongs together:</li>
+</ul>
+<div class="sourceCode" id="cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> handbook</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Administration Handbook</span></span></code></pre></div>
+<p>YAML is just a <strong>way of writing things down</strong>. It does not know what <code>type</code> or <code>title</code> means; OKF agrees which keys count. You do not have to learn YAML as a programming language—you only need to recognize the <code>key: value</code> pattern.</p>
+<blockquote>
+<p><strong>Note:</strong> YAML is not a file extension. It is the <strong>notation</strong> of the label. That label sits inside the <code>.md</code> file, between the dashes. So you do not need a separate <code>.yaml</code> file.</p>
+</blockquote>
+<p>You can keep the three levels apart:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>What is the file?</strong></td>
+<td style="text-align: left;">A Markdown file: for example <code>customer-subscriptions.md</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>What is the block at the top?</strong></td>
+<td style="text-align: left;">The label (technically: frontmatter) with <code>type</code>, <code>title</code> and <code>description</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>In which language is that block written?</strong></td>
+<td style="text-align: left;">YAML: the lines with <code>key: value</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>So should the extension be <code>.yaml</code>?</strong></td>
+<td style="text-align: left;">No. The extension applies to the whole file. Only a small block at the top is YAML; the rest is Markdown.</td>
+</tr>
+</tbody>
+</table>
+<p>Compare it to a letter in an envelope: the envelope is the file (<code>.md</code>), the address on the envelope is the label (frontmatter), and the letter itself is the content (Markdown). You would not call the envelope an "address file" either, would you?</p>
+<h2 id="which-file-counts">Which file counts?</h2>
+<blockquote>
+<p><strong>What is an OKF reader?</strong> A program or AI assistant that reads a bundle—for example a search assistant, a dashboard or a validation program. In the OKF specification such a reader is called a <em>consumer</em>. It writes nothing; it reads and uses the knowledge.</p>
+</blockquote>
+<p>The nice thing is: you do not have to clear out an existing project first. Between your knowledge files you may simply have a <code>README.md</code>, a <code>CONTRIBUTING.md</code> or an <code>AGENTS.md</code>. They have no label at the top, so OKF neatly skips them. They do not get in the way.</p>
+<p>You can compare it to a moving box on which you have written what is inside. Not everything in the box is the same: some things are items, some are an inventory list, and some are just packing material.</p>
+<p>This is how OKF looks at a folder:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kind of file</th>
+<th style="text-align: left;">Does it count as knowledge?</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Concept</strong></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">A file with a <code>type</code> at the top, such as a table, metric or playbook.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Fixed file</strong></td>
+<td style="text-align: left;">No, it has a role of its own</td>
+<td style="text-align: left;"><code>index.md</code> (table of contents) and <code>log.md</code> (change log).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Plain Markdown</strong></td>
+<td style="text-align: left;">No, it is skipped</td>
+<td style="text-align: left;">A <code>README.md</code> without a label.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Helper file</strong></td>
+<td style="text-align: left;">No, but you can link to it</td>
+<td style="text-align: left;">A script, a SQL file or an image.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Hidden folder</strong></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">A system folder or a temporary working folder.</td>
+</tr>
+</tbody>
+</table>
+<p>So one rule decides everything: <strong>is there a valid label with a <code>type</code> at the top?</strong> If yes, it is a concept. If no, it is something else—and that is fine.</p>
+<blockquote>
+<p><strong>For the technical reader:</strong> a validator reports a Markdown file without a label as warning <code>W120</code>. That is not an error; it is a reminder.</p>
+</blockquote>
+<hr />
+<h2 id="the-label-the-writing-rules">The label: the writing rules</h2>
+<p>Do you remember the jar of jam from Lesson 1? At the top of every knowledge file there is such a label. In OKF we call that the <strong>label</strong> (technically: frontmatter): a small block between two lines of three dashes.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="an">type:</span><span class="co"> Table</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> Customer subscriptions</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> One row per subscription of a customer, with subscription type and monthly amount.</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="an">tags:</span><span class="co"> [invoicing, subscriptions]</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu"># Schema</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>This is where the explanation of the columns goes.</span></code></pre></div>
+<p>So between the dashes there are a few fixed agreements. The most important are:</p>
+<ul>
+<li><strong><code>type</code></strong> — What kind of knowledge is this? A <code>Table</code>, a <code>Metric</code>, a <code>Playbook</code>? This is the only required field.</li>
+<li><strong><code>title</code></strong> — The title that people get to see.</li>
+<li><strong><code>description</code></strong> — One short sentence that sums up what it is about. Every table of contents and every search system leans on this.</li>
+<li><strong><code>tags</code></strong> — A few keywords, so you can also group knowledge across folders.</li>
+</ul>
+<h3 id="a-few-simple-writing-rules">A few simple writing rules</h3>
+<p>You do not have to be a YAML expert. Remember these four things:</p>
+<ol type="1">
+<li><strong>Start on line 1 with <code>---</code></strong> and close the block with another line of <code>---</code>.</li>
+<li><strong>Use <code>key: value</code></strong>, not all kinds of exotic characters.</li>
+<li><strong>Put doubtful values in quotes.</strong> For example <code>okf_version: "0.3"</code> or a title with a colon: <code>title: "Outage: webhooks are falling behind"</code>.</li>
+<li><strong>Put <code>tags</code> between square brackets:</strong> <code>tags: [invoicing, mrr]</code>. Not as loose text with commas.</li>
+</ol>
+<p>You do not need more for normal use. The full rules are in the <a href="../references/frontmatter-cheatsheet.html">cheat sheet</a>.</p>
+<blockquote>
+<p><strong>For the technical reader:</strong> duplicate keys and a wrongly typed <code>tags</code> produce <code>E007</code> and <code>W110</code> respectively in <code>validate.py</code>.</p>
+</blockquote>
+<h3 id="extra-fields-for-your-own-organization">Extra fields for your own organization</h3>
+<p>Sometimes you want to record something that applies only to you, such as a cost center or an internal service name. That is allowed. Always put <code>x-</code> in front of it, for example:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">x-novapay-department</span><span class="kw">:</span><span class="at"> finance</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">x-okfcourse-duration</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;45m&quot;</span></span></code></pre></div>
+<p>That <code>x-</code> ensures you never collide with a future official agreement.</p>
+<hr />
+<h2 id="the-text-below-the-label">The text below the label</h2>
+<p>Below the dashes you write ordinary Markdown: headings, lists, tables, links and code blocks. Nothing special there.</p>
+<p>Three headings do have a fixed meaning within OKF. You are not required to use them, but they do help a reader:</p>
+<ul>
+<li><strong><code># Schema</code></strong> — which columns or fields does this table or dataset have?</li>
+<li><strong><code># Examples</code></strong> — a few concrete examples.</li>
+<li><strong><code># Computation</code></strong> — the code of a sanctioned computation (that is what Lesson 5 is about).</li>
+</ul>
+<p>Beyond that, avoid home-made HTML blocks or special add-ons from a single program. Ordinary Markdown works everywhere; special tricks often work in only one place.</p>
+<hr />
+<h2 id="the-two-fixed-files-indexmd-and-logmd">The two fixed files: index.md and log.md</h2>
+<p>Every folder may contain two special files. They are not knowledge, but they help you enormously with keeping an overview. The <code>index.md</code> in the root folder is strongly recommended—the validator warns <code>W125</code> when it is missing. In subfolders an <code>index.md</code> is optional.</p>
+<h3 id="indexmd-the-table-of-contents"><code>index.md</code>: the table of contents</h3>
+<p>Imagine giving an AI all five hundred files of your knowledge base in one go. That is far too much. That is why OKF works with a table of contents:</p>
+<ol type="1">
+<li>The AI first reads the <code>index.md</code> of the root folder.</li>
+<li>In it, it sees which subfolders there are.</li>
+<li>It opens only the subfolder that matches the question.</li>
+<li>And there it finally reads the two or three knowledge files that are really needed.</li>
+</ol>
+<p>That keeps things clear, even as your knowledge base grows.</p>
+<p>The <code>index.md</code> in the <strong>root folder</strong> may have some information about the whole bundle at the top:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="an">okf_version:</span><span class="co"> &quot;0.3&quot;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> NovaPay Analytics Knowledge Bundle</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Tables, revenue metrics and sanctioned computations for NovaPay.</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="an">license:</span><span class="co"> CC-BY-4.0</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tables</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span><span class="co">[</span><span class="ot">Customer subscriptions</span><span class="co">](tables/subscriptions.md)</span> - One row per subscription of a customer.</span></code></pre></div>
+<p>The <code>index.md</code> in a <strong>subfolder</strong> has no label at the top. Otherwise OKF thinks it is a knowledge file, and it is not. Compare the <a href="../index.html">index.md</a> in the root folder with <a href="index.html">modules/index.md</a> for that matter.</p>
+<h3 id="logmd-the-change-log"><code>log.md</code>: the change log</h3>
+<p>A <code>log.md</code> tells in plain language what has changed: which knowledge is new, what is outdated, and when.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Change log</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-12-07</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Outdated**: Old gross MRR replaced by Normalized MRR.</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**New**: Documentation about payment webhooks added.</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2026-11-20</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>**Start**: The knowledge bundle has been set up.</span></code></pre></div>
+<p>Three simple agreements:</p>
+<ol type="1">
+<li>No label at the top.</li>
+<li>You write dates as <code>2026-12-07</code>.</li>
+<li>The newest date goes at the top.</li>
+</ol>
+<blockquote>
+<p><strong>For the technical reader:</strong> a label in <code>log.md</code> gives <code>E006</code>, a wrong date gives <code>E005</code>, and out-of-order dates give <code>W118</code>.</p>
+</blockquote>
+<hr />
+<h2 id="common-yaml-mistakes-for-when-you-want-to-go-deeper">Common YAML mistakes (for when you want to go deeper)</h2>
+<p>You mainly run into these mistakes when you write YAML by hand:</p>
+<ol type="1">
+<li><strong>A version number as a number.</strong> <code>okf_version: 0.3</code> is read as a number. Write <code>okf_version: "0.3"</code>.</li>
+<li><strong>Tags as one piece of text.</strong> <code>tags: invoicing, subscriptions</code> is one tag with a comma. Write <code>tags: [invoicing, subscriptions]</code>.</li>
+<li><strong>The same key twice.</strong> YAML then silently takes the last value. Use every key only once.</li>
+</ol>
+<hr />
+<h2 id="small-exercise">Small exercise</h2>
+<ol type="1">
+<li>Open the <a href="../references/frontmatter-cheatsheet.html">cheat sheet</a> and look at which fields you can use.</li>
+<li>Run <code>python3 references/scripts/scan.py . --type "Course Module"</code>. Do you see that the title and description come from the label, without having to read the whole text?</li>
+<li>Done practising? Continue to <a href="03-graphs-links-and-path-resolution.html">Lesson 3: connecting your knowledge</a>.</li>
+</ol>
+
+  </article>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="01-why-okf-and-architecture.html">← Lesson 1: Introduction to the Open Knowledge Format (OKF)</a><a href="03-graphs-links-and-path-resolution.html">Lesson 3: Connecting your knowledge →</a></nav>
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="02-bundles-concepts-and-frontmatter.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

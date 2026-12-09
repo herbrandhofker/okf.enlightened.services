@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Validator Codes &amp; Consumer Conformance Reference — OKF Course</title>
+<meta name="description" content="Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behavior." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/en/references/validator-and-consumer-rules.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/references/validator-and-consumer-rules.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/references/validator-and-consumer-rules.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/en/references/validator-and-consumer-rules.html" />
+<meta property="og:title" content="Validator Codes &amp; Consumer Conformance Reference — OKF Course" />
+<meta property="og:description" content="Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behavior." />
+<meta property="og:site_name" content="OKF Course" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Validator Codes &amp; Consumer Conformance Reference — OKF Course" />
+<meta name="twitter:description" content="Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behavior." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "Validator Codes & Consumer Conformance Reference",
+  "headline": "Validator Codes & Consumer Conformance Reference",
+  "description": "Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behavior.",
+  "url": "https://okf.enlightened.services/en/references/validator-and-consumer-rules.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://okf.enlightened.services/en/#website"
+  },
+  "publisher": {
+    "@id": "https://enlightened.services/#organization"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Open Knowledge Format"
+  }
+}
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1120;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #7dd3fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+  .site-header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
+  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
+  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+  h1 {
+    margin: 0 0 24px;
+    color: #f8fafc;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
+  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
+  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  strong { color: #f8fafc; }
+  blockquote {
+    padding: 14px 18px;
+    border-left: 4px solid #38bdf8;
+    border-radius: 0 8px 8px 0;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  blockquote p:last-child { margin-bottom: 0; }
+  code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #111827;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 14px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #111827;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  pre code { padding: 0; background: none; font-size: inherit; }
+  pre.mermaid {
+    margin: 0 0 20px;
+    padding: 18px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: center;
+    overflow-x: auto;
+  }
+  pre.mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
+  th { background: #111827; color: #f8fafc; }
+  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
+  details {
+    padding: 12px 16px;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+  }
+  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
+  .footnotes { color: #94a3b8; font-size: 14px; }
+  .footnotes hr { margin: 20px 0; }
+  .page-footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .lesson-nav {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .source-note { color: #94a3b8; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/en/">OKF Course</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/references/lessons/course-overview.html">Course overview</a>
+    <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/viz.html">Knowledge graph</a>
+    <a href="https://okf.enlightened.services/references/validator-and-consumer-rules.html" lang="nl" hreflang="nl">Nederlands</a>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="/en/">Home</a> / <a href="/en/references/lessons/course-overview.html">Course overview</a> / <span>Validator Codes &amp; Consumer Conformance Reference</span></p>
+  <h1>Validator Codes &amp; Consumer Conformance Reference</h1>
+  <article>
+<p>This reference lists all diagnostic codes emitted by <a href="/references/scripts/validate.py">validate.py</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> alongside the corresponding normative consumer rules in OKF v0.3 §11.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<hr />
+<h2 id="1-conformance-errors-e--exit-status-1">1. Conformance Errors (<code>E*</code> — Exit Status 1)</h2>
+<p>Errors violate §11.1 bundle conformance and <strong>must</strong> be fixed.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Trigger Condition</th>
+<th style="text-align: center;">Spec Section</th>
+<th style="text-align: left;">How to Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>E002</code></strong></td>
+<td style="text-align: left;">Frontmatter fails YAML parsing, is missing closing <code>---</code>, or is not a YAML mapping</td>
+<td style="text-align: center;">§4, §11.1</td>
+<td style="text-align: left;">Ensure valid YAML 1.2 key-value mapping enclosed between <code>---</code> lines; quote strings containing <code>: </code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>E004</code></strong></td>
+<td style="text-align: left;">A subdirectory <code>index.md</code> starts with <code>---</code> frontmatter</td>
+<td style="text-align: center;">§8, §11.1</td>
+<td style="text-align: left;">Remove YAML frontmatter from all <code>index.md</code> files below the bundle root.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>E005</code></strong></td>
+<td style="text-align: left;">A <code>## </code> heading inside <code>log.md</code> is not <code>YYYY-MM-DD</code></td>
+<td style="text-align: center;">§9, §11.1</td>
+<td style="text-align: left;">Format every <code>##</code> heading in <code>log.md</code> strictly as <code>## YYYY-MM-DD</code> (ISO 8601 date).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>E006</code></strong></td>
+<td style="text-align: left;"><code>log.md</code> starts with <code>---</code> frontmatter</td>
+<td style="text-align: center;">§9, §11.1</td>
+<td style="text-align: left;">Remove YAML frontmatter from <code>log.md</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>E007</code></strong></td>
+<td style="text-align: left;">Frontmatter repeats a duplicate YAML key in the same mapping</td>
+<td style="text-align: center;">§4, §11.1</td>
+<td style="text-align: left;">Deduplicate keys (e.g., merge two <code>tags:</code> lines into one <code>tags: [...]</code> list).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-specification-warnings-w--exit-status-1-with---strict">2. Specification Warnings (<code>W*</code> — Exit Status 1 with <code>--strict</code>)</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Trigger Condition</th>
+<th style="text-align: center;">Spec Section</th>
+<th style="text-align: left;">How to Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W101</code></strong></td>
+<td style="text-align: left;">Invalid RFC 3339 timestamp or malformed <code>{ from, to }</code> <code>usage_window</code></td>
+<td style="text-align: center;">§5</td>
+<td style="text-align: left;">Quote timestamps as <code>"YYYY-MM-DDTHH:MM:SSZ"</code> or <code>"YYYY-MM-DD"</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W102</code></strong></td>
+<td style="text-align: left;"><code>generated</code> is not a mapping or lacks <code>generated.by</code></td>
+<td style="text-align: center;">§5.2</td>
+<td style="text-align: left;">Write <code>generated: { by: "tool/ver", at: "2026-12-07T00:00:00Z" }</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W103</code></strong></td>
+<td style="text-align: left;">Invalid actor format on <code>generated.by</code>, <code>verified[].by</code>, or <code>sources[].author</code></td>
+<td style="text-align: center;">§7</td>
+<td style="text-align: left;">Use <code>&lt;producer&gt;/&lt;version&gt;</code> or <code>&lt;scheme&gt;:&lt;id&gt;</code> (<code>human:</code>, <code>team:</code>, <code>process:</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W104</code></strong></td>
+<td style="text-align: left;">A <code>verified</code> entry lacks <code>by</code> or <code>at</code></td>
+<td style="text-align: center;">§5.2</td>
+<td style="text-align: left;">Provide both <code>by</code> and <code>at</code> on every verification event.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W105</code></strong></td>
+<td style="text-align: left;"><code>status</code> is outside <code>draft</code>, <code>stable</code>, <code>deprecated</code></td>
+<td style="text-align: center;">§5.4</td>
+<td style="text-align: left;">Use one of the three standard lifecycle statuses.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W106</code></strong></td>
+<td style="text-align: left;">A <code>sources</code> entry lacks <code>resource</code></td>
+<td style="text-align: center;">§5.1</td>
+<td style="text-align: left;">Add a URL, <code>/</code>-path, or scope descriptor string to <code>resource</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W107</code></strong></td>
+<td style="text-align: left;">Duplicate <code>id</code> across <code>sources</code> entries</td>
+<td style="text-align: center;">§5.1</td>
+<td style="text-align: left;">Give each <code>sources</code> entry a unique <code>id</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W108</code></strong></td>
+<td style="text-align: left;">Body prose contains footnote <code>[^label]</code> with no matching <code>sources[].id</code></td>
+<td style="text-align: center;">§5.1</td>
+<td style="text-align: left;">Add a matching <code>sources</code> entry with <code>id: label</code> (never use bare <code>[^1]</code> without a source entry).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W109</code></strong></td>
+<td style="text-align: left;"><code>sources[].usage_count</code> set without a sibling or entry-level <code>usage_window</code></td>
+<td style="text-align: center;">§5.1</td>
+<td style="text-align: left;">Add <code>usage_window: { from: "...", to: "..." }</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W110</code></strong></td>
+<td style="text-align: left;"><code>tags</code> written as a scalar string instead of a YAML list</td>
+<td style="text-align: center;">§4.1, §11.2</td>
+<td style="text-align: left;">Change <code>tags: a, b</code> to <code>tags: [a, b]</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W111</code></strong></td>
+<td style="text-align: left;"><code>Attested Computation</code> missing <code>runtime</code></td>
+<td style="text-align: center;">§10.2</td>
+<td style="text-align: left;">Add <code>runtime: bigquery</code> (or <code>sqlite</code>, <code>dbt</code>, <code>postgres</code>, <code>python</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W112</code></strong></td>
+<td style="text-align: left;"><code>Attested Computation</code> has neither (or both!) <code>computation</code> path and <code># Computation</code> fence</td>
+<td style="text-align: center;">§10.3</td>
+<td style="text-align: left;">Provide <strong>either</strong> <code>computation: /path</code> <strong>or</strong> one fenced block under <code># Computation</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W113</code></strong></td>
+<td style="text-align: left;">A <code>parameters</code> entry lacks <code>name</code> or <code>type</code></td>
+<td style="text-align: center;">§10.2</td>
+<td style="text-align: left;">Write <code>{ name: param_name, type: string, required: true }</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W114</code></strong></td>
+<td style="text-align: left;"><code>executor</code> or <code>attester</code> lacks <code>resource</code>, or <code>executor.receipt</code> is not a list</td>
+<td style="text-align: center;">§10.2</td>
+<td style="text-align: left;">Ensure <code>resource</code> is set and <code>executor.receipt</code> is a YAML list of field names.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W115</code></strong></td>
+<td style="text-align: left;">Markdown body link target does not resolve to an existing file in the bundle</td>
+<td style="text-align: center;">§6.1</td>
+<td style="text-align: left;">Fix the relative path or create the target file.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W116</code></strong></td>
+<td style="text-align: left;">Frontmatter path field (<code>resource</code>, <code>superseded_by</code>, <code>attester.resource</code>, <code>license</code>, etc.) missing</td>
+<td style="text-align: center;">§6.2, §8.1</td>
+<td style="text-align: left;">Prefix bundle-root paths with <code>/</code> and verify the target file exists (or use valid SPDX for <code>license</code>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W117</code></strong></td>
+<td style="text-align: left;">String field (<code>okf_version</code>, <code>type</code>, <code>title</code>, <code>description</code>, <code>status</code>) parsed as number/bool</td>
+<td style="text-align: center;">§4, §8.1</td>
+<td style="text-align: left;">Wrap in quotes, e.g., <code>okf_version: "0.3"</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W118</code></strong></td>
+<td style="text-align: left;"><code>log.md</code> date headings are not in reverse chronological order (newest first)</td>
+<td style="text-align: center;">§9</td>
+<td style="text-align: left;">Put newer <code>## YYYY-MM-DD</code> sections above older ones.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W119</code></strong></td>
+<td style="text-align: left;">Bare path field resolved only via v0.2 bundle-root fallback</td>
+<td style="text-align: center;">§6.2</td>
+<td style="text-align: left;">Add a leading slash: <code>/references/...</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W120</code></strong></td>
+<td style="text-align: left;"><code>.md</code> file has no frontmatter or no <code>type</code> (not a concept)</td>
+<td style="text-align: center;">§3.2</td>
+<td style="text-align: left;">Expected <strong>only</strong> for repo docs like <code>README.md</code>; add <code>type:</code> if intended as a concept.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W122</code></strong></td>
+<td style="text-align: left;"><code>generated.at</code> or <code>verified[].at</code> uses date-only form instead of full date-time</td>
+<td style="text-align: center;">§5</td>
+<td style="text-align: left;">Use <code>"YYYY-MM-DDTHH:MM:SSZ"</code> so timestamp comparisons are exact.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W123</code></strong></td>
+<td style="text-align: left;"><code>superseded_by</code> is set when <code>status</code> is not <code>deprecated</code></td>
+<td style="text-align: center;">§5.4</td>
+<td style="text-align: left;">Add <code>status: deprecated</code> or remove <code>superseded_by</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>W125</code></strong></td>
+<td style="text-align: left;">Missing root <code>index.md</code> or missing <code>okf_version</code> in root <code>index.md</code></td>
+<td style="text-align: center;">§8.1</td>
+<td style="text-align: left;">Add root <code>index.md</code> with <code>okf_version: "0.3"</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>W126</code></strong></td>
+<td style="text-align: left;">Multiple fenced code blocks under <code># Computation</code></td>
+<td style="text-align: center;">§10.3</td>
+<td style="text-align: left;">Keep exactly one fenced code block inside <code># Computation</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-informational-findings-i--never-fail">3. Informational Findings (<code>I*</code> — Never Fail)</h2>
+<ul>
+<li><strong><code>I201</code></strong>: <code>now &gt;= stale_after</code> — Concept is stale and due for re-verification (§5.5).</li>
+<li><strong><code>I203</code></strong>: Unknown top-level key does not use the <code>x-</code> extension prefix (§4.1).</li>
+<li><strong><code>I204</code></strong>: All <code>verified</code> timestamps are older than <code>generated.at</code> — Concept currently evaluates to <code>unverified</code> (§5.3).</li>
+<li><strong><code>I205</code></strong>: <code>Attested Computation</code> omits <code>attester</code> — Results cannot be marked attested (§10.2).</li>
+</ul>
+<p>See <a href="../modules/07-validation-tooling-and-knowledge-ci.html">Module 7</a> for CI integration patterns.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Official OKF v0.3 Validator Script (validate.py)<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Open Knowledge Format (OKF) v0.3 Specification<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+  </article>
+  
+  <footer class="page-footer">
+    <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
+    <span class="source-note"><a href="validator-and-consumer-rules.md">View the source (Markdown)</a></span>
+  </footer>
+</main>
+<footer class="site-footer">
+  © 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a>
+  · Licensed under CC-BY-4.0 · <a href="/en/privacy.html">Privacy</a>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
