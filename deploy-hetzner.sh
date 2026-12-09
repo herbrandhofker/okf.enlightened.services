@@ -20,11 +20,15 @@ RED='\033[0;31m'
 YELLOW='\033[0;33m'
 NC='\033[0m'
 
+echo -e "${BLUE}>>> Running preflight checks...${NC}"
+cd "$APP_DIR"
+python3 references/scripts/validate.py .
+python3 references/scripts/check_site.py
+
 echo -e "${BLUE}>>> Building ${IMAGE_NAME} for Hetzner...${NC}"
 
 export DOCKER_HOST=ssh://hetzner
 
-cd "$APP_DIR"
 docker build -t "${IMAGE_NAME}:latest" .
 
 echo -e "${BLUE}>>> DNS check for ${TRAEFIK_HOST}...${NC}"

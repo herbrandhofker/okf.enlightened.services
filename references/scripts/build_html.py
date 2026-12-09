@@ -474,7 +474,7 @@ def write_sitemap(generated_html: list[str]) -> None:
 
     # Include the English branch in the canonical sitemap. Exclude pages that
     # robots.txt deliberately keeps out of the index.
-    skip_en = {"/en/references/lessons/lesson-01-interactive.html"}
+    skip_en = {"/en/references/lessons/lesson-01-interactive.html", "/en/404.html"}
     for path in sorted((ROOT / "en").rglob("*.html")):
         rel = path.relative_to(ROOT / "en").as_posix()
         url = "/en/" if rel == "index.html" else f"/en/{rel}"

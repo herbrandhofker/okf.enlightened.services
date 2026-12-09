@@ -141,6 +141,8 @@
     letter-spacing: 0.08em;
     margin-bottom: 6px;
   }
+  .slide h2:focus { outline: none; }
+  .slide h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .slide-header h2 { font-size: 27px; margin: 0 0 8px 0; }
   .slide-header p { margin: 0 0 20px 0; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 900px; }
 
@@ -636,7 +638,7 @@
 <footer class="slide-footer">
   <button id="btn-prev">← Vorige</button>
   <div class="footer-center">
-    <span class="slide-progress" id="slide-progress">Dia 1</span>
+    <span class="slide-progress" id="slide-progress" role="status" aria-live="polite" aria-atomic="true">Dia 1</span>
     <button class="complete-btn" id="btn-complete" title="Markeer deze les als voltooid">Markeer als voltooid</button>
     <div class="footer-links">
       <span>© 2026 enlightened.services</span>
@@ -920,7 +922,7 @@ async function boot() {
     let inner = `
       <div class="slide-header">
         <div class="slide-kicker">${lesson.kicker} · Deel ${sNum} van ${lesson.slides.length}</div>
-        <h2>${sl.heading}</h2>
+        <h2 tabindex="-1">${sl.heading}</h2>
         <p>${sl.intro}</p>
         ${sl.prompt ? '<button class="prompt-btn slide-prompt" type="button">Prompt</button>' : ''}
       </div>
@@ -980,7 +982,7 @@ async function boot() {
               ${escapeHtml(o.text)}
             </button>
           `).join("") + `</div>
-          <div class="quiz-fb" id="fb-${sNum}-${qIdx}">✓ ${escapeHtml(qObj.feedback)}</div>
+          <div class="quiz-fb" id="fb-${sNum}-${qIdx}" role="status" aria-live="polite" aria-atomic="true">✓ ${escapeHtml(qObj.feedback)}</div>
         </div>
       `).join("");
     }
@@ -1140,6 +1142,8 @@ async function boot() {
     });
     markVisited(target);
     updateFooter(target);
+    const heading = document.querySelector(`#slide-${target} h2`);
+    if (heading) heading.focus();
   };
 
   btnPrev.onclick = () => window.goSlide(currentSlide - 1);

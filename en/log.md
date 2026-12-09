@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **404 & accessibility**: Language-specific 404 pages with navigation and footer; quiz feedback and slide progress are now `aria-live` regions and focus moves to the new heading on slide changes. Deployment now runs `validate.py` and `check_site.py` first.
 * **Footer & version**: The site footer now has clear navigation, a language switch, a “back to top” link and a version badge. The version lives in `VERSION` (now **0.2**) and is stamped into every footer by `build_all.py`.
 * **Build & checks**: `build_all.py` rebuilds both editions, both knowledge graphs and the combined sitemap; `check_site.py` checks links, manifests, versions and sitemaps. The Dutch builder now also emits the `hreflang` links and language switch.
 * **Voice removed**: Removed the Voice Studio, recording page, TTS generator and Playwright presenter. The per-slide explanation remains available as text in the Course Studio; manifest `voice` fields are now `explanation`.

@@ -54,7 +54,7 @@ python3 references/scripts/build_all.py
 
 > **Tip:** When you run `validate.py .`, you will see **0 errors**, **1 expected `W120` warning** pointing at `README.md` (`not a concept: the file has no frontmatter`), and **2 expected `I201` info findings** for the intentionally stale churn-rate showcase in both editions. You will explore why validators emit `W120` while consumers silently skip `README.md` in [Module 2](modules/02-bundles-concepts-and-frontmatter.md) and [Module 7](modules/07-validation-tooling-and-knowledge-ci.md).
 >
-> After changing the site, run `python3 references/scripts/check_site.py` (or `make check`) to catch broken internal links, invalid manifests and sitemap drift before committing.
+> After changing the site, run `python3 references/scripts/check_site.py` (or `make check`) to catch broken internal links, invalid manifests and sitemap drift before committing. The deployment script (`./deploy-hetzner.sh`) runs both `validate.py` and `check_site.py` before building the Docker image.
 >
 > The English edition under [`/en/`](en/) is a translated branch of the **same** bundle, not a second bundle. Its `en/index.md` is therefore a subdirectory index without frontmatter, and `/`-rooted paths in the English concepts resolve to the shared tooling at the bundle root.
 
