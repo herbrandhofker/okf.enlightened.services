@@ -366,7 +366,7 @@ function selectConcept(id) {
   const cited = [...new Set(backlinks[id] || [])];
   const backHtml = cited.length
     ? `<div class="backlinks"><strong>Wordt genoemd door (${cited.length}):</strong><ul>` +
-      cited.map(s => `<li><a onclick="selectConcept('${s}')">${byId[s].title}</a> <span style="color:#64748b">(${s})</span></li>`).join("") +
+      cited.map(s => `<li><a href="#" data-concept="${s}">${byId[s].title}</a> <span style="color:#64748b">(${s})</span></li>`).join("") +
       `</ul></div>`
     : `<div class="backlinks" style="color:#64748b">Geen inkomende links.</div>`;
   document.getElementById("detail").innerHTML = `
@@ -410,6 +410,13 @@ document.getElementById("layoutSelect").addEventListener("change", e => {
   cy.elements().removeClass("dimmed");
   cy.layout({ name: e.target.value, animate: true, padding: 60, nodeRepulsion: 40000, idealEdgeLength: 180, edgeElasticity: 80, gravity: 0.15, numIter: 2500, componentSpacing: 200, nodeOverlap: 20 }).run();
 });
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  const link = event.target.closest("[data-concept]");
+  if (!link) return;
+  event.preventDefault();
+  selectConcept(link.dataset.concept);
+});
 </script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
@@ -440,7 +447,7 @@ def main() -> int:
     raw_concepts: dict[str, tuple[Path, dict[str, Any], str]] = {}
     for path in sorted(bundle_root.rglob("*.md")):
         rel_parts = path.relative_to(bundle_root).parts
-        if any(p.startswith(".") for p in rel_parts):
+        if any(p.startswith(".") or p == "node_modules" for p in rel_parts):
             continue
         resolved = path.resolve()
         if any(resolved == item or item in resolved.parents for item in excludes):

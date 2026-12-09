@@ -95,7 +95,7 @@ Suppose: you write in a table that the shipping details are in `shipments.md`, b
 
 ## Part 4: Never read outside your own folder
 
-AI agents often receive knowledge bundles from other teams or organizations. You cannot trust those blindly.
+AI agents often receive knowledge bundles from other teams or organisations. You cannot trust those blindly.
 
 Suppose that somewhere in a file it says:
 
@@ -117,7 +117,7 @@ Sometimes your knowledge comes with a script, a SQL file or a copy of a policy d
 
 That is not a magic folder: a knowledge file in `references/` with a `type` is just a concept, like the [cheat sheet](../references/frontmatter-cheatsheet.md). And a script without `.md`, such as [sqlite_sql_attester.py](/references/attesters/sqlite_sql_attester.py), is a helper file.
 
-By putting everything supportive under `references/`, your domain folders `tables/`, `metrics/` and `playbooks/` stay nicely organized.
+By putting everything supportive under `references/`, your domain folders `tables/`, `metrics/` and `playbooks/` stay nicely organised.
 
 ---
 

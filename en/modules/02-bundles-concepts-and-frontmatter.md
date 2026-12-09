@@ -1,7 +1,7 @@
 ---
 type: Course Module
 title: "Lesson 2: Bundles, concepts and the label at the top"
-description: How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way.
+description: How to organise an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way.
 tags: [bundle-structure, frontmatter, index-md, log-md, english]
 generated: { by: "opencode/deepseek-flash", at: "2026-12-07T21:05:00Z" }
 sources:
@@ -51,7 +51,7 @@ knowledge-base/
 - **The knowledge files** are the `.md` files with a label, such as `customer-subscriptions.md`. Each knowledge file is one concept about one topic.
 - **An `index.md`** is the table of contents for a folder. In the root folder it is strongly recommended; in a subfolder it is optional. It has no label of its own.
 - **A `log.md`** is the change log of a folder: what changed and when. That is not required either.
-- **You choose the folder names yourself.** There is no mandatory layout, but keep it calm: three to five recognizable top-level folders is usually enough.
+- **You choose the folder names yourself.** There is no mandatory layout, but keep it calm: three to five recognisable top-level folders is usually enough.
 
 The structure is **hierarchical**: a subfolder may have subfolders of its own. The same rules apply at every level—an `index.md` as the table of contents and the knowledge files as concepts. Keep it manageable though: two or three levels is usually enough.
 
@@ -214,7 +214,7 @@ sources:
     title: Administration Handbook
 ```
 
-YAML is just a **way of writing things down**. It does not know what `type` or `title` means; OKF agrees which keys count. You do not have to learn YAML as a programming language—you only need to recognize the `key: value` pattern.
+YAML is just a **way of writing things down**. It does not know what `type` or `title` means; OKF agrees which keys count. You do not have to learn YAML as a programming language—you only need to recognise the `key: value` pattern.
 
 > **Note:** YAML is not a file extension. It is the **notation** of the label. That label sits inside the `.md` file, between the dashes. So you do not need a separate `.yaml` file.
 
@@ -289,7 +289,7 @@ You do not need more for normal use. The full rules are in the [cheat sheet](../
 
 > **For the technical reader:** duplicate keys and a wrongly typed `tags` produce `E007` and `W110` respectively in `validate.py`.
 
-### Extra fields for your own organization
+### Extra fields for your own organisation
 
 Sometimes you want to record something that applies only to you, such as a cost center or an internal service name. That is allowed. Always put `x-` in front of it, for example:
 

@@ -260,7 +260,7 @@ class Checker:
             self.warn(self.bundle, None, "W125", 'add a bundle-root index.md with okf_version: "0.3" (section 8.1)')
         for path in sorted(self.bundle.rglob("*.md")):
             parts = path.relative_to(self.bundle).parts
-            if any(p.startswith(".") for p in parts):
+            if any(p.startswith(".") or p == "node_modules" for p in parts):
                 continue  # Section 3.2: dot-paths are not part of the bundle.
             if not self.inside(path.resolve()):
                 continue  # Section 3.2: do not follow links out of the bundle root.

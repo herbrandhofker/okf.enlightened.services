@@ -34,7 +34,7 @@ A **statement** is a sentence that asserts something, for example: *"Revenue was
 
 ## Part 1: Recording sources
 
-Ask yourself: if an AI summarizes a table tomorrow, where did it get that wisdom? Without sources, there's no way to tell.
+Ask yourself: if an AI summarises a table tomorrow, where did it get that wisdom? Without sources, there's no way to tell.
 
 A **source** is the place where the information originally comes from: a policy document, a dashboard, a database or an email. It is not the OKF file itself—that only points to the source.
 

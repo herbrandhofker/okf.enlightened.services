@@ -1,0 +1,165 @@
+:root {
+    --bg: #0b1120;
+    --panel: #151f32;
+    --panel-alt: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 30px 24px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; max-width: 640px; line-height: 1.55; }
+  header p a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  header p a:hover { text-decoration: underline; }
+  main { max-width: 1120px; margin: 0 auto; padding: 10px 24px 40px; }
+  .progress-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .progress-top strong { color: var(--text); font-size: 14px; }
+  .bar {
+    height: 8px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+  }
+  .bar > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #0284c7, #34d399);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .bar.small { height: 5px; margin: 12px 0 14px; }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #082f49;
+    border: 0;
+  }
+  .btn.primary:hover { color: #082f49; filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--muted); }
+  .btn.small { padding: 6px 12px; font-size: 12px; }
+  h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 26px 0 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card.done { border-color: rgba(52, 211, 153, 0.65); }
+  .card.started { border-color: rgba(56, 189, 248, 0.55); }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .status {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .status.done { color: var(--green); }
+  .status.started { color: var(--accent); }
+  .card h3 { margin: 0; font-size: 15.5px; line-height: 1.35; }
+  .card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; min-height: 34px; }
+  .card .btn { margin-top: auto; align-self: flex-start; }
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 24px 32px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #1e293b;
+  }
+  footer a { color: #94a3b8; text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @media (max-width: 640px) {
+    header { padding-top: 20px; }
+    header h1 { font-size: 21px; }
+    main { padding: 0 16px 30px; }
+  }
+  .reading-list { margin-top: 38px; }
+  .reading-list ul { margin: 0; padding-left: 20px; }
+  .reading-list li { margin: 8px 0; }
+  .reading-list a { color: var(--accent); }

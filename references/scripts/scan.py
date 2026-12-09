@@ -273,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
     concepts, not_concepts = [], []
     for path in sorted(root.rglob("*.md")):
         rel = path.relative_to(root)
-        if path.name in ("index.md", "log.md") or any(p.startswith(".") for p in rel.parts):
+        if path.name in ("index.md", "log.md") or any(p.startswith(".") or p == "node_modules" for p in rel.parts):
             continue
         if not bundle.inside(path.resolve()):
             continue

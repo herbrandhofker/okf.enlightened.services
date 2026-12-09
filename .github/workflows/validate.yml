@@ -23,3 +23,32 @@ jobs:
         run: python3 references/scripts/validate.py .
       - name: Check links, manifests and sitemaps
         run: python3 references/scripts/check_site.py
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve the built site through nginx
+        run: |
+          docker run --rm -d --name okf-smoke -p 8080:80 \
+            -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+            -v "$PWD:/usr/share/nginx/html:ro" nginx:1.27-alpine
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8080/ >/dev/null && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Run browser smoke tests
+        run: npm run test:smoke
+      - name: Stop nginx
+        if: always()
+        run: docker rm -f okf-smoke || true

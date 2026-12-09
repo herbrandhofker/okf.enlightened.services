@@ -22,7 +22,7 @@ sources:
 The `subscriptions` table stores one row per customer subscription snapshot per `active_month`.[^billing-ddl] It is the authoritative source of truth for [Monthly Recurring Revenue (MRR)](../metrics/mrr.md) and [Quarterly Logo Churn Rate](../computations/churn-rate-quarterly.md).
 
 **Caveats:**
-- Trial subscriptions (`is_trial = 1`) carry a non-zero `recurring_cents` preview price and **must be excluded** from recognized recurring revenue.
+- Trial subscriptions (`is_trial = 1`) carry a non-zero `recurring_cents` preview price and **must be excluded** from recognised recurring revenue.
 - Annual contracts store the full 12-month contract charge in `recurring_cents` (`billing_interval = 'annual'`) and must be divided by `12.0` when computing monthly recurring figures.
 
 # Schema

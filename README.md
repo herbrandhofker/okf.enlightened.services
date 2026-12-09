@@ -58,7 +58,9 @@ python3 references/scripts/build_all.py
 >
 > Browser libraries (Mermaid, Cytoscape and Marked) are vendored in
 > [`assets/vendor/`](assets/vendor/README.md) and served locally; no runtime CDN
-> access is required.
+> access is required. Browser smoke tests live in [`tests/smoke.mjs`](tests/smoke.mjs):
+> run `npm ci && npx playwright install chromium && npm run test:smoke` against
+> a local server on port 8080.
 >
 > The English edition under [`/en/`](en/) is a translated branch of the **same** bundle, not a second bundle. Its `en/index.md` is therefore a subdirectory index without frontmatter, and `/`-rooted paths in the English concepts resolve to the shared tooling at the bundle root.
 

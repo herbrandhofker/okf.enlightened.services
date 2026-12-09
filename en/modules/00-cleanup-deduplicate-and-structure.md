@@ -46,7 +46,7 @@ Shared-Drive/
 └── Misc_loose_notes/
 ```
 
-If you let a new colleague—or an AI helper such as ChatGPT—loose on this folder, it will go wrong, guaranteed. The AI does not know that `FINAL` is older than `Sanne_newest(1)`, and treats an outdated meeting report from 2021 as if it were still policy today.
+If you set a new colleague—or an AI helper such as ChatGPT—loose on this folder, it will go wrong, guaranteed. The AI does not know that `FINAL` is older than `Sanne_newest(1)`, and treats an outdated meeting report from 2021 as if it were still policy today.
 
 Just like when you're cleaning out an overfull pantry, you therefore start by **first taking inventory of what you have**.
 
@@ -86,9 +86,9 @@ Often the same topic is described in three or four places:
 
 ---
 
-## Step 4: Structure it well — Building a calm chest of drawers
+## Step 4: Structure it well — Building a calm filing cabinet
 
-Now that you only have current and deduplicated topics left, you give them a logical, predictable structure. Think of a well-organised chest of drawers: each drawer holds one kind of information, and every folder has a clear name.
+Now that you only have current and deduplicated topics left, you give them a logical, predictable structure. Think of a well-organised filing cabinet: each drawer holds one kind of information, and every folder has a clear name.
 
 ```mermaid
 flowchart LR
@@ -102,7 +102,7 @@ flowchart LR
 3. **Clean, timeless file names:**
    * Use lowercase and hyphens: `monthly-revenue.md` instead of `Monthly Revenue (Final v3)!!.md`.
    * **Do not put version numbers or words like `new` or `final`** in a file name—because `customers-new.md` will be old by itself in two years!
-4. **Choose plain text (Markdown `.md`) right away:** By converting Word and PDF silos into simple readable text with headings and lists, you roll out the perfect red carpet for OKF.
+4. **Choose plain text (Markdown `.md`) right away:** By converting Word and PDF silos into simple readable text with headings and lists, you lay a solid foundation for OKF.
 
 ---
 

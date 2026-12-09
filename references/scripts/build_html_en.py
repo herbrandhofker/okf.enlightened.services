@@ -15,7 +15,6 @@ import posixpath
 import re
 import subprocess
 import sys
-from datetime import date
 from pathlib import Path
 from string import Template
 
@@ -26,14 +25,6 @@ VERSION = (ROOT.parent / "VERSION").read_text(encoding="utf-8").strip()
 BASE = "https://okf.enlightened.services"
 CONTENT_DIRS = ("modules", "references", "showcase")
 SKIP_REL = {"index.md"}  # Root index.md would overwrite the custom landing page.
-CORE_PAGES = [
-    ("/en/", "1.0", "weekly"),
-    ("/en/references/lessons/course-overview.html", "0.9", "weekly"),
-    ("/en/references/lessons/course-studio.html", "0.9", "weekly"),
-    ("/en/viz.html", "0.6", "monthly"),
-    ("/en/privacy.html", "0.3", "yearly"),
-    ("/en/changelog.html", "0.4", "monthly"),
-]
 
 # English lesson slugs that differ from the Dutch source filename. Used for the
 # hreflang alternate and the language switch, so those keep pointing at the
@@ -476,35 +467,6 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
     )
 
 
-def write_sitemap(generated_html: list[str]) -> None:
-    entries: dict[str, tuple[str, str]] = {path: (priority, freq) for path, priority, freq in CORE_PAGES}
-    for path in generated_html:
-        if path.startswith("/modules/"):
-            priority, freq = "0.8", "monthly"
-        elif path.startswith("/references/"):
-            priority, freq = "0.6", "monthly"
-        else:
-            priority, freq = "0.5", "monthly"
-        entries[path] = (priority, freq)
-
-    lines = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ]
-    for path in sorted(entries, key=lambda p: (p != "/en/", p)):
-        priority, freq = entries[path]
-        lines += [
-            "  <url>",
-            f"    <loc>{html.escape(BASE + path)}</loc>",
-            f"    <lastmod>{date.today().isoformat()}</lastmod>",
-            f"    <changefreq>{freq}</changefreq>",
-            f"    <priority>{priority}</priority>",
-            "  </url>",
-        ]
-    lines.append("</urlset>")
-    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 def main() -> int:
     pages = iter_markdown()
     generated_md = {rel for _, rel in pages}
@@ -525,7 +487,6 @@ def main() -> int:
         if rel.startswith("modules/") and re.match(r"modules/\d", rel)
     )
 
-    generated_html: list[str] = []
     for path, rel in pages:
         body_html = render_markdown(bodies[rel])
         body_html = rewrite_links(body_html, rel, generated_md)
@@ -560,11 +521,9 @@ def main() -> int:
         )
         out_path = ROOT / (rel[:-3] + ".html")
         out_path.write_text(output, encoding="utf-8")
-        generated_html.append("/en/" + rel[:-3] + ".html")
         print("written:", out_path.relative_to(ROOT))
 
-    write_sitemap(generated_html)
-    print(f"done: {len(generated_html)} HTML pages + sitemap.xml")
+    print(f"done: {len(pages)} English HTML pages")
     return 0
 
 

@@ -1,6 +1,9 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Editing**: The Dutch landing page now consistently uses je/jouw, matching the course. The English edition was standardised to British English with more natural idioms; the privacy date was updated to 9 December 2026.
+* **Sitemap & tests**: The sitemap now uses each page's last git date and there is one combined sitemap. Playwright smoke tests check diagrams, the knowledge graph, Course Studio, the changelog and the 404 page in CI.
+* **CSP**: Inline JavaScript and CSS moved to `assets/inline/`; `script-src` no longer uses `unsafe-inline` and inline event handlers were replaced with event listeners.
 * **Security & performance**: Added a limited CSP and `X-Frame-Options`. Mermaid, Cytoscape and Marked are now served locally from `assets/vendor/`, so the course no longer depends on a runtime CDN.
 * **Changelog**: Public changelog pages generated from `log.md` and `en/log.md`; the footer version badge now links to them. The reference index also lists `build_all.py`, `check_site.py`, `build_changelog.py`, `Makefile` and `VERSION`.
 * **404 & accessibility**: Language-specific 404 pages with navigation and footer; quiz feedback and slide progress are now `aria-live` regions and focus moves to the new heading on slide changes. Deployment now runs `validate.py` and `check_site.py` first.

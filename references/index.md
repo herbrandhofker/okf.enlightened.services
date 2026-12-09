@@ -15,6 +15,7 @@
 * [Site Builder (Both Editions)](scripts/build_all.py) - Rebuilds both language editions, both knowledge graphs and the combined sitemap.
 * [Site Checker](scripts/check_site.py) - Checks internal links, manifests, sitemaps and footer version consistency before committing or deploying.
 * [Changelog Builder](scripts/build_changelog.py) - Generates the public changelog pages from `log.md` and `en/log.md`.
+* [Inline Asset Hardener](scripts/harden_inline.py) - Moves inline CSS/JS into cacheable files so CSP can drop `unsafe-inline` for scripts.
 * [Local SQLite Computation Executor](executors/run_sqlite.py) - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.
 * [Deterministic SQLite SQL Attester](attesters/sqlite_sql_attester.py) - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.
 * [Interactive Course Studio (Introductie + Lessons 1–7)](lessons/course-studio.html) - Interactive visual course player covering all eight OKF v0.3 modules (Introductie and Lessons 1–7) with YAML inspectors, simulators, quizzes, and readable per-slide explanation text.
@@ -24,3 +25,4 @@
 * [Makefile](../Makefile) - Shortcuts for `build`, `validate`, `check` and `deploy`.
 * [Site Version](../VERSION) - Current release number, stamped into every footer.
 * [Vendored browser assets](../assets/vendor/README.md) - Local copies of Mermaid, Cytoscape and Marked, including pinned versions.
+* [Browser smoke tests](../tests/smoke.mjs) - Playwright checks for diagrams, the knowledge graph, Course Studio, the changelog and the 404 page.

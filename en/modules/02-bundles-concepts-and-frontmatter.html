@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Lesson 2: Bundles, concepts and the label at the top — OKF Course</title>
-<meta name="description" content="How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
+<meta name="description" content="How to organise an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html" />
 <meta property="og:title" content="Lesson 2: Bundles, concepts and the label at the top — OKF Course" />
-<meta property="og:description" content="How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
+<meta property="og:description" content="How to organise an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
 <meta property="og:site_name" content="OKF Course" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Lesson 2: Bundles, concepts and the label at the top — OKF Course" />
-<meta name="twitter:description" content="How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
+<meta name="twitter:description" content="How to organise an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way." />
 <meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -33,7 +33,7 @@
   "@type": "LearningResource",
   "name": "Lesson 2: Bundles, concepts and the label at the top",
   "headline": "Lesson 2: Bundles, concepts and the label at the top",
-  "description": "How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way.",
+  "description": "How to organise an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how index.md and log.md help you find your way.",
   "url": "https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.html",
   "inLanguage": "en",
   "isPartOf": {
@@ -50,169 +50,7 @@
   "educationalLevel": "Beginner to advanced"
 }
 </script>
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #0b1120;
-    color: #cbd5e1;
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: #7dd3fc; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
-  .site-header {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 26px 24px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .brand { color: #f8fafc; font-weight: 800; letter-spacing: -0.01em; }
-  .site-header nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
-  main { max-width: 760px; margin: 0 auto; padding: 34px 24px 64px; }
-  .breadcrumb { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
-  h1 {
-    margin: 0 0 24px;
-    color: #f8fafc;
-    font-size: clamp(30px, 5vw, 42px);
-    line-height: 1.16;
-    letter-spacing: -0.025em;
-  }
-  h2 { margin: 40px 0 10px; color: #f8fafc; font-size: 22px; line-height: 1.3; }
-  h3 { margin: 28px 0 8px; color: #e2e8f0; font-size: 17px; line-height: 1.4; }
-  h4 { margin: 22px 0 6px; color: #e2e8f0; font-size: 15px; }
-  p, ul, ol, blockquote, table, pre, details { margin: 0 0 16px; }
-  ul, ol { padding-left: 24px; }
-  li { margin: 4px 0; }
-  strong { color: #f8fafc; }
-  blockquote {
-    padding: 14px 18px;
-    border-left: 4px solid #38bdf8;
-    border-radius: 0 8px 8px 0;
-    background: #111827;
-    color: #e2e8f0;
-  }
-  blockquote p:last-child { margin-bottom: 0; }
-  code {
-    padding: 2px 5px;
-    border-radius: 4px;
-    background: #111827;
-    color: #e2e8f0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.9em;
-  }
-  pre {
-    padding: 14px 16px;
-    border: 1px solid #1e293b;
-    border-radius: 10px;
-    background: #111827;
-    overflow-x: auto;
-    font-size: 13px;
-    line-height: 1.55;
-  }
-  pre code { padding: 0; background: none; font-size: inherit; }
-  pre.mermaid {
-    margin: 0 0 20px;
-    padding: 18px;
-    border: 1px solid #1e293b;
-    border-radius: 10px;
-    background: #0f172a;
-    text-align: center;
-    overflow-x: auto;
-  }
-  pre.mermaid svg { max-width: 100%; height: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    display: block;
-    overflow-x: auto;
-    font-size: 14px;
-  }
-  th, td { padding: 8px 10px; border: 1px solid #334155; text-align: left; vertical-align: top; }
-  th { background: #111827; color: #f8fafc; }
-  hr { margin: 34px 0; border: 0; border-top: 1px solid #1e293b; }
-  details {
-    padding: 12px 16px;
-    border: 1px solid #1e293b;
-    border-radius: 10px;
-    background: #0f172a;
-  }
-  summary { color: #7dd3fc; cursor: pointer; font-weight: 600; }
-  .footnotes { color: #94a3b8; font-size: 14px; }
-  .footnotes hr { margin: 20px 0; }
-  .page-footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid #1e293b;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 14px;
-    font-size: 14px;
-  }
-  .lesson-nav {
-    margin-top: 34px;
-    padding-top: 18px;
-    border-top: 1px solid #1e293b;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-size: 14px;
-  }
-  .site-footer {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 30px 24px 40px;
-    border-top: 1px solid #1e293b;
-    color: #94a3b8;
-    font-size: 13px;
-  }
-  .footer-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr);
-    gap: 18px 32px;
-    align-items: start;
-  }
-  .footer-brand a { color: #f8fafc; font-size: 15px; font-weight: 800; text-decoration: none; }
-  .footer-brand a:hover { color: #7dd3fc; }
-  .footer-brand p { margin: 6px 0 0; max-width: 36ch; line-height: 1.55; }
-  .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
-  .footer-nav a { color: #cbd5e1; text-decoration: none; }
-  .footer-nav a:hover { color: #7dd3fc; text-decoration: underline; }
-  .footer-meta {
-    grid-column: 1 / -1;
-    margin: 0;
-    padding-top: 14px;
-    border-top: 1px solid #1e293b;
-    color: #64748b;
-    font-size: 12px;
-  }
-  .footer-meta a { color: #94a3b8; }
-  .site-version {
-    display: inline-block;
-    padding: 1px 6px;
-    border: 1px solid #334155;
-    border-radius: 999px;
-    color: #94a3b8;
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-    text-decoration: none;
-  }
-  .site-version:hover { color: #7dd3fc; border-color: #38bdf8; text-decoration: none; }
-  @media (max-width: 640px) {
-    .footer-inner { grid-template-columns: 1fr; gap: 14px; }
-    .footer-nav { justify-content: flex-start; }
-  }
-  .source-note { color: #94a3b8; }
-</style>
+<link rel="stylesheet" href="/assets/inline/inline-43924f5ea8c95769.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -257,7 +95,7 @@
 <li><strong>The knowledge files</strong> are the <code>.md</code> files with a label, such as <code>customer-subscriptions.md</code>. Each knowledge file is one concept about one topic.</li>
 <li><strong>An <code>index.md</code></strong> is the table of contents for a folder. In the root folder it is strongly recommended; in a subfolder it is optional. It has no label of its own.</li>
 <li><strong>A <code>log.md</code></strong> is the change log of a folder: what changed and when. That is not required either.</li>
-<li><strong>You choose the folder names yourself.</strong> There is no mandatory layout, but keep it calm: three to five recognizable top-level folders is usually enough.</li>
+<li><strong>You choose the folder names yourself.</strong> There is no mandatory layout, but keep it calm: three to five recognisable top-level folders is usually enough.</li>
 </ul>
 <p>The structure is <strong>hierarchical</strong>: a subfolder may have subfolders of its own. The same rules apply at every level—an <code>index.md</code> as the table of contents and the knowledge files as concepts. Keep it manageable though: two or three levels is usually enough.</p>
 <p>You can also go deeper:</p>
@@ -406,7 +244,7 @@
 <div class="sourceCode" id="cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> handbook</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Administration Handbook</span></span></code></pre></div>
-<p>YAML is just a <strong>way of writing things down</strong>. It does not know what <code>type</code> or <code>title</code> means; OKF agrees which keys count. You do not have to learn YAML as a programming language—you only need to recognize the <code>key: value</code> pattern.</p>
+<p>YAML is just a <strong>way of writing things down</strong>. It does not know what <code>type</code> or <code>title</code> means; OKF agrees which keys count. You do not have to learn YAML as a programming language—you only need to recognise the <code>key: value</code> pattern.</p>
 <blockquote>
 <p><strong>Note:</strong> YAML is not a file extension. It is the <strong>notation</strong> of the label. That label sits inside the <code>.md</code> file, between the dashes. So you do not need a separate <code>.yaml</code> file.</p>
 </blockquote>
@@ -516,7 +354,7 @@
 <blockquote>
 <p><strong>For the technical reader:</strong> duplicate keys and a wrongly typed <code>tags</code> produce <code>E007</code> and <code>W110</code> respectively in <code>validate.py</code>.</p>
 </blockquote>
-<h3 id="extra-fields-for-your-own-organization">Extra fields for your own organization</h3>
+<h3 id="extra-fields-for-your-own-organisation">Extra fields for your own organisation</h3>
 <p>Sometimes you want to record something that applies only to you, such as a cost center or an internal service name. That is allowed. Always put <code>x-</code> in front of it, for example:</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">x-novapay-department</span><span class="kw">:</span><span class="at"> finance</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">x-okfcourse-duration</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;45m&quot;</span></span></code></pre></div>

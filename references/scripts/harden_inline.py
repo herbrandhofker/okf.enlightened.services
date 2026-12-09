@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Move inline CSS/JS into cacheable files so CSP can drop 'unsafe-inline'.
+
+Run after the HTML builders:
+    python3 references/scripts/harden_inline.py
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT_DIR = ROOT / "assets" / "inline"
+ASSET_REF_RE = re.compile(r'/assets/inline/([^"\']+)')
+SKIP_DIRS = {".git", ".github", ".playwright-demo", ".lab-workspace", ".venv", "node_modules", "__pycache__"}
+STYLE_RE = re.compile(r"<style\b([^>]*)>(.*?)</style>", re.S | re.I)
+SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
+
+
+def asset_name(kind: str, content: str) -> str:
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
+    return f"inline-{digest}.{kind}"
+
+
+def write_asset(kind: str, content: str) -> str:
+    content = content.strip() + "\n"
+    name = asset_name(kind, content)
+    target = OUT_DIR / name
+    if not target.exists():
+        target.write_text(content, encoding="utf-8")
+    return f"/assets/inline/{name}"
+
+
+def process(path: Path, used: set[str]) -> None:
+    text = path.read_text(encoding="utf-8")
+    original = text
+    used.update(ASSET_REF_RE.findall(text))
+
+    def style_repl(match: re.Match) -> str:
+        return f'<link rel="stylesheet" href="{write_asset("css", match.group(2))}">'
+
+    def script_repl(match: re.Match) -> str:
+        attrs, body = match.group(1), match.group(2)
+        lowered = attrs.lower()
+        if "src=" in lowered or "application/ld+json" in lowered:
+            return match.group(0)
+        if not body.strip():
+            return match.group(0)
+        type_attr = ' type="module"' if "module" in lowered else ""
+        return f'<script{type_attr} src="{write_asset("js", body)}"></script>'
+
+    text = STYLE_RE.sub(style_repl, text)
+    text = SCRIPT_RE.sub(script_repl, text)
+    used.update(ASSET_REF_RE.findall(text))
+    if text != original:
+        path.write_text(text, encoding="utf-8")
+
+
+def main() -> int:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    used: set[str] = set()
+    for path in sorted(ROOT.rglob("*.html")):
+        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+            continue
+        process(path, used)
+    for asset in OUT_DIR.iterdir():
+        if asset.is_file() and asset.name not in used:
+            asset.unlink()
+    print(f"harden_inline.py: moved inline CSS/JS to {OUT_DIR.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

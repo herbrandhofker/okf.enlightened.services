@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Validator Codes & Consumer Conformance Reference
-description: Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behavior.
+description: Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behaviour.
 tags: [validation, conformance, error-codes, consumer-rules, reference]
 generated: { by: "antigravity/gemini-4", at: "2026-12-07T15:40:00Z" }
 sources:

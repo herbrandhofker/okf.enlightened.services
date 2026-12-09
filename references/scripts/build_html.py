@@ -15,11 +15,12 @@ import posixpath
 import re
 import subprocess
 import sys
-from datetime import date
 from pathlib import Path
 from string import Template
 
 import yaml
+
+from site_dates import last_modified
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
@@ -474,8 +475,23 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
     )
 
 
+def source_for_url(url: str) -> Path:
+    overrides = {
+        "/": ROOT / "index.html",
+        "/en/": ROOT / "en" / "index.html",
+    }
+    if url in overrides:
+        return overrides[url]
+    if url.endswith("/"):
+        return ROOT / url.strip("/") / "index.html"
+    return ROOT / url.lstrip("/")
+
+
 def write_sitemap(generated_html: list[str]) -> None:
-    entries: dict[str, tuple[str, str]] = {path: (priority, freq) for path, priority, freq in CORE_PAGES}
+    entries: dict[str, tuple[str, str, Path]] = {
+        path: (priority, freq, source_for_url(path))
+        for path, priority, freq in CORE_PAGES
+    }
     for path in generated_html:
         if path.startswith("/modules/"):
             priority, freq = "0.8", "monthly"
@@ -483,7 +499,7 @@ def write_sitemap(generated_html: list[str]) -> None:
             priority, freq = "0.6", "monthly"
         else:
             priority, freq = "0.5", "monthly"
-        entries[path] = (priority, freq)
+        entries[path] = (priority, freq, source_for_url(path))
 
     # Include the English branch in the canonical sitemap. Exclude pages that
     # robots.txt deliberately keeps out of the index.
@@ -500,18 +516,18 @@ def write_sitemap(generated_html: list[str]) -> None:
             priority, freq = "0.6", "monthly"
         else:
             priority, freq = "0.5", "monthly"
-        entries[url] = (priority, freq)
+        entries[url] = (priority, freq, source_for_url(url))
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for path in sorted(entries, key=lambda p: (p != "/", p)):
-        priority, freq = entries[path]
+        priority, freq, source = entries[path]
         lines += [
             "  <url>",
             f"    <loc>{html.escape(BASE + path)}</loc>",
-            f"    <lastmod>{date.today().isoformat()}</lastmod>",
+            f"    <lastmod>{last_modified(ROOT, source)}</lastmod>",
             f"    <changefreq>{freq}</changefreq>",
             f"    <priority>{priority}</priority>",
             "  </url>",

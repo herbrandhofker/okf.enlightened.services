@@ -5,7 +5,7 @@ Checks:
 - every internal href/src in an HTML file resolves to an existing file;
 - both lessons manifests parse and use `explanation` instead of `voice`;
 - the removed voice assets are really gone;
-- every URL in both sitemaps resolves to a generated file.
+- every URL in the sitemap resolves to a generated file.
 
 Run from anywhere:
     python3 references/scripts/check_site.py
@@ -24,6 +24,9 @@ SKIP_DIRS = {".git", ".github", ".playwright-demo", ".lab-workspace", ".venv", "
 LINK_RE = re.compile(r'(?:href|src)="([^"#?]+)')
 LOC_RE = re.compile(r"<loc>https://okf\.enlightened\.services(/[^<]*)</loc>")
 VERSION_RE = re.compile(r'<[^>]*class="site-version"[^>]*>([^<]*)</')
+INLINE_SCRIPT_RE = re.compile(r"<script\b(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", re.I)
+INLINE_STYLE_RE = re.compile(r"<style\b", re.I)
+EVENT_HANDLER_RE = re.compile(r"<[^>]+\son[a-z]+\s*=", re.I)
 MANIFESTS = [
     ROOT / "references/lessons/lessons-manifest.json",
     ROOT / "en/references/lessons/lessons-manifest.json",
@@ -99,8 +102,21 @@ def check_versions(errors: list[str]) -> None:
                 errors.append(f"{path.relative_to(ROOT)}: footer version {found!r}, expected {expected!r}")
 
 
+def check_inline_assets(errors: list[str]) -> None:
+    for path in sorted(ROOT.rglob("*.html")):
+        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if INLINE_SCRIPT_RE.search(text):
+            errors.append(f"{path.relative_to(ROOT)}: inline script found; run harden_inline.py")
+        if INLINE_STYLE_RE.search(text):
+            errors.append(f"{path.relative_to(ROOT)}: inline style block found; run harden_inline.py")
+        if EVENT_HANDLER_RE.search(text):
+            errors.append(f"{path.relative_to(ROOT)}: inline event handler found; use addEventListener")
+
+
 def check_sitemaps(errors: list[str]) -> None:
-    for name in ("sitemap.xml", "en/sitemap.xml"):
+    for name in ("sitemap.xml",):
         path = ROOT / name
         if not path.is_file():
             errors.append(f"{name}: missing sitemap")
@@ -119,6 +135,7 @@ def main() -> int:
     check_manifests(errors)
     check_removed_assets(errors)
     check_versions(errors)
+    check_inline_assets(errors)
     check_sitemaps(errors)
     if errors:
         print("\n".join(errors), file=sys.stderr)

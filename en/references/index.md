@@ -3,7 +3,7 @@
 ## Reference Concepts
 
 * [OKF v0.3 Frontmatter & Syntax Cheat Sheet](frontmatter-cheatsheet.md) - Quick reference for every OKF v0.3 frontmatter key, RFC 3339 timestamp rule, actor format, and conventional Markdown heading.
-* [Validator Codes & Consumer Conformance Reference](validator-and-consumer-rules.md) - Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behavior.
+* [Validator Codes & Consumer Conformance Reference](validator-and-consumer-rules.md) - Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behaviour.
 * [OKF vs. RAG, MCP & Semantic Layers Decision Guide](okf-vs-rag-architecture.md) - Architectural patterns for combining OKF bundles with vector search, Model Context Protocol (MCP) servers, OpenAPI, and dbt/Looker.
 
 ## Bundle Assets (Scripts, Executors & Attesters)
@@ -15,6 +15,7 @@
 * [Site Builder (Both Editions)](/references/scripts/build_all.py) - Rebuilds both language editions, both knowledge graphs and the combined sitemap.
 * [Site Checker](/references/scripts/check_site.py) - Checks internal links, manifests, sitemaps and footer version consistency before committing or deploying.
 * [Changelog Builder](/references/scripts/build_changelog.py) - Generates the public changelog pages from `log.md` and `en/log.md`.
+* [Inline Asset Hardener](/references/scripts/harden_inline.py) - Moves inline CSS/JS into cacheable files so CSP can drop `unsafe-inline` for scripts.
 * [Local SQLite Computation Executor](/references/executors/run_sqlite.py) - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.
 * [Deterministic SQLite SQL Attester](/references/attesters/sqlite_sql_attester.py) - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.
 * [Interactive Course Studio (Introduction + Lessons 1–7)](lessons/course-studio.html) - Interactive visual course player covering all eight OKF v0.3 modules (Introduction and Lessons 1–7) with YAML inspectors, simulators, quizzes, and readable per-slide explanation text.
@@ -24,3 +25,4 @@
 * [Makefile](../../Makefile) - Shortcuts for `build`, `validate`, `check` and `deploy`.
 * [Site Version](../../VERSION) - Current release number, stamped into every footer.
 * [Vendored browser assets](../../assets/vendor/README.md) - Local copies of Mermaid, Cytoscape and Marked, including pinned versions.
+* [Browser smoke tests](../../tests/smoke.mjs) - Playwright checks for diagrams, the knowledge graph, Course Studio, the changelog and the 404 page.
