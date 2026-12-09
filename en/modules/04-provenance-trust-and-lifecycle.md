@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Lesson 4: Where does the knowledge come from — and can it still be trusted?
 
+## Learning objectives
+
+- You can record sources, verifications and trust tiers.
+- You understand how a later AI edit invalidates a human review.
+- You can mark and replace outdated knowledge.
+
 In short, this lesson is about **trust**: where does the information come from, who wrote and checked it, how much confidence can you have in it, and is it still up to date?
 
 ## What this lesson covers
@@ -65,6 +71,13 @@ You can even indicate per sentence where the information comes from:
 
 ```markdown
 The normalized MRR excludes one-off onboarding costs and VAT,[^revenue-policy] and matches the figure on the management dashboard.[^mrr-dashboard]
+
+
+## What you can do now
+
+- You can explain why provenance and verification determine trust.
+- You know how `generated`, `verified` and dates work together.
+- You can apply `status`, `superseded_by` and `stale_after`.
 
 [^revenue-policy]: NovaPay Revenue Policy v4
 [^mrr-dashboard]: Executive dashboard MRR

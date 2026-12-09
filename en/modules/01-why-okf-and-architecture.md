@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Lesson 1: Introduction — What are we going to work with, and why?
 
+## Learning objectives
+
+- You can explain what OKF is and which problem it solves.
+- You understand what `cat` and `git clone` have to do with open knowledge.
+- You recognise the parts of an OKF label.
+
 ## Start of the course!
 
 In this course you will learn step by step how to work with the **Open Knowledge Format**, or **OKF** for short.
@@ -168,5 +174,12 @@ Let's briefly check whether the main ideas of this first lesson are clear:
 
 ### What are we going to do in the next lessons?
 Now that the big picture and the *why* are clear, in [Module 2](02-bundles-concepts-and-frontmatter.md) we'll take a close look at how to build such a label and such a table of contents (`index.md` and `log.md`) yourself, without errors!
+
+
+## What you can do now
+
+- You know that OKF is not a program or database, but an agreement about text files.
+- You can name the most important label fields.
+- You understand why a later AI edit can invalidate a human review.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification

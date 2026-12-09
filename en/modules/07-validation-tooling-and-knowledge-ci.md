@@ -19,6 +19,12 @@ x-okfcourse-duration: "40m"
 
 # Lesson 7: Checking, cleaning up and automated monitoring
 
+## Learning objectives
+
+- You can validate and scan a knowledge bundle.
+- You can find outdated or unverified knowledge.
+- You understand how to automate validation in CI.
+
 ## What this lesson is about
 
 A knowledge base is never "finished". People add knowledge, AI helpers fill in gaps, and meanwhile information goes out of date. Without validation, clutter builds up on its own.
@@ -132,6 +138,13 @@ One exception is common: an ordinary `README.md` without a label may keep that o
 ## Done with the theory!
 
 You've now had all seven lessons. The quizzes in the lessons show whether you've mastered the material. That completes the course.
+
+
+## What you can do now
+
+- You can use `validate.py` and `scan.py`.
+- You know how to migrate an old bundle.
+- You can set up a PR gate and a weekly check.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification
 [^okf-repo]: Open Knowledge Format Reference Repository

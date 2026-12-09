@@ -15,6 +15,12 @@ x-okfcourse-duration: "40m"
 
 # Les 3: Je kennis met elkaar verbinden
 
+## Leerdoelen
+
+- Je kunt kennis met gewone Markdown-links verbinden.
+- Je begrijpt externe, absolute en relatieve paden.
+- Je herkent de veiligheidsgrens van de bundelroot.
+
 ## Waar deze les over gaat
 
 Losse kennisbestanden zijn als losse hoofdstukken uit een boek. Pas als ze naar elkaar verwijzen, ontstaat er een verhaal.
@@ -128,5 +134,12 @@ Door alles wat ondersteunend is in `references/` te zetten, blijven je domeinmap
 2. Waarom gebruikt OKF gewone Markdown-links in plaats van `[[wikilinks]]`?
    *(Omdat gewone links overal werken en niet afhankelijk zijn van één programma of van unieke bestandsnamen.)*
 3. Voer `python3 references/scripts/visualize_bundle.py . --out viz.html` uit en bekijk de kaart van deze cursus.
+
+
+## Wat je nu kunt
+
+- Je weet dat links en etiketverwijzingen samen een kennisnetwerk vormen.
+- Je kunt de drie padregels toepassen.
+- Je weet dat een lezer nooit buiten de bundelroot mag lezen.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

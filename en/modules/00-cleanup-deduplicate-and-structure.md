@@ -15,6 +15,12 @@ x-okfcourse-duration: "35m"
 
 # Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure
 
+## Learning objectives
+
+- You recognise old baggage, duplicate versions and messy file names.
+- You can inventory, clean up and structure a shared folder.
+- You know why your source data stays put and how OKF helps preserve the clean result.
+
 ## Why we start with the introduction (BEFORE we look at OKF!)
 
 Anyone who sets up a knowledge base for people and AI in practice discovers one golden truth on the very first afternoon:
@@ -170,5 +176,12 @@ That's exactly where [Lesson 1: Introduction to the Open Knowledge Format (OKF)]
    *Because version numbers and words like 'definitive' in file names become outdated and lead to new copies (`v4`, `v5`); instead, use one stable topic name such as `monthly-revenue.md`.*
 4. **You want to ask AI to clean up old, unused files. What do you do first?**
    *You first make a large backup, so you can always go back. Then you let AI take inventory, point out old data, deduplicate and suggest better file names.*
+
+
+## What you can do now
+
+- You turned a messy folder into a clean knowledge base.
+- You left out old data, merged duplicates and named folders clearly.
+- You know that OKF preserves the cleanup without moving your source data.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification

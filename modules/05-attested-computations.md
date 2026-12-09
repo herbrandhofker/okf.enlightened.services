@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Les 5: Belangrijke cijfers die een AI niet zelf mag bedenken
 
+## Leerdoelen
+
+- Je weet waarom belangrijke cijfers een goedgekeurde berekening nodig hebben.
+- Je kunt `Attested Computation`, executor en attester onderscheiden.
+- Je herkent wanneer een berekening of getal geblokkeerd moet worden.
+
 Kort gezegd gaat deze les over **betrouwbare cijfers**: de AI mag de berekening niet zelf verzinnen—alleen de invoer invullen.
 
 ## Waar deze les over gaat
@@ -172,5 +178,12 @@ Een recept kan dus goedgekeurd zijn en toch elke keer opnieuw gecontroleerd moet
 De showcase bevat een werkende executor en attester. Bekijk de [voorbeeldberekening](../showcase/computations/monthly-recurring-revenue.md) en draai die eventueel lokaal met `references/executors/run_sqlite.py`.
 
 Daarna gaan we in [Les 6](06-ai-agents-producing-and-consuming-okf.md) kijken hoe je een AI-agent zulke kennis netjes laat gebruiken—en laten aanvullen.
+
+
+## Wat je nu kunt
+
+- Je weet dat de AI alleen parameters mag invullen, niet de berekening.
+- Je kunt uitleggen wat de executor en de attester doen.
+- Je herkent de drie faalscenario’s: aangepaste SQL, verkeerde uitkomst en verzonnen getal.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

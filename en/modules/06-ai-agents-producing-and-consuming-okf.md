@@ -19,6 +19,12 @@ x-okfcourse-duration: "50m"
 
 # Lesson 6: An AI agent that reads knowledge and adds to it properly
 
+## Learning objectives
+
+- You can make an AI agent read with focus.
+- You know how to steer an agent with instructions, tools and validation.
+- You can resolve conflicts and enrich knowledge carefully.
+
 In short: an agent must **read sparingly, answer honestly and add knowledge carefully**.
 
 ## What this lesson is about
@@ -114,6 +120,13 @@ Many programming environments can also install the official OKF helpers directly
 
 - Want to see the architectures side by side? Read the [guide to OKF, RAG and MCP](../references/okf-vs-rag-architecture.md).
 - Ready for the final part? Go to [Lesson 7: checking, cleaning up and automated monitoring](07-validation-tooling-and-knowledge-ci.md).
+
+
+## What you can do now
+
+- You can explain why an agent must read sparingly.
+- You know the four steps for resolving conflicts.
+- You know that a writing agent may only use approved sources.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification
 [^okf-skills]: Official OKF Agent Skills (okf-generate and okf-consume)

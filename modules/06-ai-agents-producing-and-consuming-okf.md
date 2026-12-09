@@ -19,6 +19,12 @@ x-okfcourse-duration: "50m"
 
 # Les 6: Een AI-agent die kennis leest én netjes aanvult
 
+## Leerdoelen
+
+- Je kunt een AI-agent gericht laten lezen.
+- Je weet hoe je een agent stuurt met instructies, tools en validatie.
+- Je kunt conflicten oplossen en kennis zorgvuldig aanvullen.
+
 Kort gezegd: een agent moet **zuinig lezen, eerlijk antwoorden en zorgvuldig aanvullen**.
 
 ## Waar deze les over gaat
@@ -114,6 +120,13 @@ Veel programmeeromgevingen kunnen de officiële OKF-hulpjes ook direct installer
 
 - Wil je de architecturen naast elkaar zien? Lees de [gids over OKF, RAG en MCP](../references/okf-vs-rag-architecture.md).
 - Klaar voor het laatste deel? Ga naar [Les 7: controleren, opschonen en automatisch bewaken](07-validation-tooling-and-knowledge-ci.md).
+
+
+## Wat je nu kunt
+
+- Je kunt uitleggen waarom een agent zuinig moet lezen.
+- Je kent de vier stappen voor conflictoplossing.
+- Je weet dat een schrijvende agent alleen goedgekeurde bronnen mag gebruiken.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie
 [^okf-skills]: Officiële OKF Agent Skills (okf-generate en okf-consume)

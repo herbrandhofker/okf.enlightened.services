@@ -15,6 +15,12 @@ x-okfcourse-duration: "35m"
 
 # Introductie: De Grote Schoonmaak — Eerst Opruimen, Ontdubbelen en Structureren
 
+## Leerdoelen
+
+- Je herkent oude ballast, dubbele versies en rommelige bestandsnamen.
+- Je kunt een gedeelde map inventariseren, opschonen en logisch structureren.
+- Je weet waarom je brondata blijft staan en hoe OKF het opgeruimde resultaat helpt vasthouden.
+
 ## Waarom we beginnen bij de introductie (vóórdat we naar OKF kijken!)
 
 Wie in de praktijk een kennisbank voor mensen en AI opzet, ontdekt op de allereerste middag meteen één gouden waarheid:
@@ -170,5 +176,12 @@ Precies dáár neemt [Les 1: Introductie tot het Open Knowledge Format (OKF)](01
    *Omdat versienummers en woorden als 'definitief' in bestandsnamen verouderen en opnieuw voor kopieën (`v4`, `v5`) zorgen; gebruik liever één stabiele onderwerpnaam zoals `maandelijkse-omzet.md`.*
 4. **Je wilt AI vragen om oude, ongebruikte bestanden op te ruimen. Wat doe je eerst?**
    *Je maakt eerst een grote backup, zodat je altijd terug kunt. Daarna laat je AI inventariseren, oude data aanwijzen, ontdubbelen en betere filenamen voorstellen.*
+
+
+## Wat je nu kunt
+
+- Je hebt een rommelige map omgezet in een schone kennisbank.
+- Je hebt oude data weggelaten, dubbelingen samengevoegd en mappen benoemd.
+- Je weet dat OKF de schoonmaak vasthoudt zonder je brondata te verplaatsen.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

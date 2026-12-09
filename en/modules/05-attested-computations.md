@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Lesson 5: Important figures that an AI must not make up itself
 
+## Learning objectives
+
+- You know why important figures need an approved computation.
+- You can distinguish an `Attested Computation`, executor and attester.
+- You recognise when a computation or figure must be blocked.
+
 In short, this lesson is about **reliable figures**: the AI must not invent the computation itself—it may only fill in the input.
 
 ## What this lesson covers
@@ -172,5 +178,12 @@ So a recipe can be sanctioned and still need to be checked again every time. Oth
 The showcase contains a working executor and attester. Take a look at the [example computation](../showcase/computations/monthly-recurring-revenue.md) and optionally run it locally with `references/executors/run_sqlite.py`.
 
 After that, in [Lesson 6](06-ai-agents-producing-and-consuming-okf.md) we'll look at how to let an AI agent use knowledge like this properly—and add to it.
+
+
+## What you can do now
+
+- You know that the AI may only supply parameters, not change the computation.
+- You can explain what the executor and attester do.
+- You recognise the three failure scenarios: altered SQL, wrong result and invented figure.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification

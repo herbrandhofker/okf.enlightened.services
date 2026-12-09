@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Les 1: Introductie — Waar gaan we mee aan de slag, en waarom?
 
+## Leerdoelen
+
+- Je kunt uitleggen wat OKF is en welk probleem het oplost.
+- Je begrijpt wat `cat` en `git clone` met openbare kennis te maken hebben.
+- Je herkent de onderdelen van een OKF-etiket.
+
 ## Start van de cursus!
 
 In deze cursus leer je stap voor stap werken met het **Open Knowledge Format**, kortweg **OKF**.
@@ -168,5 +174,12 @@ Laten we kort controleren of de hoofdgedachten van deze eerste les helder zijn:
 
 ### Wat gaan we in de volgende lessen doen?
 Nu het totaalplaatje en het *waarom* duidelijk zijn, gaan we in [Module 2](02-bundles-concepts-and-frontmatter.md) van dichtbij bekijken hoe je zo'n etiket en zo'n inhoudsopgave (`index.md` en `log.md`) zelf foutloos opbouwt!
+
+
+## Wat je nu kunt
+
+- Je weet dat OKF geen programma of database is, maar een afspraak over tekstbestanden.
+- Je kunt de belangrijkste etiketvelden benoemen.
+- Je snapt waarom een latere AI-wijziging een menselijke controle kan laten vervallen.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

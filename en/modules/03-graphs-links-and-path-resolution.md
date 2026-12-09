@@ -15,6 +15,12 @@ x-okfcourse-duration: "40m"
 
 # Lesson 3: Connecting your knowledge
 
+## Learning objectives
+
+- You can connect knowledge with ordinary Markdown links.
+- You understand external, absolute and relative paths.
+- You recognise the security boundary of the bundle root.
+
 ## What this lesson is about
 
 Loose knowledge files are like loose chapters from a book. Only when they refer to each other does a story emerge.
@@ -128,5 +134,12 @@ By putting everything supportive under `references/`, your domain folders `table
 2. Why does OKF use ordinary Markdown links instead of `[[wikilinks]]`?
    *(Because ordinary links work everywhere and do not depend on one program or on unique file names.)*
 3. Run `python3 references/scripts/visualize_bundle.py . --out viz.html` and look at the map of this course.
+
+
+## What you can do now
+
+- You know that links and label references together form a knowledge network.
+- You can apply the three path rules.
+- You know that a reader must never read outside the bundle root.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification

@@ -19,6 +19,12 @@ x-okfcourse-duration: "40m"
 
 # Les 7: Controleren, opschonen en automatisch bewaken
 
+## Leerdoelen
+
+- Je kunt een kennisbundel valideren en scannen.
+- Je kunt verouderde of onbevestigde kennis opsporen.
+- Je begrijpt hoe je validatie in CI automatiseert.
+
 ## Waar deze les over gaat
 
 Een kennisbank is nooit "af". Mensen voegen kennis toe, AI-hulpen vullen aan, en ondertussen raakt informatie verouderd. Zonder controle groeit er vanzelf rommel.
@@ -132,6 +138,13 @@ Eén uitzondering is gebruikelijk: een gewoon `README.md` zonder etiket mag die 
 ## Klaar met de theorie!
 
 Je hebt nu alle zeven lessen gehad. De quizzen in de lessen laten zien of je de stof beheerst. Daarmee is de cursus compleet.
+
+
+## Wat je nu kunt
+
+- Je kunt `validate.py` en `scan.py` inzetten.
+- Je weet hoe je een oude bundel migreert.
+- Je kunt een PR-gate en wekelijkse controle opzetten.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie
 [^okf-repo]: Open Knowledge Format Reference Repository

@@ -325,8 +325,10 @@ async function boot() {
             </button>
           `).join("") + `</div>
           <div class="quiz-fb" id="fb-${sNum}-${qIdx}" role="status" aria-live="polite" aria-atomic="true">✓ ${escapeHtml(qObj.feedback)}</div>
+          <div class="quiz-wrong" id="fw-${sNum}-${qIdx}" role="status" aria-live="polite" aria-atomic="true"></div>
         </div>
-      `).join("");
+      `).join("") +
+        `<button class="quiz-reset" type="button" data-quiz-reset>Retry quiz</button>`;
     }
 
     if (sl.showVizButton) {
@@ -418,8 +420,15 @@ async function boot() {
           const ok = btn.dataset.correct === "true";
           const quizKey = btn.closest(".quiz-q").dataset.quizKey;
           const fb = document.getElementById(btn.dataset.fb);
+          const wrong = document.getElementById(`fw-${quizKey.replace(":", "-")}`);
+          const correctOption = btn.parentElement.querySelector('.quiz-opt[data-correct="true"]');
+          const correctText = correctOption ? correctOption.textContent.trim() : "";
           btn.classList.add(ok ? "correct" : "wrong");
           fb.style.display = ok ? "block" : "none";
+          if (wrong) {
+            wrong.textContent = ok ? "" : `Not quite. The correct answer is: “${correctText}”.`;
+            wrong.style.display = ok ? "none" : "block";
+          }
 
           const p = loadProgress();
           p[lessonKey] = p[lessonKey] || { visited: [] };
@@ -438,6 +447,18 @@ async function boot() {
         if (correct) correct.classList.add("correct");
         const fb = qEl.querySelector(".quiz-fb");
         if (fb) fb.style.display = "block";
+      });
+
+      const reset = sec.querySelector("[data-quiz-reset]");
+      if (reset) reset.addEventListener("click", () => {
+        const p = loadProgress();
+        p[lessonKey] = p[lessonKey] || { visited: [] };
+        p[lessonKey].quiz = {};
+        saveProgress(p);
+        sec.querySelectorAll(".quiz-opt").forEach(option => option.classList.remove("correct", "wrong"));
+        sec.querySelectorAll(".quiz-fb").forEach(el => { el.style.display = "none"; });
+        sec.querySelectorAll(".quiz-wrong").forEach(el => { el.style.display = "none"; el.textContent = ""; });
+        updateQuizScore();
       });
     }
   });

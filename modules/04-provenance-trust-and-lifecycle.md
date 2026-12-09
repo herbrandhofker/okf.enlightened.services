@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Les 4: Waar komt de kennis vandaan — en is het nog te vertrouwen?
 
+## Leerdoelen
+
+- Je kunt bronnen, verificaties en trustniveaus vastleggen.
+- Je begrijpt hoe een latere AI-wijziging een menselijke controle ongeldig maakt.
+- Je kunt verouderde kennis markeren en vervangen.
+
 Kort gezegd gaat deze les over **betrouwbaarheid**: waar komt de informatie vandaan, wie heeft haar geschreven en gecontroleerd, hoeveel vertrouwen kun je erin hebben, en is ze nog actueel?
 
 ## Waar deze les over gaat
@@ -65,6 +71,13 @@ Je kunt zelfs per zin aangeven waar de informatie vandaan komt:
 
 ```markdown
 De genormaliseerde MRR laat eenmalige opstartkosten en btw weg,[^omzetbeleid] en komt overeen met het cijfer op het directiedashboard.[^mrr-dashboard]
+
+
+## Wat je nu kunt
+
+- Je kunt uitleggen waarom herkomst en verificatie betrouwbaarheid bepalen.
+- Je weet hoe `generated`, `verified` en datums samenwerken.
+- Je kunt `status`, `superseded_by` en `stale_after` toepassen.
 
 [^omzetbeleid]: NovaPay Omzetbeleid v4
 [^mrr-dashboard]: Directie-dashboard MRR

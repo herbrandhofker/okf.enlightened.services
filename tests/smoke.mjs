@@ -65,6 +65,12 @@ await check(browser, "quiz score", "/en/references/lessons/course-studio.html?le
   await page.waitForSelector(".slide.active .quiz-opt", { timeout: 15000 });
   const score = page.locator("#quiz-score");
   if ((await score.innerText()).trim() !== "Quiz: 0/4") throw new Error("quiz score did not start at 0/4");
+
+  await page.locator('.slide.active .quiz-opt[data-correct="false"]').first().click();
+  const wrong = page.locator(".slide.active .quiz-wrong").first();
+  if (!(await wrong.isVisible())) throw new Error("wrong-answer feedback is not visible");
+  if (!(await wrong.innerText()).includes("correct answer")) throw new Error("wrong-answer feedback has no correct answer");
+
   const correct = page.locator('.slide.active .quiz-opt[data-correct="true"]');
   const count = await correct.count();
   if (count !== 4) throw new Error(`expected 4 correct options, got ${count}`);
@@ -75,6 +81,8 @@ await check(browser, "quiz score", "/en/references/lessons/course-studio.html?le
   if ((await page.locator("#quiz-score").innerText()).trim() !== "Quiz: 4/4") {
     throw new Error("quiz score was not restored after reload");
   }
+  await page.locator("[data-quiz-reset]").click();
+  await page.waitForFunction(() => document.querySelector("#quiz-score")?.textContent?.includes("0/4"));
 });
 
 await check(browser, "next unfinished lesson", "/en/references/lessons/course-studio.html?lesson=0&slide=7", async (page, response) => {

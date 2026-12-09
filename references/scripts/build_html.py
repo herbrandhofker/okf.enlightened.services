@@ -242,6 +242,7 @@ $json_ld
     .footer-inner { grid-template-columns: 1fr; gap: 14px; }
     .footer-nav { justify-content: flex-start; }
   }
+  .lesson-meta { margin: -12px 0 24px; color: #94a3b8; font-size: 13px; }
   .source-note { color: #94a3b8; }
 </style>
 </head>
@@ -258,6 +259,7 @@ $json_ld
 <main>
   <p class="breadcrumb">$breadcrumb</p>
   <h1>$title</h1>
+  $lesson_meta
   <article>
 $body
   </article>
@@ -405,6 +407,8 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
                source_href: str, lesson_nav: str) -> str:
     canonical = f"{BASE}/{rel[:-3]}.html"
     en_canonical = f"{BASE}/en/{EN_SLUG.get(rel, rel)[:-3]}.html"
+    duration = str(meta.get("x-okfcourse-duration") or "").strip()
+    lesson_meta = f'<p class="lesson-meta">⏱ Duur: {html.escape(duration)}</p>' if duration else ""
     page_type = str(meta.get("type", "")).strip()
     if page_type == "Course Module":
         ld_type = "LearningResource"
@@ -436,6 +440,7 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
         title=html.escape(title),
         description=html.escape(description, quote=True),
         canonical=canonical,
+        lesson_meta=lesson_meta,
         en_canonical=en_canonical,
         en_page=en_canonical,
         version=VERSION,

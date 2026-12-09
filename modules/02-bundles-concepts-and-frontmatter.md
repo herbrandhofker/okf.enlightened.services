@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Les 2: Bundels, concepten en het etiket bovenaan
 
+## Leerdoelen
+
+- Je kunt een kennisbank met mappen, `index.md` en `log.md` opzetten.
+- Je herkent welke bestanden concepten zijn en welke niet.
+- Je kunt een geldig YAML-etiket schrijven en klassieke fouten vermijden.
+
 ## Waar deze les over gaat
 
 In Les 1 zag je hoe een OKF-bestand eruitziet: een gewoon tekstbestand met bovenaan een etiket. Nu kijken we naar de map eromheen.
@@ -389,5 +395,12 @@ Deze fouten kom je vooral tegen als je YAML met de hand schrijft:
 1. Open het [spiekbriefje](../references/frontmatter-cheatsheet.md) en kijk welke velden je allemaal kunt gebruiken.
 2. Voer `python3 references/scripts/scan.py . --type "Course Module"` uit. Zie je dat de titel en beschrijving uit het etiket komen, zonder dat de hele tekst gelezen hoeft te worden?
 3. Klaar met oefenen? Ga verder naar [Les 3: je kennis met elkaar verbinden](03-graphs-links-and-path-resolution.md).
+
+
+## Wat je nu kunt
+
+- Je kunt de anatomie van een bundel uitleggen.
+- Je weet dat alleen een `.md`-bestand met een niet-lege `type` een concept is.
+- Je kunt `index.md`, `log.md` en veelgemaakte YAML-fouten herkennen.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie

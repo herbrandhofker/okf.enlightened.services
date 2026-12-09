@@ -15,6 +15,12 @@ x-okfcourse-duration: "45m"
 
 # Lesson 2: Bundles, concepts and the label at the top
 
+## Learning objectives
+
+- You can set up a knowledge base with folders, `index.md` and `log.md`.
+- You recognise which files are concepts and which are not.
+- You can write a valid YAML label and avoid classic mistakes.
+
 ## What this lesson is about
 
 In Lesson 1 you saw what an OKF file looks like: an ordinary text file with a label at the top. Now we look at the folder around it.
@@ -389,5 +395,12 @@ You mainly run into these mistakes when you write YAML by hand:
 1. Open the [cheat sheet](../references/frontmatter-cheatsheet.md) and look at which fields you can use.
 2. Run `python3 references/scripts/scan.py . --type "Course Module"`. Do you see that the title and description come from the label, without having to read the whole text?
 3. Done practising? Continue to [Lesson 3: connecting your knowledge](03-graphs-links-and-path-resolution.md).
+
+
+## What you can do now
+
+- You can explain the anatomy of a bundle.
+- You know that only a `.md` file with a non-empty `type` is a concept.
+- You can recognise `index.md`, `log.md` and common YAML mistakes.
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification
