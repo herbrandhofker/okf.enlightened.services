@@ -144,6 +144,45 @@ await check(browser, "404 page", "/does-not-exist", async (page, response) => {
   if (!text.includes("Deze pagina bestaat niet")) throw new Error("Dutch 404 page not served");
 });
 
+{
+  const context = await browser.newContext({ locale: "en-US" });
+  const page = await context.newPage();
+  try {
+    await page.goto(`${BASE}/`, { waitUntil: "load", timeout: 20000 });
+    await page.waitForURL((url) => url.pathname === "/en/", { timeout: 15000 });
+    if (!(await page.locator("html").getAttribute("lang")).startsWith("en")) {
+      fail("browser language", "English browser did not land on the English edition");
+    }
+    await page.locator('a[hreflang="nl"]').first().click();
+    await page.waitForURL((url) => url.pathname === "/", { timeout: 15000 });
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(200);
+    if (new URL(page.url()).pathname !== "/") {
+      fail("language preference", "manual Dutch choice was not remembered");
+    }
+  } catch (error) {
+    fail("browser language", error.message);
+  } finally {
+    await context.close();
+  }
+}
+
+{
+  const context = await browser.newContext({ locale: "nl-NL" });
+  const page = await context.newPage();
+  try {
+    await page.goto(`${BASE}/`, { waitUntil: "load", timeout: 20000 });
+    await page.waitForTimeout(200);
+    if (new URL(page.url()).pathname !== "/") {
+      fail("Dutch browser", "Dutch browser was redirected away from the Dutch home page");
+    }
+  } catch (error) {
+    fail("Dutch browser", error.message);
+  } finally {
+    await context.close();
+  }
+}
+
 await browser.close();
 
 if (failures.length) {

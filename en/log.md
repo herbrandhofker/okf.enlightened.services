@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Language**: The home page now follows the browser language (English → `/en/`), but only on `/`; deep links and crawlers are not redirected. A manual language choice is remembered in `localStorage` and takes precedence afterwards.
 * **Accessibility**: The axe audit now covers every page in the sitemap, including both 404 pages. Contrast and link issues on the privacy and search pages have been fixed.
 * **Search**: Full-text search for both editions, with a generated search index, search links in the header and footer, and results with context.
 * **CSP**: Inline style attributes and Mermaid styles have been replaced by classes and external CSS. `style-src` no longer contains `unsafe-inline`, except on the interactive knowledge graph, where Cytoscape styles its canvas through the CSSOM.

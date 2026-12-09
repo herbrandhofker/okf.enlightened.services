@@ -15,7 +15,8 @@ const pages = [...new Set([
 const browser = await chromium.launch();
 let failures = 0;
 for (const path of pages) {
-  const context = await browser.newContext();
+  const english = path === "/en" || path.startsWith("/en/");
+  const context = await browser.newContext({ locale: english ? "en-GB" : "nl-NL" });
   const page = await context.newPage();
   await page.goto(`${BASE}${path}`, { waitUntil: "load", timeout: 20000 });
   if (path.includes("q=")) {

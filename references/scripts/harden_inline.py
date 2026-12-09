@@ -21,7 +21,7 @@ SVG_STYLE_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
 STYLE_ATTR_RE = re.compile(r'(<[^>]*?)\sstyle="([^"]*)"([^>]*>)', re.S)
 SVG_LINK_RE = re.compile(r'\n?<link rel="stylesheet" href="[^"]*" data-okf-svg-css(?:="")?>\n?')
 STABLE_ASSET_RE = re.compile(
-    r"(/assets/(?:course-studio(?:\.en)?|course-overview(?:\.en)?|search|redirect|landing|privacy|site-footer|404|certificate)\.(?:css|js))(?:\?v=[a-f0-9]+)?"
+    r"(/assets/(?:course-studio(?:\.en)?|course-overview(?:\.en)?|search|lang|redirect|landing|privacy|site-footer|404|certificate)\.(?:css|js))(?:\?v=[a-f0-9]+)?"
 )
 
 MERMAID_CSS = """

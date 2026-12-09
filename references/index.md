@@ -19,6 +19,7 @@
 * [Site Checker](scripts/check_site.py) - Checks internal links, manifests, search indexes, sitemaps and footer version consistency before committing or deploying.
 * [Changelog Builder](scripts/build_changelog.py) - Generates the public changelog pages from `log.md` and `en/log.md`.
 * [Search Index Builder](scripts/build_search_index.py) - Extracts searchable text from the Markdown lessons, references and showcase pages for both editions.
+* [Language Preference Helper](scripts/add_language_script.py) - Adds the `assets/lang.js` browser-language and homepage redirect helper to every page.
 * [Inline Asset Hardener](scripts/harden_inline.py) - Moves inline CSS/JS and Mermaid styles into cacheable files so CSP can drop `unsafe-inline` for scripts and styles.
 * [Mermaid Renderer](scripts/render_mermaid.mjs) - Pre-renders Mermaid diagrams to cached SVG files at build time.
 * [Local SQLite Computation Executor](executors/run_sqlite.py) - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.

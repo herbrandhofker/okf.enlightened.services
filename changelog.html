@@ -49,6 +49,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
+  <script src="/assets/lang.js?v=04f3b7ee9339"></script>
 </head>
 <body id="top">
 <header class="site-header">
@@ -68,6 +69,7 @@
   <article>
 <h2 id="2026-12-09">2026-12-09</h2>
 <ul>
+<li><strong>Taal</strong>: De homepage volgt voortaan de browsertaal (Engels → <code>/en/</code>), maar alleen op <code>/</code>; deep links en crawlers worden niet omgeleid. Een handmatige taalkeuze wordt in <code>localStorage</code> onthouden en wint daarna van de browsertaal.</li>
 <li><strong>Toegankelijkheid</strong>: De axe-audit loopt nu over alle pagina’s uit de sitemap, inclusief beide 404-pagina’s. Contrast- en linkproblemen op de privacypagina en zoekpagina zijn opgelost.</li>
 <li><strong>Zoeken</strong>: Volledige tekstzoekfunctie voor beide edities, met een gegenereerde zoekindex, zoeklinks in de kop- en voetteksten en resultaten met context.</li>
 <li><strong>CSP</strong>: Inline style-attributen en Mermaid-stijlen zijn vervangen door klassen en externe CSS. <code>style-src</code> bevat geen <code>unsafe-inline</code> meer, behalve op de interactieve kennisgraaf, waar Cytoscape zijn canvas via de CSSOM opmaakt.</li>

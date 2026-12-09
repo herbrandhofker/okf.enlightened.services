@@ -49,6 +49,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
+  <script src="/assets/lang.js?v=04f3b7ee9339"></script>
 </head>
 <body id="top">
 <header class="site-header">
@@ -68,6 +69,7 @@
   <article>
 <h2 id="2026-12-09">2026-12-09</h2>
 <ul>
+<li><strong>Language</strong>: The home page now follows the browser language (English → <code>/en/</code>), but only on <code>/</code>; deep links and crawlers are not redirected. A manual language choice is remembered in <code>localStorage</code> and takes precedence afterwards.</li>
 <li><strong>Accessibility</strong>: The axe audit now covers every page in the sitemap, including both 404 pages. Contrast and link issues on the privacy and search pages have been fixed.</li>
 <li><strong>Search</strong>: Full-text search for both editions, with a generated search index, search links in the header and footer, and results with context.</li>
 <li><strong>CSP</strong>: Inline style attributes and Mermaid styles have been replaced by classes and external CSS. <code>style-src</code> no longer contains <code>unsafe-inline</code>, except on the interactive knowledge graph, where Cytoscape styles its canvas through the CSSOM.</li>

@@ -28,6 +28,7 @@ COMMANDS = [
     [sys.executable, "references/scripts/visualize_bundle_en.py", "en", "--out", "en/viz.html"],
     ["node", "references/scripts/render_mermaid.mjs"],
     [sys.executable, "references/scripts/build_search_index.py"],
+    [sys.executable, "references/scripts/add_language_script.py"],
     [sys.executable, "references/scripts/harden_inline.py"],
 ]
 

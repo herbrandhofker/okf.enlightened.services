@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Taal**: De homepage volgt voortaan de browsertaal (Engels → `/en/`), maar alleen op `/`; deep links en crawlers worden niet omgeleid. Een handmatige taalkeuze wordt in `localStorage` onthouden en wint daarna van de browsertaal.
 * **Toegankelijkheid**: De axe-audit loopt nu over alle pagina’s uit de sitemap, inclusief beide 404-pagina’s. Contrast- en linkproblemen op de privacypagina en zoekpagina zijn opgelost.
 * **Zoeken**: Volledige tekstzoekfunctie voor beide edities, met een gegenereerde zoekindex, zoeklinks in de kop- en voetteksten en resultaten met context.
 * **CSP**: Inline style-attributen en Mermaid-stijlen zijn vervangen door klassen en externe CSS. `style-src` bevat geen `unsafe-inline` meer, behalve op de interactieve kennisgraaf, waar Cytoscape zijn canvas via de CSSOM opmaakt.
