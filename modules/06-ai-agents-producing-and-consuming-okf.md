@@ -13,6 +13,10 @@ sources:
     resource: https://github.com/open-knowledge-format/open-knowledge-format/tree/main/skills
     title: Officiële OKF Agent Skills (okf-generate en okf-consume)
     author: "team:okf-authors"
+  - id: alex-okf-agent-memory
+    resource: https://www.youtube.com/watch?v=COSjctPGZ_E
+    title: "okf-agent-memory MCP Server: Git-Native Memory for Claude Code"
+    author: "team:alex-to-go-eng"
 x-okfcourse-module: "06"
 x-okfcourse-duration: "50m"
 ---
@@ -116,6 +120,48 @@ Veel programmeeromgevingen kunnen de officiële OKF-hulpjes ook direct installer
 
 ---
 
+## Deel 5: Agentgeheugen in twee lagen
+
+De video [okf-agent-memory MCP Server: Git-Native Memory for Claude Code](https://www.youtube.com/watch?v=COSjctPGZ_E) van Alex To Go Eng laat een patroon zien dat goed past bij OKF: geef een agent een klein, stabiel geheugen voor gedrag en een groot, doorzoekbaar geheugen voor kennis.[^alex-okf-agent-memory]
+
+### Het prompt-monoliet probleem
+
+Veel teams stoppen alle projectregels, schema's en feiten in één groot `AGENTS.md`- of `CLAUDE.md`-bestand. Dat werkt even, maar naarmate het groeit:
+
+- raakt de agent de draad kwijt (*attention drift*);
+- verdwijnen belangrijke veiligheidsregels onder algemene tekst;
+- betaal je elke prompt opnieuw voor verouderde context.
+
+### Push- en pull-laag
+
+| Laag | Inhoud | Tokenkosten |
+| :--- | :--- | :--- |
+| **Push** (normatief) | 100–150 tokens gedragsregels en triggers in `AGENTS.md` | Altijd. |
+| **Pull** (semantisch) | OKF-bundels op schijf | Nul in de basisprompt; pas bij een trigger. |
+
+De push-laag is klein en deterministisch. De pull-laag staat vol kennis, maar de agent opent die pas als een trigger daarom vraagt. Dat is precies de progressieve openbaarmaking uit Deel 1, maar dan als architectuur.
+
+### Hoe een verzoek loopt
+
+1. De agent laadt de compacte push-laag met gedragsregels en triggers (in de video: Agent Action Grammar).
+2. De gebruiker stelt een vraag; een trigger vuurt.
+3. Een MCP-server haalt alleen de relevante OKF-bundel op.
+4. De agent combineert de gedragsregels met de opgehaalde kennis.
+
+### Voorbeeld: productie versus lokaal
+
+In productie mag je nooit kolommen droppen; lokaal mag `make db-reset` juist wel. Zulke regels horen niet in de basisprompt. Een trigger als "database schema wijzigen" laat de agent eerst de OKF-bundel `database-strategies` ophalen. Pas daarna schrijft hij een achterwaarts compatibele migratie. Dat is **search before write**.
+
+### Wat de benchmark wel en niet zegt
+
+De video noemt voor de `okf-agent-memory`-tool: zoeken in minder dan 300 microseconden via lokale BM25, graph-validatie in ongeveer 4 ms, geen API-kosten en tot 80% minder prompttokens. Dat zijn **claims van deze tool**, geen eigenschappen die elke OKF-bundel automatisch heeft.
+
+De keerzijde: BM25 is lexicaal. Het is sterk voor exacte termen en reviewbare projectregels, maar niet voor vage semantische herinneringen. Voor brede, fuzzy vragen blijft een hybride aanpak met vectorzoeken nodig; zie de [OKF vs. RAG-gids](../references/okf-vs-rag-architecture.md).
+
+> **Versienoot:** de video behandelt OKF v0.2 en de genoemde tool. Deze cursus volgt v0.3; controleer de specificatie voor exacte veldnamen.
+
+---
+
 ## Verder lezen
 
 - Wil je de architecturen naast elkaar zien? Lees de [gids over OKF, RAG en MCP](../references/okf-vs-rag-architecture.md).
@@ -130,3 +176,4 @@ Veel programmeeromgevingen kunnen de officiële OKF-hulpjes ook direct installer
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie
 [^okf-skills]: Officiële OKF Agent Skills (okf-generate en okf-consume)
+[^alex-okf-agent-memory]: Alex To Go Eng, *okf-agent-memory MCP Server: Git-Native Memory for Claude Code*, YouTube, https://www.youtube.com/watch?v=COSjctPGZ_E.

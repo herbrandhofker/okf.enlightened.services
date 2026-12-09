@@ -13,6 +13,10 @@ sources:
     resource: https://github.com/open-knowledge-format/open-knowledge-format/tree/main/skills
     title: Official OKF Agent Skills (okf-generate and okf-consume)
     author: "team:okf-authors"
+  - id: alex-okf-agent-memory
+    resource: https://www.youtube.com/watch?v=COSjctPGZ_E
+    title: "okf-agent-memory MCP Server: Git-Native Memory for Claude Code"
+    author: "team:alex-to-go-eng"
 x-okfcourse-module: "06"
 x-okfcourse-duration: "50m"
 ---
@@ -116,6 +120,48 @@ Many programming environments can also install the official OKF helpers directly
 
 ---
 
+## Part 5: Agent memory in two layers
+
+The video [okf-agent-memory MCP Server: Git-Native Memory for Claude Code](https://www.youtube.com/watch?v=COSjctPGZ_E) by Alex To Go Eng shows a pattern that fits OKF well: give an agent a small, stable memory for behaviour and a large, searchable memory for knowledge.[^alex-okf-agent-memory]
+
+### The prompt monolith problem
+
+Many teams put every project rule, schema and fact into one large `AGENTS.md` or `CLAUDE.md` file. That works for a while, but as it grows:
+
+- the agent loses the thread (*attention drift*);
+- important safety rules get buried under generic text;
+- you pay for stale context on every prompt.
+
+### Push and pull layers
+
+| Layer | Content | Token cost |
+| :--- | :--- | :--- |
+| **Push** (normative) | 100–150 tokens of behavioural rules and triggers in `AGENTS.md` | Always. |
+| **Pull** (semantic) | OKF bundles on disk | Zero in the base prompt; only when a trigger fires. |
+
+The push layer is small and deterministic. The pull layer holds plenty of knowledge, but the agent only opens it when a trigger asks for it. That is exactly the progressive disclosure from Part 1, turned into an architecture.
+
+### How a request flows
+
+1. The agent loads the compact push layer with behavioural rules and triggers (in the video: Agent Action Grammar).
+2. The user asks a question; a trigger fires.
+3. An MCP server retrieves only the relevant OKF bundle.
+4. The agent combines the behavioural rules with the retrieved knowledge.
+
+### Example: production versus local
+
+In production you must never drop columns; locally `make db-reset` is allowed. Rules like these do not belong in the base prompt. A trigger such as "modify database schema" makes the agent fetch the `database-strategies` OKF bundle first. Only then does it write a backward-compatible migration. That is **search before write**.
+
+### What the benchmark does and does not say
+
+The video reports for the `okf-agent-memory` tool: search in under 300 microseconds via local BM25, graph validation in about 4 ms, no API cost and up to 80% fewer prompt tokens. These are **claims about this tool**, not properties every OKF bundle automatically has.
+
+The trade-off: BM25 is lexical. It is strong for exact terms and reviewable project rules, but not for vague semantic recall. Broad, fuzzy questions still need a hybrid approach with vector search; see the [OKF vs. RAG guide](../references/okf-vs-rag-architecture.md).
+
+> **Version note:** the video covers OKF v0.2 and the tool mentioned. This course follows v0.3; check the specification for exact field names.
+
+---
+
 ## Further reading
 
 - Want to see the architectures side by side? Read the [guide to OKF, RAG and MCP](../references/okf-vs-rag-architecture.md).
@@ -130,3 +176,4 @@ Many programming environments can also install the official OKF helpers directly
 
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification
 [^okf-skills]: Official OKF Agent Skills (okf-generate and okf-consume)
+[^alex-okf-agent-memory]: Alex To Go Eng, *okf-agent-memory MCP Server: Git-Native Memory for Claude Code*, YouTube, https://www.youtube.com/watch?v=COSjctPGZ_E.

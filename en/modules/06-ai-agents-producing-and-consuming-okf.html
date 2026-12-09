@@ -172,6 +172,54 @@
 <p>An agent doesn't need more than that. And because the counter is read-only, a wrong question can never ruin your entire knowledge base.</p>
 <p>Many programming environments can also install the official OKF helpers directly. That saves work, but the habits above remain more important than the tool.</p>
 <hr />
+<h2 id="part-5-agent-memory-in-two-layers">Part 5: Agent memory in two layers</h2>
+<p>The video <a href="https://www.youtube.com/watch?v=COSjctPGZ_E">okf-agent-memory MCP Server: Git-Native Memory for Claude Code</a> by Alex To Go Eng shows a pattern that fits OKF well: give an agent a small, stable memory for behaviour and a large, searchable memory for knowledge.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h3 id="the-prompt-monolith-problem">The prompt monolith problem</h3>
+<p>Many teams put every project rule, schema and fact into one large <code>AGENTS.md</code> or <code>CLAUDE.md</code> file. That works for a while, but as it grows:</p>
+<ul>
+<li>the agent loses the thread (<em>attention drift</em>);</li>
+<li>important safety rules get buried under generic text;</li>
+<li>you pay for stale context on every prompt.</li>
+</ul>
+<h3 id="push-and-pull-layers">Push and pull layers</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Content</th>
+<th>Token cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Push</strong> (normative)</td>
+<td>100–150 tokens of behavioural rules and triggers in <code>AGENTS.md</code></td>
+<td>Always.</td>
+</tr>
+<tr class="even">
+<td><strong>Pull</strong> (semantic)</td>
+<td>OKF bundles on disk</td>
+<td>Zero in the base prompt; only when a trigger fires.</td>
+</tr>
+</tbody>
+</table>
+<p>The push layer is small and deterministic. The pull layer holds plenty of knowledge, but the agent only opens it when a trigger asks for it. That is exactly the progressive disclosure from Part 1, turned into an architecture.</p>
+<h3 id="how-a-request-flows">How a request flows</h3>
+<ol type="1">
+<li>The agent loads the compact push layer with behavioural rules and triggers (in the video: Agent Action Grammar).</li>
+<li>The user asks a question; a trigger fires.</li>
+<li>An MCP server retrieves only the relevant OKF bundle.</li>
+<li>The agent combines the behavioural rules with the retrieved knowledge.</li>
+</ol>
+<h3 id="example-production-versus-local">Example: production versus local</h3>
+<p>In production you must never drop columns; locally <code>make db-reset</code> is allowed. Rules like these do not belong in the base prompt. A trigger such as "modify database schema" makes the agent fetch the <code>database-strategies</code> OKF bundle first. Only then does it write a backward-compatible migration. That is <strong>search before write</strong>.</p>
+<h3 id="what-the-benchmark-does-and-does-not-say">What the benchmark does and does not say</h3>
+<p>The video reports for the <code>okf-agent-memory</code> tool: search in under 300 microseconds via local BM25, graph validation in about 4 ms, no API cost and up to 80% fewer prompt tokens. These are <strong>claims about this tool</strong>, not properties every OKF bundle automatically has.</p>
+<p>The trade-off: BM25 is lexical. It is strong for exact terms and reviewable project rules, but not for vague semantic recall. Broad, fuzzy questions still need a hybrid approach with vector search; see the <a href="../references/okf-vs-rag-architecture.html">OKF vs. RAG guide</a>.</p>
+<blockquote>
+<p><strong>Version note:</strong> the video covers OKF v0.2 and the tool mentioned. This course follows v0.3; check the specification for exact field names.</p>
+</blockquote>
+<hr />
 <h2 id="further-reading">Further reading</h2>
 <ul>
 <li>Want to see the architectures side by side? Read the <a href="../references/okf-vs-rag-architecture.html">guide to OKF, RAG and MCP</a>.</li>
@@ -183,6 +231,12 @@
 <li>You know the four steps for resolving conflicts.</li>
 <li>You know that a writing agent may only use approved sources.</li>
 </ul>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Alex To Go Eng, <em>okf-agent-memory MCP Server: Git-Native Memory for Claude Code</em>, YouTube, <a href="https://www.youtube.com/watch?v=COSjctPGZ_E">https://www.youtube.com/watch?v=COSjctPGZ_E</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 
   </article>
   <nav class="lesson-nav" aria-label="Lesson navigation"><a href="05-attested-computations.html">← Lesson 5: Important figures that an AI must not make up itself</a><a href="07-validation-tooling-and-knowledge-ci.html">Lesson 7: Checking, cleaning up and automated monitoring →</a></nav>
