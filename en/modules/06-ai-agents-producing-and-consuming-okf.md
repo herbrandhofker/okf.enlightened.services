@@ -17,6 +17,10 @@ sources:
     resource: https://www.youtube.com/watch?v=COSjctPGZ_E
     title: "okf-agent-memory MCP Server: Git-Native Memory for Claude Code"
     author: "team:alex-to-go-eng"
+  - id: skip-ai-business
+    resource: https://www.youtube.com/watch?v=dHHP56ywZFA
+    title: "Your AI Doesn't Know Your Business. Here's the Fix."
+    author: "team:skip-on-ai"
 x-okfcourse-module: "06"
 x-okfcourse-duration: "50m"
 ---
@@ -162,6 +166,39 @@ The trade-off: BM25 is lexical. It is strong for exact terms and reviewable proj
 
 ---
 
+## Part 6: What should you write down, and what should you leave out?
+
+The video [Your AI Doesn't Know Your Business. Here's the Fix.](https://www.youtube.com/watch?v=dHHP56ywZFA) by Skip on AI offers a simple rule of thumb for what belongs in your knowledge base.[^skip-ai-business]
+
+### Two kinds of memory
+
+| Kind | What | Write it down? |
+| :--- | :--- | :--- |
+| **Fixed memory** | Rules, working methods and definitions that stay stable for a long time. | Yes. |
+| **Adaptive memory** | Things that change week to week or depend on the situation. | No. |
+
+The test: **does everyone in the business need to share this, and does it stay roughly the same for a while?** Then it is a candidate. Anything with lots of variation or a short shelf life stays out of the knowledge base.
+
+### The knowledge base is the canon
+
+Agree on one rule: the knowledge base is the source checked first. If two instructions contradict each other, a model must not choose by itself; it should fall back to the canon or ask for a decision. Anthropic's documentation states explicitly that Claude may pick one arbitrarily when instructions conflict—exactly why one canon matters.
+
+### How to start this week
+
+1. Write down the basic rules that everyone shares and that rarely change.
+2. Gather the documents you already have.
+3. Have the AI read them, find contradictions, and interview you about what is true.
+4. Let the AI draft concepts; you decide what the truth is.
+5. Assign an owner and a review interval to every file.
+
+### Maintenance
+
+A knowledge base is never finished. A plugin or agent may propose changes, but it must not change the truth on its own. The owner decides; the agent performs the edit. In a team, the hard part is not writing things down but agreeing on one version—and someone has to own that version.
+
+> **Early standard:** the video explicitly calls OKF *very early* and warns that updates before version 1 may break things. This course follows v0.3; keep that in mind.
+
+---
+
 ## Further reading
 
 - Want to see the architectures side by side? Read the [guide to OKF, RAG and MCP](../references/okf-vs-rag-architecture.md).
@@ -177,3 +214,4 @@ The trade-off: BM25 is lexical. It is strong for exact terms and reviewable proj
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specification
 [^okf-skills]: Official OKF Agent Skills (okf-generate and okf-consume)
 [^alex-okf-agent-memory]: Alex To Go Eng, *okf-agent-memory MCP Server: Git-Native Memory for Claude Code*, YouTube, https://www.youtube.com/watch?v=COSjctPGZ_E.
+[^skip-ai-business]: Skip on AI, *Your AI Doesn't Know Your Business. Here's the Fix.*, YouTube, https://www.youtube.com/watch?v=dHHP56ywZFA.

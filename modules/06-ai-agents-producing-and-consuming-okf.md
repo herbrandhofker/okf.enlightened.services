@@ -17,6 +17,10 @@ sources:
     resource: https://www.youtube.com/watch?v=COSjctPGZ_E
     title: "okf-agent-memory MCP Server: Git-Native Memory for Claude Code"
     author: "team:alex-to-go-eng"
+  - id: skip-ai-business
+    resource: https://www.youtube.com/watch?v=dHHP56ywZFA
+    title: "Your AI Doesn't Know Your Business. Here's the Fix."
+    author: "team:skip-on-ai"
 x-okfcourse-module: "06"
 x-okfcourse-duration: "50m"
 ---
@@ -162,6 +166,39 @@ De keerzijde: BM25 is lexicaal. Het is sterk voor exacte termen en reviewbare pr
 
 ---
 
+## Deel 6: Wat schrijf je wel en niet op?
+
+De video [Your AI Doesn't Know Your Business. Here's the Fix.](https://www.youtube.com/watch?v=dHHP56ywZFA) van Skip on AI geeft een eenvoudige vuistregel voor wat je in je kennisbank opneemt.[^skip-ai-business]
+
+### Twee soorten geheugen
+
+| Soort | Wat | Wel of niet opschrijven |
+| :--- | :--- | :--- |
+| **Vast geheugen** | Regels, werkwijzen en definities die lang stabiel blijven. | Ja. |
+| **Adaptief geheugen** | Dingen die per week of per situatie veranderen. | Nee. |
+
+De test: **moet iedereen in het bedrijf dit delen, en blijft het een tijd hetzelfde?** Dan is het een kandidaat. Alles met veel variatie of een korte houdbaarheid laat je buiten de kennisbank.
+
+### De kennisbank is de canon
+
+Spreek één regel af: de kennisbank is de bron die eerst gecontroleerd wordt. Als twee instructies elkaar tegenspreken, mag een model niet zelf kiezen; het moet terugvallen op de canon of om een beslissing vragen. Anthropic's documentatie zegt expliciet dat Claude bij tegenstrijdige instructies soms willekeurig één optie kiest—precies waarom één canon belangrijk is.
+
+### Zo begin je deze week
+
+1. Schrijf de basisregels op die iedereen deelt en die niet vaak veranderen.
+2. Verzamel de documenten die je al hebt.
+3. Laat de AI ze lezen, tegenstrijdigheden vinden en jou interviewen over wat waar is.
+4. Laat de AI concepten maken; jij beslist wat de waarheid is.
+5. Wijs per bestand een eigenaar en een controletermijn aan.
+
+### Onderhoud
+
+Een kennisbank is nooit af. Een plugin of agent mag wijzigingen voorstellen, maar niet zelfstandig de waarheid veranderen. De eigenaar beslist; de agent voert de edit uit. In een team is het moeilijkste niet het opschrijven, maar het eens worden over één versie—en iemand moet die versie bezitten.
+
+> **Vroege standaard:** de video noemt OKF expliciet *very early* en waarschuwt dat updates vóór versie 1 dingen kunnen breken. Deze cursus volgt v0.3; houd daar rekening mee.
+
+---
+
 ## Verder lezen
 
 - Wil je de architecturen naast elkaar zien? Lees de [gids over OKF, RAG en MCP](../references/okf-vs-rag-architecture.md).
@@ -177,3 +214,4 @@ De keerzijde: BM25 is lexicaal. Het is sterk voor exacte termen en reviewbare pr
 [^okf-spec-v03]: Open Knowledge Format (OKF) v0.3 Specificatie
 [^okf-skills]: Officiële OKF Agent Skills (okf-generate en okf-consume)
 [^alex-okf-agent-memory]: Alex To Go Eng, *okf-agent-memory MCP Server: Git-Native Memory for Claude Code*, YouTube, https://www.youtube.com/watch?v=COSjctPGZ_E.
+[^skip-ai-business]: Skip on AI, *Your AI Doesn't Know Your Business. Here's the Fix.*, YouTube, https://www.youtube.com/watch?v=dHHP56ywZFA.

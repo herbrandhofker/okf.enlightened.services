@@ -220,6 +220,47 @@
 <p><strong>Version note:</strong> the video covers OKF v0.2 and the tool mentioned. This course follows v0.3; check the specification for exact field names.</p>
 </blockquote>
 <hr />
+<h2 id="part-6-what-should-you-write-down-and-what-should-you-leave-out">Part 6: What should you write down, and what should you leave out?</h2>
+<p>The video <a href="https://www.youtube.com/watch?v=dHHP56ywZFA">Your AI Doesn't Know Your Business. Here's the Fix.</a> by Skip on AI offers a simple rule of thumb for what belongs in your knowledge base.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<h3 id="two-kinds-of-memory">Two kinds of memory</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>What</th>
+<th>Write it down?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fixed memory</strong></td>
+<td>Rules, working methods and definitions that stay stable for a long time.</td>
+<td>Yes.</td>
+</tr>
+<tr class="even">
+<td><strong>Adaptive memory</strong></td>
+<td>Things that change week to week or depend on the situation.</td>
+<td>No.</td>
+</tr>
+</tbody>
+</table>
+<p>The test: <strong>does everyone in the business need to share this, and does it stay roughly the same for a while?</strong> Then it is a candidate. Anything with lots of variation or a short shelf life stays out of the knowledge base.</p>
+<h3 id="the-knowledge-base-is-the-canon">The knowledge base is the canon</h3>
+<p>Agree on one rule: the knowledge base is the source checked first. If two instructions contradict each other, a model must not choose by itself; it should fall back to the canon or ask for a decision. Anthropic's documentation states explicitly that Claude may pick one arbitrarily when instructions conflict—exactly why one canon matters.</p>
+<h3 id="how-to-start-this-week">How to start this week</h3>
+<ol type="1">
+<li>Write down the basic rules that everyone shares and that rarely change.</li>
+<li>Gather the documents you already have.</li>
+<li>Have the AI read them, find contradictions, and interview you about what is true.</li>
+<li>Let the AI draft concepts; you decide what the truth is.</li>
+<li>Assign an owner and a review interval to every file.</li>
+</ol>
+<h3 id="maintenance">Maintenance</h3>
+<p>A knowledge base is never finished. A plugin or agent may propose changes, but it must not change the truth on its own. The owner decides; the agent performs the edit. In a team, the hard part is not writing things down but agreeing on one version—and someone has to own that version.</p>
+<blockquote>
+<p><strong>Early standard:</strong> the video explicitly calls OKF <em>very early</em> and warns that updates before version 1 may break things. This course follows v0.3; keep that in mind.</p>
+</blockquote>
+<hr />
 <h2 id="further-reading">Further reading</h2>
 <ul>
 <li>Want to see the architectures side by side? Read the <a href="../references/okf-vs-rag-architecture.html">guide to OKF, RAG and MCP</a>.</li>
@@ -235,6 +276,7 @@
 <hr />
 <ol>
 <li id="fn1"><p>Alex To Go Eng, <em>okf-agent-memory MCP Server: Git-Native Memory for Claude Code</em>, YouTube, <a href="https://www.youtube.com/watch?v=COSjctPGZ_E">https://www.youtube.com/watch?v=COSjctPGZ_E</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Skip on AI, <em>Your AI Doesn't Know Your Business. Here's the Fix.</em>, YouTube, <a href="https://www.youtube.com/watch?v=dHHP56ywZFA">https://www.youtube.com/watch?v=dHHP56ywZFA</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
