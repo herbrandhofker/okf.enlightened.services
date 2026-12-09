@@ -41,8 +41,8 @@ const browser = await chromium.launch();
 
 await check(browser, "lesson diagram", "/modules/01-why-okf-and-architecture.html", async (page, response) => {
   if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
-  await page.waitForSelector("pre.mermaid svg", { timeout: 15000 });
-  const errors = await page.locator('pre.mermaid svg[aria-roledescription="error"]').count();
+  await page.waitForSelector(".mermaid-figure svg", { timeout: 15000 });
+  const errors = await page.locator('.mermaid-figure svg[aria-roledescription="error"]').count();
   if (errors !== 0) throw new Error("Mermaid rendered an error SVG");
 });
 
@@ -60,10 +60,56 @@ await check(browser, "course studio", "/references/lessons/course-studio.html?le
   if (!heading) throw new Error("active slide has no heading");
 });
 
+await check(browser, "quiz score", "/en/references/lessons/course-studio.html?lesson=0&slide=7", async (page, response) => {
+  if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
+  await page.waitForSelector(".slide.active .quiz-opt", { timeout: 15000 });
+  const score = page.locator("#quiz-score");
+  if ((await score.innerText()).trim() !== "Quiz: 0/4") throw new Error("quiz score did not start at 0/4");
+  const correct = page.locator('.slide.active .quiz-opt[data-correct="true"]');
+  const count = await correct.count();
+  if (count !== 4) throw new Error(`expected 4 correct options, got ${count}`);
+  for (let i = 0; i < count; i += 1) await correct.nth(i).click();
+  await page.waitForFunction(() => document.querySelector("#quiz-score")?.textContent?.includes("4/4"));
+  await page.reload({ waitUntil: "load" });
+  await page.waitForSelector("#quiz-score");
+  if ((await page.locator("#quiz-score").innerText()).trim() !== "Quiz: 4/4") {
+    throw new Error("quiz score was not restored after reload");
+  }
+});
+
+await check(browser, "next unfinished lesson", "/en/references/lessons/course-studio.html?lesson=0&slide=7", async (page, response) => {
+  if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
+  await page.waitForSelector(".slide.active .quiz-opt", { timeout: 15000 });
+  await page.locator("#btn-complete").click();
+  await page.waitForFunction(() => document.querySelector("#btn-next")?.textContent?.includes("Next unfinished lesson"));
+  await Promise.all([
+    page.waitForURL(/lesson=1/, { timeout: 15000 }),
+    page.click("#btn-next"),
+  ]);
+});
+
 await check(browser, "changelog", "/changelog.html", async (page, response) => {
   if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
   const heading = (await page.locator("h1").first().innerText()).trim();
   if (!heading) throw new Error("changelog has no heading");
+});
+
+await check(browser, "certificate", "/en/certificate.html", async (page, response) => {
+  if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
+  await page.waitForSelector("#not-yet:not([hidden])");
+  await page.evaluate(() => {
+    const progress = {};
+    for (let id = 0; id < 8; id += 1) progress[id] = { completed: true, visited: [1], quiz: {} };
+    progress[0].quiz = { "7:0": true, "7:1": true, "7:2": true, "7:3": true };
+    progress.courseCompletedAt = "2026-12-09T00:00:00Z";
+    localStorage.setItem("okf-course-progress-en-v2", JSON.stringify(progress));
+  });
+  await page.reload({ waitUntil: "load" });
+  await page.waitForSelector("#certificate:not([hidden])");
+  const title = (await page.locator("#cert-title").innerText()).trim();
+  if (title !== "Course completed") throw new Error(`unexpected certificate title: ${title}`);
+  const score = (await page.locator("#cert-score").innerText()).trim();
+  if (!score.endsWith("/ 29")) throw new Error(`unexpected quiz score: ${score}`);
 });
 
 await check(browser, "404 page", "/does-not-exist", async (page, response) => {

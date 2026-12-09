@@ -1,6 +1,8 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Performance & toegankelijkheid**: Mermaid-diagrammen worden nu bij de build naar SVG gerenderd en gecachet; de browser laadt geen Mermaid meer. Axe-core controleert alle kernpagina’s in CI op WCAG 2.1 AA; de audit staat op 0 overtredingen.
+* **Course Studio & certificaat**: Quizscore per les, een knop naar de volgende onvoltooide les, sneltoetshints en een certificaat-/voortgangspagina met export en import van de lokale voortgang.
 * **Redactie**: De Nederlandse landing gebruikt nu consequent je/jouw, in lijn met de cursus. De Engelse editie is naar Brits Engels en natuurlijker idioom gebracht; de privacy-datum is bijgewerkt naar 9 december 2026.
 * **Sitemap & tests**: De sitemap gebruikt nu per pagina de laatste git-datum en er is één gecombineerde sitemap. Playwright-smoketests controleren in CI de diagrammen, kennisgraaf, Course Studio, changelog en 404-pagina.
 * **CSP**: Inline JavaScript en CSS zijn verplaatst naar `assets/inline/`; `script-src` gebruikt geen `unsafe-inline` meer en inline event handlers zijn vervangen door event listeners.

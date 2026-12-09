@@ -52,7 +52,6 @@ def main() -> int:
             body_html=body,
             source_href="log.md",
             lesson_nav="",
-            mermaid_script="",
         )
         out_path.write_text(html, encoding="utf-8")
         print("written:", out_path.relative_to(ROOT))

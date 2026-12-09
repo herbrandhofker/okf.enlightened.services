@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-43924f5ea8c95769.css">
+<link rel="stylesheet" href="/assets/inline/inline-931af87f542d8c9a.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -66,6 +66,8 @@
   <article>
 <h2 id="2026-12-09">2026-12-09</h2>
 <ul>
+<li><strong>Performance &amp; toegankelijkheid</strong>: Mermaid-diagrammen worden nu bij de build naar SVG gerenderd en gecachet; de browser laadt geen Mermaid meer. Axe-core controleert alle kernpagina’s in CI op WCAG 2.1 AA; de audit staat op 0 overtredingen.</li>
+<li><strong>Course Studio &amp; certificaat</strong>: Quizscore per les, een knop naar de volgende onvoltooide les, sneltoetshints en een certificaat-/voortgangspagina met export en import van de lokale voortgang.</li>
 <li><strong>Redactie</strong>: De Nederlandse landing gebruikt nu consequent je/jouw, in lijn met de cursus. De Engelse editie is naar Brits Engels en natuurlijker idioom gebracht; de privacy-datum is bijgewerkt naar 9 december 2026.</li>
 <li><strong>Sitemap &amp; tests</strong>: De sitemap gebruikt nu per pagina de laatste git-datum en er is één gecombineerde sitemap. Playwright-smoketests controleren in CI de diagrammen, kennisgraaf, Course Studio, changelog en 404-pagina.</li>
 <li><strong>CSP</strong>: Inline JavaScript en CSS zijn verplaatst naar <code>assets/inline/</code>; <code>script-src</code> gebruikt geen <code>unsafe-inline</code> meer en inline event handlers zijn vervangen door event listeners.</li>
@@ -240,7 +242,6 @@
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v0.2</a></p>
   </div>
 </footer>
-
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
 <!-- End Cloudflare Web Analytics -->

@@ -34,6 +34,7 @@ CORE_PAGES = [
     ("/viz.html", "0.6", "monthly"),
     ("/privacy.html", "0.3", "yearly"),
     ("/changelog.html", "0.4", "monthly"),
+    ("/certificate.html", "0.5", "monthly"),
 ]
 
 # Dutch lesson slugs whose English translation uses a different filename.
@@ -91,6 +92,7 @@ $json_ld
   }
   a { color: #7dd3fc; text-decoration: none; }
   a:hover { text-decoration: underline; }
+  article a, .breadcrumb a, .page-footer a { text-decoration: underline; text-underline-offset: 2px; }
   a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
   .site-header {
     max-width: 860px;
@@ -146,7 +148,7 @@ $json_ld
     line-height: 1.55;
   }
   pre code { padding: 0; background: none; font-size: inherit; }
-  pre.mermaid {
+  .mermaid-figure {
     margin: 0 0 20px;
     padding: 18px;
     border: 1px solid #1e293b;
@@ -155,7 +157,7 @@ $json_ld
     text-align: center;
     overflow-x: auto;
   }
-  pre.mermaid svg { max-width: 100%; height: auto; }
+  .mermaid-figure svg { max-width: 100%; height: auto; }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -220,7 +222,7 @@ $json_ld
     margin: 0;
     padding-top: 14px;
     border-top: 1px solid #1e293b;
-    color: #64748b;
+    color: #94a3b8;
     font-size: 12px;
   }
   .footer-meta a { color: #94a3b8; }
@@ -282,7 +284,6 @@ $body
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v$version</a></p>
   </div>
 </footer>
-$mermaid_script
 $cloudflare_beacon
 </body>
 </html>
@@ -399,35 +400,8 @@ def rewrite_links(rendered: str, rel: str, generated_md: set[str]) -> str:
     return re.sub(r'href="([^"]+)"', repl, rendered)
 
 
-MERMAID_SCRIPT = """<script src="/assets/vendor/mermaid.min.js"></script>
-<script>
-if (window.mermaid) {
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: 'dark',
-    themeVariables: {
-      background: '#0f172a',
-      mainBkg: '#111827',
-      primaryColor: '#111827',
-      primaryTextColor: '#e5e7eb',
-      primaryBorderColor: '#38bdf8',
-      lineColor: '#64748b',
-      secondaryColor: '#1e293b',
-      tertiaryColor: '#0f172a',
-      fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
-    }
-  });
-  mermaid.run();
-}
-</script>"""
-
-
-def mermaid_script_for(body_html: str) -> str:
-    return MERMAID_SCRIPT if '<pre class="mermaid"' in body_html else ""
-
-
 def build_page(rel: str, title: str, description: str, meta: dict, body_html: str,
-               source_href: str, lesson_nav: str, mermaid_script: str) -> str:
+               source_href: str, lesson_nav: str) -> str:
     canonical = f"{BASE}/{rel[:-3]}.html"
     en_canonical = f"{BASE}/en/{EN_SLUG.get(rel, rel)[:-3]}.html"
     page_type = str(meta.get("type", "")).strip()
@@ -470,7 +444,6 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
         body=body_html,
         lesson_nav=lesson_nav,
         source_href=html.escape(source_href, quote=True),
-        mermaid_script=mermaid_script,
         cloudflare_beacon=CLOUDFLARE_BEACON,
     )
 
@@ -587,7 +560,6 @@ def main() -> int:
             body_html=body_html,
             source_href=source_href,
             lesson_nav=lesson_nav,
-            mermaid_script=mermaid_script_for(body_html),
         )
         out_path = ROOT / (rel[:-3] + ".html")
         out_path.write_text(output, encoding="utf-8")

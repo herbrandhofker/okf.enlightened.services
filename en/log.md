@@ -1,6 +1,8 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Performance & accessibility**: Mermaid diagrams are now rendered to cached SVG at build time; the browser no longer loads Mermaid. Axe-core checks all key pages in CI against WCAG 2.1 AA; the audit currently reports 0 violations.
+* **Course Studio & certificate**: Per-lesson quiz score, a next-unfinished-lesson button, keyboard hints and a certificate/progress page with local progress export and import.
 * **Editing**: The Dutch landing page now consistently uses je/jouw, matching the course. The English edition was standardised to British English with more natural idioms; the privacy date was updated to 9 December 2026.
 * **Sitemap & tests**: The sitemap now uses each page's last git date and there is one combined sitemap. Playwright smoke tests check diagrams, the knowledge graph, Course Studio, the changelog and the 404 page in CI.
 * **CSP**: Inline JavaScript and CSS moved to `assets/inline/`; `script-src` no longer uses `unsafe-inline` and inline event handlers were replaced with event listeners.

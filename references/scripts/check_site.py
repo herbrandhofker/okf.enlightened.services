@@ -27,6 +27,7 @@ VERSION_RE = re.compile(r'<[^>]*class="site-version"[^>]*>([^<]*)</')
 INLINE_SCRIPT_RE = re.compile(r"<script\b(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", re.I)
 INLINE_STYLE_RE = re.compile(r"<style\b", re.I)
 EVENT_HANDLER_RE = re.compile(r"<[^>]+\son[a-z]+\s*=", re.I)
+SVG_RE = re.compile(r"<svg\b.*?</svg>", re.S | re.I)
 MANIFESTS = [
     ROOT / "references/lessons/lessons-manifest.json",
     ROOT / "en/references/lessons/lessons-manifest.json",
@@ -107,6 +108,11 @@ def check_inline_assets(errors: list[str]) -> None:
         if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
+        if '<pre class="mermaid">' in text:
+            errors.append(f"{path.relative_to(ROOT)}: unrendered Mermaid block found; run render_mermaid.mjs")
+        # Inline <style> elements inside generated SVG are part of the diagram,
+        # not page-level inline CSS.
+        text = SVG_RE.sub("", text)
         if INLINE_SCRIPT_RE.search(text):
             errors.append(f"{path.relative_to(ROOT)}: inline script found; run harden_inline.py")
         if INLINE_STYLE_RE.search(text):

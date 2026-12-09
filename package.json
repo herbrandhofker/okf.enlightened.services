@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:smoke": "node tests/smoke.mjs"
+    "test:smoke": "node tests/smoke.mjs",
+    "test:a11y": "node tests/a11y.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "playwright": "1.65.2"
   }
 }

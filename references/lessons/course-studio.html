@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OKF v0.3 Interactive Course Studio (Introductie t/m Les 7)</title>
-<link rel="stylesheet" href="/assets/inline/inline-b5fcf346e33161cf.css">
+<link rel="stylesheet" href="/assets/course-studio.css">
 <meta name="description" content="Interactieve cursusstudio met 8 Nederlandstalige lessen over het Open Knowledge Format (OKF v0.3), YAML-voorbeelden, quizzen en een kennisgraaf." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
@@ -79,17 +79,18 @@
 <main id="main">
   <div class="lesson-notice" id="lesson-notice" role="note" hidden></div>
   <div class="ux-hint" id="ux-hint">
-    <span>💡 <strong>Zo werkt het:</strong> kies een dia in de balk hierboven, of gebruik <strong>Volgende</strong> onderaan. Op de dia zelf kun je op kaarten, tabs en knoppen klikken voor meer uitleg.</span>
+    <span>💡 <strong>Zo werkt het:</strong> kies een dia in de balk hierboven, of gebruik <strong>Volgende</strong> onderaan. Op de dia zelf kun je op kaarten, tabs en knoppen klikken voor meer uitleg. Sneltoetsen: ← en →.</span>
     <button id="ux-hint-close" title="Uitleg sluiten" aria-label="Uitleg sluiten">×</button>
   </div>
   <div id="slides-root"></div>
 </main>
 
 <footer class="slide-footer">
-  <button id="btn-prev">← Vorige</button>
+  <button id="btn-prev" aria-keyshortcuts="ArrowLeft">← Vorige</button>
   <div class="footer-center">
     <span class="slide-progress" id="slide-progress" role="status" aria-live="polite" aria-atomic="true">Dia 1</span>
     <button class="complete-btn" id="btn-complete" title="Markeer deze les als voltooid">Markeer als voltooid</button>
+    <span class="quiz-score" id="quiz-score" role="status" aria-live="polite" hidden></span>
     <div class="footer-links">
       <span>© 2026 enlightened.services</span>
       <a href="course-overview.html">Cursusoverzicht</a>
@@ -98,12 +99,12 @@
       <a class="site-version" href="/changelog.html">v0.2</a>
     </div>
   </div>
-  <button id="btn-next">Volgende →</button>
+  <button id="btn-next" aria-keyshortcuts="ArrowRight">Volgende →</button>
 </footer>
 
 <div id="token-popup" class="token-popup" hidden role="dialog" aria-label="Uitleg" tabindex="-1"></div>
 
-<script src="/assets/inline/inline-acc3f026a32d4af4.js"></script>
+<script src="/assets/course-studio.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
 <!-- End Cloudflare Web Analytics -->

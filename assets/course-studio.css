@@ -399,6 +399,12 @@
     font-size: 12px;
     font-weight: 600;
   }
+  .quiz-score {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .quiz-score[hidden] { display: none; }
   .footer-center {
     display: flex;
     flex-direction: column;
@@ -411,7 +417,7 @@
     align-items: center;
     justify-content: center;
     gap: 4px 12px;
-    color: #64748b;
+    color: #94a3b8;
     font-size: 11px;
     letter-spacing: 0.02em;
   }

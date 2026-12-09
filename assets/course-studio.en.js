@@ -11,7 +11,7 @@ function highlightTokens(text) {
 function cardDetailHtml(card) {
   let html = `<h4>${escapeHtml(card.detailTitle)}</h4><p>${escapeHtml(card.detailBody)}</p>`;
   if (card.example) {
-    html += `<div class="card-example"><div class="card-example-label">📄 Voorbeeld</div><pre>${escapeHtml(card.example)}</pre></div>`;
+    html += `<div class="card-example"><div class="card-example-label">📄 Example</div><pre>${escapeHtml(card.example)}</pre></div>`;
   }
   return html;
 }
@@ -30,8 +30,8 @@ function wirePromptButton(container, prompt) {
   };
 }
 
-const PROGRESS_KEY = "okf-course-progress-v2";
-const LEGACY_PROGRESS_KEY = "okf-course-progress-v1";
+const PROGRESS_KEY = "okf-course-progress-en-v2";
+const LEGACY_PROGRESS_KEY = "okf-course-progress-en-v1";
 try { localStorage.removeItem(LEGACY_PROGRESS_KEY); } catch {}
 function loadProgress() {
   try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; } catch { return {}; }
@@ -42,64 +42,64 @@ function saveProgress(p) {
 
 const TOKEN_INFO = {
   index: {
-    title: "index.md — inhoudsopgave",
-    body: "index.md is een gereserveerde naam: de inhoudsopgave van een map. Je ziet welke onderwerpen erin staan en waar ze te vinden zijn. Niet verplicht in elke map, wel aanbevolen. De index.md in de hoofdmap is sterk aanbevolen—ontbreekt hij, dan waarschuwt de validator (W125). In een submap heeft hij geen etiket.",
-    example: "# Tabellen\n\n* [Klantabonnementen](klantabonnementen.md) - Eén rij per abonnement.\n* [Betalingen](betalingen.md) - Eén rij per betaling."
+    title: "index.md — table of contents",
+    body: "index.md is a reserved name: the table of contents of a folder. It shows which topics are in it and where to find them. Not required in every folder, but recommended. The index.md in the root folder is strongly recommended—if it is missing, the validator warns (W125). In a subfolder it has no label.",
+    example: "# Tables\n\n* [Customer subscriptions](customer-subscriptions.md) - One row per subscription.\n* [Payments](payments.md) - One row per payment."
   },
   log: {
-    title: "log.md — wijzigingsdagboek",
-    body: "log.md is een gereserveerde naam: het wijzigingsdagboek. Het houdt in gewone taal bij wat er is veranderd: nieuwe kennis, vervangen kennis, en wanneer. De nieuwste datum staat bovenaan. Een log.md heeft nooit een etiket.",
-    example: "# Wijzigingsdagboek\n\n## 2026-12-07\n* **Nieuw**: Klantabonnementen toegevoegd.\n* **Verouderd**: Oude omzetdefinitie vervangen.\n\n## 2026-11-20\n* **Start**: Kennisbundel opgezet."
+    title: "log.md — change log",
+    body: "log.md is a reserved name: the change log. It tracks in plain language what has changed: new knowledge, replaced knowledge, and when. The newest date goes at the top. A log.md never has a label.",
+    example: "# Change log\n\n## 2026-12-07\n* **New**: Customer subscriptions added.\n* **Outdated**: Old revenue definition replaced.\n\n## 2026-11-20\n* **Start**: Knowledge bundle set up."
   },
   human: {
-    title: "human:naam — een echt persoon",
-    body: "Alleen human: telt als human-reviewed. Gebruik dit nooit voor een tool of een verzonnen naam.",
+    title: "human:name — a real person",
+    body: "Only human: counts as human-reviewed. Never use this for a tool or a made-up name.",
     example: "verified:\n  - by: human:alice\n    at: 2026-11-22T09:30:00Z"
   },
   team: {
-    title: "team:naam — een team",
-    body: "Een team is nuttig, maar geen persoon die tekent. Het telt als machine-confirmed.",
+    title: "team:name — a team",
+    body: "A team is useful, but it is not a person signing off. It counts as machine-confirmed.",
     example: "author: team:finance"
   },
   process: {
-    title: "process:naam — automatische controle",
-    body: "Een script of geplande controle. Het telt als machine-confirmed.",
-    example: "verified:\n  - by: process:nachtcontrole\n    at: 2026-11-21T02:00:00Z"
+    title: "process:name — automated check",
+    body: "A script or a scheduled check. It counts as machine-confirmed.",
+    example: "verified:\n  - by: process:nightly-check\n    at: 2026-11-21T02:00:00Z"
   },
   tool: {
-    title: "tool/versie — AI of script",
-    body: "De naam vóór de slash is vrij: dat is je tool of model. Het telt als machine-confirmed.",
-    example: "generated:\n  by: ai-hulp/versie-4"
+    title: "tool/version — AI or script",
+    body: "The name before the slash is free: it is your tool or model. It counts as machine-confirmed.",
+    example: "generated:\n  by: ai-helper/version-4"
   },
   "source-id": {
-    title: "id — vaste naam van de bron",
-    body: "Een korte, vaste naam die je zelf kiest. Gebruik dezelfde naam in de voetnoot.",
-    example: "sources:\n  - id: omzetbeleid"
+    title: "id — fixed name of the source",
+    body: "A short, fixed name that you choose yourself. Use the same name in the footnote.",
+    example: "sources:\n  - id: revenue-policy"
   },
   "source-resource": {
-    title: "resource — waar staat de bron?",
-    body: "Een link of pad naar de plek waar de bron staat, bijvoorbeeld een wiki, dashboard of bestand.",
-    example: "resource: https://wiki.novapay.example/omzetbeleid"
+    title: "resource — where is the source?",
+    body: "A link or path to the place where the source lives, for example a wiki, dashboard or file.",
+    example: "resource: https://wiki.novapay.example/revenue-policy"
   },
   "source-title": {
-    title: "title — leesbare naam",
-    body: "De naam die mensen te zien krijgen. Handig voor wie de bron later opzoekt.",
-    example: "title: Omzetbeleid v4"
+    title: "title — readable name",
+    body: "The name that people get to see. Useful for anyone who looks up the source later.",
+    example: "title: Revenue Policy v4"
   },
   "source-footnote": {
-    title: "[^id] — verwijzing in de tekst",
-    body: "Een voetnoot verwijst naar de bron met dat id. Zo zie je precies welke zin uit welke bron komt.",
-    example: "De MRR laat eenmalige kosten weg.[^omzetbeleid]"
+    title: "[^id] — reference in the text",
+    body: "A footnote refers to the source with that id. That way you can see exactly which sentence comes from which source.",
+    example: "MRR excludes one-time costs.[^revenue-policy]"
   },
   "metric-example": {
-    title: "Metriek — een meetbaar cijfer",
-    body: "Een metriek beschrijft één cijfer: wat het betekent en hoe je het berekent. Bijvoorbeeld de maandelijkse omzet.",
-    example: "---\ntype: Metriek\ntitle: Maandelijkse omzet\ndescription: De omzet van alle actieve abonnementen in één maand.\n---\n\n# Definitie\nDe maandelijkse omzet is het totaal van de maandbedragen\nvan alle actieve abonnementen.\n\n# Berekening\nTel de maandbedragen op. Gratis proefmaanden tellen niet mee."
+    title: "Metric — a measurable number",
+    body: "A metric describes a single number: what it means and how you calculate it. For example, monthly revenue.",
+    example: "---\ntype: Metric\ntitle: Monthly revenue\ndescription: The revenue from all active subscriptions in a single month.\n---\n\n# Definition\nMonthly revenue is the total of the monthly amounts\nfrom all active subscriptions.\n\n# Computation\nAdd up the monthly amounts. Free trial months do not count."
   },
   "attested-location": {
-    title: "Waar staat een Attested Computation?",
-    body: "De computation is kennis: een .md-bestand in computations/. De executor en attester zijn gereedschap: scripts onder references/. Eén script kan door meerdere berekeningen gebruikt worden.",
-    example: "kennisbank/\n├── computations/                      ← kennis: de berekening\n│   └── monthly-recurring-revenue.md\n├── metrics/                           ← kennis: de definitie\n│   └── mrr.md\n└── references/                        ← gereedschap: scripts\n    ├── executors/run_sqlite.py        ← voert uit\n    └── attesters/sqlite_sql_attester.py ← controleert"
+    title: "Where does an Attested Computation live?",
+    body: "The computation is knowledge: a .md file in computations/. The executor and attester are tooling: scripts under references/. A single script can be used by multiple computations.",
+    example: "knowledge-base/\n├── computations/                      ← knowledge: the computation\n│   └── monthly-recurring-revenue.md\n├── metrics/                           ← knowledge: the definition\n│   └── mrr.md\n└── references/                        ← tooling: scripts\n    ├── executors/run_sqlite.py        ← executes\n    └── attesters/sqlite_sql_attester.py ← checks"
   }
 };
 
@@ -178,7 +178,7 @@ async function boot() {
     const a = document.createElement("a");
     a.href = `?lesson=${l.id}`;
     a.id = `switch-lesson-${l.id}`;
-    const baseLabel = l.shortLabel || (isLab ? `Lab ${l.id - 7}` : `Les ${l.id}`);
+    const baseLabel = l.shortLabel || (isLab ? `Lab ${l.id - 7}` : `Lesson ${l.id}`);
     const done = !!courseProgress[l.id]?.completed;
     a.className = "lesson-switch" + (isLab ? " lab-pill" : "") + (l.id === lessonId ? " current" : "") + (done ? " done" : "");
     if (l.id === lessonId) a.setAttribute("aria-current", "page");
@@ -194,17 +194,15 @@ async function boot() {
   const introLink = document.createElement("a");
   introLink.className = "lesson-switch";
   introLink.href = "../../index.html";
-  introLink.textContent = "📖 Introductie";
+  introLink.textContent = "📖 Introduction";
   switcher.appendChild(introLink);
   const overviewLink = document.createElement("a");
   overviewLink.className = "lesson-switch";
   overviewLink.href = "course-overview.html";
-  overviewLink.textContent = "🏠 Overzicht";
+  overviewLink.textContent = "🏠 Overview";
   switcher.appendChild(overviewLink);
 
   const lesson = manifest.lessons.find(l => l.id === lessonId) || manifest.lessons[0];
-  const lessonIndex = manifest.lessons.findIndex(l => l.id === lesson.id);
-  const nextLesson = manifest.lessons[lessonIndex + 1] || null;
   const rawSlide = params.get("slide");
   const resumeSlide = (Number(courseProgress.lastLesson) === lesson.id)
     ? Number(courseProgress.lastSlide)
@@ -265,7 +263,7 @@ async function boot() {
 
     let inner = `
       <div class="slide-header">
-        <div class="slide-kicker">${lesson.kicker} · Deel ${sNum} van ${lesson.slides.length}</div>
+        <div class="slide-kicker">${lesson.kicker} · Part ${sNum} of ${lesson.slides.length}</div>
         <h2 tabindex="-1">${sl.heading}</h2>
         <p>${sl.intro}</p>
         ${sl.prompt ? '<button class="prompt-btn slide-prompt" type="button">Prompt</button>' : ''}
@@ -319,7 +317,7 @@ async function boot() {
 
     if (sl.quiz) {
       inner += sl.quiz.map((qObj, qIdx) => `
-        <div class="quiz-q">
+        <div class="quiz-q" data-quiz-key="${sNum}:${qIdx}">
           <h4>${escapeHtml(qObj.q)}</h4>
           <div class="quiz-opts">` + qObj.options.map(o => `
             <button class="quiz-opt" id="${o.id}" data-correct="${o.correct}" data-fb="fb-${sNum}-${qIdx}">
@@ -341,7 +339,7 @@ async function boot() {
 
     const slideExplanations = stepsBySlide.get(idx) || [];
     if (slideExplanations.length) {
-      inner += `<details class="explanation"><summary>📖 Uitleg bij deze dia</summary>` +
+      inner += `<details class="explanation"><summary>📖 Explanation for this slide</summary>` +
         slideExplanations.map(({ step }) =>
           `<div class="explanation-step">
              <span class="explanation-step-badge">${escapeHtml(step.badge || "")}</span>
@@ -413,23 +411,45 @@ async function boot() {
       });
     }
     if (sl.quiz) {
+      const lessonKey = String(lesson.id);
       sec.querySelectorAll(".quiz-opt").forEach(btn => {
         btn.onclick = () => {
           btn.parentElement.querySelectorAll(".quiz-opt").forEach(sib => sib.classList.remove("correct", "wrong"));
           const ok = btn.dataset.correct === "true";
+          const quizKey = btn.closest(".quiz-q").dataset.quizKey;
+          const fb = document.getElementById(btn.dataset.fb);
           btn.classList.add(ok ? "correct" : "wrong");
-          if (ok) document.getElementById(btn.dataset.fb).style.display = "block";
+          fb.style.display = ok ? "block" : "none";
+
+          const p = loadProgress();
+          p[lessonKey] = p[lessonKey] || { visited: [] };
+          p[lessonKey].quiz = p[lessonKey].quiz || {};
+          // A correct answer stays scored even if a wrong option is clicked later.
+          if (ok || !p[lessonKey].quiz[quizKey]) p[lessonKey].quiz[quizKey] = ok;
+          saveProgress(p);
+          updateQuizScore();
         };
+      });
+
+      const saved = loadProgress()[lessonKey]?.quiz || {};
+      sec.querySelectorAll(".quiz-q").forEach(qEl => {
+        if (!saved[qEl.dataset.quizKey]) return;
+        const correct = qEl.querySelector('.quiz-opt[data-correct="true"]');
+        if (correct) correct.classList.add("correct");
+        const fb = qEl.querySelector(".quiz-fb");
+        if (fb) fb.style.display = "block";
       });
     }
   });
 
   let currentSlide = 1;
   const totalSlides = lesson.slides.length;
+  const totalQuizQuestions = lesson.slides.reduce((n, sl) => n + ((sl.quiz || []).length), 0);
   const btnPrev = document.getElementById("btn-prev");
   const btnNext = document.getElementById("btn-next");
   const btnComplete = document.getElementById("btn-complete");
   const progressEl = document.getElementById("slide-progress");
+  const quizScoreEl = document.getElementById("quiz-score");
 
   function markVisited(n) {
     const p = loadProgress();
@@ -450,7 +470,7 @@ async function boot() {
 
   function updateCompleteButton() {
     const done = !!loadProgress()[String(lesson.id)]?.completed;
-    btnComplete.textContent = done ? "✓ Voltooid" : "Markeer als voltooid";
+    btnComplete.textContent = done ? "✓ Completed" : "Mark as completed";
     btnComplete.classList.toggle("done", done);
   }
 
@@ -467,16 +487,44 @@ async function boot() {
     });
   }
 
+  function syncCourseCompletion(p) {
+    const all = manifest.lessons.every(l => p[l.id]?.completed);
+    if (all && !p.courseCompletedAt) p.courseCompletedAt = new Date().toISOString();
+    if (!all) delete p.courseCompletedAt;
+  }
+
+  function nextUnfinishedLesson() {
+    const p = loadProgress();
+    const open = manifest.lessons.filter(l => l.id !== lesson.id && !p[l.id]?.completed);
+    return open.find(l => l.id > lesson.id) || open[0] || null;
+  }
+
+  function updateQuizScore() {
+    if (!totalQuizQuestions) {
+      quizScoreEl.hidden = true;
+      return;
+    }
+    const p = loadProgress()[String(lesson.id)] || {};
+    const correct = Object.values(p.quiz || {}).filter(Boolean).length;
+    quizScoreEl.hidden = false;
+    quizScoreEl.textContent = `Quiz: ${correct}/${totalQuizQuestions}`;
+  }
+
   function updateFooter(n) {
     currentSlide = n;
-    progressEl.textContent = `Dia ${n} van ${totalSlides} · ${Math.round(n / totalSlides * 100)}%`;
+    progressEl.textContent = `Slide ${n} of ${totalSlides} · ${Math.round(n / totalSlides * 100)}%`;
     btnPrev.disabled = n <= 1;
     btnNext.disabled = false;
-    const nextLabel = nextLesson
-      ? (nextLesson.id >= 8 ? "Volgende lab →" : "Volgende les →")
-      : "Naar overzicht →";
-    btnNext.textContent = n >= totalSlides ? nextLabel : "Volgende →";
+    if (n >= totalSlides) {
+      const unfinished = nextUnfinishedLesson();
+      btnNext.textContent = unfinished
+        ? (unfinished.id >= 8 ? "Next unfinished lab →" : "Next unfinished lesson →")
+        : "Go to overview →";
+    } else {
+      btnNext.textContent = "Next →";
+    }
     updateCompleteButton();
+    updateQuizScore();
   }
 
   window.goSlide = (n) => {
@@ -501,9 +549,11 @@ async function boot() {
       const key = String(lesson.id);
       p[key] = p[key] || { visited: [] };
       p[key].completed = true;
+      syncCourseCompletion(p);
       saveProgress(p);
       updateSwitcherProgress();
-      if (nextLesson) window.location.href = `course-studio.html?lesson=${nextLesson.id}`;
+      const unfinished = nextUnfinishedLesson();
+      if (unfinished) window.location.href = `course-studio.html?lesson=${unfinished.id}`;
       else window.location.href = "course-overview.html";
       return;
     }
@@ -514,9 +564,11 @@ async function boot() {
     const key = String(lesson.id);
     p[key] = p[key] || { visited: [] };
     p[key].completed = !p[key].completed;
+    syncCourseCompletion(p);
     saveProgress(p);
     updateCompleteButton();
     updateSwitcherProgress();
+    updateFooter(currentSlide);
   };
 
   updateFooter(1);

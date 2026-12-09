@@ -16,6 +16,7 @@ ASSET_REF_RE = re.compile(r'/assets/inline/([^"\']+)')
 SKIP_DIRS = {".git", ".github", ".playwright-demo", ".lab-workspace", ".venv", "node_modules", "__pycache__"}
 STYLE_RE = re.compile(r"<style\b([^>]*)>(.*?)</style>", re.S | re.I)
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
+SVG_RE = re.compile(r"<svg\b.*?</svg>", re.S | re.I)
 
 
 def asset_name(kind: str, content: str) -> str:
@@ -36,6 +37,13 @@ def process(path: Path, used: set[str]) -> None:
     text = path.read_text(encoding="utf-8")
     original = text
     used.update(ASSET_REF_RE.findall(text))
+    svgs: list[str] = []
+
+    def stash_svg(match: re.Match) -> str:
+        svgs.append(match.group(0))
+        return f"@@SVG{len(svgs) - 1}@@"
+
+    text = SVG_RE.sub(stash_svg, text)
 
     def style_repl(match: re.Match) -> str:
         return f'<link rel="stylesheet" href="{write_asset("css", match.group(2))}">'
@@ -52,6 +60,7 @@ def process(path: Path, used: set[str]) -> None:
 
     text = STYLE_RE.sub(style_repl, text)
     text = SCRIPT_RE.sub(script_repl, text)
+    text = re.sub(r"@@SVG(\d+)@@", lambda match: svgs[int(match.group(1))], text)
     used.update(ASSET_REF_RE.findall(text))
     if text != original:
         path.write_text(text, encoding="utf-8")

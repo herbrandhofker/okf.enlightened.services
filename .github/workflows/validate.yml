@@ -49,6 +49,8 @@ jobs:
           exit 1
       - name: Run browser smoke tests
         run: npm run test:smoke
+      - name: Run accessibility tests
+        run: npm run test:a11y
       - name: Stop nginx
         if: always()
         run: docker rm -f okf-smoke || true

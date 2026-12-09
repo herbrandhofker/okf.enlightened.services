@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-43924f5ea8c95769.css">
+<link rel="stylesheet" href="/assets/inline/inline-931af87f542d8c9a.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -66,6 +66,8 @@
   <article>
 <h2 id="2026-12-09">2026-12-09</h2>
 <ul>
+<li><strong>Performance &amp; accessibility</strong>: Mermaid diagrams are now rendered to cached SVG at build time; the browser no longer loads Mermaid. Axe-core checks all key pages in CI against WCAG 2.1 AA; the audit currently reports 0 violations.</li>
+<li><strong>Course Studio &amp; certificate</strong>: Per-lesson quiz score, a next-unfinished-lesson button, keyboard hints and a certificate/progress page with local progress export and import.</li>
 <li><strong>Editing</strong>: The Dutch landing page now consistently uses je/jouw, matching the course. The English edition was standardised to British English with more natural idioms; the privacy date was updated to 9 December 2026.</li>
 <li><strong>Sitemap &amp; tests</strong>: The sitemap now uses each page's last git date and there is one combined sitemap. Playwright smoke tests check diagrams, the knowledge graph, Course Studio, the changelog and the 404 page in CI.</li>
 <li><strong>CSP</strong>: Inline JavaScript and CSS moved to <code>assets/inline/</code>; <code>script-src</code> no longer uses <code>unsafe-inline</code> and inline event handlers were replaced with event listeners.</li>
@@ -119,7 +121,6 @@
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>
-
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
 <!-- End Cloudflare Web Analytics -->

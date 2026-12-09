@@ -56,11 +56,13 @@ python3 references/scripts/build_all.py
 >
 > After changing the site, run `python3 references/scripts/check_site.py` (or `make check`) to catch broken internal links, invalid manifests and sitemap drift before committing. The deployment script (`./deploy-hetzner.sh`) runs both `validate.py` and `check_site.py` before building the Docker image.
 >
-> Browser libraries (Mermaid, Cytoscape and Marked) are vendored in
-> [`assets/vendor/`](assets/vendor/README.md) and served locally; no runtime CDN
-> access is required. Browser smoke tests live in [`tests/smoke.mjs`](tests/smoke.mjs):
-> run `npm ci && npx playwright install chromium && npm run test:smoke` against
-> a local server on port 8080.
+> Browser libraries are vendored in [`assets/vendor/`](assets/vendor/README.md)
+> and served locally; no runtime CDN access is required. Mermaid diagrams are
+> pre-rendered to SVG by `render_mermaid.mjs` and cached in `assets/mermaid/`;
+> changing a diagram therefore needs Node and Playwright
+> (`npm ci && npx playwright install chromium`). Browser smoke and
+> accessibility tests live in [`tests/`](tests/): run `npm run test:smoke` and
+> `npm run test:a11y` against a local server on port 8080.
 >
 > The English edition under [`/en/`](en/) is a translated branch of the **same** bundle, not a second bundle. Its `en/index.md` is therefore a subdirectory index without frontmatter, and `/`-rooted paths in the English concepts resolve to the shared tooling at the bundle root.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OKF v0.3 Interactive Course Studio (Introduction through Lesson 7)</title>
-<link rel="stylesheet" href="/assets/inline/inline-b5fcf346e33161cf.css">
+<link rel="stylesheet" href="/assets/course-studio.css">
 <meta name="description" content="Interactive course studio with 8 English lessons about the Open Knowledge Format (OKF v0.3), YAML examples, quizzes and a knowledge graph." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
@@ -79,17 +79,18 @@
 <main id="main">
   <div class="lesson-notice" id="lesson-notice" role="note" hidden></div>
   <div class="ux-hint" id="ux-hint">
-    <span>💡 <strong>How it works:</strong> choose a slide in the bar above, or use <strong>Next</strong> at the bottom. On the slide itself you can click cards, tabs and buttons for more explanation.</span>
+    <span>💡 <strong>How it works:</strong> choose a slide in the bar above, or use <strong>Next</strong> at the bottom. On the slide itself you can click cards, tabs and buttons for more explanation. Shortcuts: ← and →.</span>
     <button id="ux-hint-close" title="Close explanation" aria-label="Close explanation">×</button>
   </div>
   <div id="slides-root"></div>
 </main>
 
 <footer class="slide-footer">
-  <button id="btn-prev">← Previous</button>
+  <button id="btn-prev" aria-keyshortcuts="ArrowLeft">← Previous</button>
   <div class="footer-center">
     <span class="slide-progress" id="slide-progress" role="status" aria-live="polite" aria-atomic="true">Slide 1</span>
     <button class="complete-btn" id="btn-complete" title="Mark this lesson as completed">Mark as completed</button>
+    <span class="quiz-score" id="quiz-score" role="status" aria-live="polite" hidden></span>
     <div class="footer-links">
       <span>© 2026 enlightened.services</span>
       <a href="course-overview.html">Course overview</a>
@@ -98,12 +99,12 @@
       <a class="site-version" href="/en/changelog.html">v0.2</a>
     </div>
   </div>
-  <button id="btn-next">Next →</button>
+  <button id="btn-next" aria-keyshortcuts="ArrowRight">Next →</button>
 </footer>
 
 <div id="token-popup" class="token-popup" hidden role="dialog" aria-label="Explanation" tabindex="-1"></div>
 
-<script src="/assets/inline/inline-b6f3a94885cb3176.js"></script>
+<script src="/assets/course-studio.en.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
 <!-- End Cloudflare Web Analytics -->

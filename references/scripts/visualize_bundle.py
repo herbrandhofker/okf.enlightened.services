@@ -189,7 +189,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   #copyright {
     margin-top: 20px; padding-top: 12px; border-top: 1px solid #334155;
-    color: #64748b; font-size: 11px;
+    color: #94a3b8; font-size: 11px;
   }
   #copyright a { color: #94a3b8; text-decoration: none; }
   #copyright a:hover { color: #38bdf8; }
@@ -230,8 +230,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <a class="toolbar-btn" href="index.html" title="Terug naar de introductie">← Terug</a>
       <h1>__TITLE__</h1>
       <input id="search" type="search" placeholder="Zoek op titel, ID of tag..." />
-      <select id="typeFilter"><option value="">Alle soorten</option></select>
-      <select id="layoutSelect">
+      <select id="typeFilter" aria-label="Filter op soort"><option value="">Alle soorten</option></select>
+      <select id="layoutSelect" aria-label="Grafiekindeling">
         <option value="cose">Krachtgericht (COSE)</option>
         <option value="breadthfirst">Hiërarchie</option>
         <option value="concentric">Concentrisch</option>

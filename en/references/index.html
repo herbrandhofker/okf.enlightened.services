@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-43924f5ea8c95769.css">
+<link rel="stylesheet" href="/assets/inline/inline-931af87f542d8c9a.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -80,12 +80,14 @@
 <li><a href="/references/scripts/check_site.py">Site Checker</a> - Checks internal links, manifests, sitemaps and footer version consistency before committing or deploying.</li>
 <li><a href="/references/scripts/build_changelog.py">Changelog Builder</a> - Generates the public changelog pages from <code>log.md</code> and <code>en/log.md</code>.</li>
 <li><a href="/references/scripts/harden_inline.py">Inline Asset Hardener</a> - Moves inline CSS/JS into cacheable files so CSP can drop <code>unsafe-inline</code> for scripts.</li>
+<li><a href="/references/scripts/render_mermaid.mjs">Mermaid Renderer</a> - Pre-renders Mermaid diagrams to cached SVG files at build time.</li>
 <li><a href="/references/executors/run_sqlite.py">Local SQLite Computation Executor</a> - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.</li>
 <li><a href="/references/attesters/sqlite_sql_attester.py">Deterministic SQLite SQL Attester</a> - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.</li>
 <li><a href="lessons/course-studio.html">Interactive Course Studio (Introduction + Lessons 1–7)</a> - Interactive visual course player covering all eight OKF v0.3 modules (Introduction and Lessons 1–7) with YAML inspectors, simulators, quizzes, and readable per-slide explanation text.</li>
 <li><a href="lessons/course-overview.html">Course Overview &amp; Progress</a> - Overview of all lessons with local progress tracking, resume support, and direct links into the Course Studio.</li>
 <li><a href="lessons/lessons-manifest.json">Lessons Manifest &amp; Slide Explanations</a> - Declarative slide content, Playwright choreography, and per-slide explanation text for Introduction and Lessons 1–7.</li>
 <li><a href="../changelog.html">Changelog</a> - Chronological overview of changes to the course.</li>
+<li><a href="../certificate.html">Certificate &amp; Progress</a> - Completion certificate, quiz score and progress export/import.</li>
 <li><a href="../../Makefile">Makefile</a> - Shortcuts for <code>build</code>, <code>validate</code>, <code>check</code> and <code>deploy</code>.</li>
 <li><a href="../../VERSION">Site Version</a> - Current release number, stamped into every footer.</li>
 <li><a href="../../assets/vendor/README.md">Vendored browser assets</a> - Local copies of Mermaid, Cytoscape and Marked, including pinned versions.</li>
@@ -117,7 +119,6 @@
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>
-
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
 <!-- End Cloudflare Web Analytics -->

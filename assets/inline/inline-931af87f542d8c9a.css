@@ -10,6 +10,7 @@
   }
   a { color: #7dd3fc; text-decoration: none; }
   a:hover { text-decoration: underline; }
+  article a, .breadcrumb a, .page-footer a { text-decoration: underline; text-underline-offset: 2px; }
   a:focus-visible, summary:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
   .site-header {
     max-width: 860px;
@@ -65,7 +66,7 @@
     line-height: 1.55;
   }
   pre code { padding: 0; background: none; font-size: inherit; }
-  pre.mermaid {
+  .mermaid-figure {
     margin: 0 0 20px;
     padding: 18px;
     border: 1px solid #1e293b;
@@ -74,7 +75,7 @@
     text-align: center;
     overflow-x: auto;
   }
-  pre.mermaid svg { max-width: 100%; height: auto; }
+  .mermaid-figure svg { max-width: 100%; height: auto; }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -139,7 +140,7 @@
     margin: 0;
     padding-top: 14px;
     border-top: 1px solid #1e293b;
-    color: #64748b;
+    color: #94a3b8;
     font-size: 12px;
   }
   .footer-meta a { color: #94a3b8; }
