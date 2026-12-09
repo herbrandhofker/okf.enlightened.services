@@ -75,7 +75,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/site-footer.css?v=17310a73f04c">
-<link rel="stylesheet" href="/assets/proces.css?v=3c223f2c535d">
+<link rel="stylesheet" href="/assets/proces.css?v=f0ce4db19740">
 <script src="/assets/lang.js?v=04f3b7ee9339"></script>
 <script src="/assets/proces.js?v=2f6bdb2c7168"></script>
 </head>
@@ -216,8 +216,8 @@
           <aside class="callout">
             <h4>Laat AI OKF-matig inventariseren</h4>
             <div class="prompt-row">
-              <p class="prompt">“Inventariseer deze map als OKF-kenner. Wijzig, verplaats of verwijder niets; lees alleen bestandsnamen, metadata en de eerste regels. Maak één Markdown-tabel met per bestand: relatief pad, onderwerp, voorgesteld OKF-type, laatste wijziging, eigenaar of bron, status (actueel / verouderd / onduidelijk) en mogelijke duplicaten. Groepeer duplicaten per onderwerp en stel per groep één definitieve conceptnaam voor. Maak daarna een concept <code>index.md</code> met de voorgestelde concepten, gegroepeerd per type. Zet vragen voor de eigenaar in een aparte lijst. Verzin niets: markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord voordat je iets aanpast.”</p>
-              <button class="copy-prompt" type="button" data-copy="Inventariseer deze map als OKF-kenner. Wijzig, verplaats of verwijder niets; lees alleen bestandsnamen, metadata en de eerste regels. Maak één Markdown-tabel met per bestand: relatief pad, onderwerp, voorgesteld OKF-type, laatste wijziging, eigenaar of bron, status (actueel / verouderd / onduidelijk) en mogelijke duplicaten. Groepeer duplicaten per onderwerp en stel per groep één definitieve conceptnaam voor. Maak daarna een concept index.md met de voorgestelde concepten, gegroepeerd per type. Zet vragen voor de eigenaar in een aparte lijst. Verzin niets: markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord voordat je iets aanpast.">Kopieer</button>
+              <p class="prompt">“Inventariseer deze map als OKF-kenner. Wijzig, verplaats of verwijder niets; lees alleen bestandsnamen, metadata en de eerste regels. Sla backupmappen en point-in-time kopieën over. Maak één Markdown-tabel met per bestand: relatief pad, onderwerp, voorgesteld OKF-type, laatste wijziging, eigenaar of bron, status (actueel / verouderd / onduidelijk) en mogelijke duplicaten. Groepeer duplicaten per onderwerp en stel per groep één definitieve conceptnaam voor. Maak daarna een concept <code>index.md</code> met de voorgestelde concepten, gegroepeerd per type. Zet vragen voor de eigenaar in een aparte lijst. Verzin niets: markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord voordat je iets aanpast.”</p>
+              <button class="copy-prompt" type="button" data-copy="Inventariseer deze map als OKF-kenner. Wijzig, verplaats of verwijder niets; lees alleen bestandsnamen, metadata en de eerste regels. Sla backupmappen en point-in-time kopieën over. Maak één Markdown-tabel met per bestand: relatief pad, onderwerp, voorgesteld OKF-type, laatste wijziging, eigenaar of bron, status (actueel / verouderd / onduidelijk) en mogelijke duplicaten. Groepeer duplicaten per onderwerp en stel per groep één definitieve conceptnaam voor. Maak daarna een concept index.md met de voorgestelde concepten, gegroepeerd per type. Zet vragen voor de eigenaar in een aparte lijst. Verzin niets: markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord voordat je iets aanpast.">Kopieer</button>
             </div>
             <p class="outcome"><strong>Resultaat:</strong> een OKF-klaar inventarisatierapport met duplicaatgroepen en een concept-index — nog geen wijzigingen.</p>
           </aside>
@@ -244,8 +244,8 @@
           <aside class="callout">
             <h4>Laat AI OKF-matig voorsorteren</h4>
             <div class="prompt-row">
-              <p class="prompt">“Beoordeel de inventarisatie als OKF-kenner. Wijs per bestand aan of het actueel, verouderd of onduidelijk is, met bewijs uit laatste wijziging, gebruik en verwijzingen. Stel een behoudlijst voor: behouden als bron, omzetten naar een OKF-concept, of buiten de kennisbank laten. Verwijder niets en vraag om bevestiging bij twijfel. Markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord.”</p>
-              <button class="copy-prompt" type="button" data-copy="Beoordeel de inventarisatie als OKF-kenner. Wijs per bestand aan of het actueel, verouderd of onduidelijk is, met bewijs uit laatste wijziging, gebruik en verwijzingen. Stel een behoudlijst voor: behouden als bron, omzetten naar een OKF-concept, of buiten de kennisbank laten. Verwijder niets en vraag om bevestiging bij twijfel. Markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord.">Kopieer</button>
+              <p class="prompt">“Beoordeel de inventarisatie als OKF-kenner. Wijs per bestand aan of het actueel, verouderd of onduidelijk is, met bewijs uit laatste wijziging, gebruik en verwijzingen. Stel een behoudlijst voor: behouden als bron, omzetten naar een OKF-concept, of buiten de kennisbank laten. Behandel backups als hersteldata, niet als actuele kennis. Verwijder niets en vraag om bevestiging bij twijfel. Markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord.”</p>
+              <button class="copy-prompt" type="button" data-copy="Beoordeel de inventarisatie als OKF-kenner. Wijs per bestand aan of het actueel, verouderd of onduidelijk is, met bewijs uit laatste wijziging, gebruik en verwijzingen. Stel een behoudlijst voor: behouden als bron, omzetten naar een OKF-concept, of buiten de kennisbank laten. Behandel backups als hersteldata, niet als actuele kennis. Verwijder niets en vraag om bevestiging bij twijfel. Markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord.">Kopieer</button>
             </div>
             <p class="outcome"><strong>Resultaat:</strong> een onderbouwde behoudlijst — en geen oude waarheid die per ongeluk als actueel wordt gelezen.</p>
           </aside>
@@ -272,13 +272,14 @@
           <aside class="callout">
             <h4>Laat AI OKF-matig ontdubbelen</h4>
             <div class="prompt-row">
-              <p class="prompt">“Groepeer de geïnventariseerde bestanden per onderwerp. Wijs per groep één kandidaat aan als single source of truth en markeer de andere versies als duplicaat of verouderd. Vergelijk inhoud, datum, eigenaar en bron; verzin geen afspraken. Stel één OKF-concept per onderwerp voor met een voorlopige titel, type en bron. Zet inhoudelijke tegenstrijdigheden in een aparte vragenlijst voor de eigenaar. Wijzig nog niets en wacht op mijn akkoord.”</p>
-              <button class="copy-prompt" type="button" data-copy="Groepeer de geïnventariseerde bestanden per onderwerp. Wijs per groep één kandidaat aan als single source of truth en markeer de andere versies als duplicaat of verouderd. Vergelijk inhoud, datum, eigenaar en bron; verzin geen afspraken. Stel één OKF-concept per onderwerp voor met een voorlopige titel, type en bron. Zet inhoudelijke tegenstrijdigheden in een aparte vragenlijst voor de eigenaar. Wijzig nog niets en wacht op mijn akkoord.">Kopieer</button>
+              <p class="prompt">“Groepeer de geïnventariseerde bestanden per onderwerp, ook als ze in OneDrive en Google Drive door elkaar staan. Wijs per groep één kandidaat aan als single source of truth en markeer de andere versies als duplicaat of verouderd. Vergelijk inhoud, datum, eigenaar en bron; verzin geen afspraken. Stel één OKF-concept per onderwerp voor met een voorlopige titel, type en bron. Zet inhoudelijke tegenstrijdigheden in een aparte vragenlijst voor de eigenaar. Wijzig nog niets en wacht op mijn akkoord.”</p>
+              <button class="copy-prompt" type="button" data-copy="Groepeer de geïnventariseerde bestanden per onderwerp, ook als ze in OneDrive en Google Drive door elkaar staan. Wijs per groep één kandidaat aan als single source of truth en markeer de andere versies als duplicaat of verouderd. Vergelijk inhoud, datum, eigenaar en bron; verzin geen afspraken. Stel één OKF-concept per onderwerp voor met een voorlopige titel, type en bron. Zet inhoudelijke tegenstrijdigheden in een aparte vragenlijst voor de eigenaar. Wijzig nog niets en wacht op mijn akkoord.">Kopieer</button>
             </div>
             <p class="outcome"><strong>Resultaat:</strong> één bron van waarheid per onderwerp, met een duidelijke eigenaar.</p>
           </aside>
         </div>
         <p class="tip"><strong>Belangrijk:</strong> een AI mag duplicaten aanwijzen, maar niet beslissen welke versie inhoudelijk klopt. Dat doet de eigenaar.</p>
+        <p class="tip tool-tip"><strong>Gereedschap:</strong> <a href="https://github.com/qarmin/czkawka" target="_blank" rel="noopener">Czkawka</a> vindt op lokale of gesynchroniseerde mappen dubbele bestanden op hash. Gebruik het als kandidatenlijst, niet als automatische opruimer: sluit backupmappen uit, werk met een dry-run en laat de keuze welke versie de waarheid is aan de eigenaar.</p>
       </section>
 
       <section class="step-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0">
@@ -327,8 +328,8 @@
             <aside class="callout prompt-block">
               <h4>Laat AI de OKF-laag opbouwen</h4>
               <div class="prompt-row">
-                <p class="prompt">“Voorzie elk goedgekeurd onderwerp van OKF-frontmatter: type, title, description, tags, sources en status. Werk index.md bij als inhoudsopgave en voeg een regel toe aan log.md voor elke wijziging. Verbind concepten met relatieve Markdown-links in plaats van inhoud te kopiëren. Verwijs in sources naar de bestaande brondata; verplaats of dupliceer die niet. Verzin geen bronnen of datums. Toon eerst een voorstel voor één concept en wacht op mijn akkoord.”</p>
-                <button class="copy-prompt" type="button" data-copy="Voorzie elk goedgekeurd onderwerp van OKF-frontmatter: type, title, description, tags, sources en status. Werk index.md bij als inhoudsopgave en voeg een regel toe aan log.md voor elke wijziging. Verbind concepten met relatieve Markdown-links in plaats van inhoud te kopiëren. Verwijs in sources naar de bestaande brondata; verplaats of dupliceer die niet. Verzin geen bronnen of datums. Toon eerst een voorstel voor één concept en wacht op mijn akkoord.">Kopieer</button>
+                <p class="prompt">“Voorzie elk goedgekeurd onderwerp van OKF-frontmatter: type, title, description, tags, sources en status. Werk index.md bij als inhoudsopgave en voeg een regel toe aan log.md voor elke wijziging. Verbind concepten met relatieve Markdown-links in plaats van inhoud te kopiëren. Verwijs in sources naar de bestaande brondata; gebruik bij OneDrive of Google Drive een stabiele link. Verplaats of dupliceer die niet. Verzin geen bronnen of datums. Toon eerst een voorstel voor één concept en wacht op mijn akkoord.”</p>
+                <button class="copy-prompt" type="button" data-copy="Voorzie elk goedgekeurd onderwerp van OKF-frontmatter: type, title, description, tags, sources en status. Werk index.md bij als inhoudsopgave en voeg een regel toe aan log.md voor elke wijziging. Verbind concepten met relatieve Markdown-links in plaats van inhoud te kopiëren. Verwijs in sources naar de bestaande brondata; gebruik bij OneDrive of Google Drive een stabiele link. Verplaats of dupliceer die niet. Verzin geen bronnen of datums. Toon eerst een voorstel voor één concept en wacht op mijn akkoord.">Kopieer</button>
               </div>
               <p class="outcome"><strong>Resultaat:</strong> elk concept heeft dezelfde herkenbare OKF-vorm, met index, log en bronverwijzingen.</p>
             </aside>
@@ -413,6 +414,46 @@ Zie de [klantentabel](/tabellen/klanten.md).</code></pre>
         <p>AI inventariseert, wijst duplicaten aan en stelt namen voor. De inhoudelijk eigenaar bepaalt wat vandaag de juiste afspraak is.</p>
       </article>
     </div>
+  </section>
+
+  <section class="clouds" aria-labelledby="clouds-title">
+    <div class="section-head">
+      <h2 id="clouds-title">OneDrive, Google Drive en backups</h2>
+      <p>Clouddrives zijn bronnen, geen kennisbank. Backups zijn hersteldata, geen actuele waarheid.</p>
+    </div>
+    <div class="cloud-grid">
+      <article class="cloud-card">
+        <p class="cloud-label">OneDrive &amp; Google Drive</p>
+        <h3>Bron, geen kopie</h3>
+        <ul class="checklist">
+          <li>Kies per onderwerp één canonieke locatie: OneDrive óf Google Drive, niet allebei.</li>
+          <li>Leg in <code>sources</code> een stabiele link of het pad vast, plus eigenaar en toegang.</li>
+          <li>Staan er kopieën op beide plekken? Markeer één versie als bron van waarheid en de rest als duplicaat of archief.</li>
+          <li>Verplaats of hernoem niets in de drive; OKF beschrijft alleen.</li>
+        </ul>
+      </article>
+      <article class="cloud-card">
+        <p class="cloud-label">Backups</p>
+        <h3>Buiten de kennisbank</h3>
+        <ul class="checklist">
+          <li>Backups zijn herstelkopieën, geen actuele kennis.</li>
+          <li>Neem backupmappen niet mee in de inventarisatie of <code>index.md</code>.</li>
+          <li>Hooguit één concept <code>Backupbeleid</code> met locatie, bewaartermijn en eigenaar.</li>
+          <li>Gebruik een backup nooit als <code>sources</code> voor een actueel concept.</li>
+        </ul>
+      </article>
+      <article class="cloud-card">
+        <p class="cloud-label">Toegang</p>
+        <h3>Verwijzen, niet dupliceren</h3>
+        <ul class="checklist">
+          <li>OKF kopieert geen inhoud; de lezer heeft toegang tot de bron nodig.</li>
+          <li>Geen leesrechten? Maak een gecontroleerde samenvatting met herkomst, status en eigenaar.</li>
+          <li>Gevoelige data blijft in de bron; de kenniskaart verwijst alleen.</li>
+          <li>Zo blijft de kennislaag klein, actueel en veilig.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="cloud-note"><strong>Vuistregel:</strong> is het een kopie van iets anders, dan is het geen nieuwe bron. Verwijs naar de canonieke versie en laat backups buiten beschouwing.</p>
   </section>
 
   <section class="cta" aria-labelledby="cta-title">
