@@ -455,6 +455,43 @@ Zie de [klantentabel](/tabellen/klanten.md).</code></pre>
     <p class="cloud-note"><strong>Vuistregel:</strong> is het een kopie van iets anders, dan is het geen nieuwe bron. Verwijs naar de canonieke versie en laat backups buiten beschouwing.</p>
   </section>
 
+  <section class="clouds" aria-labelledby="papra-title">
+    <div class="section-head">
+      <h2 id="papra-title">Papra en OKF: archief versus kennislaag</h2>
+      <p><a href="https://papra.app/" target="_blank" rel="noopener">Papra</a> is een prima documentarchief. OKF is een laag daarbovenop — geen vervanging, maar een rijker model.</p>
+    </div>
+    <div class="cloud-grid">
+      <article class="cloud-card">
+        <p class="cloud-label">Papra</p>
+        <h3>Documenten archiveren</h3>
+        <ul class="checklist">
+          <li>Archiveert bestanden en ontdubbelt op SHA-256.</li>
+          <li>Geeft tags, OCR, volledige tekst en zoekfilters.</li>
+          <li>Weet wat een document is, niet welke kennis het bevat.</li>
+        </ul>
+      </article>
+      <article class="cloud-card">
+        <p class="cloud-label">OKF</p>
+        <h3>Kennis beschrijven</h3>
+        <ul class="checklist">
+          <li>Legt per onderwerp één concept vast met <code>type</code>, <code>title</code> en <code>sources</code>.</li>
+          <li>Verbindt concepten en houdt herkomst, status en veroudering bij.</li>
+          <li>Geeft mens en AI dezelfde betekenis, niet alleen hetzelfde bestand.</li>
+        </ul>
+      </article>
+      <article class="cloud-card">
+        <p class="cloud-label">Samen</p>
+        <h3>Papra als bron, OKF als laag</h3>
+        <ul class="checklist">
+          <li>Papra bewaart het origineel; OKF beschrijft de kennis erin.</li>
+          <li>Verwijs vanuit <code>sources</code> naar het Papra-document of de archieflocatie.</li>
+          <li>Zo blijft het archief compleet en de kennislaag klein.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="cloud-note"><strong>Conclusie:</strong> Papra is een sterk archief, maar minder dan OKF zodra het om betekenis, herkomst en onderhoud gaat. Gebruik ze naast elkaar, niet als vervanging.</p>
+  </section>
+
   <section class="cta" aria-labelledby="cta-title">
     <h2 id="cta-title">Klaar om te beginnen?</h2>
     <p>Lees de introductie voor de volledige uitleg per stap, of bekijk alle lessen in het cursusoverzicht.</p>
