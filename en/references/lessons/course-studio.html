@@ -648,7 +648,7 @@
     <h1>OKF Course Studio</h1>
     <p>The interactive course studio requires JavaScript. Read the lessons as text:</p>
     <ul>
-      <li><a style="color:#7dd3fc" href="../../modules/00-opruimen-ontdubbelen-en-structureren.html">Introduction: The Great Cleanup</a></li>
+      <li><a style="color:#7dd3fc" href="../../modules/00-cleanup-deduplicate-and-structure.html">Introduction: The Great Cleanup</a></li>
       <li><a style="color:#7dd3fc" href="../../modules/01-why-okf-and-architecture.html">Lesson 1: Introduction to the Open Knowledge Format (OKF)</a></li>
       <li><a style="color:#7dd3fc" href="../../modules/02-bundles-concepts-and-frontmatter.html">Lesson 2: Bundles, Concepts and Frontmatter</a></li>
       <li><a style="color:#7dd3fc" href="../../modules/03-graphs-links-and-path-resolution.html">Lesson 3: Connecting Knowledge</a></li>
@@ -740,7 +740,7 @@ const TOKEN_INFO = {
   index: {
     title: "index.md — table of contents",
     body: "index.md is a reserved name: the table of contents of a folder. It shows which topics are in it and where to find them. Not required in every folder, but recommended. The index.md in the root folder is strongly recommended—if it is missing, the validator warns (W125). In a subfolder it has no label.",
-    example: "# Tables\n\n* [Customer subscriptions](klantabonnementen.md) - One row per subscription.\n* [Payments](betalingen.md) - One row per payment."
+    example: "# Tables\n\n* [Customer subscriptions](customer-subscriptions.md) - One row per subscription.\n* [Payments](payments.md) - One row per payment."
   },
   log: {
     title: "log.md — change log",
@@ -770,12 +770,12 @@ const TOKEN_INFO = {
   "source-id": {
     title: "id — fixed name of the source",
     body: "A short, fixed name that you choose yourself. Use the same name in the footnote.",
-    example: "sources:\n  - id: omzetbeleid"
+    example: "sources:\n  - id: revenue-policy"
   },
   "source-resource": {
     title: "resource — where is the source?",
     body: "A link or path to the place where the source lives, for example a wiki, dashboard or file.",
-    example: "resource: https://wiki.novapay.example/omzetbeleid"
+    example: "resource: https://wiki.novapay.example/revenue-policy"
   },
   "source-title": {
     title: "title — readable name",
@@ -785,7 +785,7 @@ const TOKEN_INFO = {
   "source-footnote": {
     title: "[^id] — reference in the text",
     body: "A footnote refers to the source with that id. That way you can see exactly which sentence comes from which source.",
-    example: "MRR excludes one-time costs.[^omzetbeleid]"
+    example: "MRR excludes one-time costs.[^revenue-policy]"
   },
   "metric-example": {
     title: "Metric — a measurable number",
@@ -795,7 +795,7 @@ const TOKEN_INFO = {
   "attested-location": {
     title: "Where does an Attested Computation live?",
     body: "The computation is knowledge: a .md file in computations/. The executor and attester are tooling: scripts under references/. A single script can be used by multiple computations.",
-    example: "kennisbank/\n├── computations/                      ← knowledge: the computation\n│   └── monthly-recurring-revenue.md\n├── metrics/                           ← knowledge: the definition\n│   └── mrr.md\n└── references/                        ← tooling: scripts\n    ├── executors/run_sqlite.py        ← executes\n    └── attesters/sqlite_sql_attester.py ← checks"
+    example: "knowledge-base/\n├── computations/                      ← knowledge: the computation\n│   └── monthly-recurring-revenue.md\n├── metrics/                           ← knowledge: the definition\n│   └── mrr.md\n└── references/                        ← tooling: scripts\n    ├── executors/run_sqlite.py        ← executes\n    └── attesters/sqlite_sql_attester.py ← checks"
   }
 };
 

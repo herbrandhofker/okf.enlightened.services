@@ -7,11 +7,11 @@
 <meta name="description" content="Why a reliable knowledge base always starts with ditching old baggage, merging duplicate documents and organising them logically—and how OKF helps you keep t..." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
-<link rel="canonical" href="https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html" />
+<link rel="canonical" href="https://okf.enlightened.services/en/modules/00-cleanup-deduplicate-and-structure.html" />
 <link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/modules/00-opruimen-ontdubbelen-en-structureren.html" />
-<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html" />
+<link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/modules/00-cleanup-deduplicate-and-structure.html" />
 <meta property="og:type" content="article" />
-<meta property="og:url" content="https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html" />
+<meta property="og:url" content="https://okf.enlightened.services/en/modules/00-cleanup-deduplicate-and-structure.html" />
 <meta property="og:title" content="Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure — OKF Course" />
 <meta property="og:description" content="Why a reliable knowledge base always starts with ditching old baggage, merging duplicate documents and organising them logically—and how OKF helps you keep t..." />
 <meta property="og:site_name" content="OKF Course" />
@@ -33,7 +33,7 @@
   "name": "Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure",
   "headline": "Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure",
   "description": "Why a reliable knowledge base always starts with ditching old baggage, merging duplicate documents and organising them logically—and how OKF helps you keep t...",
-  "url": "https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.html",
+  "url": "https://okf.enlightened.services/en/modules/00-cleanup-deduplicate-and-structure.html",
   "inLanguage": "en",
   "isPartOf": {
     "@id": "https://okf.enlightened.services/en/#website"
@@ -207,15 +207,15 @@
 <hr />
 <h2 id="step-1-take-inventory-what-is-actually-floating-around">Step 1: Take inventory (What is actually floating around?)</h2>
 <p>In almost every team, information grows organically into a maze over the years. Think of a shared network drive, Google Drive or SharePoint folder full of files like:</p>
-<pre class="text"><code>Gedeelde-Map/
-├── Klantenlijst_2022_OUD.xlsx
-├── Uitleg_Omzet_v2.docx
-├── Uitleg_Omzet_v2_DEFINITIEF.docx
-├── Uitleg_Omzet_Sanne_nieuwste(1).docx
-├── Kopie van Werkinstructie_Facturen.pdf
-├── Aantekeningen_overleg_maart_2021.txt
-└── Diverse_losse_notities/</code></pre>
-<p>If you let a new colleague—or an AI helper such as ChatGPT—loose on this folder, it will go wrong, guaranteed. The AI does not know that <code>DEFINITIEF</code> is older than <code>Sanne_nieuwste(1)</code>, and treats an outdated meeting report from 2021 as if it were still policy today.</p>
+<pre class="text"><code>Shared-Drive/
+├── Customer_list_2022_OLD.xlsx
+├── Revenue_explanation_v2.docx
+├── Revenue_explanation_v2_FINAL.docx
+├── Revenue_explanation_Sanne_newest(1).docx
+├── Copy of Invoice_work_instructions.pdf
+├── Meeting_notes_March_2021.txt
+└── Misc_loose_notes/</code></pre>
+<p>If you let a new colleague—or an AI helper such as ChatGPT—loose on this folder, it will go wrong, guaranteed. The AI does not know that <code>FINAL</code> is older than <code>Sanne_newest(1)</code>, and treats an outdated meeting report from 2021 as if it were still policy today.</p>
 <p>Just like when you're cleaning out an overfull pantry, you therefore start by <strong>first taking inventory of what you have</strong>.</p>
 <hr />
 <h2 id="step-2-get-rid-of-old-data-and-outdated-baggage">Step 2: Get rid of old data and outdated baggage</h2>
@@ -255,7 +255,7 @@
 </ul>
 <h3 id="how-do-you-deduplicate-properly">How do you deduplicate properly?</h3>
 <ol type="1">
-<li><strong>Group by topic, not by file:</strong> Put all the loose pieces about <em>"Maandelijkse Omzet"</em> side by side.</li>
+<li><strong>Group by topic, not by file:</strong> Put all the loose pieces about <em>"Monthly Revenue"</em> side by side.</li>
 <li><strong>Resolve contradictions now, with people:</strong> An AI cannot decide for you whether the Word document or Sanne's email is right. Ask the owner (Sanne!) once, establish what the one correct agreement is today, and write it down clearly.</li>
 <li><strong>Apply the rule: one topic = one place (<em>Single Source of Truth</em>):</strong> Never write the same explanation again on three different pages. If three work processes all use the same customer list, you create <strong>one page</strong> about that customer list, and link to that one page from the three work processes with a clickable link.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Does the customer list change later? Then you only need to update it in one place!</li>
 </ol>
@@ -263,16 +263,16 @@
 <h2 id="step-4-structure-it-well--building-a-calm-chest-of-drawers">Step 4: Structure it well — Building a calm chest of drawers</h2>
 <p>Now that you only have current and deduplicated topics left, you give them a logical, predictable structure. Think of a well-organised chest of drawers: each drawer holds one kind of information, and every folder has a clear name.</p>
 <pre class="mermaid"><code>flowchart LR
-    Chaos[&quot;Chaos before the introduction:&lt;br/&gt;• Omzet_v2_DEF.docx&lt;br/&gt;• Kopie omzet(1).txt&lt;br/&gt;• Oud_systeem_2021.pdf&lt;br/&gt;• Klanten_nieuwste.xlsx&quot;] --&gt; Clean[&quot;Introduction: cleanup:&lt;br/&gt;1. Old baggage gone&lt;br/&gt;2. Duplicate versions merged&lt;br/&gt;3. One file per topic&quot;]
-    Clean --&gt; Neat[&quot;Clean Structure (Ready for Lesson 1!):&lt;br/&gt;kennisbank/&lt;br/&gt;├── begrippen/maandelijkse-omzet.md&lt;br/&gt;├── tabellen/klanten.md&lt;br/&gt;└── stappenplannen/nieuwe-klant.md&quot;]</code></pre>
+    Chaos[&quot;Chaos before the introduction:&lt;br/&gt;• Revenue_v2_FINAL.docx&lt;br/&gt;• Copy revenue(1).txt&lt;br/&gt;• Old_system_2021.pdf&lt;br/&gt;• Customers_newest.xlsx&quot;] --&gt; Clean[&quot;Introduction: cleanup:&lt;br/&gt;1. Old baggage gone&lt;br/&gt;2. Duplicate versions merged&lt;br/&gt;3. One file per topic&quot;]
+    Clean --&gt; Neat[&quot;Clean Structure (Ready for Lesson 1!):&lt;br/&gt;knowledge-base/&lt;br/&gt;├── concepts/monthly-revenue.md&lt;br/&gt;├── tables/customers.md&lt;br/&gt;└── playbooks/new-customer.md&quot;]</code></pre>
 <h3 id="four-practical-agreements-for-a-tight-structure">Four practical agreements for a tight structure</h3>
 <ol type="1">
-<li><strong>Split into a few recognisable main folders:</strong> Don't make it too deep or complicated. Three to five clear folders by type—such as <code>begrippen/</code>, <code>tabellen/</code>, <code>stappenplannen/</code> and <code>rekenregels/</code>—are almost always enough.</li>
+<li><strong>Split into a few recognisable main folders:</strong> Don't make it too deep or complicated. Three to five clear folders by type—such as <code>concepts/</code>, <code>tables/</code>, <code>playbooks/</code> and <code>calculation-rules/</code>—are almost always enough.</li>
 <li><strong>One topic per text file:</strong> Don't cram twenty loose topics into one endless forty-page collection document. Small, well-scoped files about one topic are much easier to maintain and much more precise for an AI to read.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></li>
 <li><strong>Clean, timeless file names:</strong>
 <ul>
-<li>Use lowercase and hyphens: <code>maandelijkse-omzet.md</code> instead of <code>Maandelijkse Omzet (Definitief v3)!!.md</code>.</li>
-<li><strong>Do not put version numbers or words like <code>nieuw</code> or <code>definitief</code></strong> in a file name—because <code>klanten-nieuw.md</code> will be old by itself in two years!</li>
+<li>Use lowercase and hyphens: <code>monthly-revenue.md</code> instead of <code>Monthly Revenue (Final v3)!!.md</code>.</li>
+<li><strong>Do not put version numbers or words like <code>new</code> or <code>final</code></strong> in a file name—because <code>customers-new.md</code> will be old by itself in two years!</li>
 </ul></li>
 <li><strong>Choose plain text (Markdown <code>.md</code>) right away:</strong> By converting Word and PDF silos into simple readable text with headings and lists, you roll out the perfect red carpet for OKF.</li>
 </ol>
@@ -322,8 +322,8 @@
 <h2 id="quick-self-check-of-the-introduction">Quick self-check of the introduction</h2>
 <ol type="1">
 <li><strong>Why is there no point in sticking OKF labels straight onto an uncleaned drive full of old documents?</strong> <em>Because contradictory and outdated information with a neat label on it still produces confusing and wrong answers—for both people and AI.</em></li>
-<li><strong>You find three documents that all explain what an 'Active Customer' is in a slightly different way. What do you do in the introduction?</strong> <em>You agree with the content owner what the one correct definition is today, merge it into one file (<code>actieve-klant.md</code>), and throw away the duplicate versions.</em></li>
-<li><strong>Why is <code>omzet-definitief-v3.md</code> an awkward file name?</strong> <em>Because version numbers and words like 'definitive' in file names become outdated and lead to new copies (<code>v4</code>, <code>v5</code>); instead, use one stable topic name such as <code>maandelijkse-omzet.md</code>.</em></li>
+<li><strong>You find three documents that all explain what an 'Active Customer' is in a slightly different way. What do you do in the introduction?</strong> <em>You agree with the content owner what the one correct definition is today, merge it into one file (<code>active-customer.md</code>), and throw away the duplicate versions.</em></li>
+<li><strong>Why is <code>revenue-final-v3.md</code> an awkward file name?</strong> <em>Because version numbers and words like 'definitive' in file names become outdated and lead to new copies (<code>v4</code>, <code>v5</code>); instead, use one stable topic name such as <code>monthly-revenue.md</code>.</em></li>
 <li><strong>You want to ask AI to clean up old, unused files. What do you do first?</strong> <em>You first make a large backup, so you can always go back. Then you let AI take inventory, point out old data, deduplicate and suggest better file names.</em></li>
 </ol>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
@@ -338,7 +338,7 @@
   <nav class="lesson-nav" aria-label="Lesson navigation"><a href="01-why-okf-and-architecture.html">Lesson 1: Introduction to the Open Knowledge Format (OKF) →</a></nav>
   <footer class="page-footer">
     <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
-    <span class="source-note"><a href="00-opruimen-ontdubbelen-en-structureren.md">View the source (Markdown)</a></span>
+    <span class="source-note"><a href="00-cleanup-deduplicate-and-structure.md">View the source (Markdown)</a></span>
   </footer>
 </main>
 <footer class="site-footer">

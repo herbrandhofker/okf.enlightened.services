@@ -64,7 +64,7 @@ You come across three kinds of references. You only have to look at the beginnin
 
 | Start of the reference | What it means | Example |
 | :--- | :--- | :--- |
-| `https:`, `s3:`, `bigquery:` | **External.** Somewhere on the internet or in another service. OKF never reads this from your own disk. | `https://wiki.novapay.example/omzetregels` |
+| `https:`, `s3:`, `bigquery:` | **External.** Somewhere on the internet or in another service. OKF never reads this from your own disk. | `https://wiki.novapay.example/revenue-rules` |
 | `/` | **From the root folder of the bundle.** So not from the root folder of your computer. | `/showcase/computations/monthly-recurring-revenue.md` |
 | Anything else | **Relative.** From the folder that contains the file with the link. | `../tables/subscriptions.md` |
 

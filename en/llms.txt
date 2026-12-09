@@ -6,7 +6,7 @@ Live: https://okf.enlightened.services/en/
 
 ## Lessons
 
-- [Introduction: The Great Cleanup](https://okf.enlightened.services/en/modules/00-opruimen-ontdubbelen-en-structureren.md): first remove old ballast, duplicate files and messy names.
+- [Introduction: The Great Cleanup](https://okf.enlightened.services/en/modules/00-cleanup-deduplicate-and-structure.md): first remove old ballast, duplicate files and messy names.
 - [Lesson 1: Introduction to OKF](https://okf.enlightened.services/en/modules/01-why-okf-and-architecture.md): why OKF, plain text, labels and the idea behind the standard.
 - [Lesson 2: Bundles, concepts and frontmatter](https://okf.enlightened.services/en/modules/02-bundles-concepts-and-frontmatter.md): folders, concepts, YAML and `index.md`/`log.md`.
 - [Lesson 3: Connecting knowledge](https://okf.enlightened.services/en/modules/03-graphs-links-and-path-resolution.md): links, paths and the knowledge network.

@@ -1,12 +1,17 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Engelse editie**: De resterende Nederlandse voorbeelden en identifiers vertaald in Les 0, 1, 3 en 4, de Course Studio en `lessons-manifest.json`: map- en bestandsnamen, actor-ID's, bron-ID's, URL's, SQL-kolomnamen en voorbeeldbestanden.
+* **Engelse editie**: De Engelstalige introductie heeft nu een eigen slug (`00-cleanup-deduplicate-and-structure`); interne links, sitemap, `hreflang` en de taalwissel zijn bijgewerkt en de oude URL's verwijzen via nginx met een 301 door.
+* **Conformiteit**: Het YAML-etiket van `en/index.md` verwijderd. Een `index.md` onder de bundelroot is een submap-index en mag geen frontmatter hebben (`E004`); de Engelse editie is nu een vertaalde tak van dezelfde bundel. Daardoor verwijzen `/`-paden naar de gedeelde tooling en geeft `validate.py .` weer 0 fouten.
+* **Naslag**: De Engelse referentie-index verwijst voor de lesbouwer nu naar `build_html_en.py` in plaats van naar de Nederlandse `build_html.py`.
+* **Linkfix**: De verwijzing naar de verwijderde introductiepagina in dit logboek rechtgezet.
 * **Engelse editie**: Volledige Engelstalige versie toegevoegd onder `/en/`: landingspagina, privacy, alle acht lessen, referentiegidsen, NovaPay-showcase, Course Studio, cursusoverzicht, kennisgraaf, stemstudio en taalschakelaars tussen beide edities.
 * **SEO**: `hreflang`-alternatieven toegevoegd aan de Nederlandse en Engelse pagina's; de sitemap bevat nu beide talen.
 * **Naslag**: Engelse `llms.txt` toegevoegd en de Nederlandse `llms.txt` verwijst naar de Engelse editie.
 
 ## 2026-12-08
-* **Creation**: Added a Dutch [introductie en installatie](references/lessons/introductie.html) page based on [okf.md](https://okf.md), covering the three OKF rules, the official agent skill and `validate.sh`, what you need, the learning path, and an FAQ.
+* **Creation**: Added a Dutch introductie en installatie page (later merged into [index.html](index.html)) based on [okf.md](https://okf.md), covering the three OKF rules, the official agent skill and `validate.sh`, what you need, the learning path, and an FAQ.
 * **Verwijderd**: De sectie "Zo start je" is verwijderd en de CTA's zijn hernoemd naar "Naar de cursus" / "Verder met de cursus", omdat de cursus al vanuit de Course Studio draait.
 * **Navigation**: Linked the introduction from the landing page, the Course Overview, the Course Studio topbar, the course index, and the README.
 * **Intro**: Kept only Google's motivation for OKF, the AI prompt under "U heeft AI in de terminal? Mogen we aannemen dat AI dan al het werk doet? Om te beginnen, doe dit commando:" split into two `ai>` steps with "Nu weet de AI wat OKF is en nu:" in between, the resulting folder tree, and the contents of the three generated files.
@@ -130,5 +135,5 @@
 * **Creation**: Added [Les 0: De Grote Schoonmaak](modules/00-opruimen-ontdubbelen-en-structureren.md) covering practical data cleanup, deduplication, and folder structuring prior to OKF adoption, and expanded [Les 1](modules/01-why-okf-and-architecture.md) in plain Dutch.
 * **Initialization**: Created the OKF v0.3 developer course bundle root ([index.md](index.md)) and student quickstart (`README.md`).
 * **Creation**: Added seven core modules under [modules/](modules/) covering OKF architecture, YAML 1.2 frontmatter, graph linking, provenance/trust tiers, attested computations, AI agent patterns, and CI/CD tooling.
-* **Creation**: Added five hands-on engineering labs under [labs/](labs/) and three technical quick-reference guides under [references/](references/).
+* **Creation**: Added five hands-on engineering labs under `labs/` (since removed; the quizzes are now the practical exercises) and three technical quick-reference guides under [references/](references/).
 * **Creation**: Embedded the [NovaPay Showcase](showcase/) domain concepts (`Table`, `Metric`, `Attested Computation`, and `Playbook`) together with working local SQLite executor and attester scripts in `references/`.

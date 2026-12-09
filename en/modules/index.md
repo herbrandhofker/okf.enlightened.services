@@ -1,6 +1,6 @@
 # Course Modules
 
-* [Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure](00-opruimen-ontdubbelen-en-structureren.md) - Why a reliable knowledge base always starts with cutting old ballast, merging duplicate documents and ordering things logically—and how OKF helps you keep that result tidy without touching your source data.
+* [Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure](00-cleanup-deduplicate-and-structure.md) - Why a reliable knowledge base always starts with cutting old ballast, merging duplicate documents and ordering things logically—and how OKF helps you keep that result tidy without touching your source data.
 * [Lesson 1: Introduction to the Open Knowledge Format (OKF)](01-why-okf-and-architecture.md) - Why and how we use OKF to build an open, reliable knowledge base for people and AI, including clear explanations of cat, git clone and every part of an OKF file.
 * [Lesson 2: Bundles, concepts and the label at the top](02-bundles-concepts-and-frontmatter.md) - How to structure an OKF folder clearly, which files count, what's at the top of every knowledge file and how index.md and log.md help you find your way.
 * [Lesson 3: Connecting your knowledge to each other](03-graphs-links-and-path-resolution.md) - How ordinary links in your text and references at the top of a file together form a knowledge network, how to read paths and why you should never look outside your own folder.

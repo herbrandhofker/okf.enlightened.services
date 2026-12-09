@@ -1,17 +1,10 @@
----
-okf_version: "0.3"
-title: "Engineering Knowledge for AI Agents: The Open Knowledge Format (OKF) Course"
-description: Developer and AI-engineer course on designing, validating, producing, and consuming Open Knowledge Format (OKF) v0.3 bundles, complete with a live fintech showcase.
-license: CC-BY-4.0
-x-okfcourse-level: intermediate-to-advanced
-x-okfcourse-audience: developers-and-ai-engineers
----
-
 # Course Modules
 
 > **New here?** Start with the [introduction](index.html). Then the [course overview](references/lessons/course-overview.html) shows all lessons, your progress, and a direct link to the [Course Studio](references/lessons/course-studio.html).
 
-* [Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure](modules/00-opruimen-ontdubbelen-en-structureren.md) - Why a reliable knowledge base always starts with removing old ballast, merging duplicate documents and ordering things logically—and how OKF helps keep that cleaned-up result tidy without touching your source data.
+> **English edition:** this translated section is part of the same OKF bundle as the Dutch course. Run the tools from the repository root (for example `python3 references/scripts/validate.py .`); `/`-rooted paths resolve to the shared tooling.
+
+* [Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure](modules/00-cleanup-deduplicate-and-structure.md) - Why a reliable knowledge base always starts with removing old ballast, merging duplicate documents and ordering things logically—and how OKF helps keep that cleaned-up result tidy without touching your source data.
 * [Lesson 1: Introduction to the Open Knowledge Format (OKF)](modules/01-why-okf-and-architecture.md) - Why and how we build an open, reliable knowledge base for people and AI with OKF, including a clear explanation of cat, git clone and every part of an OKF file.
 * [Lesson 2: Bundles, concepts and the label at the top](modules/02-bundles-concepts-and-frontmatter.md) - How to organize an OKF folder clearly, which files count, what sits at the top of every knowledge file, and how `index.md` and `log.md` help you find your way.
 * [Lesson 3: Connecting your knowledge](modules/03-graphs-links-and-path-resolution.md) - How ordinary links in your text and references at the top of a file together form a knowledge network, how to read paths, and why you should never look outside your own folder.

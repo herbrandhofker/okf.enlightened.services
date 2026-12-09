@@ -204,12 +204,12 @@
 </blockquote>
 <p>On the company computer there are four files that all look alike:</p>
 <ul>
-<li><code>klanten</code></li>
-<li><code>klanten_nieuw</code></li>
-<li><code>klanten_oud</code></li>
-<li><code>klanten_definitief</code></li>
+<li><code>customers</code></li>
+<li><code>customers_new</code></li>
+<li><code>customers_old</code></li>
+<li><code>customers_final</code></li>
 </ul>
-<p>Which list is the right one? And do people with a free trial month actually count? An experienced colleague like Sanne from accounting knows that off the top of her head (<em>"<code>klanten_nieuw</code> was a little test from 2024, and trial months never count!"</em>). But if that explanation isn't properly recorded, two things happen:</p>
+<p>Which list is the right one? And do people with a free trial month actually count? An experienced colleague like Sanne from accounting knows that off the top of her head (<em>"<code>customers_new</code> was a little test from 2024, and trial months never count!"</em>). But if that explanation isn't properly recorded, two things happen:</p>
 <ol type="1">
 <li><strong>Is knowledge hidden away in separate programs, intranets or old emails?</strong> Then everyone forgets to update it, your knowledge is locked inside that one program, and an AI helper can't get to it.</li>
 <li><strong>Do you put everything in a folder with loose text files and no rules?</strong> That's already much more open, but as soon as both colleagues and AI helpers start adding to and rewriting texts, you can no longer tell from bare text: <em>who wrote this, has anyone checked it, or is this rule long outdated?</em></li>
@@ -248,15 +248,15 @@
 <p>That's why every topic in OKF starts with a small <strong>label</strong> between two lines of three dashes (<code>---</code>). On that label are fixed English field names (just like on the care label in clothing, so every program worldwide recognises the same words), followed by your information:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> Concept</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Maandelijkse Omzet</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Monthly Revenue</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> How we calculate our fixed monthly subscription revenue, without free trial months.</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">status</span><span class="kw">:</span><span class="at"> stable</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">generated</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;ai-hulp/versie-4&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-01T09:00:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">generated</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;ai-helper/version-4&quot;</span><span class="kw">,</span><span class="at"> </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-01T09:00:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">verified</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">by</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;human:sanne&quot;</span><span class="kw">,</span><span class="at">      </span><span class="fu">at</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2026-12-02T14:30:00Z&quot;</span><span class="at"> </span><span class="kw">}</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">stale_after</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;2027-06-30&quot;</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> handboek-admin</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://intranet.voorbeeld.nl/administratie/omzetregels</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">id</span><span class="kw">:</span><span class="at"> admin-handbook</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">resource</span><span class="kw">:</span><span class="at"> https://intranet.example.com/administration/revenue-rules</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Administration Handbook 2026</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div>
 <p>Let's go through <strong>each part of this label</strong> calmly:</p>
@@ -268,7 +268,7 @@
 <h3 id="2-where-does-this-information-come-from-sources">2. Where does this information come from? (<code>sources</code>)</h3>
 <ul>
 <li>Under <strong><code>sources</code></strong> you list which real documents, handbooks or overviews this explanation is based on.</li>
-<li>In the running text you can even use a footnote (such as <code>[^handboek-admin]</code>) to point out per sentence which source a statement comes from. That way no line comes out of thin air.</li>
+<li>In the running text you can even use a footnote (such as <code>[^admin-handbook]</code>) to point out per sentence which source a statement comes from. That way no line comes out of thin air.</li>
 </ul>
 <h3 id="3-who-wrote-it-and-who-checked-it-generated-versus-verified">3. Who wrote it, and who checked it? (<code>generated</code> versus <code>verified</code>)</h3>
 <p>This is one of the smartest parts of OKF when you work together with AI:</p>
@@ -280,7 +280,7 @@
 <h3 id="4-does-this-text-still-apply-and-is-it-still-fresh-status-superseded_by-and-stale_after">4. Does this text still apply, and is it still fresh? (<code>status</code>, <code>superseded_by</code> and <code>stale_after</code>)</h3>
 <ul>
 <li><strong><code>stale_after</code> <em>(expiry date)</em>:</strong> With this you put a date on the label on which someone should briefly check whether the working agreement still holds. Has that date passed? Then the text is not immediately forbidden, but everyone gets a clear warning: <em>"Careful, time for a new check!"</em></li>
-<li><strong><code>status</code> and <code>superseded_by</code> <em>(signpost for when something becomes outdated)</em>:</strong> Is an old calculation rule replaced by a new one? Then don't just throw the old file away (otherwise old links die), but set <code>status: deprecated</code> (<em>outdated</em>) on the label, together with <code>superseded_by: /nieuwe-uitleg.md</code>. Every reader and every AI is then sent straight to the new agreement, as if by a traffic sign!</li>
+<li><strong><code>status</code> and <code>superseded_by</code> <em>(signpost for when something becomes outdated)</em>:</strong> Is an old calculation rule replaced by a new one? Then don't just throw the old file away (otherwise old links die), but set <code>status: deprecated</code> (<em>outdated</em>) on the label, together with <code>superseded_by: /new-explanation.md</code>. Every reader and every AI is then sent straight to the new agreement, as if by a traffic sign!</li>
 </ul>
 <h3 id="5-fixed-calculation-recipes-for-important-numbers-attested-computation">5. Fixed calculation recipes for important numbers (<code>Attested Computation</code>)</h3>
 <p>For important figures—such as monthly revenue or profit—you <strong>never</strong> want an AI assistant to invent a calculation on the fly. In OKF you record such an approved calculation in a separate file with <code>type: Attested Computation</code>. The AI may not change the sum and may only fill in the requested month number; a small check script then verifies afterwards whether the exact approved recipe was really used.</p>
@@ -290,20 +290,20 @@
 <pre class="mermaid"><code>flowchart TD
     Root[&quot;Root folder of the knowledge bundle&quot;] --&gt; Index[&quot;index.md&lt;br/&gt;(The table of contents up front)&quot;]
     Root --&gt; Log[&quot;log.md&lt;br/&gt;(The change log by date)&quot;]
-    Root --&gt; Map1[&quot;Subfolder: begrippen/&quot;]
-    Root --&gt; Map2[&quot;Subfolder: tabellen/&quot;]
-    Root --&gt; Map3[&quot;Subfolder: stappenplannen/&quot;]
+    Root --&gt; Map1[&quot;Subfolder: concepts/&quot;]
+    Root --&gt; Map2[&quot;Subfolder: tables/&quot;]
+    Root --&gt; Map3[&quot;Subfolder: playbooks/&quot;]
 
-    Map1 --&gt; B1[&quot;omzet.md (Current, checked by Sanne)&quot;]
-    Map1 --&gt; B2[&quot;omzet-oud.md (Outdated -&gt; points to omzet.md)&quot;]
-    Map2 --&gt; T1[&quot;klanten.md (Which columns does it contain?)&quot;]
+    Map1 --&gt; B1[&quot;revenue.md (Current, checked by Sanne)&quot;]
+    Map1 --&gt; B2[&quot;revenue-old.md (Outdated -&gt; points to revenue.md)&quot;]
+    Map2 --&gt; T1[&quot;customers.md (Which columns does it contain?)&quot;]
 
     B1 -- &quot;Clickable reference in the text&quot; --&gt; T1
     B2 -- &quot;Signpost in the label&quot; --&gt; B1</code></pre>
 <ol type="1">
 <li><strong>The table of contents (<a href="../index.html">index.md</a>):</strong> Sits at the front of the root folder (and in every subfolder). A human or AI first reads this short table of contents and then opens only the two or three files needed for the question.</li>
 <li><strong>The change log (<a href="../log.md">log.md</a>):</strong> A chronological overview so you can see at a glance which topics have recently been added or declared outdated.</li>
-<li><strong>Mutual references form a knowledge network:</strong> Because files point to each other with ordinary clickable links (<em>"We get the monthly revenue from the overview <code>klanten.md</code>"</em>), a coherent web of knowledge arises automatically that you can also view visually as a map in <a href="../viz.html">viz.html</a>.</li>
+<li><strong>Mutual references form a knowledge network:</strong> Because files point to each other with ordinary clickable links (<em>"We get the monthly revenue from the overview <code>customers.md</code>"</em>), a coherent web of knowledge arises automatically that you can also view visually as a map in <a href="../viz.html">viz.html</a>.</li>
 </ol>
 <hr />
 <h2 id="part-5-summary--quick-check">Part 5: Summary &amp; Quick Check</h2>
@@ -326,7 +326,7 @@
 </section>
 
   </article>
-  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="00-opruimen-ontdubbelen-en-structureren.html">← Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure</a><a href="02-bundles-concepts-and-frontmatter.html">Lesson 2: Bundles, concepts and the label at the top →</a></nav>
+  <nav class="lesson-nav" aria-label="Lesson navigation"><a href="00-cleanup-deduplicate-and-structure.html">← Introduction: The Great Cleanup — First Tidy Up, Deduplicate and Structure</a><a href="02-bundles-concepts-and-frontmatter.html">Lesson 2: Bundles, concepts and the label at the top →</a></nav>
   <footer class="page-footer">
     <a href="/en/references/lessons/course-overview.html">← Back to the course overview</a>
     <span class="source-note"><a href="01-why-okf-and-architecture.md">View the source (Markdown)</a></span>

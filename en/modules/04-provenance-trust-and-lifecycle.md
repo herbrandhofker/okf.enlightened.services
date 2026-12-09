@@ -42,13 +42,13 @@ That's why you put a list of **sources** at the top of the file:
 
 ```yaml
 sources:
-  - id: omzetbeleid
-    resource: https://wiki.novapay.example/finance/omzetregels
-    title: NovaPay Omzetbeleid v4
+  - id: revenue-policy
+    resource: https://wiki.novapay.example/finance/revenue-rules
+    title: NovaPay Revenue Policy v4
     author: "team:finance"
   - id: mrr-dashboard
     resource: https://bi.novapay.example/dashboards/mrr
-    title: Directie-dashboard MRR
+    title: Executive dashboard MRR
     author: "team:revops"
     usage_count: 4200
 ```
@@ -64,10 +64,10 @@ Why those extra details? Because they let you see whether a source is still aliv
 You can even indicate per sentence where the information comes from:
 
 ```markdown
-The normalized MRR excludes one-off onboarding costs and VAT,[^omzetbeleid] and matches the figure on the management dashboard.[^mrr-dashboard]
+The normalized MRR excludes one-off onboarding costs and VAT,[^revenue-policy] and matches the figure on the management dashboard.[^mrr-dashboard]
 
-[^omzetbeleid]: NovaPay Omzetbeleid v4
-[^mrr-dashboard]: Directie-dashboard MRR
+[^revenue-policy]: NovaPay Revenue Policy v4
+[^mrr-dashboard]: Executive dashboard MRR
 ```
 
 Use the **`id`** of the source for this, not a number like `[^1]`. Why? Because an AI regularly rewrites texts and moves sources around. A number then suddenly points to the wrong source; a fixed name keeps working.
@@ -82,7 +82,7 @@ This is the heart of trust in OKF. A file keeps two things separate:
 - **`verified`** — who afterwards checked that the text is correct.
 
 ```yaml
-generated: { by: "ai-hulp/versie-4", at: "2026-11-20T14:00:00Z" }
+generated: { by: "ai-helper/version-4", at: "2026-11-20T14:00:00Z" }
 verified:
   - { by: "process:nightly-check", at: "2026-11-21T02:00:00Z" }
   - { by: "human:alice", at: "2026-11-22T09:30:00Z" }
@@ -94,12 +94,12 @@ Behind `by` you always state **who** did it, in a fixed form:
 | :--- | :--- | :--- |
 | `human:name` | A real person | `human:alice` |
 | `team:name` | A team | `team:finance` |
-| `process:name` | An automatic check | `process:nachtcontrole` |
-| `tool/version` | An AI helper or script | `ai-hulp/versie-4` |
+| `process:name` | An automatic check | `process:nightly-check` |
+| `tool/version` | An AI helper or script | `ai-helper/version-4` |
 
 Only `human:` counts as a **human** check. A team name or an automatic script is useful, but it is not a person who read the text.
 
-`human:`, `team:` and `process:` are **fixed actor forms**. The name before the slash—such as `ai-hulp` in `ai-hulp/versie-4`—is free: that is simply the name of your tool or model.
+`human:`, `team:` and `process:` are **fixed actor forms**. The name before the slash—such as `ai-helper` in `ai-helper/version-4`—is free: that is simply the name of your tool or model.
 
 ### The smart safety brake
 

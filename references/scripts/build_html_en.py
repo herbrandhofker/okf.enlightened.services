@@ -32,6 +32,13 @@ CORE_PAGES = [
     ("/en/privacy.html", "0.3", "yearly"),
 ]
 
+# English lesson slugs that differ from the Dutch source filename. Used for the
+# hreflang alternate and the language switch, so those keep pointing at the
+# matching Dutch page instead of a nonexistent English-style Dutch URL.
+NL_SLUG = {
+    "modules/00-cleanup-deduplicate-and-structure.md": "modules/00-opruimen-ontdubbelen-en-structureren.md",
+}
+
 CLOUDFLARE_BEACON = """<!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
 <!-- End Cloudflare Web Analytics -->"""
@@ -386,8 +393,8 @@ def build_page(rel: str, title: str, description: str, meta: dict, body_html: st
         '<a href="/en/references/lessons/course-overview.html">Course overview</a> / '
         f'<span>{html.escape(title)}</span>'
     )
-    nl_canonical = canonical.replace("/en/", "/", 1) if "/en/" in canonical else canonical
-    nl_page = nl_canonical[:-5] + ".html" if nl_canonical.endswith(".md") else nl_canonical
+    nl_canonical = f"{BASE}/{NL_SLUG.get(rel, rel)[:-3]}.html"
+    nl_page = nl_canonical
     return PAGE_TEMPLATE.substitute(
         title=html.escape(title),
         description=html.escape(description, quote=True),

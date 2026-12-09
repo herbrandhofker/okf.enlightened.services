@@ -45,7 +45,9 @@ python3 references/scripts/visualize_bundle.py . --out viz.html
 python3 references/scripts/build_html.py
 ```
 
-> **Tip:** When you run `validate.py .`, you will see **0 errors** and **1 expected `W120` warning** pointing at `README.md` (`not a concept: the file has no frontmatter`). You will explore why validators emit `W120` while consumers silently skip `README.md` in [Module 2](modules/02-bundles-concepts-and-frontmatter.md) and [Module 7](modules/07-validation-tooling-and-knowledge-ci.md).
+> **Tip:** When you run `validate.py .`, you will see **0 errors**, **1 expected `W120` warning** pointing at `README.md` (`not a concept: the file has no frontmatter`), and **2 expected `I201` info findings** for the intentionally stale churn-rate showcase in both editions. You will explore why validators emit `W120` while consumers silently skip `README.md` in [Module 2](modules/02-bundles-concepts-and-frontmatter.md) and [Module 7](modules/07-validation-tooling-and-knowledge-ci.md).
+>
+> The English edition under [`/en/`](en/) is a translated branch of the **same** bundle, not a second bundle. Its `en/index.md` is therefore a subdirectory index without frontmatter, and `/`-rooted paths in the English concepts resolve to the shared tooling at the bundle root.
 
 > **Nieuw hier?** Start met de [introductie](index.html).
 >

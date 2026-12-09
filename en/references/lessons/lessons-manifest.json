@@ -13,7 +13,7 @@
           "prompt": "Inventory the folder I give you. Point out the three biggest problems: old baggage, duplicate versions and messy file names. For each problem, give two concrete example files.",
           "cards": [
             {
-              "id": "l0-c-oud",
+              "id": "l0-c-old",
               "badge": "Problem 1",
               "badgeTone": "red",
               "title": "Old Baggage Stays Behind",
@@ -23,24 +23,24 @@
               "prompt": "AI: find old, unused files. Point out which ones do not need to come to my new knowledge base. Look at the last modification date and the content. Do not delete anything yet; give the file name and the reason for each file."
             },
             {
-              "id": "l0-c-dubbel",
+              "id": "l0-c-duplicate",
               "badge": "Problem 2",
               "badgeTone": "amber",
               "title": "Several Nearly Identical Versions",
-              "summary": "Omzet_v2, Omzet_DEFINITIEF and Omzet_Sanne_nieuwste(1) contradict each other.",
+              "summary": "Revenue_v2, Revenue_FINAL and Revenue_Sanne_newest(1) contradict each other.",
               "detailTitle": "One Topic = One Place (Single Source of Truth)",
               "detailBody": "An AI cannot choose between the Word document and Sanne's email on its own. Check once with the owner what is correct today, merge everything into one truth and refer onwards with clickable links.",
               "prompt": "Point out duplicate or nearly duplicate documents and propose one definitive version per topic. Compare the content and give the differences and your recommendation for each group."
             },
             {
-              "id": "l0-c-naam",
+              "id": "l0-c-name",
               "badge": "Problem 3",
               "badgeTone": "blue",
               "title": "Messy File Names",
-              "summary": "Words like 'nieuw', 'definitief' and '(1)' in file names go out of date straight away.",
+              "summary": "Words like 'new', 'final' and '(1)' in file names go out of date straight away.",
               "detailTitle": "Timeless Names & a Calm Filing Cabinet",
-              "detailBody": "Use lowercase letters with hyphens, such as maandelijkse-omzet.md, in 3 to 5 clear top-level folders. Never put 'nieuw' or 'v3' in a file name: klanten-nieuw.md will be out of date in two years' time anyway!",
-              "prompt": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
+              "detailBody": "Use lowercase letters with hyphens, such as monthly-revenue.md, in 3 to 5 clear top-level folders. Never put 'new' or 'v3' in a file name: customers-new.md will be out of date in two years' time anyway!",
+              "prompt": "Suggest timeless file names without 'new', 'final' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
             }
           ]
         },
@@ -52,27 +52,27 @@
           "codeInspector": {
             "lines": [
               {
-                "text": "Gedeelde-Map/                               # Step 1: Inventory",
+                "text": "Shared-Drive/                               # Step 1: Inventory",
                 "grp": "l0-s1"
               },
               {
-                "text": "├── Aantekeningen_overleg_maart_2021.txt    # ❌ Step 2: Outdated -> leave it out!",
+                "text": "├── Meeting_notes_March_2021.txt    # ❌ Step 2: Outdated -> leave it out!",
                 "grp": "l0-s2"
               },
               {
-                "text": "├── Klantenlijst_2022_OUD.xlsx              # ❌ Step 2: Dead archive -> leave it out!",
+                "text": "├── Customer_list_2022_OLD.xlsx              # ❌ Step 2: Dead archive -> leave it out!",
                 "grp": "l0-s2"
               },
               {
-                "text": "├── Uitleg_Omzet_v2.docx                    # ⚠️ Step 3: 3 versions -> 1 truth!",
+                "text": "├── Revenue_explanation_v2.docx                    # ⚠️ Step 3: 3 versions -> 1 truth!",
                 "grp": "l0-s3"
               },
               {
-                "text": "├── Uitleg_Omzet_v2_DEFINITIEF.docx         # ⚠️ Step 3: Agree with Sanne",
+                "text": "├── Revenue_explanation_v2_FINAL.docx         # ⚠️ Step 3: Agree with Sanne",
                 "grp": "l0-s3"
               },
               {
-                "text": "└── Uitleg_Omzet_Sanne_nieuwste(1).docx     # ⚠️ Step 3: One topic = one place",
+                "text": "└── Revenue_explanation_Sanne_newest(1).docx     # ⚠️ Step 3: One topic = one place",
                 "grp": "l0-s3"
               },
               {
@@ -80,19 +80,19 @@
                 "grp": ""
               },
               {
-                "text": "kennisbank/                                 # Step 4: Calm filing cabinet in .md!",
+                "text": "knowledge-base/                                 # Step 4: Calm filing cabinet in .md!",
                 "grp": "l0-s4"
               },
               {
-                "text": "├── begrippen/maandelijkse-omzet.md         # ✅ Timeless name, 1 topic",
+                "text": "├── concepts/monthly-revenue.md         # ✅ Timeless name, 1 topic",
                 "grp": "l0-s4"
               },
               {
-                "text": "├── tabellen/klanten.md                     # ✅ Recognisable top-level folder",
+                "text": "├── tables/customers.md                     # ✅ Recognisable top-level folder",
                 "grp": "l0-s4"
               },
               {
-                "text": "└── stappenplannen/nieuwe-klant.md          # ✅ Plain text for people & AI",
+                "text": "└── playbooks/new-customer.md          # ✅ Plain text for people & AI",
                 "grp": "l0-s4"
               }
             ],
@@ -119,7 +119,7 @@
                 "id": "l0-s4",
                 "label": "Step 4: Structure calmly in .md",
                 "note": "Create 3 to 5 top-level folders by type, put one topic per file and choose clean names without version numbers—ready to stick the OKF label on in Lesson 1!",
-                "prompt": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
+                "prompt": "Suggest timeless file names without 'new', 'final' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
               }
             ]
           }
@@ -133,13 +133,13 @@
             {
               "id": "l0-tab-before",
               "label": "❌ Before the introduction: Maze on the Network Drive",
-              "code": "Gedeelde-Map/\n├── Klantenlijst_2022_OUD.xlsx\n├── Uitleg_Omzet_v2.docx\n├── Uitleg_Omzet_v2_DEFINITIEF.docx\n├── Uitleg_Omzet_Sanne_nieuwste(1).docx\n├── Kopie van Werkinstructie_Facturen.pdf\n├── Aantekeningen_overleg_maart_2021.txt\n└── Diverse_losse_notities/\n\nResult: an AI cannot see that 'DEFINITIEF' is older than 'Sanne_nieuwste(1)',\nand uses the 2021 meeting notes as if they still applied today.",
+              "code": "Shared-Drive/\n├── Customer_list_2022_OLD.xlsx\n├── Revenue_explanation_v2.docx\n├── Revenue_explanation_v2_FINAL.docx\n├── Revenue_explanation_Sanne_newest(1).docx\n├── Copy of Invoice_work_instructions.pdf\n├── Meeting_notes_March_2021.txt\n└── Misc_loose_notes/\n\nResult: an AI cannot see that 'FINAL' is older than 'Sanne_newest(1)',\nand uses the 2021 meeting notes as if they still applied today.",
               "note": "An AI cannot sniff out the difference between outdated and current copies when everything is mixed together in one messy folder."
             },
             {
               "id": "l0-tab-after",
               "label": "✅ After the introduction: Clean Filing Cabinet (Ready for Lesson 1!)",
-              "code": "kennisbank/\n├── begrippen/\n│   ├── maandelijkse-omzet.md       (1 clear explanation, agreed with Sanne)\n│   └── actieve-klant.md            (1 timeless file name)\n├── tabellen/\n│   └── klanten.md                  (fixed place, no copies)\n└── stappenplannen/\n    └── facturen-opstellen.md       (links to klanten.md)\n\nResult: 50% of the gain is already in! In Lesson 1 we stick the OKF label\non these clean files so they stay clean in six months' time too.",
+              "code": "knowledge-base/\n├── concepts/\n│   ├── monthly-revenue.md       (1 clear explanation, agreed with Sanne)\n│   └── active-customer.md            (1 timeless file name)\n├── tables/\n│   └── customers.md                  (fixed place, no copies)\n└── playbooks/\n    └── create-invoices.md       (links to customers.md)\n\nResult: 50% of the gain is already in! In Lesson 1 we stick the OKF label\non these clean files so they stay clean in six months' time too.",
               "note": "With clean plain text (.md), one topic per file and clear top-level folders, you roll out the perfect red carpet for OKF."
             }
           ]
@@ -160,7 +160,7 @@
               "detailBody": "A new colleague or AI reads the table of contents first and opens only what is needed. Even with hundreds of files, your knowledge base stays calm and predictable."
             },
             {
-              "id": "l0-okf-bron",
+              "id": "l0-okf-source",
               "badge": "Help 2",
               "badgeTone": "green",
               "title": "Sources Stay Visible",
@@ -186,7 +186,7 @@
           "prompt": "Check that my source data remains unchanged and only add a knowledge layer on top of the existing folders. Do not make copies and do not change source files; only add .md knowledge cards and refer to the originals.",
           "cards": [
             {
-              "id": "l0-bron-blijft",
+              "id": "l0-source-stays",
               "badge": "Principle 1",
               "badgeTone": "blue",
               "title": "Nothing Gets Moved",
@@ -195,7 +195,7 @@
               "detailBody": "OKF does not move, rename or delete source files. The source remains in charge of the content; OKF only describes what knowledge it contains."
             },
             {
-              "id": "l0-bron-werk",
+              "id": "l0-source-work",
               "badge": "Principle 2",
               "badgeTone": "green",
               "title": "You Work as Usual",
@@ -204,7 +204,7 @@
               "detailBody": "Deleting an email, creating a case file or updating a spreadsheet works exactly as always. OKF does not come in between and changes nothing about your source data."
             },
             {
-              "id": "l0-bron-ai",
+              "id": "l0-source-ai",
               "badge": "Principle 3",
               "badgeTone": "amber",
               "title": "Knowledge Accessible to AI",
@@ -221,7 +221,7 @@
           "prompt": "Carry out the four AI tasks: inventory, clean up old data, deduplicate and improve file names. Make a backup first, work step by step and ask permission before you delete anything.",
           "cards": [
             {
-              "id": "l0-ai-inventaris",
+              "id": "l0-ai-inventory",
               "badge": "AI 1",
               "badgeTone": "blue",
               "title": "Inventory",
@@ -230,7 +230,7 @@
               "detailBody": "Go through all the files in this folder and create an overview of topic, type, last modification and possible duplicates. Return the result as a table with one row per file."
             },
             {
-              "id": "l0-ai-oud",
+              "id": "l0-ai-old",
               "badge": "AI 2",
               "badgeTone": "red",
               "title": "Clean up old, unused data",
@@ -239,7 +239,7 @@
               "detailBody": "Point out files that are demonstrably outdated or no longer used, and suggest which ones not to bring to the new knowledge base. Do not delete anything; give the reason for each file and ask for confirmation."
             },
             {
-              "id": "l0-ai-dubbel",
+              "id": "l0-ai-duplicate",
               "badge": "AI 3",
               "badgeTone": "amber",
               "title": "Deduplicate",
@@ -248,13 +248,13 @@
               "detailBody": "Point out duplicate or nearly duplicate documents and propose one definitive version per topic. Compare the content and give the differences and your recommendation for each group."
             },
             {
-              "id": "l0-ai-namen",
+              "id": "l0-ai-names",
               "badge": "AI 4",
               "badgeTone": "green",
               "title": "Improve file names",
-              "summary": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name.",
+              "summary": "Suggest timeless file names without 'new', 'final' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name.",
               "detailTitle": "Prompt",
-              "detailBody": "Suggest timeless file names without 'nieuw', 'definitief' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
+              "detailBody": "Suggest timeless file names without 'new', 'final' or version numbers. Use lowercase letters and hyphens. Give a table with the old name and the new name."
             }
           ]
         },
@@ -285,7 +285,7 @@
               "options": [
                 {
                   "id": "l0-q2-a",
-                  "text": "You check with the subject-matter owner what is correct today, merge it into one file (actieve-klant.md) and throw away the duplicate versions.",
+                  "text": "You check with the subject-matter owner what is correct today, merge it into one file (active-customer.md) and throw away the duplicate versions.",
                   "correct": true
                 },
                 {
@@ -297,7 +297,7 @@
               "feedback": "Absolutely right! One topic = one place (Single Source of Truth)."
             },
             {
-              "q": "3. Why is 'omzet-definitief-v3.md' an awkward file name?",
+              "q": "3. Why is 'revenue-final-v3.md' an awkward file name?",
               "options": [
                 {
                   "id": "l0-q3-a",
@@ -306,7 +306,7 @@
                 },
                 {
                   "id": "l0-q3-b",
-                  "text": "Because version numbers and words like 'definitief' go out of date and invite copies (v4, v5); rather use one timeless name such as maandelijkse-omzet.md.",
+                  "text": "Because version numbers and words like 'final' go out of date and invite copies (v4, v5); rather use one timeless name such as monthly-revenue.md.",
                   "correct": true
                 }
               ],
@@ -334,21 +334,21 @@
       "steps": [
         {
           "badge": "INTRODUCTION · STEP 1/10",
-          "click": "#l0-c-oud",
+          "click": "#l0-c-old",
           "hud": "<strong>Introduction: The Great Clean-Up</strong>! Before you stick on OKF labels, tidy up first—otherwise you only have neat labels on old mess.",
           "voice": "AI can help with a big clean-up! If you put neat OKF labels on a messy pile of old and duplicate files, you still have a mess, only now with a neat label on it. That is why we always start by leaving out old, outdated baggage."
         },
         {
           "badge": "INTRODUCTION · STEP 2/10",
-          "click": "#l0-c-dubbel",
-          "hud": "<strong>Problem 2:</strong> Several nearly identical versions such as <code>DEFINITIEF</code> and <code>Sanne_nieuwste(1)</code>. One topic belongs in <strong>one place</strong>!",
+          "click": "#l0-c-duplicate",
+          "hud": "<strong>Problem 2:</strong> Several nearly identical versions such as <code>FINAL</code> and <code>Sanne_newest(1)</code>. One topic belongs in <strong>one place</strong>!",
           "voice": "The second big problem is duplicate and contradictory versions. An AI cannot decide for you whether the old Word document or Sanne's email is correct. Check it once, merge everything into one clear truth and avoid duplication. This is something you need when starting with OKF. After that, AI keeps your data tidy."
         },
         {
           "badge": "INTRODUCTION · STEP 3/10",
-          "click": "#l0-c-naam",
-          "hud": "<strong>Problem 3:</strong> Avoid words like <code>nieuw</code>, <code>definitief</code> or <code>v3</code> in file names—choose one timeless name such as <code>maandelijkse-omzet.md</code>.",
-          "voice": "And third: give files clean, timeless names with lowercase letters and hyphens. Never put words like 'nieuw' or 'definitief' in a file name, because it will not stay new and it will not stay final."
+          "click": "#l0-c-name",
+          "hud": "<strong>Problem 3:</strong> Avoid words like <code>new</code>, <code>final</code> or <code>v3</code> in file names—choose one timeless name such as <code>monthly-revenue.md</code>.",
+          "voice": "And third: give files clean, timeless names with lowercase letters and hyphens. Never put words like 'new' or 'final' in a file name, because it will not stay new and it will not stay final."
         },
         {
           "badge": "INTRODUCTION · STEP 4/10",
@@ -384,7 +384,7 @@
           "badge": "INTRODUCTION · STEP 8/10",
           "click": "#nav-4",
           "extraClicks": [
-            "#l0-okf-bron"
+            "#l0-okf-source"
           ],
           "hud": "<strong>Where OKF helps:</strong> not only as a label added afterwards—OKF keeps your table of contents, sources and internal links tidy, even when you connect emails, case files and people to each other.",
           "voice": "And this is where OKF comes in. OKF is not just a label that you stick on a clean folder afterwards. It also helps you maintain that clean-up: one table of contents, one change log, one topic per file and ordinary links between case files, people and your email archive. You do not have to copy a mailbox with tens of thousands of messages; you refer to it and record where the information comes from and whether it is still current."
@@ -393,7 +393,7 @@
           "badge": "INTRODUCTION · STEP 9/10",
           "click": "#nav-5",
           "extraClicks": [
-            "#l0-bron-ai"
+            "#l0-source-ai"
           ],
           "hud": "<strong>Source data stays yours:</strong> OKF moves or deletes nothing. You just work in your own programs; on top of that, OKF explains what knowledge exists and makes it easily accessible to AI.",
           "voice": "And this is important: OKF does not touch your source data. Your emails, case files and spreadsheets stay exactly where they are. You add new files or delete them as you are used to, in your own programs. On top of that, OKF adds a knowledge layer: it describes what knowledge the sources contain, where you can find it and how reliable it is. That makes the knowledge easily accessible to AI, while the source data itself remains untouched."
@@ -421,7 +421,7 @@
         {
           "nav": "1. Four Lists",
           "heading": "Imagine: \"How many paying customers did we have last month?\"",
-          "intro": "You look at your team's computer—or let a smart AI assistant look with you—and you see four files: klanten, klanten_nieuw, klanten_oud and klanten_definitief. Which one is correct? Click on the three ways organisations store such knowledge.",
+          "intro": "You look at your team's computer—or let a smart AI assistant look with you—and you see four files: customers, customers_new, customers_old and customers_final. Which one is correct? Click on the three ways organisations store such knowledge.",
           "cards": [
             {
               "id": "l1-tool",
@@ -475,11 +475,11 @@
                 "grp": "l1-q4"
               },
               {
-                "text": "# superseded_by: /omzet-nieuw.md      # Signpost if there is a new version!",
+                "text": "# superseded_by: /revenue-new.md      # Signpost if there is a new version!",
                 "grp": "l1-q4"
               },
               {
-                "text": "generated: { by: \"ai-hulp/versie-4\", at: \"2026-12-01T09:00:00Z\" }",
+                "text": "generated: { by: \"ai-helper/version-4\", at: \"2026-12-01T09:00:00Z\" }",
                 "grp": "l1-q2"
               },
               {
@@ -495,11 +495,11 @@
                 "grp": "l1-q1"
               },
               {
-                "text": "  - id: handboek-admin",
+                "text": "  - id: admin-handbook",
                 "grp": "l1-q1"
               },
               {
-                "text": "    resource: https://intranet.voorbeeld.nl/omzetregels",
+                "text": "    resource: https://intranet.example.com/revenue-rules",
                 "grp": "l1-q1"
               },
               {
@@ -556,7 +556,7 @@
             {
               "id": "l1-case-bad",
               "label": "❌ Without a Label: The AI Starts Guessing",
-              "code": "1. The AI searches for the word 'omzet' and accidentally picks up an old text file from last year.\n2. From that bare text you cannot tell that the old agreement was replaced long ago.\n3. The AI makes up a sum of its own and accidentally counts free trial customers.\n\n--> The AI's answer: \"€ 17,099\" (it sounds very confident, but it is € 2,249 off!)",
+              "code": "1. The AI searches for the word 'revenue' and accidentally picks up an old text file from last year.\n2. From that bare text you cannot tell that the old agreement was replaced long ago.\n3. The AI makes up a sum of its own and accidentally counts free trial customers.\n\n--> The AI's answer: \"€ 17,099\" (it sounds very confident, but it is € 2,249 off!)",
               "note": "Without labels, an AI assistant often sounds very convincing, while it leans on outdated information or its own guesswork."
             },
             {
@@ -677,11 +677,11 @@
         {
           "nav": "1. The Folder Structure",
           "heading": "Where Are the Files? The Folder Structure of a Bundle",
-          "intro": "This is the folder structure of a bundle—the package containing all your knowledge. The root folder is the bundle; the knowledge files inside it are concepts. The name kennisbank/ is just an example, and subfolders may have their own subfolders again. Click the parts—or the colored index.md and log.md—for an explanation:",
+          "intro": "This is the folder structure of a bundle—the package containing all your knowledge. The root folder is the bundle; the knowledge files inside it are concepts. The name knowledge-base/ is just an example, and subfolders may have their own subfolders again. Click the parts—or the colored index.md and log.md—for an explanation:",
           "codeInspector": {
             "lines": [
               {
-                "text": "kennisbank/                         # the bundle (root folder)",
+                "text": "knowledge-base/                         # the bundle (root folder)",
                 "grp": "l2-dir-root"
               },
               {
@@ -693,39 +693,39 @@
                 "grp": "l2-dir-root"
               },
               {
-                "text": "├── tabellen/",
-                "grp": "l2-dir-soort"
+                "text": "├── tables/",
+                "grp": "l2-dir-type"
               },
               {
                 "text": "│   ├── index.md                    # table of contents of this folder",
                 "grp": "l2-dir-sub"
               },
               {
-                "text": "│   └── klantabonnementen.md        # one concept (table)",
+                "text": "│   └── customer-subscriptions.md        # one concept (table)",
                 "grp": "l2-dir-concept"
               },
               {
-                "text": "├── metrieken/",
-                "grp": "l2-dir-soort"
+                "text": "├── metrics/",
+                "grp": "l2-dir-type"
               },
               {
                 "text": "│   ├── index.md",
                 "grp": "l2-dir-sub"
               },
               {
-                "text": "│   └── maandelijkse-omzet.md       # one concept (metric)",
+                "text": "│   └── monthly-revenue.md       # one concept (metric)",
                 "grp": "l2-dir-concept"
               },
               {
-                "text": "└── stappenplannen/",
-                "grp": "l2-dir-soort"
+                "text": "└── playbooks/",
+                "grp": "l2-dir-type"
               },
               {
                 "text": "    ├── index.md",
                 "grp": "l2-dir-sub"
               },
               {
-                "text": "    └── nieuwe-klant-aanmelden.md  # one concept (playbook)",
+                "text": "    └── new-customer-onboarding.md  # one concept (playbook)",
                 "grp": "l2-dir-concept"
               }
             ],
@@ -738,12 +738,12 @@
               {
                 "id": "l2-dir-sub",
                 "label": "Subfolders by topic",
-                "note": "Group knowledge into three to five recognizable folders, such as tabellen/, metrieken/ and stappenplannen/. A subfolder preferably has its own index.md—it is not required—and may have its own subfolders again; the same rules apply at every level."
+                "note": "Group knowledge into three to five recognizable folders, such as tables/, metrics/ and playbooks/. A subfolder preferably has its own index.md—it is not required—and may have its own subfolders again; the same rules apply at every level."
               },
               {
-                "id": "l2-dir-soort",
+                "id": "l2-dir-type",
                 "label": "What goes where?",
-                "note": "tabellen/ contains table definitions (example type: Table), metrieken/ KPI definitions (Metric)—KPI stands for key performance indicator: an important measurable number—and stappenplannen/ procedures (Playbook). Those type names are not reserved words: OKF has no fixed list of types. Choose one set—Dutch or English—and keep it consistent. Only Attested Computation has a fixed meaning."
+                "note": "tables/ contains table definitions (example type: Table), metrics/ KPI definitions (Metric)—KPI stands for key performance indicator: an important measurable number—and playbooks/ procedures (Playbook). Those type names are not reserved words: OKF has no fixed list of types. Choose one set—Dutch or English—and keep it consistent. Only Attested Computation has a fixed meaning."
               },
               {
                 "id": "l2-dir-concept",
@@ -777,7 +777,7 @@
               "detailBody": "A concept describes one thing: a table, a metric, a person or a playbook. Several concepts together make up the bundle."
             },
             {
-              "id": "l2-b-bundel",
+              "id": "l2-b-bundle",
               "badge": "The folder",
               "badgeTone": "green",
               "title": "Bundle",
@@ -808,7 +808,7 @@
             {
               "id": "l2-ex-table",
               "label": "Example 1: Table",
-              "code": "---\ntype: Table\ntitle: Customer Subscriptions\ndescription: One row per customer subscription.\n---\n\n# Schema\n\n| Column | Meaning |\n| :--- | :--- |\n| klant_id | Unique customer |\n| bedrag | Monthly amount in euros |",
+              "code": "---\ntype: Table\ntitle: Customer Subscriptions\ndescription: One row per customer subscription.\n---\n\n# Schema\n\n| Column | Meaning |\n| :--- | :--- |\n| customer_id | Unique customer |\n| amount | Monthly amount in euros |",
               "note": "The label sits between the dashes; the table is below it. This is one table concept in the bundle."
             },
             {
@@ -873,7 +873,7 @@
               "summary": "Files that are not .md, for example a Python script or an image.",
               "detailTitle": "Linkable, but not a knowledge card",
               "detailBody": "You can reference such a file from a knowledge card, but OKF does not read it as knowledge. Hidden system folders do not count at all.",
-              "example": "-- mrr.sql\nSELECT SUM(bedrag)\nFROM abonnementen;"
+              "example": "-- mrr.sql\nSELECT SUM(amount)\nFROM subscriptions;"
             },
             {
               "id": "l2-f-concept",
@@ -961,7 +961,7 @@
                 },
                 {
                   "id": "l2-q2-b",
-                  "text": "tabellen/klantabonnementen.md with type: Table.",
+                  "text": "tables/customer-subscriptions.md with type: Table.",
                   "correct": true
                 },
                 {
@@ -1031,7 +1031,7 @@
             "#l2-dir-sub"
           ],
           "hud": "<strong>We start with the folder:</strong> one root folder (the bundle), subfolders by topic, and one concept per <code>.md</code> file.",
-          "voice": "Lesson two. We start with the folder structure. A bundle is an ordinary folder with subfolders. The name kennisbank is just an example; you can choose a name yourself. At the top are index dot M D for the table of contents and log dot M D for the change log. Below that you create a few recognizable folders, for example tabellen, metrieken and stappenplannen. tabellen holds table definitions, metrieken holds the KPIs, and stappenplannen holds the fixed procedures. Each subfolder can have its own index dot M D—not required, but recommended—and next to it the knowledge files themselves, such as klantabonnementen dot M D. The structure is hierarchical: a subfolder may have its own subfolders again, with an index at every level. Every file with a label is one concept. Keep it manageable: two or three levels is usually enough."
+          "voice": "Lesson two. We start with the folder structure. A bundle is an ordinary folder with subfolders. The name knowledge-base is just an example; you can choose a name yourself. At the top are index dot M D for the table of contents and log dot M D for the change log. Below that you create a few recognizable folders, for example tables, metrics and playbooks. tables holds table definitions, metrics holds the KPIs, and playbooks holds the fixed procedures. Each subfolder can have its own index dot M D—not required, but recommended—and next to it the knowledge files themselves, such as customer-subscriptions dot M D. The structure is hierarchical: a subfolder may have its own subfolders again, with an index at every level. Every file with a label is one concept. Keep it manageable: two or three levels is usually enough."
         },
         {
           "badge": "LESSON 2 · STEP 2/12",
@@ -1146,7 +1146,7 @@
               "summary": "For example superseded_by, sources or computation.",
               "detailTitle": "The label creates connections too",
               "detailBody": "A reference such as superseded_by or sources[].resource points to another file. That automatically creates an arrow in the knowledge network.",
-              "example": "---\ntype: Metric\ntitle: Old MRR\nstatus: deprecated\nsuperseded_by: /showcase/metrics/mrr.md\nsources:\n  - id: abonnementen\n    resource: /showcase/tables/subscriptions.md\n---"
+              "example": "---\ntype: Metric\ntitle: Old MRR\nstatus: deprecated\nsuperseded_by: /showcase/metrics/mrr.md\nsources:\n  - id: subscriptions\n    resource: /showcase/tables/subscriptions.md\n---"
             },
             {
               "id": "l3-no-wiki",
@@ -1168,7 +1168,7 @@
             {
               "id": "l3-res-ext",
               "label": "1. External link",
-              "code": "https://wiki.novapay.example/omzetregels",
+              "code": "https://wiki.novapay.example/revenue-rules",
               "note": "Starts with https:, s3: or another scheme. This is an address outside the bundle; OKF never reads it from your disk."
             },
             {
@@ -1351,14 +1351,14 @@
             {
               "id": "l4-actors",
               "label": "1. Who is who? The four actor forms",
-              "code": "human:alice            → a person\nteam:finance           → a team\nprocess:nachtcontrole  → an automated check\nai-hulp/versie-4       → an AI or script",
-              "note": "<ol><li><b><code>human:name</code></b> — a real person. Only this counts as <b>human-reviewed</b>.</li><li><b><code>team:name</code></b> — a team. Useful, but not a person who signs off; counts as <b>machine-confirmed</b>.</li><li><b><code>process:name</code></b> — an automated check; also machine-confirmed.</li><li><b><code>tool/version</code></b> — an AI or script; machine-confirmed.</li></ol><p>Why? A team name does not record which person actually reviewed the text.</p><p><b>Fixed or free?</b> <code>human:</code>, <code>team:</code> and <code>process:</code> are fixed actor forms. The name before the slash—such as <code>ai-hulp</code>—is free: it is simply the name of your tool or model.</p><p><b>Click on a form for an explanation and an example:</b></p><div class=\"actor-chips\"><button type=\"button\" class=\"tok tok-human\" data-tok=\"human\">human:name</button><button type=\"button\" class=\"tok tok-team\" data-tok=\"team\">team:name</button><button type=\"button\" class=\"tok tok-process\" data-tok=\"process\">process:name</button><button type=\"button\" class=\"tok tok-tool\" data-tok=\"tool\">ai-hulp/versie-4</button></div>"
+              "code": "human:alice            → a person\nteam:finance           → a team\nprocess:nightly-check  → an automated check\nai-helper/version-4       → an AI or script",
+              "note": "<ol><li><b><code>human:name</code></b> — a real person. Only this counts as <b>human-reviewed</b>.</li><li><b><code>team:name</code></b> — a team. Useful, but not a person who signs off; counts as <b>machine-confirmed</b>.</li><li><b><code>process:name</code></b> — an automated check; also machine-confirmed.</li><li><b><code>tool/version</code></b> — an AI or script; machine-confirmed.</li></ol><p>Why? A team name does not record which person actually reviewed the text.</p><p><b>Fixed or free?</b> <code>human:</code>, <code>team:</code> and <code>process:</code> are fixed actor forms. The name before the slash—such as <code>ai-helper</code>—is free: it is simply the name of your tool or model.</p><p><b>Click on a form for an explanation and an example:</b></p><div class=\"actor-chips\"><button type=\"button\" class=\"tok tok-human\" data-tok=\"human\">human:name</button><button type=\"button\" class=\"tok tok-team\" data-tok=\"team\">team:name</button><button type=\"button\" class=\"tok tok-process\" data-tok=\"process\">process:name</button><button type=\"button\" class=\"tok tok-tool\" data-tok=\"tool\">ai-helper/version-4</button></div>"
             },
             {
               "id": "l4-prov-good",
               "label": "2. Sources and footnotes",
-              "code": "---\nsources:\n  - id: omzetbeleid\n    resource: https://wiki.novapay.example/omzetbeleid\n    title: Revenue policy v4\n---\n\nThe normalized MRR leaves out one-off costs.[^omzetbeleid]\n\n[^omzetbeleid]: Revenue policy v4",
-              "note": "<ol><li><b><code>sources</code></b> is the source list. Here it holds one source: the revenue policy.</li><li><b><code>id: omzetbeleid</code></b> is the short, fixed name. You use it in the footnote.</li><li><b><code>resource</code></b> says where the source lives: a link or a path.</li><li><b><code>title</code></b> is the readable name for people.</li><li>In the text, <code>[^omzetbeleid]</code> points to the source with that <code>id</code>. The footnote text is at the bottom.</li></ol><p><b>Why a fixed name instead of a number?</b> An AI rewrites texts. <code>[^1]</code> can then point to the wrong source; <code>[^omzetbeleid]</code> stays correct.</p><p>Optional: <code>author</code>, <code>last_modified</code> and <code>usage_count</code> show who maintains the source and whether it is recent or heavily used.</p><p><b>Click on a part for an explanation:</b></p><div class=\"actor-chips\"><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-id\">id</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-resource\">resource</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-title\">title</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-footnote\">[^id]</button></div>"
+              "code": "---\nsources:\n  - id: revenue-policy\n    resource: https://wiki.novapay.example/revenue-policy\n    title: Revenue policy v4\n---\n\nThe normalized MRR leaves out one-off costs.[^revenue-policy]\n\n[^revenue-policy]: Revenue policy v4",
+              "note": "<ol><li><b><code>sources</code></b> is the source list. Here it holds one source: the revenue policy.</li><li><b><code>id: revenue-policy</code></b> is the short, fixed name. You use it in the footnote.</li><li><b><code>resource</code></b> says where the source lives: a link or a path.</li><li><b><code>title</code></b> is the readable name for people.</li><li>In the text, <code>[^revenue-policy]</code> points to the source with that <code>id</code>. The footnote text is at the bottom.</li></ol><p><b>Why a fixed name instead of a number?</b> An AI rewrites texts. <code>[^1]</code> can then point to the wrong source; <code>[^revenue-policy]</code> stays correct.</p><p>Optional: <code>author</code>, <code>last_modified</code> and <code>usage_count</code> show who maintains the source and whether it is recent or heavily used.</p><p><b>Click on a part for an explanation:</b></p><div class=\"actor-chips\"><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-id\">id</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-resource\">resource</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-title\">title</button><button type=\"button\" class=\"tok tok-source\" data-tok=\"source-footnote\">[^id]</button></div>"
             }
           ]
         },
@@ -1375,7 +1375,7 @@
               "summary": "The AI writes the text on 1 December. Nobody has reviewed it yet.",
               "detailTitle": "The AI is honest about what it did",
               "detailBody": "The label says: <code>generated</code> by the AI on 1 December. There is no <code>verified</code> yet. An AI may never invent an approval itself. The document is usable, but its trust is <strong>unconfirmed</strong>.",
-              "example": "---\ntype: Metriek\ntitle: Monthly revenue\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-01T09:00:00Z\n---"
+              "example": "---\ntype: Metric\ntitle: Monthly revenue\ngenerated:\n  by: ai-helper/version-4\n  at: 2026-12-01T09:00:00Z\n---"
             },
             {
               "id": "l4-t2",
@@ -1385,7 +1385,7 @@
               "summary": "Alice checks the text on 2 December. Her check is newer than the AI text.",
               "detailTitle": "A real person has looked",
               "detailBody": "Because Alice's check (<code>human:alice</code>) on 2 December comes after the AI text of 1 December, the document may call itself <strong>checked by a human</strong>. That is the highest trust level.",
-              "example": "---\ntype: Metriek\ntitle: Monthly revenue\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-01T09:00:00Z\nverified:\n  - by: human:alice\n    at: 2026-12-02T14:30:00Z\n---"
+              "example": "---\ntype: Metric\ntitle: Monthly revenue\ngenerated:\n  by: ai-helper/version-4\n  at: 2026-12-01T09:00:00Z\nverified:\n  - by: human:alice\n    at: 2026-12-02T14:30:00Z\n---"
             },
             {
               "id": "l4-t3",
@@ -1395,7 +1395,7 @@
               "summary": "The AI edits the text on 5 December. Alice looked at the version of 2 December.",
               "detailTitle": "The old check no longer applies",
               "detailBody": "The AI text is now newer than Alice's check. Her approval is kept as history, but does not apply to the new text. Trust automatically drops back to <strong>unconfirmed</strong> until someone looks again.",
-              "example": "---\ntype: Metriek\ntitle: Monthly revenue\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-05T10:00:00Z\nverified:\n  - by: human:alice\n    at: 2026-12-02T14:30:00Z\n---"
+              "example": "---\ntype: Metric\ntitle: Monthly revenue\ngenerated:\n  by: ai-helper/version-4\n  at: 2026-12-05T10:00:00Z\nverified:\n  - by: human:alice\n    at: 2026-12-02T14:30:00Z\n---"
             }
           ]
         },
@@ -1465,7 +1465,7 @@
               "example": "status: deprecated\nsuperseded_by: /showcase/metrics/mrr.md"
             },
             {
-              "id": "l4-vervang",
+              "id": "l4-replace",
               "badge": "Replaced",
               "badgeTone": "green",
               "title": "superseded_by",
@@ -1498,7 +1498,7 @@
           "badge": "LESSON 4 · STEP 2/7",
           "click": "#l4-prov-good",
           "hud": "<strong>Sources and footnotes:</strong> <code>sources</code> holds the sources; <code>[^id]</code> in the text points to the source with that <code>id</code>.",
-          "voice": "Now the sources. A source is the place where the information originally comes from: a document, dashboard, database or email. In sources you give each source a fixed id, a link and a title. With a footnote such as [^omzetbeleid] in the text you point to that source. Use a fixed name, not a number, because an AI rewrites texts and then the reference stays correct."
+          "voice": "Now the sources. A source is the place where the information originally comes from: a document, dashboard, database or email. In sources you give each source a fixed id, a link and a title. With a footnote such as [^revenue-policy] in the text you point to that source. Use a fixed name, not a number, because an AI rewrites texts and then the reference stays correct."
         },
         {
           "badge": "LESSON 4 · STEP 3/7",
@@ -1651,7 +1651,7 @@
               "note": "Even one removed filter changes the number. The attester sees that the executed SQL no longer matches the sanctioned recipe and blocks the result."
             },
             {
-              "id": "l5-run-hal",
+              "id": "l5-run-invented",
               "label": "3. Number invented — blocked",
               "code": "SQL:         sanctioned, result € 14,850\nAI says:     € 15,000\n\nCheck:       the number shown deviates from the result\nOutcome:     ❌ block — do not show the number",
               "note": "The computation itself was correct, but the AI mentioned a different number. Even then the attester intervenes: the number may not appear anywhere."
@@ -1731,7 +1731,7 @@
         },
         {
           "badge": "LESSON 5 · STEP 6/7",
-          "click": "#l5-run-hal",
+          "click": "#l5-run-invented",
           "hud": "<strong>Scenario 3 — number invented:</strong> the SQL is correct, but the AI mentions a different number. The attester blocks that too.",
           "voice": "In scenario three the right SQL runs and the result is correct, but the AI mentions a different number in its answer. The attester sees that the number shown does not match the result and blocks that too."
         },
@@ -1796,7 +1796,7 @@
           "intro": "An agent does not follow your rules by itself. You steer it with three things: a clear instruction, limited tools, and a check afterwards.",
           "cards": [
             {
-              "id": "l6-stuur-instructie",
+              "id": "l6-steer-instruction",
               "badge": "1. Instruction",
               "badgeTone": "blue",
               "title": "Tell it how to read",
@@ -1806,7 +1806,7 @@
               "example": "System prompt:\n- Read index.md first.\n- Scan labels only.\n- Open at most 3 concepts.\n- Name sources and gaps."
             },
             {
-              "id": "l6-stuur-tools",
+              "id": "l6-steer-tools",
               "badge": "2. Tools",
               "badgeTone": "green",
               "title": "Give it only the right tools",
@@ -1816,7 +1816,7 @@
               "example": "MCP tools:\nokf_scan()\nokf_read_concept(id)\nokf_run_computation(id, params)"
             },
             {
-              "id": "l6-stuur-controle",
+              "id": "l6-steer-control",
               "badge": "3. Check",
               "badgeTone": "amber",
               "title": "Check the result",
@@ -1860,7 +1860,7 @@
             {
               "id": "l6-producer-example",
               "label": "2. Example: adding a source",
-              "code": "---\ntype: Table\ntitle: Customer subscriptions\ndescription: One row per subscription.\nsources:\n  - id: handbook\n    resource: https://wiki.novapay.example/handboek\n    title: Administration Manual\ngenerated:\n  by: ai-hulp/versie-4\n  at: 2026-12-07T10:00:00Z\n---\n\nThe 'amount' column is the monthly amount in euros.[^handbook]\n\n[^handbook]: Administration Manual",
+              "code": "---\ntype: Table\ntitle: Customer subscriptions\ndescription: One row per subscription.\nsources:\n  - id: handbook\n    resource: https://wiki.novapay.example/handboek\n    title: Administration Manual\ngenerated:\n  by: ai-helper/version-4\n  at: 2026-12-07T10:00:00Z\n---\n\nThe 'amount' column is the monthly amount in euros.[^handbook]\n\n[^handbook]: Administration Manual",
               "note": "The agent adds a source and a footnote. It sets generated to its own name and does not invent a verified line. That way it stays visible who did what."
             }
           ]
@@ -1965,7 +1965,7 @@
           "badge": "LESSON 6 · STEP 4/7",
           "click": "#nav-2",
           "extraClicks": [
-            "#l6-stuur-tools"
+            "#l6-steer-tools"
           ],
           "hud": "<strong>Steering = instruction + tools + check.</strong> A system prompt or Agent Skill, an MCP server with limited tools, and validate.py/attester afterwards.",
           "voice": "An agent does not follow your rules by itself. You steer it with three things. First a clear instruction: read the table of contents, scan the labels, open few concepts. The official okf consume skill is one such instruction. Then limited tools: an MCP server with only search, read and compute. And finally a check: validate.py, scan.py and the attester make errors visible."

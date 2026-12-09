@@ -36,17 +36,17 @@ In this **introduction** we walk through exactly that practical process in four 
 In almost every team, information grows organically into a maze over the years. Think of a shared network drive, Google Drive or SharePoint folder full of files like:
 
 ```text
-Gedeelde-Map/
-├── Klantenlijst_2022_OUD.xlsx
-├── Uitleg_Omzet_v2.docx
-├── Uitleg_Omzet_v2_DEFINITIEF.docx
-├── Uitleg_Omzet_Sanne_nieuwste(1).docx
-├── Kopie van Werkinstructie_Facturen.pdf
-├── Aantekeningen_overleg_maart_2021.txt
-└── Diverse_losse_notities/
+Shared-Drive/
+├── Customer_list_2022_OLD.xlsx
+├── Revenue_explanation_v2.docx
+├── Revenue_explanation_v2_FINAL.docx
+├── Revenue_explanation_Sanne_newest(1).docx
+├── Copy of Invoice_work_instructions.pdf
+├── Meeting_notes_March_2021.txt
+└── Misc_loose_notes/
 ```
 
-If you let a new colleague—or an AI helper such as ChatGPT—loose on this folder, it will go wrong, guaranteed. The AI does not know that `DEFINITIEF` is older than `Sanne_nieuwste(1)`, and treats an outdated meeting report from 2021 as if it were still policy today.
+If you let a new colleague—or an AI helper such as ChatGPT—loose on this folder, it will go wrong, guaranteed. The AI does not know that `FINAL` is older than `Sanne_newest(1)`, and treats an outdated meeting report from 2021 as if it were still policy today.
 
 Just like when you're cleaning out an overfull pantry, you therefore start by **first taking inventory of what you have**.
 
@@ -79,7 +79,7 @@ Often the same topic is described in three or four places:
 * A wiki page contains half of both stories.
 
 ### How do you deduplicate properly?
-1. **Group by topic, not by file:** Put all the loose pieces about *"Maandelijkse Omzet"* side by side.
+1. **Group by topic, not by file:** Put all the loose pieces about *"Monthly Revenue"* side by side.
 2. **Resolve contradictions now, with people:** An AI cannot decide for you whether the Word document or Sanne's email is right. Ask the owner (Sanne!) once, establish what the one correct agreement is today, and write it down clearly.
 3. **Apply the rule: one topic = one place (*Single Source of Truth*):**
    Never write the same explanation again on three different pages. If three work processes all use the same customer list, you create **one page** about that customer list, and link to that one page from the three work processes with a clickable link.[^okf-spec-v03] Does the customer list change later? Then you only need to update it in one place!
@@ -92,16 +92,16 @@ Now that you only have current and deduplicated topics left, you give them a log
 
 ```mermaid
 flowchart LR
-    Chaos["Chaos before the introduction:<br/>• Omzet_v2_DEF.docx<br/>• Kopie omzet(1).txt<br/>• Oud_systeem_2021.pdf<br/>• Klanten_nieuwste.xlsx"] --> Clean["Introduction: cleanup:<br/>1. Old baggage gone<br/>2. Duplicate versions merged<br/>3. One file per topic"]
-    Clean --> Neat["Clean Structure (Ready for Lesson 1!):<br/>kennisbank/<br/>├── begrippen/maandelijkse-omzet.md<br/>├── tabellen/klanten.md<br/>└── stappenplannen/nieuwe-klant.md"]
+    Chaos["Chaos before the introduction:<br/>• Revenue_v2_FINAL.docx<br/>• Copy revenue(1).txt<br/>• Old_system_2021.pdf<br/>• Customers_newest.xlsx"] --> Clean["Introduction: cleanup:<br/>1. Old baggage gone<br/>2. Duplicate versions merged<br/>3. One file per topic"]
+    Clean --> Neat["Clean Structure (Ready for Lesson 1!):<br/>knowledge-base/<br/>├── concepts/monthly-revenue.md<br/>├── tables/customers.md<br/>└── playbooks/new-customer.md"]
 ```
 
 ### Four practical agreements for a tight structure
-1. **Split into a few recognisable main folders:** Don't make it too deep or complicated. Three to five clear folders by type—such as `begrippen/`, `tabellen/`, `stappenplannen/` and `rekenregels/`—are almost always enough.
+1. **Split into a few recognisable main folders:** Don't make it too deep or complicated. Three to five clear folders by type—such as `concepts/`, `tables/`, `playbooks/` and `calculation-rules/`—are almost always enough.
 2. **One topic per text file:** Don't cram twenty loose topics into one endless forty-page collection document. Small, well-scoped files about one topic are much easier to maintain and much more precise for an AI to read.[^okf-spec-v03]
 3. **Clean, timeless file names:**
-   * Use lowercase and hyphens: `maandelijkse-omzet.md` instead of `Maandelijkse Omzet (Definitief v3)!!.md`.
-   * **Do not put version numbers or words like `nieuw` or `definitief`** in a file name—because `klanten-nieuw.md` will be old by itself in two years!
+   * Use lowercase and hyphens: `monthly-revenue.md` instead of `Monthly Revenue (Final v3)!!.md`.
+   * **Do not put version numbers or words like `new` or `final`** in a file name—because `customers-new.md` will be old by itself in two years!
 4. **Choose plain text (Markdown `.md`) right away:** By converting Word and PDF silos into simple readable text with headings and lists, you roll out the perfect red carpet for OKF.
 
 ---
@@ -165,9 +165,9 @@ That's exactly where [Lesson 1: Introduction to the Open Knowledge Format (OKF)]
 1. **Why is there no point in sticking OKF labels straight onto an uncleaned drive full of old documents?**
    *Because contradictory and outdated information with a neat label on it still produces confusing and wrong answers—for both people and AI.*
 2. **You find three documents that all explain what an 'Active Customer' is in a slightly different way. What do you do in the introduction?**
-   *You agree with the content owner what the one correct definition is today, merge it into one file (`actieve-klant.md`), and throw away the duplicate versions.*
-3. **Why is `omzet-definitief-v3.md` an awkward file name?**
-   *Because version numbers and words like 'definitive' in file names become outdated and lead to new copies (`v4`, `v5`); instead, use one stable topic name such as `maandelijkse-omzet.md`.*
+   *You agree with the content owner what the one correct definition is today, merge it into one file (`active-customer.md`), and throw away the duplicate versions.*
+3. **Why is `revenue-final-v3.md` an awkward file name?**
+   *Because version numbers and words like 'definitive' in file names become outdated and lead to new copies (`v4`, `v5`); instead, use one stable topic name such as `monthly-revenue.md`.*
 4. **You want to ask AI to clean up old, unused files. What do you do first?**
    *You first make a large backup, so you can always go back. Then you let AI take inventory, point out old data, deduplicate and suggest better file names.*
 

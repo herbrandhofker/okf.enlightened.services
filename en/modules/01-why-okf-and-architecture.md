@@ -32,13 +32,13 @@ Imagine a recognisable situation on Monday morning. Someone asks:
 > *"How many paying customers did we have last month, and what was our revenue?"*
 
 On the company computer there are four files that all look alike:
-- `klanten`
-- `klanten_nieuw`
-- `klanten_oud`
-- `klanten_definitief`
+- `customers`
+- `customers_new`
+- `customers_old`
+- `customers_final`
 
 Which list is the right one? And do people with a free trial month actually count?
-An experienced colleague like Sanne from accounting knows that off the top of her head (*"`klanten_nieuw` was a little test from 2024, and trial months never count!"*). But if that explanation isn't properly recorded, two things happen:
+An experienced colleague like Sanne from accounting knows that off the top of her head (*"`customers_new` was a little test from 2024, and trial months never count!"*). But if that explanation isn't properly recorded, two things happen:
 1. **Is knowledge hidden away in separate programs, intranets or old emails?** Then everyone forgets to update it, your knowledge is locked inside that one program, and an AI helper can't get to it.
 2. **Do you put everything in a folder with loose text files and no rules?** That's already much more open, but as soon as both colleagues and AI helpers start adding to and rewriting texts, you can no longer tell from bare text: *who wrote this, has anyone checked it, or is this rule long outdated?*
 
@@ -90,15 +90,15 @@ That's why every topic in OKF starts with a small **label** between two lines of
 ```yaml
 ---
 type: Concept
-title: Maandelijkse Omzet
+title: Monthly Revenue
 description: How we calculate our fixed monthly subscription revenue, without free trial months.
 status: stable
-generated: { by: "ai-hulp/versie-4", at: "2026-12-01T09:00:00Z" }
+generated: { by: "ai-helper/version-4", at: "2026-12-01T09:00:00Z" }
 verified:  { by: "human:sanne",      at: "2026-12-02T14:30:00Z" }
 stale_after: "2027-06-30"
 sources:
-  - id: handboek-admin
-    resource: https://intranet.voorbeeld.nl/administratie/omzetregels
+  - id: admin-handbook
+    resource: https://intranet.example.com/administration/revenue-rules
     title: Administration Handbook 2026
 ---
 ```
@@ -111,7 +111,7 @@ Let's go through **each part of this label** calmly:
 
 ### 2. Where does this information come from? (`sources`)
 * Under **`sources`** you list which real documents, handbooks or overviews this explanation is based on.
-* In the running text you can even use a footnote (such as `[^handboek-admin]`) to point out per sentence which source a statement comes from. That way no line comes out of thin air.
+* In the running text you can even use a footnote (such as `[^admin-handbook]`) to point out per sentence which source a statement comes from. That way no line comes out of thin air.
 
 ### 3. Who wrote it, and who checked it? (`generated` versus `verified`)
 This is one of the smartest parts of OKF when you work together with AI:
@@ -121,7 +121,7 @@ This is one of the smartest parts of OKF when you work together with AI:
 
 ### 4. Does this text still apply, and is it still fresh? (`status`, `superseded_by` and `stale_after`)
 * **`stale_after` *(expiry date)*:** With this you put a date on the label on which someone should briefly check whether the working agreement still holds. Has that date passed? Then the text is not immediately forbidden, but everyone gets a clear warning: *"Careful, time for a new check!"*
-* **`status` and `superseded_by` *(signpost for when something becomes outdated)*:** Is an old calculation rule replaced by a new one? Then don't just throw the old file away (otherwise old links die), but set `status: deprecated` (*outdated*) on the label, together with `superseded_by: /nieuwe-uitleg.md`. Every reader and every AI is then sent straight to the new agreement, as if by a traffic sign!
+* **`status` and `superseded_by` *(signpost for when something becomes outdated)*:** Is an old calculation rule replaced by a new one? Then don't just throw the old file away (otherwise old links die), but set `status: deprecated` (*outdated*) on the label, together with `superseded_by: /new-explanation.md`. Every reader and every AI is then sent straight to the new agreement, as if by a traffic sign!
 
 ### 5. Fixed calculation recipes for important numbers (`Attested Computation`)
 For important figures—such as monthly revenue or profit—you **never** want an AI assistant to invent a calculation on the fly.
@@ -137,13 +137,13 @@ Suppose your knowledge base grows to fifty or a hundred files. How do you keep a
 flowchart TD
     Root["Root folder of the knowledge bundle"] --> Index["index.md<br/>(The table of contents up front)"]
     Root --> Log["log.md<br/>(The change log by date)"]
-    Root --> Map1["Subfolder: begrippen/"]
-    Root --> Map2["Subfolder: tabellen/"]
-    Root --> Map3["Subfolder: stappenplannen/"]
+    Root --> Map1["Subfolder: concepts/"]
+    Root --> Map2["Subfolder: tables/"]
+    Root --> Map3["Subfolder: playbooks/"]
 
-    Map1 --> B1["omzet.md (Current, checked by Sanne)"]
-    Map1 --> B2["omzet-oud.md (Outdated -> points to omzet.md)"]
-    Map2 --> T1["klanten.md (Which columns does it contain?)"]
+    Map1 --> B1["revenue.md (Current, checked by Sanne)"]
+    Map1 --> B2["revenue-old.md (Outdated -> points to revenue.md)"]
+    Map2 --> T1["customers.md (Which columns does it contain?)"]
 
     B1 -- "Clickable reference in the text" --> T1
     B2 -- "Signpost in the label" --> B1
@@ -151,7 +151,7 @@ flowchart TD
 
 1. **The table of contents ([index.md](../index.md)):** Sits at the front of the root folder (and in every subfolder). A human or AI first reads this short table of contents and then opens only the two or three files needed for the question.
 2. **The change log ([log.md](../log.md)):** A chronological overview so you can see at a glance which topics have recently been added or declared outdated.
-3. **Mutual references form a knowledge network:** Because files point to each other with ordinary clickable links (*"We get the monthly revenue from the overview `klanten.md`"*), a coherent web of knowledge arises automatically that you can also view visually as a map in [viz.html](../viz.html).
+3. **Mutual references form a knowledge network:** Because files point to each other with ordinary clickable links (*"We get the monthly revenue from the overview `customers.md`"*), a coherent web of knowledge arises automatically that you can also view visually as a map in [viz.html](../viz.html).
 
 ---
 
