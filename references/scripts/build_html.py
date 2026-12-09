@@ -36,6 +36,7 @@ CORE_PAGES = [
     ("/changelog.html", "0.4", "monthly"),
     ("/certificate.html", "0.5", "monthly"),
     ("/search.html", "0.5", "monthly"),
+    ("/proces.html", "0.5", "monthly"),
 ]
 
 # Dutch lesson slugs whose English translation uses a different filename.

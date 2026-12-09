@@ -35,6 +35,8 @@ In deze **introductie** doorlopen we precies dat praktische proces in vier overz
 3. **Ontdubbelen** *(van meerdere bijna-dezelfde versies naar één duidelijke waarheid)*
 4. **Goed structureren** *(een rustige mappen- en naamgevingsstructuur bouwen)*
 
+> **Visueel overzicht:** bekijk de [proceskaart van chaos naar netjes](../proces.html) — de vier schoonmaakstappen plus de OKF-laag, in één oogopslag.
+
 ---
 
 ## Stap 1: Inventariseren (Wat zweeft er eigenlijk rond?)

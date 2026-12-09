@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Van chaos naar netjes — processtappen met OKF — OKF Cursus</title>
+<meta name="description" content="De processtappen voor documentbeheer met OKF: inventariseren, oude ballast wegdoen, ontdubbelen, structureren en de kennisbank netjes houden voor mensen en AI." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0b1120" />
+<link rel="canonical" href="https://okf.enlightened.services/proces.html" />
+<link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/proces.html" />
+<link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/proces.html" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://okf.enlightened.services/proces.html" />
+<meta property="og:title" content="Van chaos naar netjes — processtappen met OKF" />
+<meta property="og:description" content="Van een gedeelde map vol dubbele bestanden naar één bron van waarheid: de vier schoonmaakstappen en twee OKF-stappen in één visueel overzicht." />
+<meta property="og:site_name" content="OKF Cursus" />
+<meta property="og:locale" content="nl_NL" />
+<meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Van chaos naar netjes — processtappen met OKF" />
+<meta name="twitter:description" content="Van een gedeelde map vol dubbele bestanden naar één bron van waarheid: de vier schoonmaakstappen en twee OKF-stappen in één visueel overzicht." />
+<meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Documentbeheer van chaos naar netjes met OKF",
+  "description": "Van een gedeelde map vol dubbele bestanden naar een onderhoudbare OKF-kennisbank: inventariseren, oude ballast wegdoen, ontdubbelen, structureren, de OKF-laag toevoegen en netjes houden.",
+  "inLanguage": "nl",
+  "totalTime": "PT10M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Inventariseren",
+      "text": "Loop alle bestanden na en noteer onderwerp, type, laatste wijziging, eigenaar en mogelijke duplicaten."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Oude ballast wegdoen",
+      "text": "Maak een backup en laat achterhaalde kladversies, dode systemen en verlopen acties weg uit de nieuwe kennisbank."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Ontdubbelen",
+      "text": "Groepeer op onderwerp, los tegenstrijdigheden op met de inhoudelijk eigenaar en kies één bron van waarheid per onderwerp."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Structureren",
+      "text": "Maak drie tot vijf herkenbare hoofdmappen, houd één onderwerp per bestand aan en gebruik tijdloze bestandsnamen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "De OKF-laag toevoegen",
+      "text": "Voorzie concepten van frontmatter, voeg index.md en log.md toe en verbind concepten met links in plaats van kopieën."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Netjes houden",
+      "text": "Gebruik status, stale_after en log.md, valideer wijzigingen automatisch en plan periodiek onderhoud."
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/site-footer.css?v=17310a73f04c">
+<link rel="stylesheet" href="/assets/proces.css?v=3c223f2c535d">
+<script src="/assets/lang.js?v=04f3b7ee9339"></script>
+<script src="/assets/proces.js?v=2f6bdb2c7168"></script>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Naar inhoud</a>
+
+<header class="site-header">
+  <a class="brand" href="/">OKF Cursus</a>
+  <nav aria-label="Hoofdnavigatie">
+    <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+    <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/search.html">Zoeken</a>
+    <a href="/viz.html">Kennisgraaf</a>
+    <a href="/en/" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+
+<main id="main" class="process">
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/modules/00-opruimen-ontdubbelen-en-structureren.html">Introductie</a> / <span>Proceskaart</span></p>
+
+  <header class="hero">
+    <p class="eyebrow">Proceskaart · Documentbeheer</p>
+    <h1>Van chaos naar <span class="accent">netjes</span></h1>
+    <p class="lede">
+      Een gedeelde map vol dubbele bestanden is geen kennisbank — ook niet met een mooi etiket erop.
+      Deze proceskaart laat zien hoe je in vier schoonmaakstappen én twee OKF-stappen van rommel
+      naar één bron van waarheid gaat.
+    </p>
+    <ul class="hero-meta" role="list">
+      <li>6 stappen</li>
+      <li>± 10 minuten</li>
+      <li>voor mensen en AI</li>
+    </ul>
+  </header>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="section-head">
+      <h2 id="compare-title">Het verschil in één beeld</h2>
+      <p>Dezelfde inhoud, maar zonder dubbele versies, versienummers en dode bestanden.</p>
+    </div>
+
+    <div class="compare-grid">
+      <article class="filecard chaos">
+        <header class="filecard-head">
+          <span class="dot" aria-hidden="true"></span>
+          <h3>Vóór: chaos</h3>
+        </header>
+        <pre class="filetree"><code>Gedeelde-Map/
+├── <span class="bad">Klantenlijst_2022_OUD.xlsx</span>
+├── <span class="bad">Uitleg_Omzet_v2.docx</span>
+├── <span class="bad">Uitleg_Omzet_v2_DEFINITIEF.docx</span>
+├── <span class="bad">Uitleg_Omzet_Sanne_nieuwste(1).docx</span>
+├── <span class="bad">Kopie van Werkinstructie_Facturen.pdf</span>
+├── <span class="bad">Aantekeningen_overleg_maart_2021.txt</span>
+└── <span class="bad">Diverse_losse_notities/</span></code></pre>
+        <p>Niemand — ook een AI niet — weet welke versie vandaag de waarheid is.</p>
+      </article>
+
+      <div class="arrow" aria-hidden="true">→</div>
+
+      <article class="filecard clean">
+        <header class="filecard-head">
+          <span class="dot" aria-hidden="true"></span>
+          <h3>Na: netjes</h3>
+        </header>
+        <pre class="filetree"><code>kennisbank/
+├── <span class="good">index.md</span>
+├── <span class="good">log.md</span>
+├── begrippen/
+│   ├── <span class="good">maandelijkse-omzet.md</span>
+│   └── <span class="good">actieve-klant.md</span>
+├── tabellen/
+│   └── <span class="good">klanten.md</span>
+└── stappenplannen/
+    └── <span class="good">nieuwe-klant.md</span></code></pre>
+        <p>Eén onderwerp per bestand, een vaste plek en een index die alles vindbaar maakt.</p>
+      </article>
+    </div>
+
+    <p class="compare-note">
+      De bestanden in de rechterboom zijn dezelfde kennis als links — maar opgeschoond,
+      ontdubbeld en voorzien van een OKF-laag. Je brondata blijft gewoon staan waar ze staat.
+    </p>
+  </section>
+
+  <section class="pipeline" id="pipeline" data-active="1" aria-labelledby="steps-title">
+    <div class="section-head">
+      <h2 id="steps-title">De processtappen</h2>
+      <p>Kies een stap of gebruik de knoppen onderaan. Elke stap bouwt voort op de vorige.</p>
+    </div>
+
+    <div class="stepper" role="tablist" aria-label="Processtappen van chaos naar netjes">
+      <button class="step-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0">
+        <span class="num" aria-hidden="true">1</span>
+        <span class="label">Inventariseren</span>
+      </button>
+      <button class="step-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
+        <span class="num" aria-hidden="true">2</span>
+        <span class="label">Oude ballast</span>
+      </button>
+      <button class="step-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
+        <span class="num" aria-hidden="true">3</span>
+        <span class="label">Ontdubbelen</span>
+      </button>
+      <button class="step-tab" type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
+        <span class="num" aria-hidden="true">4</span>
+        <span class="label">Structureren</span>
+      </button>
+      <button class="step-tab" type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">
+        <span class="num" aria-hidden="true">5</span>
+        <span class="label">OKF-laag</span>
+      </button>
+      <button class="step-tab" type="button" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1">
+        <span class="num" aria-hidden="true">6</span>
+        <span class="label">Netjes houden</span>
+      </button>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>
+
+    <div class="panels">
+      <section class="step-panel is-active" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+        <header class="panel-head">
+          <p class="step-kicker">Stap 1 van 6</p>
+          <h3>Inventariseren</h3>
+          <p class="step-question">Wat zweeft er eigenlijk rond?</p>
+        </header>
+        <div class="step-grid">
+          <div class="step-body">
+            <h4>Wat je doet</h4>
+            <ul class="checklist">
+              <li>Loop alle mappen en bestanden na.</li>
+              <li>Noteer per bestand het onderwerp, type, de laatste wijziging en de eigenaar.</li>
+              <li>Markeer mogelijke duplicaten en versies die verdacht oud zijn.</li>
+            </ul>
+          </div>
+          <aside class="callout">
+            <h4>Laat AI OKF-matig inventariseren</h4>
+            <div class="prompt-row">
+              <p class="prompt">“Inventariseer deze map als OKF-kenner. Wijzig, verplaats of verwijder niets; lees alleen bestandsnamen, metadata en de eerste regels. Maak één Markdown-tabel met per bestand: relatief pad, onderwerp, voorgesteld OKF-type, laatste wijziging, eigenaar of bron, status (actueel / verouderd / onduidelijk) en mogelijke duplicaten. Groepeer duplicaten per onderwerp en stel per groep één definitieve conceptnaam voor. Maak daarna een concept <code>index.md</code> met de voorgestelde concepten, gegroepeerd per type. Zet vragen voor de eigenaar in een aparte lijst. Verzin niets: markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord voordat je iets aanpast.”</p>
+              <button class="copy-prompt" type="button" data-copy="Inventariseer deze map als OKF-kenner. Wijzig, verplaats of verwijder niets; lees alleen bestandsnamen, metadata en de eerste regels. Maak één Markdown-tabel met per bestand: relatief pad, onderwerp, voorgesteld OKF-type, laatste wijziging, eigenaar of bron, status (actueel / verouderd / onduidelijk) en mogelijke duplicaten. Groepeer duplicaten per onderwerp en stel per groep één definitieve conceptnaam voor. Maak daarna een concept index.md met de voorgestelde concepten, gegroepeerd per type. Zet vragen voor de eigenaar in een aparte lijst. Verzin niets: markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord voordat je iets aanpast.">Kopieer</button>
+            </div>
+            <p class="outcome"><strong>Resultaat:</strong> een OKF-klaar inventarisatierapport met duplicaatgroepen en een concept-index — nog geen wijzigingen.</p>
+          </aside>
+        </div>
+        <p class="tip"><strong>Tip:</strong> maak eerst een kopie of backup van de map. Dan kun je altijd terug.</p>
+      </section>
+
+      <section class="step-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0">
+        <header class="panel-head">
+          <p class="step-kicker">Stap 2 van 6</p>
+          <h3>Oude ballast wegdoen</h3>
+          <p class="step-question">Wat mag echt weg?</p>
+        </header>
+        <div class="step-grid">
+          <div class="step-body">
+            <h4>Wat je doet</h4>
+            <ul class="checklist">
+              <li>Maak eerst een grote backup van de oude map.</li>
+              <li>Laat dode software, verlopen acties en oude kladversies weg uit de nieuwe kennisbank.</li>
+              <li>Bewaar alleen een kort verwijsbriefje voor termen waar mensen nog op zoeken.</li>
+              <li>Twijfel je of niemand het nog gebruikt? Neem het niet mee.</li>
+            </ul>
+          </div>
+          <aside class="callout">
+            <h4>Laat AI OKF-matig voorsorteren</h4>
+            <div class="prompt-row">
+              <p class="prompt">“Beoordeel de inventarisatie als OKF-kenner. Wijs per bestand aan of het actueel, verouderd of onduidelijk is, met bewijs uit laatste wijziging, gebruik en verwijzingen. Stel een behoudlijst voor: behouden als bron, omzetten naar een OKF-concept, of buiten de kennisbank laten. Verwijder niets en vraag om bevestiging bij twijfel. Markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord.”</p>
+              <button class="copy-prompt" type="button" data-copy="Beoordeel de inventarisatie als OKF-kenner. Wijs per bestand aan of het actueel, verouderd of onduidelijk is, met bewijs uit laatste wijziging, gebruik en verwijzingen. Stel een behoudlijst voor: behouden als bron, omzetten naar een OKF-concept, of buiten de kennisbank laten. Verwijder niets en vraag om bevestiging bij twijfel. Markeer ontbrekende informatie als onbekend. Wacht op mijn akkoord.">Kopieer</button>
+            </div>
+            <p class="outcome"><strong>Resultaat:</strong> een onderbouwde behoudlijst — en geen oude waarheid die per ongeluk als actueel wordt gelezen.</p>
+          </aside>
+        </div>
+        <p class="tip"><strong>Let op:</strong> iets weglaten uit je kennisbank is niet hetzelfde als je bronbestanden wissen. Laat de originelen staan.</p>
+      </section>
+
+      <section class="step-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0">
+        <header class="panel-head">
+          <p class="step-kicker">Stap 3 van 6</p>
+          <h3>Ontdubbelen</h3>
+          <p class="step-question">Wat is de enige waarheid?</p>
+        </header>
+        <div class="step-grid">
+          <div class="step-body">
+            <h4>Wat je doet</h4>
+            <ul class="checklist">
+              <li>Groepeer op onderwerp, niet op bestand.</li>
+              <li>Leg tegenstrijdigheden voor aan de inhoudelijk eigenaar.</li>
+              <li>Kies één definitieve versie en schrijf die helder op.</li>
+              <li>Hanteer één onderwerp = één plek; verwijs met links in plaats van te kopiëren.</li>
+            </ul>
+          </div>
+          <aside class="callout">
+            <h4>Laat AI OKF-matig ontdubbelen</h4>
+            <div class="prompt-row">
+              <p class="prompt">“Groepeer de geïnventariseerde bestanden per onderwerp. Wijs per groep één kandidaat aan als single source of truth en markeer de andere versies als duplicaat of verouderd. Vergelijk inhoud, datum, eigenaar en bron; verzin geen afspraken. Stel één OKF-concept per onderwerp voor met een voorlopige titel, type en bron. Zet inhoudelijke tegenstrijdigheden in een aparte vragenlijst voor de eigenaar. Wijzig nog niets en wacht op mijn akkoord.”</p>
+              <button class="copy-prompt" type="button" data-copy="Groepeer de geïnventariseerde bestanden per onderwerp. Wijs per groep één kandidaat aan als single source of truth en markeer de andere versies als duplicaat of verouderd. Vergelijk inhoud, datum, eigenaar en bron; verzin geen afspraken. Stel één OKF-concept per onderwerp voor met een voorlopige titel, type en bron. Zet inhoudelijke tegenstrijdigheden in een aparte vragenlijst voor de eigenaar. Wijzig nog niets en wacht op mijn akkoord.">Kopieer</button>
+            </div>
+            <p class="outcome"><strong>Resultaat:</strong> één bron van waarheid per onderwerp, met een duidelijke eigenaar.</p>
+          </aside>
+        </div>
+        <p class="tip"><strong>Belangrijk:</strong> een AI mag duplicaten aanwijzen, maar niet beslissen welke versie inhoudelijk klopt. Dat doet de eigenaar.</p>
+      </section>
+
+      <section class="step-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0">
+        <header class="panel-head">
+          <p class="step-kicker">Stap 4 van 6</p>
+          <h3>Structureren</h3>
+          <p class="step-question">Waar hoort alles?</p>
+        </header>
+        <div class="step-grid">
+          <div class="step-body">
+            <h4>Wat je doet</h4>
+            <ul class="checklist">
+              <li>Maak drie tot vijf herkenbare hoofdmappen, bijvoorbeeld <code>begrippen/</code>, <code>tabellen/</code>, <code>stappenplannen/</code> en <code>rekenregels/</code>.</li>
+              <li>Houd één onderwerp per bestand aan.</li>
+              <li>Gebruik tijdloze namen: kleine letters, koppeltekens, geen <em>nieuw</em>, <em>definitief</em> of versienummers.</li>
+              <li>Zet Word- en PDF-documenten om naar Markdown waar dat kan.</li>
+            </ul>
+          </div>
+          <aside class="callout">
+            <h4>Laat AI OKF-matig structureren</h4>
+            <div class="prompt-row">
+              <p class="prompt">“Stel op basis van de goedgekeurde onderwerpen een OKF-bundelstructuur voor: drie tot vijf herkenbare hoofdmappen, één onderwerp per bestand en tijdloze bestandsnamen in kleine letters met koppeltekens. Geef per bestand het voorgestelde pad, de titel en het OKF-type. Benoem hernoemingen en verplaatsingen als voorstel, zonder iets uit te voeren. Markeer bestanden die nog naar Markdown moeten worden omgezet. Wacht op mijn akkoord.”</p>
+              <button class="copy-prompt" type="button" data-copy="Stel op basis van de goedgekeurde onderwerpen een OKF-bundelstructuur voor: drie tot vijf herkenbare hoofdmappen, één onderwerp per bestand en tijdloze bestandsnamen in kleine letters met koppeltekens. Geef per bestand het voorgestelde pad, de titel en het OKF-type. Benoem hernoemingen en verplaatsingen als voorstel, zonder iets uit te voeren. Markeer bestanden die nog naar Markdown moeten worden omgezet. Wacht op mijn akkoord.">Kopieer</button>
+            </div>
+            <p class="outcome"><strong>Resultaat:</strong> een rustige ladekast waarin iedereen dezelfde plek vindt.</p>
+          </aside>
+        </div>
+        <p class="tip"><strong>Onthoud:</strong> <code>klanten-nieuw.md</code> is over een jaar vanzelf oud. <code>klanten.md</code> blijft kloppen.</p>
+      </section>
+
+      <section class="step-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0">
+        <header class="panel-head">
+          <p class="step-kicker">Stap 5 van 6 · OKF</p>
+          <h3>De OKF-laag toevoegen</h3>
+          <p class="step-question">Hoe blijft het vindbaar en betrouwbaar?</p>
+        </header>
+        <div class="step-grid">
+          <div class="step-body">
+            <h4>Wat je doet</h4>
+            <ul class="checklist">
+              <li>Zet frontmatter boven elk concept: <code>type</code>, <code>title</code>, <code>description</code>, <code>tags</code> en <code>sources</code>.</li>
+              <li>Voeg een <code>index.md</code> toe als inhoudsopgave en een <code>log.md</code> als wijzigingsdagboek.</li>
+              <li>Link concepten aan elkaar in plaats van inhoud te kopiëren.</li>
+              <li>Laat je brondata staan: OKF is de catalogus, niet de boekenkast.</li>
+            </ul>
+            <aside class="callout prompt-block">
+              <h4>Laat AI de OKF-laag opbouwen</h4>
+              <div class="prompt-row">
+                <p class="prompt">“Voorzie elk goedgekeurd onderwerp van OKF-frontmatter: type, title, description, tags, sources en status. Werk index.md bij als inhoudsopgave en voeg een regel toe aan log.md voor elke wijziging. Verbind concepten met relatieve Markdown-links in plaats van inhoud te kopiëren. Verwijs in sources naar de bestaande brondata; verplaats of dupliceer die niet. Verzin geen bronnen of datums. Toon eerst een voorstel voor één concept en wacht op mijn akkoord.”</p>
+                <button class="copy-prompt" type="button" data-copy="Voorzie elk goedgekeurd onderwerp van OKF-frontmatter: type, title, description, tags, sources en status. Werk index.md bij als inhoudsopgave en voeg een regel toe aan log.md voor elke wijziging. Verbind concepten met relatieve Markdown-links in plaats van inhoud te kopiëren. Verwijs in sources naar de bestaande brondata; verplaats of dupliceer die niet. Verzin geen bronnen of datums. Toon eerst een voorstel voor één concept en wacht op mijn akkoord.">Kopieer</button>
+              </div>
+              <p class="outcome"><strong>Resultaat:</strong> elk concept heeft dezelfde herkenbare OKF-vorm, met index, log en bronverwijzingen.</p>
+            </aside>
+          </div>
+          <aside class="callout code-callout">
+            <h4>Eén kenniskaart, kort en compleet</h4>
+            <pre><code>---
+type: Begrip
+title: Maandelijkse omzet
+description: Omzet per maand,
+  exclusief opstartkosten.
+tags: [omzet, definitie]
+sources:
+  - id: finance-wiki
+    resource: /bronnen/omzet.md
+status: active
+---
+
+Terugkerende omzet per maand,
+**exclusief** eenmalige opstartkosten.
+Zie de [klantentabel](/tabellen/klanten.md).</code></pre>
+          </aside>
+        </div>
+        <p class="tip"><strong>Let op:</strong> je verplaatst of dupliceert je bronnen niet. OKF legt vast waar de kennis zit en hoe betrouwbaar die is.</p>
+      </section>
+
+      <section class="step-panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" tabindex="0">
+        <header class="panel-head">
+          <p class="step-kicker">Stap 6 van 6 · OKF</p>
+          <h3>Netjes houden</h3>
+          <p class="step-question">Hoe voorkom je nieuwe chaos?</p>
+        </header>
+        <div class="step-grid">
+          <div class="step-body">
+            <h4>Wat je doet</h4>
+            <ul class="checklist">
+              <li>Werk wijzigingen bij in <code>log.md</code> en gebruik <code>status</code>, <code>superseded_by</code> en <code>stale_after</code>.</li>
+              <li>Laat een validator of kennis-CI elke pull request controleren.</li>
+              <li>Plan periodiek onderhoud: wat is verouderd, wat mist een bron, wat is dubbel?</li>
+              <li>Laat AI opsporen, maar houd de inhoudelijke beslissing bij de eigenaar.</li>
+            </ul>
+          </div>
+          <aside class="callout">
+            <h4>Laat AI OKF-matig onderhoud signaleren</h4>
+            <div class="prompt-row">
+              <p class="prompt">“Controleer deze OKF-bundel als onderhoudsagent. Rapporteer per concept: ontbrekende of zwakke sources, een verouderde status, een verlopen stale_after, dubbele onderwerpen en ontbrekende superseded_by bij vervanging. Stel concrete onderhoudsacties voor in volgorde van risico. Wijzig nog niets; werk na mijn akkoord log.md bij en pas status of superseded_by aan. Verzin geen bronnen en markeer onzekerheid als onbekend.”</p>
+              <button class="copy-prompt" type="button" data-copy="Controleer deze OKF-bundel als onderhoudsagent. Rapporteer per concept: ontbrekende of zwakke sources, een verouderde status, een verlopen stale_after, dubbele onderwerpen en ontbrekende superseded_by bij vervanging. Stel concrete onderhoudsacties voor in volgorde van risico. Wijzig nog niets; werk na mijn akkoord log.md bij en pas status of superseded_by aan. Verzin geen bronnen en markeer onzekerheid als onbekend.">Kopieer</button>
+            </div>
+            <p class="outcome"><strong>Resultaat:</strong> een concrete onderhoudslijst, zodat opruimen een gewoonte wordt in plaats van een eenmalig project.</p>
+          </aside>
+        </div>
+        <p class="tip"><strong>Onthoud:</strong> een kennisbank is nooit af. Kleine, regelmatige onderhoudsstappen houden hem netjes.</p>
+      </section>
+    </div>
+
+    <div class="controls">
+      <button class="control" id="prev" type="button">← Vorige</button>
+      <p class="step-status" id="step-status" aria-live="polite">Stap 1 van 6: Inventariseren</p>
+      <button class="control" id="next" type="button">Volgende →</button>
+    </div>
+  </section>
+
+  <section class="takeaways" aria-labelledby="takeaways-title">
+    <div class="section-head">
+      <h2 id="takeaways-title">Drie principes om te onthouden</h2>
+      <p>Ze gelden bij elke stap — van de eerste inventarisatie tot het dagelijkse onderhoud.</p>
+    </div>
+    <div class="takeaway-grid">
+      <article class="takeaway">
+        <p class="takeaway-label">01</p>
+        <h3>Brondata blijft staan</h3>
+        <p>OKF verplaatst, hernoemt of verwijdert niets. Het legt vast welke kennis in je bronnen zit, waar ze te vinden is en hoe betrouwbaar ze is.</p>
+      </article>
+      <article class="takeaway">
+        <p class="takeaway-label">02</p>
+        <h3>Eén onderwerp, één plek</h3>
+        <p>Verwijs vanuit meerdere processen met een link naar dezelfde pagina, in plaats van de uitleg te kopiëren. Zo blijft er één bron van waarheid.</p>
+      </article>
+      <article class="takeaway">
+        <p class="takeaway-label">03</p>
+        <h3>Mens beslist, AI versnelt</h3>
+        <p>AI inventariseert, wijst duplicaten aan en stelt namen voor. De inhoudelijk eigenaar bepaalt wat vandaag de juiste afspraak is.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Klaar om te beginnen?</h2>
+    <p>Lees de introductie voor de volledige uitleg per stap, of bekijk alle lessen in het cursusoverzicht.</p>
+    <div class="cta-links">
+      <a class="button primary" href="/modules/00-opruimen-ontdubbelen-en-structureren.html">Lees de introductie</a>
+      <a class="button" href="/references/lessons/course-overview.html">Bekijk de cursus</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/">OKF Cursus</a>
+      <p>Kennis vastleggen in gewone tekst, voor mensen en AI.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Voetnavigatie">
+      <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
+      <a href="/references/lessons/course-studio.html">Course Studio</a>
+      <a href="/search.html">Zoeken</a>
+      <a href="/viz.html">Kennisgraaf</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/changelog.html">Wijzigingen</a>
+      <a href="/en/" lang="en" hreflang="en">English</a>
+      <a href="#top">Naar boven ↑</a>
+    </nav>
+    <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v0.2</a></p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

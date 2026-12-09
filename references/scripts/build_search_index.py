@@ -79,6 +79,13 @@ EXTRA_PAGES = {
             "url": "/certificate.html",
             "text": "voortgang certificaat exporteren importeren lokale opslag printen",
         },
+        {
+            "title": "Van chaos naar netjes — proceskaart",
+            "description": "De processtappen voor documentbeheer met OKF: inventariseren, oude ballast wegdoen, ontdubbelen, structureren en de kennisbank netjes houden.",
+            "type": "Proceskaart",
+            "url": "/proces.html",
+            "text": "documentbeheer processtappen chaos netjes opruimen inventariseren ontdubbelen structureren OKF kennisbank onderhoud bronnen AI",
+        },
     ],
     "en": [
         {
