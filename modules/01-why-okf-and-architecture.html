@@ -324,7 +324,7 @@
 <hr />
 <h2 id="deel-4-hoe-ziet-een-complete-okf-map-eruit-in-de-praktijk">Deel 4: Hoe ziet een complete OKF-map eruit in de praktijk?</h2>
 <p>Stel dat jullie kennisbank groeit naar vijftig of honderd bestanden. Hoe houd je daar overzicht in? Precies zoals in een goede <strong>reisgids</strong>:<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
-<pre class="mermaid"><code>flowchart TD
+<pre class="mermaid">flowchart TD
     Root[&quot;Hoofdmap van de Kennisbundel&quot;] --&gt; Index[&quot;index.md&lt;br/&gt;(De Inhoudsopgave voorin)&quot;]
     Root --&gt; Log[&quot;log.md&lt;br/&gt;(Het Wijzigingsdagboek op datum)&quot;]
     Root --&gt; Map1[&quot;Submap: begrippen/&quot;]
@@ -336,7 +336,7 @@
     Map2 --&gt; T1[&quot;klanten.md (Welke kolommen staan erin?)&quot;]
 
     B1 -- &quot;Klikbare verwijzing in de tekst&quot; --&gt; T1
-    B2 -- &quot;Wegwijzer op het etiket&quot; --&gt; B1</code></pre>
+    B2 -- &quot;Wegwijzer op het etiket&quot; --&gt; B1</pre>
 <ol type="1">
 <li><strong>De inhoudsopgave (<a href="../index.html">index.md</a>):</strong> Ligt voorin de hoofdmap (en in elke submap). Een mens of AI leest eerst deze korte inhoudsopgave en slaat daarna alléén de twee of drie bestanden open die voor de vraag nodig zijn.</li>
 <li><strong>Het wijzigingsdagboek (<a href="../log.md">log.md</a>):</strong> Een chronologisch overzicht zodat je in één oogopslag ziet welke onderwerpen er recent bij zijn gekomen of verouderd zijn verklaard.</li>
@@ -387,23 +387,26 @@
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v0.2</a></p>
   </div>
 </footer>
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-mermaid.initialize({
-  startOnLoad: true,
-  theme: 'dark',
-  themeVariables: {
-    background: '#0f172a',
-    mainBkg: '#111827',
-    primaryColor: '#111827',
-    primaryTextColor: '#e5e7eb',
-    primaryBorderColor: '#38bdf8',
-    lineColor: '#64748b',
-    secondaryColor: '#1e293b',
-    tertiaryColor: '#0f172a',
-    fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
-  }
-});
+<script src="/assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      background: '#0f172a',
+      mainBkg: '#111827',
+      primaryColor: '#111827',
+      primaryTextColor: '#e5e7eb',
+      primaryBorderColor: '#38bdf8',
+      lineColor: '#64748b',
+      secondaryColor: '#1e293b',
+      tertiaryColor: '#0f172a',
+      fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
+    }
+  });
+  mermaid.run();
+}
 </script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>

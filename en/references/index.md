@@ -23,3 +23,4 @@
 * [Changelog](../changelog.html) - Chronological overview of changes to the course.
 * [Makefile](../../Makefile) - Shortcuts for `build`, `validate`, `check` and `deploy`.
 * [Site Version](../../VERSION) - Current release number, stamped into every footer.
+* [Vendored browser assets](../../assets/vendor/README.md) - Local copies of Mermaid, Cytoscape and Marked, including pinned versions.

@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Security & performance**: Een beperkte CSP en `X-Frame-Options` toegevoegd. Mermaid, Cytoscape en Marked worden nu lokaal geserveerd vanuit `assets/vendor/`, zodat de cursus geen runtime-CDN-afhankelijkheid meer heeft.
 * **Changelog**: Publieke changelogpagina’s gegenereerd uit `log.md` en `en/log.md`; de versiebadge in de footer linkt er nu naar. De referentie-index noemt ook `build_all.py`, `check_site.py`, `build_changelog.py`, `Makefile` en `VERSION`.
 * **404 & toegankelijkheid**: Eigen 404-pagina’s voor NL en EN met navigatie en footer; quizfeedback en dia-voortgang zijn nu `aria-live`-regio’s en de focus gaat bij diawissel naar de nieuwe kop. De deploy voert eerst `validate.py` en `check_site.py` uit.
 * **Footer & versie**: De sitefooter heeft nu duidelijke navigatie, een taalwissel, een “naar boven”-link en een versiebadge. De versie staat centraal in `VERSION` (nu **0.2**) en wordt door `build_all.py` automatisch in alle footers bijgewerkt.

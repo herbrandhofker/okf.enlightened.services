@@ -358,7 +358,13 @@ def render_markdown(body: str) -> str:
         raise SystemExit("pandoc was not found. Install pandoc to generate the HTML pages.") from exc
     except subprocess.CalledProcessError as exc:
         raise SystemExit(f"pandoc failed: {exc.stderr}") from exc
-    return proc.stdout
+    rendered = re.sub(
+        r'<pre class="mermaid"><code>(.*?)</code></pre>',
+        r'<pre class="mermaid">\1</pre>',
+        proc.stdout,
+        flags=re.S,
+    )
+    return rendered
 
 
 def rewrite_links(rendered: str, rel: str, generated_md: set[str]) -> str:
@@ -393,23 +399,26 @@ def rewrite_links(rendered: str, rel: str, generated_md: set[str]) -> str:
     return re.sub(r'href="([^"]+)"', repl, rendered)
 
 
-MERMAID_SCRIPT = """<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-mermaid.initialize({
-  startOnLoad: true,
-  theme: 'dark',
-  themeVariables: {
-    background: '#0f172a',
-    mainBkg: '#111827',
-    primaryColor: '#111827',
-    primaryTextColor: '#e5e7eb',
-    primaryBorderColor: '#38bdf8',
-    lineColor: '#64748b',
-    secondaryColor: '#1e293b',
-    tertiaryColor: '#0f172a',
-    fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
-  }
-});
+MERMAID_SCRIPT = """<script src="/assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      background: '#0f172a',
+      mainBkg: '#111827',
+      primaryColor: '#111827',
+      primaryTextColor: '#e5e7eb',
+      primaryBorderColor: '#38bdf8',
+      lineColor: '#64748b',
+      secondaryColor: '#1e293b',
+      tertiaryColor: '#0f172a',
+      fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
+    }
+  });
+  mermaid.run();
+}
 </script>"""
 
 

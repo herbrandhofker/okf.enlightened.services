@@ -228,6 +228,7 @@
   <article>
 <h2 id="2026-12-09">2026-12-09</h2>
 <ul>
+<li><strong>Security &amp; performance</strong>: Added a limited CSP and <code>X-Frame-Options</code>. Mermaid, Cytoscape and Marked are now served locally from <code>assets/vendor/</code>, so the course no longer depends on a runtime CDN.</li>
 <li><strong>Changelog</strong>: Public changelog pages generated from <code>log.md</code> and <code>en/log.md</code>; the footer version badge now links to them. The reference index also lists <code>build_all.py</code>, <code>check_site.py</code>, <code>build_changelog.py</code>, <code>Makefile</code> and <code>VERSION</code>.</li>
 <li><strong>404 &amp; accessibility</strong>: Language-specific 404 pages with navigation and footer; quiz feedback and slide progress are now <code>aria-live</code> regions and focus moves to the new heading on slide changes. Deployment now runs <code>validate.py</code> and <code>check_site.py</code> first.</li>
 <li><strong>Footer &amp; version</strong>: The site footer now has clear navigation, a language switch, a “back to top” link and a version badge. The version lives in <code>VERSION</code> (now <strong>0.2</strong>) and is stamped into every footer by <code>build_all.py</code>.</li>

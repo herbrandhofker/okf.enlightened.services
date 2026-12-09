@@ -56,6 +56,10 @@ python3 references/scripts/build_all.py
 >
 > After changing the site, run `python3 references/scripts/check_site.py` (or `make check`) to catch broken internal links, invalid manifests and sitemap drift before committing. The deployment script (`./deploy-hetzner.sh`) runs both `validate.py` and `check_site.py` before building the Docker image.
 >
+> Browser libraries (Mermaid, Cytoscape and Marked) are vendored in
+> [`assets/vendor/`](assets/vendor/README.md) and served locally; no runtime CDN
+> access is required.
+>
 > The English edition under [`/en/`](en/) is a translated branch of the **same** bundle, not a second bundle. Its `en/index.md` is therefore a subdirectory index without frontmatter, and `/`-rooted paths in the English concepts resolve to the shared tooling at the bundle root.
 
 > **Nieuw hier?** Start met de [introductie](index.html).

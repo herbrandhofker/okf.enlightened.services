@@ -24,7 +24,7 @@ COMMANDS = [
     [sys.executable, "references/scripts/build_html_en.py"],
     [sys.executable, "references/scripts/build_html.py"],
     [sys.executable, "references/scripts/build_changelog.py"],
-    [sys.executable, "references/scripts/visualize_bundle.py", ".", "--out", "viz.html", "--exclude", "en"],
+    [sys.executable, "references/scripts/visualize_bundle.py", ".", "--out", "viz.html", "--exclude", "en", "--exclude", "assets"],
     [sys.executable, "references/scripts/visualize_bundle_en.py", "en", "--out", "en/viz.html"],
 ]
 

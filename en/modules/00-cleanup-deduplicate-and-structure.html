@@ -299,9 +299,9 @@
 <hr />
 <h2 id="step-4-structure-it-well--building-a-calm-chest-of-drawers">Step 4: Structure it well — Building a calm chest of drawers</h2>
 <p>Now that you only have current and deduplicated topics left, you give them a logical, predictable structure. Think of a well-organised chest of drawers: each drawer holds one kind of information, and every folder has a clear name.</p>
-<pre class="mermaid"><code>flowchart LR
+<pre class="mermaid">flowchart LR
     Chaos[&quot;Chaos before the introduction:&lt;br/&gt;• Revenue_v2_FINAL.docx&lt;br/&gt;• Copy revenue(1).txt&lt;br/&gt;• Old_system_2021.pdf&lt;br/&gt;• Customers_newest.xlsx&quot;] --&gt; Clean[&quot;Introduction: cleanup:&lt;br/&gt;1. Old baggage gone&lt;br/&gt;2. Duplicate versions merged&lt;br/&gt;3. One file per topic&quot;]
-    Clean --&gt; Neat[&quot;Clean Structure (Ready for Lesson 1!):&lt;br/&gt;knowledge-base/&lt;br/&gt;├── concepts/monthly-revenue.md&lt;br/&gt;├── tables/customers.md&lt;br/&gt;└── playbooks/new-customer.md&quot;]</code></pre>
+    Clean --&gt; Neat[&quot;Clean Structure (Ready for Lesson 1!):&lt;br/&gt;knowledge-base/&lt;br/&gt;├── concepts/monthly-revenue.md&lt;br/&gt;├── tables/customers.md&lt;br/&gt;└── playbooks/new-customer.md&quot;]</pre>
 <h3 id="four-practical-agreements-for-a-tight-structure">Four practical agreements for a tight structure</h3>
 <ol type="1">
 <li><strong>Split into a few recognisable main folders:</strong> Don't make it too deep or complicated. Three to five clear folders by type—such as <code>concepts/</code>, <code>tables/</code>, <code>playbooks/</code> and <code>calculation-rules/</code>—are almost always enough.</li>
@@ -396,23 +396,26 @@
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-mermaid.initialize({
-  startOnLoad: true,
-  theme: 'dark',
-  themeVariables: {
-    background: '#0f172a',
-    mainBkg: '#111827',
-    primaryColor: '#111827',
-    primaryTextColor: '#e5e7eb',
-    primaryBorderColor: '#38bdf8',
-    lineColor: '#64748b',
-    secondaryColor: '#1e293b',
-    tertiaryColor: '#0f172a',
-    fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
-  }
-});
+<script src="/assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'dark',
+    themeVariables: {
+      background: '#0f172a',
+      mainBkg: '#111827',
+      primaryColor: '#111827',
+      primaryTextColor: '#e5e7eb',
+      primaryBorderColor: '#38bdf8',
+      lineColor: '#64748b',
+      secondaryColor: '#1e293b',
+      tertiaryColor: '#0f172a',
+      fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif'
+    }
+  });
+  mermaid.run();
+}
 </script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>

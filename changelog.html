@@ -228,6 +228,7 @@
   <article>
 <h2 id="2026-12-09">2026-12-09</h2>
 <ul>
+<li><strong>Security &amp; performance</strong>: Een beperkte CSP en <code>X-Frame-Options</code> toegevoegd. Mermaid, Cytoscape en Marked worden nu lokaal geserveerd vanuit <code>assets/vendor/</code>, zodat de cursus geen runtime-CDN-afhankelijkheid meer heeft.</li>
 <li><strong>Changelog</strong>: Publieke changelogpagina’s gegenereerd uit <code>log.md</code> en <code>en/log.md</code>; de versiebadge in de footer linkt er nu naar. De referentie-index noemt ook <code>build_all.py</code>, <code>check_site.py</code>, <code>build_changelog.py</code>, <code>Makefile</code> en <code>VERSION</code>.</li>
 <li><strong>404 &amp; toegankelijkheid</strong>: Eigen 404-pagina’s voor NL en EN met navigatie en footer; quizfeedback en dia-voortgang zijn nu <code>aria-live</code>-regio’s en de focus gaat bij diawissel naar de nieuwe kop. De deploy voert eerst <code>validate.py</code> en <code>check_site.py</code> uit.</li>
 <li><strong>Footer &amp; versie</strong>: De sitefooter heeft nu duidelijke navigatie, een taalwissel, een “naar boven”-link en een versiebadge. De versie staat centraal in <code>VERSION</code> (nu <strong>0.2</strong>) en wordt door <code>build_all.py</code> automatisch in alle footers bijgewerkt.</li>
