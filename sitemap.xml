@@ -139,6 +139,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://okf.enlightened.services/en/search.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://okf.enlightened.services/en/showcase/computations/churn-rate-quarterly.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -323,6 +329,12 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://okf.enlightened.services/search.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://okf.enlightened.services/showcase/computations/churn-rate-quarterly.html</loc>

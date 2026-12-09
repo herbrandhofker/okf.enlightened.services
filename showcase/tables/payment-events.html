@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Hoofdnavigatie">
     <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
     <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/search.html">Zoeken</a>
     <a href="/viz.html">Kennisgraaf</a>
     <a href="https://okf.enlightened.services/en/showcase/tables/payment-events.html" lang="en" hreflang="en">English</a>
   </nav>
@@ -72,41 +73,41 @@
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Kolom</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Beschrijving</th>
+<th>Kolom</th>
+<th>Type</th>
+<th>Beschrijving</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>gateway_event_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Globaal unieke idempotentie-ID van de betaalprovider.</td>
+<td><code>gateway_event_id</code></td>
+<td><code>TEXT</code></td>
+<td>Globaal unieke idempotentie-ID van de betaalprovider.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>subscription_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Vreemde sleutel naar <a href="subscriptions.html">klantabonnementen</a>.</td>
+<td><code>subscription_id</code></td>
+<td><code>TEXT</code></td>
+<td>Vreemde sleutel naar <a href="subscriptions.html">klantabonnementen</a>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>event_type</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Type gebeurtenis van de provider (<code>'invoice.paid'</code>, <code>'invoice.payment_failed'</code>).</td>
+<td><code>event_type</code></td>
+<td><code>TEXT</code></td>
+<td>Type gebeurtenis van de provider (<code>'invoice.paid'</code>, <code>'invoice.payment_failed'</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>amount_cents</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">Afgerekend of geprobeerd bedrag in Amerikaanse dollarcenten.</td>
+<td><code>amount_cents</code></td>
+<td><code>INTEGER</code></td>
+<td>Afgerekend of geprobeerd bedrag in Amerikaanse dollarcenten.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>occurred_at</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">RFC 3339-tijdstempel waarop de provider de gebeurtenis uitstuurde.</td>
+<td><code>occurred_at</code></td>
+<td><code>TEXT</code></td>
+<td>RFC 3339-tijdstempel waarop de provider de gebeurtenis uitstuurde.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>received_at</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">RFC 3339-tijdstempel waarop NovaPay de webhook opsloeg.</td>
+<td><code>received_at</code></td>
+<td><code>TEXT</code></td>
+<td>RFC 3339-tijdstempel waarop NovaPay de webhook opsloeg.</td>
 </tr>
 </tbody>
 </table>
@@ -138,12 +139,13 @@
     <nav class="footer-nav" aria-label="Voetnavigatie">
       <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
       <a href="/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/viz.html">Kennisgraaf</a>
+    <a href="/search.html">Zoeken</a>
+    <a href="/viz.html">Kennisgraaf</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/changelog.html">Wijzigingen</a>
       <a href="https://okf.enlightened.services/en/showcase/tables/payment-events.html" lang="en" hreflang="en">English</a>
       <a href="#top">Naar boven ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v0.2</a></p>
   </div>
 </footer>

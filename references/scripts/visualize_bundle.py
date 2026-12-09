@@ -182,11 +182,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
   #legend .item { display: flex; align-items: center; gap: 4px; color: #cbd5e1; }
   #legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .viz-intro { color: #94a3b8; }
+  .viz-title { color: #94a3b8; font-size: 13px; }
+  .viz-ref { color: #64748b; }
+  .badge-tag { background: #334155; color: #cbd5e1; }
+  .badge-type { color: #0f172a; }
   #tooltip {
-    position: fixed; pointer-events: none; display: none; z-index: 100;
+    position: fixed; pointer-events: none; z-index: 100;
     background: #0b1120; border: 1px solid #38bdf8; border-radius: 6px;
     padding: 4px 8px; font-size: 12px; color: #e2e8f0; max-width: 320px;
   }
+  #tooltip[hidden] { display: none; }
+  .dot.type-0, .badge-type.type-0 { background: #38bdf8; }
+  .dot.type-1, .badge-type.type-1 { background: #34d399; }
+  .dot.type-2, .badge-type.type-2 { background: #fbbf24; }
+  .dot.type-3, .badge-type.type-3 { background: #f472b6; }
+  .dot.type-4, .badge-type.type-4 { background: #a78bfa; }
+  .dot.type-5, .badge-type.type-5 { background: #fb923c; }
+  .dot.type-6, .badge-type.type-6 { background: #2dd4bf; }
+  .dot.type-7, .badge-type.type-7 { background: #f87171; }
   #copyright {
     margin-top: 20px; padding-top: 12px; border-top: 1px solid #334155;
     color: #94a3b8; font-size: 11px;
@@ -247,16 +261,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <div id="right">
     <div id="legend"></div>
     <div id="detail">
-      <p style="color:#94a3b8">Beweeg over een punt voor de titel. Klik op een punt om de kenniskaart, status en bronnen te bekijken. Zet <b>Titels</b> aan om alle titels te tonen.</p>
+      <p class="viz-intro">Beweeg over een punt voor de titel. Klik op een punt om de kenniskaart, status en bronnen te bekijken. Zet <b>Titels</b> aan om alle titels te tonen.</p>
     </div>
     <div id="copyright">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · <a href="/privacy.html">Privacy</a> · <a class="site-version" href="/changelog.html">v0.2</a></div>
   </div>
-  <div id="tooltip"></div>
+  <div id="tooltip" hidden></div>
 <script>
 const BUNDLE = __BUNDLE_JSON__;
 const palette = ["#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb923c", "#2dd4bf", "#f87171"];
 const types = [...new Set(BUNDLE.concepts.map(c => c.type))].sort();
 const typeColor = Object.fromEntries(types.map((t, i) => [t, palette[i % palette.length]]));
+const typeClass = Object.fromEntries(types.map((t, i) => [t, `type-${i % palette.length}`]));
 const typeLabel = {
   "Course Module": "Les",
   "Reference": "Naslag",
@@ -324,23 +339,28 @@ const cy = window.cy = cytoscape({
 
 const legend = document.getElementById("legend");
 legend.innerHTML = types.map(t =>
-  `<span class="item"><span class="dot" style="background:${typeColor[t]}"></span>${labelForType(t)}</span>`
+  `<span class="item"><span class="dot ${typeClass[t]}"></span>${labelForType(t)}</span>`
 ).join("");
 
 const tooltip = document.getElementById("tooltip");
+let tooltipRule = -1;
+const tooltipSheet = new CSSStyleSheet();
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, tooltipSheet];
 cy.on("mouseover", "node", evt => {
   const c = byId[evt.target.id()];
   tooltip.textContent = `${c.title} · ${labelForType(c.type)}`;
-  tooltip.style.display = "block";
+  tooltip.hidden = false;
 });
 cy.on("mousemove", "node", evt => {
   const oe = evt.originalEvent;
-  if (oe) {
-    tooltip.style.left = (oe.clientX + 12) + "px";
-    tooltip.style.top = (oe.clientY + 12) + "px";
-  }
+  if (!oe) return;
+  if (tooltipRule >= 0) tooltipSheet.deleteRule(tooltipRule);
+  tooltipRule = tooltipSheet.insertRule(
+    `#tooltip{left:${oe.clientX + 12}px;top:${oe.clientY + 12}px}`,
+    tooltipSheet.cssRules.length
+  );
 });
-cy.on("mouseout", "node", () => { tooltip.style.display = "none"; });
+cy.on("mouseout", "node", () => { tooltip.hidden = true; });
 
 function focusNode(n) {
   const hood = n.closedNeighborhood();
@@ -357,23 +377,23 @@ function selectConcept(id) {
   const tierLabel = { "human-reviewed": "menselijk nagekeken", "machine-confirmed": "machine-bevestigd", "unverified": "onbevestigd" };
   const statusLabel = { stable: "actueel", draft: "concept", deprecated: "verouderd" };
   const badges = [
-    `<span class="badge" style="background:${typeColor[c.type]};color:#0f172a">${labelForType(c.type)}</span>`,
+    `<span class="badge badge-type ${typeClass[c.type]}">${labelForType(c.type)}</span>`,
     `<span class="badge tier-${c.trust_tier}">${tierLabel[c.trust_tier] || c.trust_tier}</span>`
   ];
   if (c.status !== "stable") badges.push(`<span class="badge status-${c.status}">${statusLabel[c.status] || c.status}</span>`);
   if (c.stale) badges.push(`<span class="badge stale">verouderd</span>`);
-  const tagsHtml = c.tags.map(t => `<span class="badge" style="background:#334155;color:#cbd5e1">#${t}</span>`).join("");
+  const tagsHtml = c.tags.map(t => `<span class="badge badge-tag">#${t}</span>`).join("");
   const cited = [...new Set(backlinks[id] || [])];
   const backHtml = cited.length
     ? `<div class="backlinks"><strong>Wordt genoemd door (${cited.length}):</strong><ul>` +
-      cited.map(s => `<li><a href="#" data-concept="${s}">${byId[s].title}</a> <span style="color:#64748b">(${s})</span></li>`).join("") +
+      cited.map(s => `<li><a href="#" data-concept="${s}">${byId[s].title}</a> <span class="viz-ref">(${s})</span></li>`).join("") +
       `</ul></div>`
-    : `<div class="backlinks" style="color:#64748b">Geen inkomende links.</div>`;
+    : `<div class="backlinks viz-ref">Geen inkomende links.</div>`;
   document.getElementById("detail").innerHTML = `
     <div>${badges.join("")}</div>
     <h2>${c.title}</h2>
     <div class="cid">${c.id}.md</div>
-    <p style="color:#94a3b8;font-size:13px">${c.description || ""}</p>
+    <p class="viz-title">${c.description || ""}</p>
     <div>${tagsHtml}</div>
     <div id="body-md">${marked.parse(c.body || "")}</div>
     ${backHtml}

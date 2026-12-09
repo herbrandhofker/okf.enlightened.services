@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="nl" href="https://okf.enlightened.services/references/lessons/course-overview.html" />
 <link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/references/lessons/course-overview.html" />
 <link rel="alternate" hreflang="en" href="https://okf.enlightened.services/en/references/lessons/course-overview.html" />
-<link rel="stylesheet" href="/assets/course-overview.css?v=bcb6860f4efc">
+<link rel="stylesheet" href="/assets/course-overview.css?v=12dcda434b04">
 <meta name="description" content="Course overview of the OKF course: 8 English-language lessons on the Open Knowledge Format (OKF v0.3), with quizzes and progress." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
@@ -103,7 +103,7 @@
     <h1>OKF Course — Overview</h1>
     <p>Pick a lesson, or continue where you left off. Your progress is stored locally in this browser. New here? Start with the <a href="../../index.html">introduction</a>.</p>
   </div>
-  <div class="actions" style="margin-top:0">
+  <div class="actions actions-flush">
     <a class="btn primary" href="../../index.html">Start with the introduction →</a>
     <a class="btn" href="course-studio.html?lesson=0">Go to Introduction →</a>
   </div>
@@ -115,7 +115,7 @@
       <span>Overall progress</span>
       <strong id="progress-label">0 / 8</strong>
     </div>
-    <div class="bar"><div id="progress-bar"></div></div>
+    <progress class="bar" id="progress-bar" max="100" value="0" aria-label="Overall progress">0%</progress>
     <div class="actions">
       <a id="resume" class="btn primary" hidden>Continue where you left off →</a>
       <a id="certificate" class="btn ghost" href="../../certificate.html">Certificate</a>
@@ -152,17 +152,18 @@
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/en/references/lessons/course-overview.html">Course overview</a>
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/en/viz.html">Knowledge graph</a>
+    <a href="/en/search.html">Search</a>
+    <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
       <a href="/en/changelog.html">Changelog</a>
       <a href="/references/lessons/course-overview.html" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>
 
-<script src="/assets/inline/inline-6a58ab35100d6357.js"></script>
+<script src="/assets/course-overview.en.js?v=cbe141fb2fc3"></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5937d665259c49fc8bcb509031ae8659"}'></script>
 <!-- End Cloudflare Web Analytics -->

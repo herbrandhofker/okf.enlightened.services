@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Main navigation">
     <a href="/en/references/lessons/course-overview.html">Course overview</a>
     <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/search.html">Search</a>
     <a href="/en/viz.html">Knowledge graph</a>
     <a href="https://okf.enlightened.services/showcase/tables/subscriptions.html" lang="nl" hreflang="nl">Nederlands</a>
   </nav>
@@ -76,56 +77,56 @@
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Column</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Description</th>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>subscription_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Primary key per contract-month row (<code>sub_001</code>, <code>sub_002</code>, ...).</td>
+<td><code>subscription_id</code></td>
+<td><code>TEXT</code></td>
+<td>Primary key per contract-month row (<code>sub_001</code>, <code>sub_002</code>, ...).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>customer_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Unique NovaPay customer account identifier.</td>
+<td><code>customer_id</code></td>
+<td><code>TEXT</code></td>
+<td>Unique NovaPay customer account identifier.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>active_month</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Billing month in <code>YYYY-MM</code> format (e.g., <code>'2026-11'</code>).</td>
+<td><code>active_month</code></td>
+<td><code>TEXT</code></td>
+<td>Billing month in <code>YYYY-MM</code> format (e.g., <code>'2026-11'</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>plan_tier</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Product tier (<code>'starter'</code>, <code>'growth'</code>, <code>'enterprise'</code>).</td>
+<td><code>plan_tier</code></td>
+<td><code>TEXT</code></td>
+<td>Product tier (<code>'starter'</code>, <code>'growth'</code>, <code>'enterprise'</code>).</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>billing_interval</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Either <code>'monthly'</code> or <code>'annual'</code>.</td>
+<td><code>billing_interval</code></td>
+<td><code>TEXT</code></td>
+<td>Either <code>'monthly'</code> or <code>'annual'</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>recurring_cents</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">Contracted recurring fee in USD cents (excludes setup fees and sales tax).</td>
+<td><code>recurring_cents</code></td>
+<td><code>INTEGER</code></td>
+<td>Contracted recurring fee in USD cents (excludes setup fees and sales tax).</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>setup_fee_cents</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">One-time onboarding charge in USD cents (excluded from normalized MRR).</td>
+<td><code>setup_fee_cents</code></td>
+<td><code>INTEGER</code></td>
+<td>One-time onboarding charge in USD cents (excluded from normalized MRR).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>is_trial</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;"><code>1</code> during free trial period, <code>0</code> once converted to paid.</td>
+<td><code>is_trial</code></td>
+<td><code>INTEGER</code></td>
+<td><code>1</code> during free trial period, <code>0</code> once converted to paid.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>status</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;"><code>'active'</code>, <code>'canceled'</code>, or <code>'past_due'</code>.</td>
+<td><code>status</code></td>
+<td><code>TEXT</code></td>
+<td><code>'active'</code>, <code>'canceled'</code>, or <code>'past_due'</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -160,12 +161,13 @@
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/en/references/lessons/course-overview.html">Course overview</a>
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/en/viz.html">Knowledge graph</a>
+    <a href="/en/search.html">Search</a>
+    <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
       <a href="/en/changelog.html">Changelog</a>
       <a href="https://okf.enlightened.services/showcase/tables/subscriptions.html" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>

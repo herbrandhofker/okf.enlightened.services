@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Main navigation">
     <a href="/en/references/lessons/course-overview.html">Course overview</a>
     <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/search.html">Search</a>
     <a href="/en/viz.html">Knowledge graph</a>
     <a href="https://okf.enlightened.services/references/okf-vs-rag-architecture.html" lang="nl" hreflang="nl">Nederlands</a>
   </nav>
@@ -71,48 +72,48 @@
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Concern</th>
-<th style="text-align: left;">Put It In...</th>
-<th style="text-align: left;">Do NOT Put It In...</th>
-<th style="text-align: left;">How They Connect</th>
+<th>Concern</th>
+<th>Put It In...</th>
+<th>Do NOT Put It In...</th>
+<th>How They Connect</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>Curated meanings, grain, join caveats, runbooks, provenance, trust &amp; freshness</strong></td>
-<td style="text-align: left;"><strong>OKF Concept Documents (<code>.md</code>)</strong></td>
-<td style="text-align: left;">Unstructured Slack threads or chunked PDF blobs</td>
-<td style="text-align: left;">Stored in Git as an OKF bundle (<code>index.md</code> + concept directories).</td>
+<td><strong>Curated meanings, grain, join caveats, runbooks, provenance, trust &amp; freshness</strong></td>
+<td><strong>OKF Concept Documents (<code>.md</code>)</strong></td>
+<td>Unstructured Slack threads or chunked PDF blobs</td>
+<td>Stored in Git as an OKF bundle (<code>index.md</code> + concept directories).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Wire schemas &amp; API contracts</strong></td>
-<td style="text-align: left;"><strong>OpenAPI, Protobuf, Avro, JSON Schema</strong></td>
-<td style="text-align: left;">Re-typed manually inside OKF YAML frontmatter</td>
-<td style="text-align: left;">OKF concept sets <code>resource:</code> to the schema URI and explains business semantics &amp; examples.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></td>
+<td><strong>Wire schemas &amp; API contracts</strong></td>
+<td><strong>OpenAPI, Protobuf, Avro, JSON Schema</strong></td>
+<td>Re-typed manually inside OKF YAML frontmatter</td>
+<td>OKF concept sets <code>resource:</code> to the schema URI and explains business semantics &amp; examples.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Metric SQL / Python formulas requiring runtime proof</strong></td>
-<td style="text-align: left;"><strong>OKF <code>Attested Computation</code></strong> (inline <code># Computation</code> or <code>computation: /path.sql</code>)</td>
-<td style="text-align: left;">Ad-hoc LLM text-to-SQL prompts</td>
-<td style="text-align: left;">Narrative <code>Metric</code> concepts link directly to the <code>Attested Computation</code> concept.</td>
+<td><strong>Metric SQL / Python formulas requiring runtime proof</strong></td>
+<td><strong>OKF <code>Attested Computation</code></strong> (inline <code># Computation</code> or <code>computation: /path.sql</code>)</td>
+<td>Ad-hoc LLM text-to-SQL prompts</td>
+<td>Narrative <code>Metric</code> concepts link directly to the <code>Attested Computation</code> concept.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Large transformation pipelines</strong></td>
-<td style="text-align: left;"><strong>dbt models / Dataform / Spark repos</strong></td>
-<td style="text-align: left;">Copy-pasted multi-thousand-line SQL inside prose</td>
-<td style="text-align: left;">OKF <code>Table</code> and <code>Attested Computation</code> (<code>runtime: dbt</code>) concepts point to the dbt model.</td>
+<td><strong>Large transformation pipelines</strong></td>
+<td><strong>dbt models / Dataform / Spark repos</strong></td>
+<td>Copy-pasted multi-thousand-line SQL inside prose</td>
+<td>OKF <code>Table</code> and <code>Attested Computation</code> (<code>runtime: dbt</code>) concepts point to the dbt model.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Fuzzy semantic search over 10,000+ concepts</strong></td>
-<td style="text-align: left;"><strong>Hybrid / Vector Index</strong> built <em>from</em> OKF files</td>
-<td style="text-align: left;">Replacing OKF files with opaque vector DB rows</td>
-<td style="text-align: left;">Index each OKF concept as <strong>1 document = 1 vector + frontmatter metadata filters</strong>, keeping Git OKF files as the source of truth.</td>
+<td><strong>Fuzzy semantic search over 10,000+ concepts</strong></td>
+<td><strong>Hybrid / Vector Index</strong> built <em>from</em> OKF files</td>
+<td>Replacing OKF files with opaque vector DB rows</td>
+<td>Index each OKF concept as <strong>1 document = 1 vector + frontmatter metadata filters</strong>, keeping Git OKF files as the source of truth.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Remote agent tool access</strong></td>
-<td style="text-align: left;"><strong>MCP Server</strong> wrapping the OKF bundle</td>
-<td style="text-align: left;">Custom per-agent scraping glue</td>
-<td style="text-align: left;">Expose <code>okf_scan</code>, <code>okf_read_concept</code>, and <code>okf_run_computation</code> over MCP.</td>
+<td><strong>Remote agent tool access</strong></td>
+<td><strong>MCP Server</strong> wrapping the OKF bundle</td>
+<td>Custom per-agent scraping glue</td>
+<td>Expose <code>okf_scan</code>, <code>okf_read_concept</code>, and <code>okf_run_computation</code> over MCP.</td>
 </tr>
 </tbody>
 </table>
@@ -163,12 +164,13 @@
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/en/references/lessons/course-overview.html">Course overview</a>
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/en/viz.html">Knowledge graph</a>
+    <a href="/en/search.html">Search</a>
+    <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
       <a href="/en/changelog.html">Changelog</a>
       <a href="https://okf.enlightened.services/references/okf-vs-rag-architecture.html" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>

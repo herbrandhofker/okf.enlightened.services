@@ -102,6 +102,24 @@ await check(browser, "changelog", "/changelog.html", async (page, response) => {
   if (!heading) throw new Error("changelog has no heading");
 });
 
+await check(browser, "search", "/search.html", async (page, response) => {
+  if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
+  await page.fill("#search-input", "frontmatter");
+  await page.waitForSelector(".search-result a", { timeout: 15000 });
+  const count = await page.locator(".search-result").count();
+  if (count < 1) throw new Error("search returned no results");
+  const first = (await page.locator(".search-result h2 a").first().innerText()).trim();
+  if (!first) throw new Error("search result has no title");
+  if (!page.url().includes("q=frontmatter")) throw new Error("search query was not reflected in the URL");
+});
+
+await check(browser, "English search", "/en/search.html", async (page, response) => {
+  if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
+  await page.fill("#search-input", "provenance");
+  await page.waitForSelector(".search-result a", { timeout: 15000 });
+  if ((await page.locator(".search-result").count()) < 1) throw new Error("English search returned no results");
+});
+
 await check(browser, "certificate", "/en/certificate.html", async (page, response) => {
   if (response.status() !== 200) throw new Error(`HTTP ${response.status()}`);
   await page.waitForSelector("#not-yet:not([hidden])");

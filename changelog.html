@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Hoofdnavigatie">
     <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
     <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/search.html">Zoeken</a>
     <a href="/viz.html">Kennisgraaf</a>
     <a href="https://okf.enlightened.services/en/changelog.html" lang="en" hreflang="en">English</a>
   </nav>
@@ -67,6 +68,9 @@
   <article>
 <h2 id="2026-12-09">2026-12-09</h2>
 <ul>
+<li><strong>Toegankelijkheid</strong>: De axe-audit loopt nu over alle pagina’s uit de sitemap, inclusief beide 404-pagina’s. Contrast- en linkproblemen op de privacypagina en zoekpagina zijn opgelost.</li>
+<li><strong>Zoeken</strong>: Volledige tekstzoekfunctie voor beide edities, met een gegenereerde zoekindex, zoeklinks in de kop- en voetteksten en resultaten met context.</li>
+<li><strong>CSP</strong>: Inline style-attributen en Mermaid-stijlen zijn vervangen door klassen en externe CSS. <code>style-src</code> bevat geen <code>unsafe-inline</code> meer, behalve op de interactieve kennisgraaf, waar Cytoscape zijn canvas via de CSSOM opmaakt.</li>
 <li><strong>Caching</strong>: Stabiele CSS/JS-bestanden krijgen een contenthash in de URL, zodat Cloudflare na een deploy niet de oude versie blijft serveren.</li>
 <li><strong>Quiz &amp; lessen</strong>: Foutfeedback met het juiste antwoord, een knop “Quiz opnieuw doen”, en per les leerdoelen, duur en een “Wat je nu kunt”-samenvatting.</li>
 <li><strong>Deploy</strong>: Zero-downtime deploy met een tijdelijke candidate-container, healthcheck vóór de oude container stopt, rollback als de candidate niet gezond wordt en een publieke HTTPS-controle.</li>
@@ -240,12 +244,13 @@
     <nav class="footer-nav" aria-label="Voetnavigatie">
       <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
       <a href="/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/viz.html">Kennisgraaf</a>
+    <a href="/search.html">Zoeken</a>
+    <a href="/viz.html">Kennisgraaf</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/changelog.html">Wijzigingen</a>
       <a href="https://okf.enlightened.services/en/changelog.html" lang="en" hreflang="en">English</a>
       <a href="#top">Naar boven ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v0.2</a></p>
   </div>
 </footer>

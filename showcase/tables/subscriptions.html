@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Hoofdnavigatie">
     <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
     <a href="/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/search.html">Zoeken</a>
     <a href="/viz.html">Kennisgraaf</a>
     <a href="https://okf.enlightened.services/en/showcase/tables/subscriptions.html" lang="en" hreflang="en">English</a>
   </nav>
@@ -76,56 +77,56 @@
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Kolom</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Beschrijving</th>
+<th>Kolom</th>
+<th>Type</th>
+<th>Beschrijving</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>subscription_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Primaire sleutel per contract-maandrij (<code>sub_001</code>, <code>sub_002</code>, ...).</td>
+<td><code>subscription_id</code></td>
+<td><code>TEXT</code></td>
+<td>Primaire sleutel per contract-maandrij (<code>sub_001</code>, <code>sub_002</code>, ...).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>customer_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Unieke identificatie van het NovaPay-klantaccount.</td>
+<td><code>customer_id</code></td>
+<td><code>TEXT</code></td>
+<td>Unieke identificatie van het NovaPay-klantaccount.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>active_month</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Factuurmaand in <code>YYYY-MM</code>-formaat (bijvoorbeeld <code>'2026-11'</code>).</td>
+<td><code>active_month</code></td>
+<td><code>TEXT</code></td>
+<td>Factuurmaand in <code>YYYY-MM</code>-formaat (bijvoorbeeld <code>'2026-11'</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>plan_tier</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Productniveau (<code>'starter'</code>, <code>'growth'</code>, <code>'enterprise'</code>).</td>
+<td><code>plan_tier</code></td>
+<td><code>TEXT</code></td>
+<td>Productniveau (<code>'starter'</code>, <code>'growth'</code>, <code>'enterprise'</code>).</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>billing_interval</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Ofwel <code>'monthly'</code> ofwel <code>'annual'</code>.</td>
+<td><code>billing_interval</code></td>
+<td><code>TEXT</code></td>
+<td>Ofwel <code>'monthly'</code> ofwel <code>'annual'</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>recurring_cents</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">Contractueel terugkerend bedrag in Amerikaanse dollarcenten (exclusief opstartkosten en btw).</td>
+<td><code>recurring_cents</code></td>
+<td><code>INTEGER</code></td>
+<td>Contractueel terugkerend bedrag in Amerikaanse dollarcenten (exclusief opstartkosten en btw).</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>setup_fee_cents</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">Eenmalige onboardingkosten in dollarcenten (uitgesloten van genormaliseerde MRR).</td>
+<td><code>setup_fee_cents</code></td>
+<td><code>INTEGER</code></td>
+<td>Eenmalige onboardingkosten in dollarcenten (uitgesloten van genormaliseerde MRR).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>is_trial</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;"><code>1</code> tijdens de gratis proefperiode, <code>0</code> zodra het abonnement betaald is.</td>
+<td><code>is_trial</code></td>
+<td><code>INTEGER</code></td>
+<td><code>1</code> tijdens de gratis proefperiode, <code>0</code> zodra het abonnement betaald is.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>status</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;"><code>'active'</code>, <code>'canceled'</code> of <code>'past_due'</code>.</td>
+<td><code>status</code></td>
+<td><code>TEXT</code></td>
+<td><code>'active'</code>, <code>'canceled'</code> of <code>'past_due'</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -160,12 +161,13 @@
     <nav class="footer-nav" aria-label="Voetnavigatie">
       <a href="/references/lessons/course-overview.html">Cursusoverzicht</a>
       <a href="/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/viz.html">Kennisgraaf</a>
+    <a href="/search.html">Zoeken</a>
+    <a href="/viz.html">Kennisgraaf</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/changelog.html">Wijzigingen</a>
       <a href="https://okf.enlightened.services/en/showcase/tables/subscriptions.html" lang="en" hreflang="en">English</a>
       <a href="#top">Naar boven ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/changelog.html">v0.2</a></p>
   </div>
 </footer>

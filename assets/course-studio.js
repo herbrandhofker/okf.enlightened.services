@@ -105,18 +105,27 @@ const TOKEN_INFO = {
 
 const tokenPopup = document.getElementById("token-popup");
 let popupAnchor = null;
+let popupRule = -1;
+const popupSheet = new CSSStyleSheet();
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, popupSheet];
+
+function setPopupStyles(css) {
+  if (popupRule >= 0) popupSheet.deleteRule(popupRule);
+  popupRule = popupSheet.insertRule(`#token-popup{${css}}`, popupSheet.cssRules.length);
+}
 
 function placePopup(anchor) {
   const rect = anchor.getBoundingClientRect();
   const width = Math.min(600, window.innerWidth - 24);
-  tokenPopup.style.width = width + "px";
-  tokenPopup.style.left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left)) + "px";
+  const widthPx = width + "px";
+  const leftPx = Math.max(12, Math.min(window.innerWidth - width - 12, rect.left)) + "px";
+  setPopupStyles(`width:${widthPx};left:${leftPx};`);
   const height = tokenPopup.offsetHeight;
   let top = rect.bottom + 8;
   if (top + height > window.innerHeight - 12) {
     top = Math.max(12, rect.top - height - 8);
   }
-  tokenPopup.style.top = top + "px";
+  setPopupStyles(`width:${widthPx};left:${leftPx};top:${top}px;`);
 }
 
 function showPromptPopup(text, anchor) {
@@ -324,8 +333,8 @@ async function boot() {
               ${escapeHtml(o.text)}
             </button>
           `).join("") + `</div>
-          <div class="quiz-fb" id="fb-${sNum}-${qIdx}" role="status" aria-live="polite" aria-atomic="true">✓ ${escapeHtml(qObj.feedback)}</div>
-          <div class="quiz-wrong" id="fw-${sNum}-${qIdx}" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="quiz-fb" id="fb-${sNum}-${qIdx}" role="status" aria-live="polite" aria-atomic="true" hidden>✓ ${escapeHtml(qObj.feedback)}</div>
+          <div class="quiz-wrong" id="fw-${sNum}-${qIdx}" role="status" aria-live="polite" aria-atomic="true" hidden></div>
         </div>
       `).join("") +
         `<button class="quiz-reset" type="button" data-quiz-reset>Quiz opnieuw doen</button>`;
@@ -424,10 +433,10 @@ async function boot() {
           const correctOption = btn.parentElement.querySelector('.quiz-opt[data-correct="true"]');
           const correctText = correctOption ? correctOption.textContent.trim() : "";
           btn.classList.add(ok ? "correct" : "wrong");
-          fb.style.display = ok ? "block" : "none";
+          fb.hidden = !ok;
           if (wrong) {
             wrong.textContent = ok ? "" : `Nog niet. Het juiste antwoord is: “${correctText}”.`;
-            wrong.style.display = ok ? "none" : "block";
+            wrong.hidden = ok;
           }
 
           const p = loadProgress();
@@ -446,7 +455,7 @@ async function boot() {
         const correct = qEl.querySelector('.quiz-opt[data-correct="true"]');
         if (correct) correct.classList.add("correct");
         const fb = qEl.querySelector(".quiz-fb");
-        if (fb) fb.style.display = "block";
+        if (fb) fb.hidden = false;
       });
 
       const reset = sec.querySelector("[data-quiz-reset]");
@@ -456,8 +465,8 @@ async function boot() {
         p[lessonKey].quiz = {};
         saveProgress(p);
         sec.querySelectorAll(".quiz-opt").forEach(option => option.classList.remove("correct", "wrong"));
-        sec.querySelectorAll(".quiz-fb").forEach(el => { el.style.display = "none"; });
-        sec.querySelectorAll(".quiz-wrong").forEach(el => { el.style.display = "none"; el.textContent = ""; });
+        sec.querySelectorAll(".quiz-fb, .quiz-wrong").forEach(el => { el.hidden = true; });
+        sec.querySelectorAll(".quiz-wrong").forEach(el => { el.textContent = ""; });
         updateQuizScore();
       });
     }
@@ -604,9 +613,9 @@ async function boot() {
   });
 
   const hint = document.getElementById("ux-hint");
-  if (localStorage.getItem("okf-hide-ux-hint") === "1") hint.style.display = "none";
+  if (localStorage.getItem("okf-hide-ux-hint") === "1") hint.hidden = true;
   document.getElementById("ux-hint-close").onclick = () => {
-    hint.style.display = "none";
+    hint.hidden = true;
     localStorage.setItem("okf-hide-ux-hint", "1");
   };
 

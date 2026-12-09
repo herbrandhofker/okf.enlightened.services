@@ -42,7 +42,7 @@ function cardFor(unit, progress) {
     </div>
     <h3>${escapeHtml(unit.title)}</h3>
     <p>${escapeHtml(unit.kicker || "")}</p>
-    <div class="bar small"><div style="width:${status.pct}%"></div></div>
+    <progress class="bar small" max="100" value="${status.pct}" aria-label="${escapeHtml(unit.title)}">${status.pct}%</progress>
     <a class="btn small" href="${href}">${action} →</a>
   `;
   return card;
@@ -61,7 +61,7 @@ function cardFor(unit, progress) {
   const completed = lessons.filter(u => progress[u.id] && progress[u.id].completed).length;
   const total = lessons.length;
   document.getElementById("progress-label").textContent = `${completed} / ${total} completed`;
-  document.getElementById("progress-bar").style.width = `${Math.round(completed / total * 100)}%`;
+  document.getElementById("progress-bar").value = Math.round(completed / total * 100);
 
   const lastLesson = Number(progress.lastLesson);
   if (Number.isFinite(lastLesson) && progress.lastSlide) {

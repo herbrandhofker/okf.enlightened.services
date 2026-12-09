@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Main navigation">
     <a href="/en/references/lessons/course-overview.html">Course overview</a>
     <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/search.html">Search</a>
     <a href="/en/viz.html">Knowledge graph</a>
     <a href="https://okf.enlightened.services/showcase/tables/payment-events.html" lang="nl" hreflang="nl">Nederlands</a>
   </nav>
@@ -72,41 +73,41 @@
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Column</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: left;">Description</th>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>gateway_event_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Globally unique idempotency ID from payment processor.</td>
+<td><code>gateway_event_id</code></td>
+<td><code>TEXT</code></td>
+<td>Globally unique idempotency ID from payment processor.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>subscription_id</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Foreign key linking to <a href="subscriptions.html">Customer Subscriptions</a>.</td>
+<td><code>subscription_id</code></td>
+<td><code>TEXT</code></td>
+<td>Foreign key linking to <a href="subscriptions.html">Customer Subscriptions</a>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>event_type</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Processor event type (<code>'invoice.paid'</code>, <code>'invoice.payment_failed'</code>).</td>
+<td><code>event_type</code></td>
+<td><code>TEXT</code></td>
+<td>Processor event type (<code>'invoice.paid'</code>, <code>'invoice.payment_failed'</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>amount_cents</code></td>
-<td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">Settled or attempted charge amount in USD cents.</td>
+<td><code>amount_cents</code></td>
+<td><code>INTEGER</code></td>
+<td>Settled or attempted charge amount in USD cents.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>occurred_at</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">RFC 3339 timestamp when the processor emitted the event.</td>
+<td><code>occurred_at</code></td>
+<td><code>TEXT</code></td>
+<td>RFC 3339 timestamp when the processor emitted the event.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>received_at</code></td>
-<td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">RFC 3339 timestamp when NovaPay persisted the webhook.</td>
+<td><code>received_at</code></td>
+<td><code>TEXT</code></td>
+<td>RFC 3339 timestamp when NovaPay persisted the webhook.</td>
 </tr>
 </tbody>
 </table>
@@ -138,12 +139,13 @@
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/en/references/lessons/course-overview.html">Course overview</a>
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/en/viz.html">Knowledge graph</a>
+    <a href="/en/search.html">Search</a>
+    <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
       <a href="/en/changelog.html">Changelog</a>
       <a href="https://okf.enlightened.services/showcase/tables/payment-events.html" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>

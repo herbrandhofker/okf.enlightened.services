@@ -1,6 +1,9 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Accessibility**: The axe audit now covers every page in the sitemap, including both 404 pages. Contrast and link issues on the privacy and search pages have been fixed.
+* **Search**: Full-text search for both editions, with a generated search index, search links in the header and footer, and results with context.
+* **CSP**: Inline style attributes and Mermaid styles have been replaced by classes and external CSS. `style-src` no longer contains `unsafe-inline`, except on the interactive knowledge graph, where Cytoscape styles its canvas through the CSSOM.
 * **Caching**: Stable CSS/JS files now carry a content hash in the URL, so Cloudflare does not keep serving the old version after a deploy.
 * **Quiz & lessons**: Wrong-answer feedback with the correct answer, a “Retry quiz” button, and per-lesson learning objectives, duration and a “What you can do now” recap.
 * **Deploy**: Zero-downtime deployment with a temporary candidate container, health check before stopping the old container, rollback when the candidate is unhealthy, and a public HTTPS check.

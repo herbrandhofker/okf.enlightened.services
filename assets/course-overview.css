@@ -54,19 +54,18 @@
   }
   .progress-top strong { color: var(--text); font-size: 14px; }
   .bar {
+    display: block;
+    width: 100%;
     height: 8px;
-    background: #0f172a;
-    border-radius: 999px;
-    overflow: hidden;
+    appearance: none;
     border: 1px solid #1e293b;
-  }
-  .bar > div {
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, #0284c7, #34d399);
     border-radius: 999px;
-    transition: width 0.3s ease;
+    background: #0f172a;
+    overflow: hidden;
   }
+  .bar::-webkit-progress-bar { background: #0f172a; border-radius: 999px; }
+  .bar::-webkit-progress-value { background: linear-gradient(90deg, #0284c7, #34d399); border-radius: 999px; }
+  .bar::-moz-progress-bar { background: linear-gradient(90deg, #0284c7, #34d399); border-radius: 999px; }
   .bar.small { height: 5px; margin: 12px 0 14px; }
   .actions {
     display: flex;
@@ -163,3 +162,5 @@
   .reading-list ul { margin: 0; padding-left: 20px; }
   .reading-list li { margin: 8px 0; }
   .reading-list a { color: var(--accent); }
+
+  .actions.actions-flush { margin-top: 0; }

@@ -35,6 +35,7 @@ CORE_PAGES = [
     ("/privacy.html", "0.3", "yearly"),
     ("/changelog.html", "0.4", "monthly"),
     ("/certificate.html", "0.5", "monthly"),
+    ("/search.html", "0.5", "monthly"),
 ]
 
 # Dutch lesson slugs whose English translation uses a different filename.
@@ -243,6 +244,7 @@ $json_ld
     .footer-nav { justify-content: flex-start; }
   }
   .lesson-meta { margin: -12px 0 24px; color: #94a3b8; font-size: 13px; }
+  .align-center { text-align: center; }
   .source-note { color: #94a3b8; }
 </style>
 </head>

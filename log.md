@@ -1,6 +1,9 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Toegankelijkheid**: De axe-audit loopt nu over alle pagina’s uit de sitemap, inclusief beide 404-pagina’s. Contrast- en linkproblemen op de privacypagina en zoekpagina zijn opgelost.
+* **Zoeken**: Volledige tekstzoekfunctie voor beide edities, met een gegenereerde zoekindex, zoeklinks in de kop- en voetteksten en resultaten met context.
+* **CSP**: Inline style-attributen en Mermaid-stijlen zijn vervangen door klassen en externe CSS. `style-src` bevat geen `unsafe-inline` meer, behalve op de interactieve kennisgraaf, waar Cytoscape zijn canvas via de CSSOM opmaakt.
 * **Caching**: Stabiele CSS/JS-bestanden krijgen een contenthash in de URL, zodat Cloudflare na een deploy niet de oude versie blijft serveren.
 * **Quiz & lessen**: Foutfeedback met het juiste antwoord, een knop “Quiz opnieuw doen”, en per les leerdoelen, duur en een “Wat je nu kunt”-samenvatting.
 * **Deploy**: Zero-downtime deploy met een tijdelijke candidate-container, healthcheck vóór de oude container stopt, rollback als de candidate niet gezond wordt en een publieke HTTPS-controle.

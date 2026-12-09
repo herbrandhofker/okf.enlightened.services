@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Main navigation">
     <a href="/en/references/lessons/course-overview.html">Course overview</a>
     <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/search.html">Search</a>
     <a href="/en/viz.html">Knowledge graph</a>
     <a href="https://okf.enlightened.services/references/validator-and-consumer-rules.html" lang="nl" hreflang="nl">Nederlands</a>
   </nav>
@@ -72,42 +73,42 @@
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Code</th>
-<th style="text-align: left;">Trigger Condition</th>
-<th style="text-align: center;">Spec Section</th>
-<th style="text-align: left;">How to Fix</th>
+<th>Code</th>
+<th>Trigger Condition</th>
+<th class="align-center">Spec Section</th>
+<th>How to Fix</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>E002</code></strong></td>
-<td style="text-align: left;">Frontmatter fails YAML parsing, is missing closing <code>---</code>, or is not a YAML mapping</td>
-<td style="text-align: center;">§4, §11.1</td>
-<td style="text-align: left;">Ensure valid YAML 1.2 key-value mapping enclosed between <code>---</code> lines; quote strings containing <code>: </code>.</td>
+<td><strong><code>E002</code></strong></td>
+<td>Frontmatter fails YAML parsing, is missing closing <code>---</code>, or is not a YAML mapping</td>
+<td class="align-center">§4, §11.1</td>
+<td>Ensure valid YAML 1.2 key-value mapping enclosed between <code>---</code> lines; quote strings containing <code>: </code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>E004</code></strong></td>
-<td style="text-align: left;">A subdirectory <code>index.md</code> starts with <code>---</code> frontmatter</td>
-<td style="text-align: center;">§8, §11.1</td>
-<td style="text-align: left;">Remove YAML frontmatter from all <code>index.md</code> files below the bundle root.</td>
+<td><strong><code>E004</code></strong></td>
+<td>A subdirectory <code>index.md</code> starts with <code>---</code> frontmatter</td>
+<td class="align-center">§8, §11.1</td>
+<td>Remove YAML frontmatter from all <code>index.md</code> files below the bundle root.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>E005</code></strong></td>
-<td style="text-align: left;">A <code>## </code> heading inside <code>log.md</code> is not <code>YYYY-MM-DD</code></td>
-<td style="text-align: center;">§9, §11.1</td>
-<td style="text-align: left;">Format every <code>##</code> heading in <code>log.md</code> strictly as <code>## YYYY-MM-DD</code> (ISO 8601 date).</td>
+<td><strong><code>E005</code></strong></td>
+<td>A <code>## </code> heading inside <code>log.md</code> is not <code>YYYY-MM-DD</code></td>
+<td class="align-center">§9, §11.1</td>
+<td>Format every <code>##</code> heading in <code>log.md</code> strictly as <code>## YYYY-MM-DD</code> (ISO 8601 date).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>E006</code></strong></td>
-<td style="text-align: left;"><code>log.md</code> starts with <code>---</code> frontmatter</td>
-<td style="text-align: center;">§9, §11.1</td>
-<td style="text-align: left;">Remove YAML frontmatter from <code>log.md</code>.</td>
+<td><strong><code>E006</code></strong></td>
+<td><code>log.md</code> starts with <code>---</code> frontmatter</td>
+<td class="align-center">§9, §11.1</td>
+<td>Remove YAML frontmatter from <code>log.md</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>E007</code></strong></td>
-<td style="text-align: left;">Frontmatter repeats a duplicate YAML key in the same mapping</td>
-<td style="text-align: center;">§4, §11.1</td>
-<td style="text-align: left;">Deduplicate keys (e.g., merge two <code>tags:</code> lines into one <code>tags: [...]</code> list).</td>
+<td><strong><code>E007</code></strong></td>
+<td>Frontmatter repeats a duplicate YAML key in the same mapping</td>
+<td class="align-center">§4, §11.1</td>
+<td>Deduplicate keys (e.g., merge two <code>tags:</code> lines into one <code>tags: [...]</code> list).</td>
 </tr>
 </tbody>
 </table>
@@ -116,156 +117,156 @@
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Code</th>
-<th style="text-align: left;">Trigger Condition</th>
-<th style="text-align: center;">Spec Section</th>
-<th style="text-align: left;">How to Fix</th>
+<th>Code</th>
+<th>Trigger Condition</th>
+<th class="align-center">Spec Section</th>
+<th>How to Fix</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W101</code></strong></td>
-<td style="text-align: left;">Invalid RFC 3339 timestamp or malformed <code>{ from, to }</code> <code>usage_window</code></td>
-<td style="text-align: center;">§5</td>
-<td style="text-align: left;">Quote timestamps as <code>"YYYY-MM-DDTHH:MM:SSZ"</code> or <code>"YYYY-MM-DD"</code>.</td>
+<td><strong><code>W101</code></strong></td>
+<td>Invalid RFC 3339 timestamp or malformed <code>{ from, to }</code> <code>usage_window</code></td>
+<td class="align-center">§5</td>
+<td>Quote timestamps as <code>"YYYY-MM-DDTHH:MM:SSZ"</code> or <code>"YYYY-MM-DD"</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W102</code></strong></td>
-<td style="text-align: left;"><code>generated</code> is not a mapping or lacks <code>generated.by</code></td>
-<td style="text-align: center;">§5.2</td>
-<td style="text-align: left;">Write <code>generated: { by: "tool/ver", at: "2026-12-07T00:00:00Z" }</code>.</td>
+<td><strong><code>W102</code></strong></td>
+<td><code>generated</code> is not a mapping or lacks <code>generated.by</code></td>
+<td class="align-center">§5.2</td>
+<td>Write <code>generated: { by: "tool/ver", at: "2026-12-07T00:00:00Z" }</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W103</code></strong></td>
-<td style="text-align: left;">Invalid actor format on <code>generated.by</code>, <code>verified[].by</code>, or <code>sources[].author</code></td>
-<td style="text-align: center;">§7</td>
-<td style="text-align: left;">Use <code>&lt;producer&gt;/&lt;version&gt;</code> or <code>&lt;scheme&gt;:&lt;id&gt;</code> (<code>human:</code>, <code>team:</code>, <code>process:</code>).</td>
+<td><strong><code>W103</code></strong></td>
+<td>Invalid actor format on <code>generated.by</code>, <code>verified[].by</code>, or <code>sources[].author</code></td>
+<td class="align-center">§7</td>
+<td>Use <code>&lt;producer&gt;/&lt;version&gt;</code> or <code>&lt;scheme&gt;:&lt;id&gt;</code> (<code>human:</code>, <code>team:</code>, <code>process:</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W104</code></strong></td>
-<td style="text-align: left;">A <code>verified</code> entry lacks <code>by</code> or <code>at</code></td>
-<td style="text-align: center;">§5.2</td>
-<td style="text-align: left;">Provide both <code>by</code> and <code>at</code> on every verification event.</td>
+<td><strong><code>W104</code></strong></td>
+<td>A <code>verified</code> entry lacks <code>by</code> or <code>at</code></td>
+<td class="align-center">§5.2</td>
+<td>Provide both <code>by</code> and <code>at</code> on every verification event.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W105</code></strong></td>
-<td style="text-align: left;"><code>status</code> is outside <code>draft</code>, <code>stable</code>, <code>deprecated</code></td>
-<td style="text-align: center;">§5.4</td>
-<td style="text-align: left;">Use one of the three standard lifecycle statuses.</td>
+<td><strong><code>W105</code></strong></td>
+<td><code>status</code> is outside <code>draft</code>, <code>stable</code>, <code>deprecated</code></td>
+<td class="align-center">§5.4</td>
+<td>Use one of the three standard lifecycle statuses.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W106</code></strong></td>
-<td style="text-align: left;">A <code>sources</code> entry lacks <code>resource</code></td>
-<td style="text-align: center;">§5.1</td>
-<td style="text-align: left;">Add a URL, <code>/</code>-path, or scope descriptor string to <code>resource</code>.</td>
+<td><strong><code>W106</code></strong></td>
+<td>A <code>sources</code> entry lacks <code>resource</code></td>
+<td class="align-center">§5.1</td>
+<td>Add a URL, <code>/</code>-path, or scope descriptor string to <code>resource</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W107</code></strong></td>
-<td style="text-align: left;">Duplicate <code>id</code> across <code>sources</code> entries</td>
-<td style="text-align: center;">§5.1</td>
-<td style="text-align: left;">Give each <code>sources</code> entry a unique <code>id</code>.</td>
+<td><strong><code>W107</code></strong></td>
+<td>Duplicate <code>id</code> across <code>sources</code> entries</td>
+<td class="align-center">§5.1</td>
+<td>Give each <code>sources</code> entry a unique <code>id</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W108</code></strong></td>
-<td style="text-align: left;">Body prose contains footnote <code>[^label]</code> with no matching <code>sources[].id</code></td>
-<td style="text-align: center;">§5.1</td>
-<td style="text-align: left;">Add a matching <code>sources</code> entry with <code>id: label</code> (never use bare <code>[^1]</code> without a source entry).</td>
+<td><strong><code>W108</code></strong></td>
+<td>Body prose contains footnote <code>[^label]</code> with no matching <code>sources[].id</code></td>
+<td class="align-center">§5.1</td>
+<td>Add a matching <code>sources</code> entry with <code>id: label</code> (never use bare <code>[^1]</code> without a source entry).</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W109</code></strong></td>
-<td style="text-align: left;"><code>sources[].usage_count</code> set without a sibling or entry-level <code>usage_window</code></td>
-<td style="text-align: center;">§5.1</td>
-<td style="text-align: left;">Add <code>usage_window: { from: "...", to: "..." }</code>.</td>
+<td><strong><code>W109</code></strong></td>
+<td><code>sources[].usage_count</code> set without a sibling or entry-level <code>usage_window</code></td>
+<td class="align-center">§5.1</td>
+<td>Add <code>usage_window: { from: "...", to: "..." }</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W110</code></strong></td>
-<td style="text-align: left;"><code>tags</code> written as a scalar string instead of a YAML list</td>
-<td style="text-align: center;">§4.1, §11.2</td>
-<td style="text-align: left;">Change <code>tags: a, b</code> to <code>tags: [a, b]</code>.</td>
+<td><strong><code>W110</code></strong></td>
+<td><code>tags</code> written as a scalar string instead of a YAML list</td>
+<td class="align-center">§4.1, §11.2</td>
+<td>Change <code>tags: a, b</code> to <code>tags: [a, b]</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W111</code></strong></td>
-<td style="text-align: left;"><code>Attested Computation</code> missing <code>runtime</code></td>
-<td style="text-align: center;">§10.2</td>
-<td style="text-align: left;">Add <code>runtime: bigquery</code> (or <code>sqlite</code>, <code>dbt</code>, <code>postgres</code>, <code>python</code>).</td>
+<td><strong><code>W111</code></strong></td>
+<td><code>Attested Computation</code> missing <code>runtime</code></td>
+<td class="align-center">§10.2</td>
+<td>Add <code>runtime: bigquery</code> (or <code>sqlite</code>, <code>dbt</code>, <code>postgres</code>, <code>python</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W112</code></strong></td>
-<td style="text-align: left;"><code>Attested Computation</code> has neither (or both!) <code>computation</code> path and <code># Computation</code> fence</td>
-<td style="text-align: center;">§10.3</td>
-<td style="text-align: left;">Provide <strong>either</strong> <code>computation: /path</code> <strong>or</strong> one fenced block under <code># Computation</code>.</td>
+<td><strong><code>W112</code></strong></td>
+<td><code>Attested Computation</code> has neither (or both!) <code>computation</code> path and <code># Computation</code> fence</td>
+<td class="align-center">§10.3</td>
+<td>Provide <strong>either</strong> <code>computation: /path</code> <strong>or</strong> one fenced block under <code># Computation</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W113</code></strong></td>
-<td style="text-align: left;">A <code>parameters</code> entry lacks <code>name</code> or <code>type</code></td>
-<td style="text-align: center;">§10.2</td>
-<td style="text-align: left;">Write <code>{ name: param_name, type: string, required: true }</code>.</td>
+<td><strong><code>W113</code></strong></td>
+<td>A <code>parameters</code> entry lacks <code>name</code> or <code>type</code></td>
+<td class="align-center">§10.2</td>
+<td>Write <code>{ name: param_name, type: string, required: true }</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W114</code></strong></td>
-<td style="text-align: left;"><code>executor</code> or <code>attester</code> lacks <code>resource</code>, or <code>executor.receipt</code> is not a list</td>
-<td style="text-align: center;">§10.2</td>
-<td style="text-align: left;">Ensure <code>resource</code> is set and <code>executor.receipt</code> is a YAML list of field names.</td>
+<td><strong><code>W114</code></strong></td>
+<td><code>executor</code> or <code>attester</code> lacks <code>resource</code>, or <code>executor.receipt</code> is not a list</td>
+<td class="align-center">§10.2</td>
+<td>Ensure <code>resource</code> is set and <code>executor.receipt</code> is a YAML list of field names.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W115</code></strong></td>
-<td style="text-align: left;">Markdown body link target does not resolve to an existing file in the bundle</td>
-<td style="text-align: center;">§6.1</td>
-<td style="text-align: left;">Fix the relative path or create the target file.</td>
+<td><strong><code>W115</code></strong></td>
+<td>Markdown body link target does not resolve to an existing file in the bundle</td>
+<td class="align-center">§6.1</td>
+<td>Fix the relative path or create the target file.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W116</code></strong></td>
-<td style="text-align: left;">Frontmatter path field (<code>resource</code>, <code>superseded_by</code>, <code>attester.resource</code>, <code>license</code>, etc.) missing</td>
-<td style="text-align: center;">§6.2, §8.1</td>
-<td style="text-align: left;">Prefix bundle-root paths with <code>/</code> and verify the target file exists (or use valid SPDX for <code>license</code>).</td>
+<td><strong><code>W116</code></strong></td>
+<td>Frontmatter path field (<code>resource</code>, <code>superseded_by</code>, <code>attester.resource</code>, <code>license</code>, etc.) missing</td>
+<td class="align-center">§6.2, §8.1</td>
+<td>Prefix bundle-root paths with <code>/</code> and verify the target file exists (or use valid SPDX for <code>license</code>).</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W117</code></strong></td>
-<td style="text-align: left;">String field (<code>okf_version</code>, <code>type</code>, <code>title</code>, <code>description</code>, <code>status</code>) parsed as number/bool</td>
-<td style="text-align: center;">§4, §8.1</td>
-<td style="text-align: left;">Wrap in quotes, e.g., <code>okf_version: "0.3"</code>.</td>
+<td><strong><code>W117</code></strong></td>
+<td>String field (<code>okf_version</code>, <code>type</code>, <code>title</code>, <code>description</code>, <code>status</code>) parsed as number/bool</td>
+<td class="align-center">§4, §8.1</td>
+<td>Wrap in quotes, e.g., <code>okf_version: "0.3"</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W118</code></strong></td>
-<td style="text-align: left;"><code>log.md</code> date headings are not in reverse chronological order (newest first)</td>
-<td style="text-align: center;">§9</td>
-<td style="text-align: left;">Put newer <code>## YYYY-MM-DD</code> sections above older ones.</td>
+<td><strong><code>W118</code></strong></td>
+<td><code>log.md</code> date headings are not in reverse chronological order (newest first)</td>
+<td class="align-center">§9</td>
+<td>Put newer <code>## YYYY-MM-DD</code> sections above older ones.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W119</code></strong></td>
-<td style="text-align: left;">Bare path field resolved only via v0.2 bundle-root fallback</td>
-<td style="text-align: center;">§6.2</td>
-<td style="text-align: left;">Add a leading slash: <code>/references/...</code>.</td>
+<td><strong><code>W119</code></strong></td>
+<td>Bare path field resolved only via v0.2 bundle-root fallback</td>
+<td class="align-center">§6.2</td>
+<td>Add a leading slash: <code>/references/...</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W120</code></strong></td>
-<td style="text-align: left;"><code>.md</code> file has no frontmatter or no <code>type</code> (not a concept)</td>
-<td style="text-align: center;">§3.2</td>
-<td style="text-align: left;">Expected <strong>only</strong> for repo docs like <code>README.md</code>; add <code>type:</code> if intended as a concept.</td>
+<td><strong><code>W120</code></strong></td>
+<td><code>.md</code> file has no frontmatter or no <code>type</code> (not a concept)</td>
+<td class="align-center">§3.2</td>
+<td>Expected <strong>only</strong> for repo docs like <code>README.md</code>; add <code>type:</code> if intended as a concept.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W122</code></strong></td>
-<td style="text-align: left;"><code>generated.at</code> or <code>verified[].at</code> uses date-only form instead of full date-time</td>
-<td style="text-align: center;">§5</td>
-<td style="text-align: left;">Use <code>"YYYY-MM-DDTHH:MM:SSZ"</code> so timestamp comparisons are exact.</td>
+<td><strong><code>W122</code></strong></td>
+<td><code>generated.at</code> or <code>verified[].at</code> uses date-only form instead of full date-time</td>
+<td class="align-center">§5</td>
+<td>Use <code>"YYYY-MM-DDTHH:MM:SSZ"</code> so timestamp comparisons are exact.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W123</code></strong></td>
-<td style="text-align: left;"><code>superseded_by</code> is set when <code>status</code> is not <code>deprecated</code></td>
-<td style="text-align: center;">§5.4</td>
-<td style="text-align: left;">Add <code>status: deprecated</code> or remove <code>superseded_by</code>.</td>
+<td><strong><code>W123</code></strong></td>
+<td><code>superseded_by</code> is set when <code>status</code> is not <code>deprecated</code></td>
+<td class="align-center">§5.4</td>
+<td>Add <code>status: deprecated</code> or remove <code>superseded_by</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>W125</code></strong></td>
-<td style="text-align: left;">Missing root <code>index.md</code> or missing <code>okf_version</code> in root <code>index.md</code></td>
-<td style="text-align: center;">§8.1</td>
-<td style="text-align: left;">Add root <code>index.md</code> with <code>okf_version: "0.3"</code>.</td>
+<td><strong><code>W125</code></strong></td>
+<td>Missing root <code>index.md</code> or missing <code>okf_version</code> in root <code>index.md</code></td>
+<td class="align-center">§8.1</td>
+<td>Add root <code>index.md</code> with <code>okf_version: "0.3"</code>.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><code>W126</code></strong></td>
-<td style="text-align: left;">Multiple fenced code blocks under <code># Computation</code></td>
-<td style="text-align: center;">§10.3</td>
-<td style="text-align: left;">Keep exactly one fenced code block inside <code># Computation</code>.</td>
+<td><strong><code>W126</code></strong></td>
+<td>Multiple fenced code blocks under <code># Computation</code></td>
+<td class="align-center">§10.3</td>
+<td>Keep exactly one fenced code block inside <code># Computation</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -302,12 +303,13 @@
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/en/references/lessons/course-overview.html">Course overview</a>
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/en/viz.html">Knowledge graph</a>
+    <a href="/en/search.html">Search</a>
+    <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
       <a href="/en/changelog.html">Changelog</a>
       <a href="https://okf.enlightened.services/references/validator-and-consumer-rules.html" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>

@@ -1,0 +1,10 @@
+:root { color-scheme: dark; }
+body {
+  margin: 0;
+  background: #0b1120;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.7;
+  padding: 24px;
+}
+a { color: #38bdf8; }

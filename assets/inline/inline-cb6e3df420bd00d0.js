@@ -2,6 +2,7 @@ const BUNDLE = {"title": "OKF Course \u2014 Knowledge Graph", "concepts": [{"id"
 const palette = ["#38bdf8", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb923c", "#2dd4bf", "#f87171"];
 const types = [...new Set(BUNDLE.concepts.map(c => c.type))].sort();
 const typeColor = Object.fromEntries(types.map((t, i) => [t, palette[i % palette.length]]));
+const typeClass = Object.fromEntries(types.map((t, i) => [t, `type-${i % palette.length}`]));
 const typeLabel = {
   "Course Module": "Lesson",
   "Reference": "Reference",
@@ -69,23 +70,28 @@ const cy = window.cy = cytoscape({
 
 const legend = document.getElementById("legend");
 legend.innerHTML = types.map(t =>
-  `<span class="item"><span class="dot" style="background:${typeColor[t]}"></span>${labelForType(t)}</span>`
+  `<span class="item"><span class="dot ${typeClass[t]}"></span>${labelForType(t)}</span>`
 ).join("");
 
 const tooltip = document.getElementById("tooltip");
+let tooltipRule = -1;
+const tooltipSheet = new CSSStyleSheet();
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, tooltipSheet];
 cy.on("mouseover", "node", evt => {
   const c = byId[evt.target.id()];
   tooltip.textContent = `${c.title} · ${labelForType(c.type)}`;
-  tooltip.style.display = "block";
+  tooltip.hidden = false;
 });
 cy.on("mousemove", "node", evt => {
   const oe = evt.originalEvent;
-  if (oe) {
-    tooltip.style.left = (oe.clientX + 12) + "px";
-    tooltip.style.top = (oe.clientY + 12) + "px";
-  }
+  if (!oe) return;
+  if (tooltipRule >= 0) tooltipSheet.deleteRule(tooltipRule);
+  tooltipRule = tooltipSheet.insertRule(
+    `#tooltip{left:${oe.clientX + 12}px;top:${oe.clientY + 12}px}`,
+    tooltipSheet.cssRules.length
+  );
 });
-cy.on("mouseout", "node", () => { tooltip.style.display = "none"; });
+cy.on("mouseout", "node", () => { tooltip.hidden = true; });
 
 function focusNode(n) {
   const hood = n.closedNeighborhood();
@@ -102,23 +108,23 @@ function selectConcept(id) {
   const tierLabel = { "human-reviewed": "human-reviewed", "machine-confirmed": "machine-confirmed", "unverified": "unverified" };
   const statusLabel = { stable: "stable", draft: "draft", deprecated: "deprecated" };
   const badges = [
-    `<span class="badge" style="background:${typeColor[c.type]};color:#0f172a">${labelForType(c.type)}</span>`,
+    `<span class="badge badge-type ${typeClass[c.type]}">${labelForType(c.type)}</span>`,
     `<span class="badge tier-${c.trust_tier}">${tierLabel[c.trust_tier] || c.trust_tier}</span>`
   ];
   if (c.status !== "stable") badges.push(`<span class="badge status-${c.status}">${statusLabel[c.status] || c.status}</span>`);
   if (c.stale) badges.push(`<span class="badge stale">stale</span>`);
-  const tagsHtml = c.tags.map(t => `<span class="badge" style="background:#334155;color:#cbd5e1">#${t}</span>`).join("");
+  const tagsHtml = c.tags.map(t => `<span class="badge badge-tag">#${t}</span>`).join("");
   const cited = [...new Set(backlinks[id] || [])];
   const backHtml = cited.length
     ? `<div class="backlinks"><strong>Referenced by (${cited.length}):</strong><ul>` +
-      cited.map(s => `<li><a href="#" data-concept="${s}">${byId[s].title}</a> <span style="color:#64748b">(${s})</span></li>`).join("") +
+      cited.map(s => `<li><a href="#" data-concept="${s}">${byId[s].title}</a> <span class="viz-ref">(${s})</span></li>`).join("") +
       `</ul></div>`
-    : `<div class="backlinks" style="color:#64748b">No incoming links.</div>`;
+    : `<div class="backlinks viz-ref">No incoming links.</div>`;
   document.getElementById("detail").innerHTML = `
     <div>${badges.join("")}</div>
     <h2>${c.title}</h2>
     <div class="cid">${c.id}.md</div>
-    <p style="color:#94a3b8;font-size:13px">${c.description || ""}</p>
+    <p class="viz-title">${c.description || ""}</p>
     <div>${tagsHtml}</div>
     <div id="body-md">${marked.parse(c.body || "")}</div>
     ${backHtml}

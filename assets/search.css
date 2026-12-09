@@ -1,0 +1,73 @@
+:root { color-scheme: dark; }
+
+.search-form { margin: 0 0 12px; }
+.search-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+}
+.search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.search-row input {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #f8fafc;
+  font: inherit;
+}
+.search-row input::placeholder { color: #64748b; }
+.search-row input:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-color: #38bdf8;
+}
+.search-row button {
+  border: 0;
+  border-radius: 10px;
+  background: #0369a1;
+  color: #f8fafc;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search-row button:hover { background: #075985; }
+.search-row button:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+.search-hint { margin: 8px 0 0; color: #94a3b8; font-size: 13px; }
+.search-hint kbd {
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 0 5px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+.search-status { color: #94a3b8; font-size: 13px; margin: 18px 0 10px; }
+.search-results { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.search-result {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.search-result h2 { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+.search-result h2 a { color: #7dd3fc; text-decoration: none; }
+.search-result h2 a:hover { text-decoration: underline; }
+.search-result h2 a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.search-snippet { margin: 0; color: #cbd5e1; font-size: 14px; }
+.search-meta { margin: 9px 0 0; color: #94a3b8; font-size: 12px; }
+.search-type {
+  display: inline-block;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 1px 8px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.search-results mark { background: #facc15; color: #0b1120; padding: 0 2px; border-radius: 2px; }

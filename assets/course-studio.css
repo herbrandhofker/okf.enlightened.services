@@ -264,8 +264,8 @@
   }
   .quiz-opt.correct { background: rgba(52, 211, 153, 0.17); border-color: var(--green); color: #ecfdf5; }
   .quiz-opt.wrong { background: rgba(248, 113, 113, 0.17); border-color: var(--red); }
-  .quiz-fb { margin-top: 9px; font-size: 13.2px; color: var(--green); display: none; }
-  .quiz-wrong { margin-top: 9px; font-size: 13.2px; color: #fbbf24; display: none; }
+  .quiz-fb { margin-top: 9px; font-size: 13.2px; color: var(--green); }
+  .quiz-wrong { margin-top: 9px; font-size: 13.2px; color: #fbbf24; }
   .quiz-reset {
     margin-top: 14px;
     background: transparent;
@@ -568,3 +568,9 @@
     line-height: 1.5;
     color: #cbd5e1;
   }
+
+  .noscript-wrap { max-width: 720px; margin: 0 auto; padding: 24px; color: #e5e7eb; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.7; }
+  .noscript-wrap a { color: #7dd3fc; }
+  .lesson-switch.ml-auto { margin-left: auto; }
+
+  .quiz-fb[hidden], .quiz-wrong[hidden], .ux-hint[hidden] { display: none; }

@@ -5,6 +5,8 @@ Checks:
 - every internal href/src in an HTML file resolves to an existing file;
 - both lessons manifests parse and use `explanation` instead of `voice`;
 - the removed voice assets are really gone;
+- every inline style attribute or style block is externalised;
+- both search indexes parse and point at existing files;
 - every URL in the sitemap resolves to a generated file.
 
 Run from anywhere:
@@ -26,11 +28,16 @@ LOC_RE = re.compile(r"<loc>https://okf\.enlightened\.services(/[^<]*)</loc>")
 VERSION_RE = re.compile(r'<[^>]*class="site-version"[^>]*>([^<]*)</')
 INLINE_SCRIPT_RE = re.compile(r"<script\b(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>", re.I)
 INLINE_STYLE_RE = re.compile(r"<style\b", re.I)
+INLINE_STYLE_ATTR_RE = re.compile(r'\sstyle="', re.I)
 EVENT_HANDLER_RE = re.compile(r"<[^>]+\son[a-z]+\s*=", re.I)
 SVG_RE = re.compile(r"<svg\b.*?</svg>", re.S | re.I)
 MANIFESTS = [
     ROOT / "references/lessons/lessons-manifest.json",
     ROOT / "en/references/lessons/lessons-manifest.json",
+]
+SEARCH_INDEXES = [
+    ROOT / "search-index.json",
+    ROOT / "en/search-index.json",
 ]
 REMOVED_VOICE_ASSETS = [
     "references/scripts/voice_studio.mjs",
@@ -117,8 +124,29 @@ def check_inline_assets(errors: list[str]) -> None:
             errors.append(f"{path.relative_to(ROOT)}: inline script found; run harden_inline.py")
         if INLINE_STYLE_RE.search(text):
             errors.append(f"{path.relative_to(ROOT)}: inline style block found; run harden_inline.py")
+        if INLINE_STYLE_ATTR_RE.search(text):
+            errors.append(f"{path.relative_to(ROOT)}: inline style attribute found; run harden_inline.py")
         if EVENT_HANDLER_RE.search(text):
             errors.append(f"{path.relative_to(ROOT)}: inline event handler found; use addEventListener")
+
+
+def check_search_indexes(errors: list[str]) -> None:
+    for path in SEARCH_INDEXES:
+        try:
+            entries = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{path.relative_to(ROOT)}: invalid search index: {exc}")
+            continue
+        if not isinstance(entries, list) or not entries:
+            errors.append(f"{path.relative_to(ROOT)}: empty search index")
+            continue
+        for entry in entries:
+            url = str(entry.get("url") or "")
+            if not url.startswith("/"):
+                errors.append(f"{path.relative_to(ROOT)}: search URL {url!r} is not absolute")
+                continue
+            if not (ROOT / url.lstrip("/")).is_file():
+                errors.append(f"{path.relative_to(ROOT)}: search URL {url!r} has no file")
 
 
 def check_sitemaps(errors: list[str]) -> None:
@@ -142,6 +170,7 @@ def main() -> int:
     check_removed_assets(errors)
     check_versions(errors)
     check_inline_assets(errors)
+    check_search_indexes(errors)
     check_sitemaps(errors)
     if errors:
         print("\n".join(errors), file=sys.stderr)

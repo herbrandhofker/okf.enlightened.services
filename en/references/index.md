@@ -13,10 +13,11 @@
 * [OKF v0.3 Frontmatter Scanner](/references/scripts/scan.py) - Scans frontmatter across an OKF bundle and filters concepts by type, tag, status, trust tier, or staleness.
 * [OKF Interactive Graph Visualizer](/references/scripts/visualize_bundle.py) - Generates a single-file interactive HTML Knowledge Graph viewer (`viz.html`) for any OKF bundle.
 * [Static HTML Lesson Builder](/references/scripts/build_html_en.py) - Generates the indexable English HTML versions of the Markdown lessons, with navigation, metadata and structured data.
-* [Site Builder (Both Editions)](/references/scripts/build_all.py) - Rebuilds both language editions, both knowledge graphs and the combined sitemap.
-* [Site Checker](/references/scripts/check_site.py) - Checks internal links, manifests, sitemaps and footer version consistency before committing or deploying.
+* [Site Builder (Both Editions)](/references/scripts/build_all.py) - Rebuilds both language editions, both knowledge graphs, the search indexes and the combined sitemap.
+* [Site Checker](/references/scripts/check_site.py) - Checks internal links, manifests, search indexes, sitemaps and footer version consistency before committing or deploying.
 * [Changelog Builder](/references/scripts/build_changelog.py) - Generates the public changelog pages from `log.md` and `en/log.md`.
-* [Inline Asset Hardener](/references/scripts/harden_inline.py) - Moves inline CSS/JS into cacheable files so CSP can drop `unsafe-inline` for scripts.
+* [Search Index Builder](/references/scripts/build_search_index.py) - Extracts searchable text from the Markdown lessons, references and showcase pages for both editions.
+* [Inline Asset Hardener](/references/scripts/harden_inline.py) - Moves inline CSS/JS and Mermaid styles into cacheable files so CSP can drop `unsafe-inline` for scripts and styles.
 * [Mermaid Renderer](/references/scripts/render_mermaid.mjs) - Pre-renders Mermaid diagrams to cached SVG files at build time.
 * [Local SQLite Computation Executor](/references/executors/run_sqlite.py) - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.
 * [Deterministic SQLite SQL Attester](/references/attesters/sqlite_sql_attester.py) - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.

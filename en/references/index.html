@@ -48,7 +48,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/inline/inline-c19270340c50e1e2.css">
+<link rel="stylesheet" href="/assets/inline/inline-4e125f2344c80f57.css">
 </head>
 <body id="top">
 <header class="site-header">
@@ -56,6 +56,7 @@
   <nav aria-label="Main navigation">
     <a href="/en/references/lessons/course-overview.html">Course overview</a>
     <a href="/en/references/lessons/course-studio.html">Course Studio</a>
+    <a href="/en/search.html">Search</a>
     <a href="/en/viz.html">Knowledge graph</a>
     <a href="https://okf.enlightened.services/references/index.html" lang="nl" hreflang="nl">Nederlands</a>
   </nav>
@@ -78,10 +79,11 @@
 <li><a href="/references/scripts/scan.py">OKF v0.3 Frontmatter Scanner</a> - Scans frontmatter across an OKF bundle and filters concepts by type, tag, status, trust tier, or staleness.</li>
 <li><a href="/references/scripts/visualize_bundle.py">OKF Interactive Graph Visualizer</a> - Generates a single-file interactive HTML Knowledge Graph viewer (<code>viz.html</code>) for any OKF bundle.</li>
 <li><a href="/references/scripts/build_html_en.py">Static HTML Lesson Builder</a> - Generates the indexable English HTML versions of the Markdown lessons, with navigation, metadata and structured data.</li>
-<li><a href="/references/scripts/build_all.py">Site Builder (Both Editions)</a> - Rebuilds both language editions, both knowledge graphs and the combined sitemap.</li>
-<li><a href="/references/scripts/check_site.py">Site Checker</a> - Checks internal links, manifests, sitemaps and footer version consistency before committing or deploying.</li>
+<li><a href="/references/scripts/build_all.py">Site Builder (Both Editions)</a> - Rebuilds both language editions, both knowledge graphs, the search indexes and the combined sitemap.</li>
+<li><a href="/references/scripts/check_site.py">Site Checker</a> - Checks internal links, manifests, search indexes, sitemaps and footer version consistency before committing or deploying.</li>
 <li><a href="/references/scripts/build_changelog.py">Changelog Builder</a> - Generates the public changelog pages from <code>log.md</code> and <code>en/log.md</code>.</li>
-<li><a href="/references/scripts/harden_inline.py">Inline Asset Hardener</a> - Moves inline CSS/JS into cacheable files so CSP can drop <code>unsafe-inline</code> for scripts.</li>
+<li><a href="/references/scripts/build_search_index.py">Search Index Builder</a> - Extracts searchable text from the Markdown lessons, references and showcase pages for both editions.</li>
+<li><a href="/references/scripts/harden_inline.py">Inline Asset Hardener</a> - Moves inline CSS/JS and Mermaid styles into cacheable files so CSP can drop <code>unsafe-inline</code> for scripts and styles.</li>
 <li><a href="/references/scripts/render_mermaid.mjs">Mermaid Renderer</a> - Pre-renders Mermaid diagrams to cached SVG files at build time.</li>
 <li><a href="/references/executors/run_sqlite.py">Local SQLite Computation Executor</a> - Executes parameterized SQLite queries against an automatic sample database and emits a JSON execution receipt.</li>
 <li><a href="/references/attesters/sqlite_sql_attester.py">Deterministic SQLite SQL Attester</a> - Deterministically verifies that the executed SQL matches the sanctioned OKF computation and that the displayed figure matches the receipt.</li>
@@ -112,12 +114,13 @@
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="/en/references/lessons/course-overview.html">Course overview</a>
       <a href="/en/references/lessons/course-studio.html">Course Studio</a>
-      <a href="/en/viz.html">Knowledge graph</a>
+    <a href="/en/search.html">Search</a>
+    <a href="/en/viz.html">Knowledge graph</a>
       <a href="/en/privacy.html">Privacy</a>
       <a href="/en/changelog.html">Changelog</a>
       <a href="https://okf.enlightened.services/references/index.html" lang="nl" hreflang="nl">Nederlands</a>
       <a href="#top">Back to top ↑</a>
-    </nav>
+  </nav>
     <p class="footer-meta">© 2026 <a href="https://enlightened.services" target="_blank" rel="noopener">enlightened.services</a> · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a> · <a class="site-version" href="/en/changelog.html">v0.2</a></p>
   </div>
 </footer>

@@ -9,6 +9,7 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: #7dd3fc; text-decoration: none; }
+  main a, .breadcrumb a { text-decoration: underline; text-underline-offset: 2px; }
   a:hover { text-decoration: underline; }
   .site-header {
     max-width: 860px;
