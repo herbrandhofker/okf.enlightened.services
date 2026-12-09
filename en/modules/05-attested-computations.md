@@ -35,7 +35,7 @@ Suppose an AI writes its own SQL query for monthly revenue every time. Then this
 - On Wednesday it divides annual subscriptions by 12, but rounds halfway through.
 - On Thursday it misreads the outcome and mentions a different number in its answer.
 
-Every time the answer looks convincing. And every time it can be just a little different.
+Every time the answer looks convincing. And every time it can be just slightly different.
 
 The solution is simple: **record the computation once, approve it, and let the AI only point to it afterwards.**
 
@@ -163,7 +163,7 @@ People often confuse two kinds of checking with each other. The difference is as
 | **When?** | Occasionally, for example during a review. | Every time someone requests a figure. |
 | **Where stored?** | In the file itself. | Only in the temporary receipt. |
 
-So a recipe can be sanctioned and still need to be checked again every time. Otherwise a cunning question could still tempt the AI to secretly change a filter.
+So a recipe can be sanctioned and still need to be checked again every time. Otherwise a clever question could still tempt the AI to secretly change a filter.
 
 ---
 

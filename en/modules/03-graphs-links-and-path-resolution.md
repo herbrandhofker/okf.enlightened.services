@@ -70,7 +70,7 @@ You come across three kinds of references. You only have to look at the beginnin
 
 A handy habit:
 
-- **In running text you use relative links.** Those also work if someone views your bundle on GitHub or places it in a larger project.
+- **In body text you use relative links.** Those also work if someone views your bundle on GitHub or places it in a larger project.
 - **At the top of a file you are better off with a `/` path.** Then it is immediately clear that you mean from the root folder of the bundle, however deep the file sits.
 
 > **Note:** in older OKF versions (v0.2) a path without `/` was still read from the bundle folder. In v0.3 that has changed: without `/`, the folder of the file itself counts. When migrating old bundles this is a common mistake.
@@ -115,7 +115,7 @@ This is not a detail for security experts. As soon as you read in a bundle from 
 
 Sometimes your knowledge comes with a script, a SQL file or a copy of a policy document. For that OKF uses the agreed folder **`references/`**.
 
-That is not a magic folder: a knowledge file in `references/` with a `type` is just a concept, like the [cheat sheet](../references/frontmatter-cheatsheet.md). And a script without `.md`, such as [sqlite_sql_attester.py](/references/attesters/sqlite_sql_attester.py), is a helper file.
+That is not a special folder: a knowledge file in `references/` with a `type` is just a concept, like the [cheat sheet](../references/frontmatter-cheatsheet.md). And a script without `.md`, such as [sqlite_sql_attester.py](/references/attesters/sqlite_sql_attester.py), is a helper file.
 
 By putting everything supportive under `references/`, your domain folders `tables/`, `metrics/` and `playbooks/` stay nicely organised.
 

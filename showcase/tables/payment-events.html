@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Payment Webhook Events — OKF Cursus</title>
-<meta name="description" content="Append-only ledger of raw payment processor webhook events received by the billing ingestion service." />
+<title>Betalingswebhookgebeurtenissen — OKF Cursus</title>
+<meta name="description" content="Alleen-toevoegen-logboek van ruwe webhookgebeurtenissen die de factureringsdienst van de betaalprovider ontvangt." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/showcase/tables/payment-events.html" />
@@ -13,16 +13,16 @@
 <link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/showcase/tables/payment-events.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/showcase/tables/payment-events.html" />
-<meta property="og:title" content="Payment Webhook Events — OKF Cursus" />
-<meta property="og:description" content="Append-only ledger of raw payment processor webhook events received by the billing ingestion service." />
+<meta property="og:title" content="Betalingswebhookgebeurtenissen — OKF Cursus" />
+<meta property="og:description" content="Alleen-toevoegen-logboek van ruwe webhookgebeurtenissen die de factureringsdienst van de betaalprovider ontvangt." />
 <meta property="og:site_name" content="OKF Cursus" />
 <meta property="og:locale" content="nl_NL" />
 <meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Payment Webhook Events — OKF Cursus" />
-<meta name="twitter:description" content="Append-only ledger of raw payment processor webhook events received by the billing ingestion service." />
+<meta name="twitter:title" content="Betalingswebhookgebeurtenissen — OKF Cursus" />
+<meta name="twitter:description" content="Alleen-toevoegen-logboek van ruwe webhookgebeurtenissen die de factureringsdienst van de betaalprovider ontvangt." />
 <meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Payment Webhook Events",
-  "headline": "Payment Webhook Events",
-  "description": "Append-only ledger of raw payment processor webhook events received by the billing ingestion service.",
+  "name": "Betalingswebhookgebeurtenissen",
+  "headline": "Betalingswebhookgebeurtenissen",
+  "description": "Alleen-toevoegen-logboek van ruwe webhookgebeurtenissen die de factureringsdienst van de betaalprovider ontvangt.",
   "url": "https://okf.enlightened.services/showcase/tables/payment-events.html",
   "inLanguage": "nl",
   "isPartOf": {
@@ -61,55 +61,55 @@
   </nav>
 </header>
 <main>
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Payment Webhook Events</span></p>
-  <h1>Payment Webhook Events</h1>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Betalingswebhookgebeurtenissen</span></p>
+  <h1>Betalingswebhookgebeurtenissen</h1>
   <article>
-<p><em>(Illustrative NovaPay teaching concept demonstrating the <code>machine-confirmed</code> trust tier via <code>process:nightly-schema-sync</code>.)</em></p>
-<p>Append-only table recording every inbound payment gateway webhook (<code>invoice.paid</code>, <code>invoice.payment_failed</code>, <code>customer.subscription.updated</code>).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Downstream workers reconcile these events to update <a href="subscriptions.html">Customer Subscriptions</a>.</p>
-<p><strong>Caveat:</strong> Gateway webhooks have at-least-once delivery semantics; always deduplicate on <code>gateway_event_id</code> before counting events! If <code>received_at</code> lags behind real time by more than 15 minutes, follow <a href="../playbooks/webhook-ingestion-lag.html">Incident Response: Payment Webhook Ingestion Lag</a>.</p>
+<p><em>(Illustratief NovaPay-lesconcept dat het trustniveau <code>machine-confirmed</code> laat zien via <code>process:nightly-schema-sync</code>.)</em></p>
+<p>Alleen-toevoegen-tabel die elke inkomende webhook van de betaalprovider vastlegt (<code>invoice.paid</code>, <code>invoice.payment_failed</code>, <code>customer.subscription.updated</code>).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Downstream-workers verwerken deze gebeurtenissen om <a href="subscriptions.html">klantabonnementen</a> bij te werken.</p>
+<p><strong>Let op:</strong> webhooks van de betaalprovider hebben at-least-once-levering; dedupliceer altijd op <code>gateway_event_id</code> voordat je gebeurtenissen telt. Loopt <code>received_at</code> meer dan 15 minuten achter op de werkelijkheid, volg dan <a href="../playbooks/webhook-ingestion-lag.html">incidentrespons: vertraging bij de verwerking van betalingswebhooks</a>.</p>
 <h1 id="schema">Schema</h1>
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Column</th>
+<th style="text-align: left;">Kolom</th>
 <th style="text-align: left;">Type</th>
-<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Beschrijving</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>gateway_event_id</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Globally unique idempotency ID from payment processor.</td>
+<td style="text-align: left;">Globaal unieke idempotentie-ID van de betaalprovider.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>subscription_id</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Foreign key linking to <a href="subscriptions.html">Customer Subscriptions</a>.</td>
+<td style="text-align: left;">Vreemde sleutel naar <a href="subscriptions.html">klantabonnementen</a>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>event_type</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Processor event type (<code>'invoice.paid'</code>, <code>'invoice.payment_failed'</code>).</td>
+<td style="text-align: left;">Type gebeurtenis van de provider (<code>'invoice.paid'</code>, <code>'invoice.payment_failed'</code>).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>amount_cents</code></td>
 <td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">Settled or attempted charge amount in USD cents.</td>
+<td style="text-align: left;">Afgerekend of geprobeerd bedrag in Amerikaanse dollarcenten.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>occurred_at</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">RFC 3339 timestamp when the processor emitted the event.</td>
+<td style="text-align: left;">RFC 3339-tijdstempel waarop de provider de gebeurtenis uitstuurde.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>received_at</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">RFC 3339 timestamp when NovaPay persisted the webhook.</td>
+<td style="text-align: left;">RFC 3339-tijdstempel waarop NovaPay de webhook opsloeg.</td>
 </tr>
 </tbody>
 </table>
-<h1 id="examples">Examples</h1>
+<h1 id="voorbeelden">Voorbeelden</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> event_type, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> gateway_event_id) <span class="kw">AS</span> unique_events</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> payment_events</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> occurred_at <span class="op">&gt;=</span> <span class="st">&#39;2026-11-01T00:00:00Z&#39;</span></span>
@@ -117,7 +117,7 @@
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Payment Webhook Event Protobuf Contract<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Protobuf-contract voor betalingswebhookgebeurtenissen<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

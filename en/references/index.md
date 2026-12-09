@@ -2,6 +2,7 @@
 
 ## Reference Concepts
 
+* [Glossary](glossary.md) - Consistent definitions of the terms used in the course.
 * [OKF v0.3 Frontmatter & Syntax Cheat Sheet](frontmatter-cheatsheet.md) - Quick reference for every OKF v0.3 frontmatter key, RFC 3339 timestamp rule, actor format, and conventional Markdown heading.
 * [Validator Codes & Consumer Conformance Reference](validator-and-consumer-rules.md) - Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behaviour.
 * [OKF vs. RAG, MCP & Semantic Layers Decision Guide](okf-vs-rag-architecture.md) - Architectural patterns for combining OKF bundles with vector search, Model Context Protocol (MCP) servers, OpenAPI, and dbt/Looker.

@@ -34,7 +34,7 @@ A **statement** is a sentence that asserts something, for example: *"Revenue was
 
 ## Part 1: Recording sources
 
-Ask yourself: if an AI summarises a table tomorrow, where did it get that wisdom? Without sources, there's no way to tell.
+Ask yourself: if an AI summarises a table tomorrow, where did it get that information? Without sources, there's no way to tell.
 
 A **source** is the place where the information originally comes from: a policy document, a dashboard, a database or an email. It is not the OKF file itself—that only points to the source.
 
@@ -55,7 +55,7 @@ sources:
 
 Each source has a short **`id`** (a name you choose yourself), a **`resource`** (where the source lives) and a **`title`** (what the source is called). Sometimes you add **`author`**, how often the source has been used (**`usage_count`**) or when it was last modified (**`last_modified`**).
 
-Why those extra details? Because they let you see whether a source is still alive. A dashboard that is viewed thousands of times a month is probably more current than a spreadsheet nobody opens anymore.
+Why those extra details? Because they let you see whether a source is still current. A dashboard that is viewed thousands of times a month is probably more current than a spreadsheet nobody opens anymore.
 
 > **Important:** OKF never stores a number like "reliability: 87%". Such a number means nothing and goes out of date immediately. Instead, OKF stores **facts**: who created the source, how often it is used and when it changed.
 

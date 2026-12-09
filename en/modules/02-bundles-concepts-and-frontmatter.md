@@ -87,7 +87,8 @@ A **process** is the whole of the steps; a **playbook** is the described route t
 
 > **What is a KPI?** KPI stands for *Key Performance Indicator*: a measurable number that shows how well you are doing against a goal. Examples: monthly revenue, churn rate, customer satisfaction. Not every number is a KPI—only the numbers you deliberately track because they matter to your goal.
 
-> **Are `Table`, `Metric` and `Playbook` reserved words?** No. OKF has **no fixed list of types**. You may use `Table`, `Dataset`, `Metric`, `KPI`, `Playbook`, `Process` or something else. Only the file names `index.md` and `log.md` are reserved—not the value of `type`. Do pick one set of terms and use it everywhere, otherwise a tool cannot filter reliably. The showcase uses the English names (`Table`, `Metric`, `Playbook`); the Dutch edition of these lessons uses the Dutch ones (`Tabel`, `Metriek`, `Stappenplan`).
+> **Are `Table`, `Metric` and `Playbook` reserved words?** No. OKF has **no fixed list of types**. You may use `Table`, `Dataset`, `Metric`, `KPI`, `Playbook`, `Process` or something else. Only the file names `index.md` and `log.md` are reserved—not the value of `type`. Do pick one set of terms and use it everywhere, otherwise a tool cannot filter reliably. See also the [glossary](../references/glossary.md) for the fixed meaning of these terms.
+> The showcase uses the English names (`Table`, `Metric`, `Playbook`); the Dutch edition of these lessons uses the Dutch ones (`Tabel`, `Metriek`, `Stappenplan`).
 
 > **One exception:** `Attested Computation` is not a free name. That type has a fixed meaning in OKF: it comes with a `runtime`, `executor` and `attester` (see Lesson 5).
 
@@ -273,7 +274,7 @@ So between the dashes there are a few fixed agreements. The most important are:
 
 - **`type`** — What kind of knowledge is this? A `Table`, a `Metric`, a `Playbook`? This is the only required field.
 - **`title`** — The title that people get to see.
-- **`description`** — One short sentence that sums up what it is about. Every table of contents and every search system leans on this.
+- **`description`** — One short sentence that sums up what it is about. Every table of contents and every search system relies on this.
 - **`tags`** — A few keywords, so you can also group knowledge across folders.
 
 ### A few simple writing rules
@@ -327,7 +328,7 @@ Imagine giving an AI all five hundred files of your knowledge base in one go. Th
 1. The AI first reads the `index.md` of the root folder.
 2. In it, it sees which subfolders there are.
 3. It opens only the subfolder that matches the question.
-4. And there it finally reads the two or three knowledge files that are really needed.
+4. And there it finally reads the two or three knowledge files that are needed.
 
 That keeps things clear, even as your knowledge base grows.
 

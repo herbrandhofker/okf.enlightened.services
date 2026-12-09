@@ -1,7 +1,7 @@
 ---
 type: Attested Computation
-title: Quarterly Logo Churn Rate
-description: Sanctioned SQLite computation for quarterly customer logo churn rate, intentionally past its `stale_after` review date for teaching purposes.
+title: Kwartaalverloop van klanten
+description: Goedgekeurde SQLite-berekening voor het kwartaalverloop van betalende klanten; bewust voorbij de `stale_after`-datum gezet voor lesdoeleinden.
 tags: [novapay, finance, churn, retention]
 status: stable
 runtime: sqlite
@@ -18,7 +18,7 @@ stale_after: "2026-10-01T00:00:00Z"
 sources:
   - id: churn-std
     resource: https://wiki.novapay.example/revops/churn-definitions-2026
-    title: RevOps Logo Churn Standard
+    title: RevOps-standaard voor klantverloop
     author: "team:revops"
 ---
 
@@ -35,6 +35,6 @@ WHERE is_trial = 0
   AND active_month = :target_month
 ```
 
-Computes paid customer logo cancellation percentage on [Customer Subscriptions](../tables/subscriptions.md) per the RevOps standard.[^churn-std] Note that `stale_after` (`2026-10-01T00:00:00Z`) has intentionally passed so students can observe `I201` in `validate.py` and `--stale` filtering in `scan.py`.
+Berekent het percentage betalende klanten dat in een kwartaal vertrekt, op basis van [klantabonnementen](../tables/subscriptions.md) en de RevOps-standaard.[^churn-std] Let op: `stale_after` (`2026-10-01T00:00:00Z`) is bewust verstreken, zodat cursisten `I201` in `validate.py` en het filter `--stale` in `scan.py` kunnen zien.
 
-[^churn-std]: RevOps Logo Churn Standard
+[^churn-std]: RevOps-standaard voor klantverloop

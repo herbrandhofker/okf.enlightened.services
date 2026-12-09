@@ -148,7 +148,7 @@
 <p><strong>What is a KPI?</strong> KPI stands for <em>Key Performance Indicator</em>: a measurable number that shows how well you are doing against a goal. Examples: monthly revenue, churn rate, customer satisfaction. Not every number is a KPI—only the numbers you deliberately track because they matter to your goal.</p>
 </blockquote>
 <blockquote>
-<p><strong>Are <code>Table</code>, <code>Metric</code> and <code>Playbook</code> reserved words?</strong> No. OKF has <strong>no fixed list of types</strong>. You may use <code>Table</code>, <code>Dataset</code>, <code>Metric</code>, <code>KPI</code>, <code>Playbook</code>, <code>Process</code> or something else. Only the file names <code>index.md</code> and <code>log.md</code> are reserved—not the value of <code>type</code>. Do pick one set of terms and use it everywhere, otherwise a tool cannot filter reliably. The showcase uses the English names (<code>Table</code>, <code>Metric</code>, <code>Playbook</code>); the Dutch edition of these lessons uses the Dutch ones (<code>Tabel</code>, <code>Metriek</code>, <code>Stappenplan</code>).</p>
+<p><strong>Are <code>Table</code>, <code>Metric</code> and <code>Playbook</code> reserved words?</strong> No. OKF has <strong>no fixed list of types</strong>. You may use <code>Table</code>, <code>Dataset</code>, <code>Metric</code>, <code>KPI</code>, <code>Playbook</code>, <code>Process</code> or something else. Only the file names <code>index.md</code> and <code>log.md</code> are reserved—not the value of <code>type</code>. Do pick one set of terms and use it everywhere, otherwise a tool cannot filter reliably. See also the <a href="../references/glossary.html">glossary</a> for the fixed meaning of these terms. The showcase uses the English names (<code>Table</code>, <code>Metric</code>, <code>Playbook</code>); the Dutch edition of these lessons uses the Dutch ones (<code>Tabel</code>, <code>Metriek</code>, <code>Stappenplan</code>).</p>
 </blockquote>
 <blockquote>
 <p><strong>One exception:</strong> <code>Attested Computation</code> is not a free name. That type has a fixed meaning in OKF: it comes with a <code>runtime</code>, <code>executor</code> and <code>attester</code> (see Lesson 5).</p>
@@ -339,7 +339,7 @@
 <ul>
 <li><strong><code>type</code></strong> — What kind of knowledge is this? A <code>Table</code>, a <code>Metric</code>, a <code>Playbook</code>? This is the only required field.</li>
 <li><strong><code>title</code></strong> — The title that people get to see.</li>
-<li><strong><code>description</code></strong> — One short sentence that sums up what it is about. Every table of contents and every search system leans on this.</li>
+<li><strong><code>description</code></strong> — One short sentence that sums up what it is about. Every table of contents and every search system relies on this.</li>
 <li><strong><code>tags</code></strong> — A few keywords, so you can also group knowledge across folders.</li>
 </ul>
 <h3 id="a-few-simple-writing-rules">A few simple writing rules</h3>
@@ -378,7 +378,7 @@
 <li>The AI first reads the <code>index.md</code> of the root folder.</li>
 <li>In it, it sees which subfolders there are.</li>
 <li>It opens only the subfolder that matches the question.</li>
-<li>And there it finally reads the two or three knowledge files that are really needed.</li>
+<li>And there it finally reads the two or three knowledge files that are needed.</li>
 </ol>
 <p>That keeps things clear, even as your knowledge base grows.</p>
 <p>The <code>index.md</code> in the <strong>root folder</strong> may have some information about the whole bundle at the top:</p>

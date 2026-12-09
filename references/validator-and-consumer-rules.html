@@ -64,6 +64,17 @@
   <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Validator Codes &amp; Consumer Conformance Reference</span></p>
   <h1>Validator Codes &amp; Consumer Conformance Reference</h1>
   <article>
+<blockquote>
+<p><strong>Engelstalige technische referentie.</strong> Deze gids volgt de Engelse OKF-specificatie. Hieronder staat de kern in het Nederlands; de codetabellen blijven Engels.</p>
+</blockquote>
+<h2 id="nederlandse-samenvatting">Nederlandse samenvatting</h2>
+<ul>
+<li><strong>Errors (<code>E*</code>)</strong> betekenen dat de bundel niet conform is; de validator stopt met exitcode 1.</li>
+<li><strong>Warnings (<code>W*</code>)</strong> wijzen op slordigheden of risico's; met <code>--strict</code> worden ze ook fataal.</li>
+<li><strong>Info (<code>I*</code>)</strong> is alleen een observatie, bijvoorbeeld verouderde kennis (<code>I201</code>).</li>
+<li>Veelvoorkomende fouten: frontmatter in een submap-<code>index.md</code> (<code>E004</code>), frontmatter in <code>log.md</code> (<code>E006</code>) en dubbele YAML-sleutels (<code>E007</code>).</li>
+<li>Een lezer moet toleranter zijn dan de validator: sla een kapot bestand of onbekend type over in plaats van de hele bundel te weigeren.</li>
+</ul>
 <p>This reference lists all diagnostic codes emitted by <a href="scripts/validate.py">validate.py</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> alongside the corresponding normative consumer rules in OKF v0.3 §11.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <hr />
 <h2 id="1-conformance-errors-e--exit-status-1">1. Conformance Errors (<code>E*</code> — Exit Status 1)</h2>

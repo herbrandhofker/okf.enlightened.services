@@ -1,26 +1,26 @@
 ---
 type: Metric
-title: Net Revenue Retention (NRR)
-description: Draft cohort expansion-minus-churn retention metric currently awaiting Finance FP&A sign-off.
+title: Netto-omzetbehoud (NRR)
+description: Concept-retentiemetriek op basis van cohortuitbreiding minus verloop, in afwachting van goedkeuring door Finance FP&A.
 tags: [novapay, finance, retention, nrr]
 status: draft
 generated: { by: "antigravity/gemini-4", at: "2026-12-06T17:00:00Z" }
 sources:
   - id: revops-rfc
     resource: https://wiki.novapay.example/revops/rfc-019-nrr-cohorts
-    title: "RFC-019: Cohort Net Revenue Retention Proposal"
+    title: "RFC-019: voorstel voor netto-omzetbehoud per cohort"
     author: "team:revops"
 ---
 
-# Net Revenue Retention (NRR)
+# Netto-omzetbehoud (NRR)
 
-*(Illustrative NovaPay teaching concept demonstrating `status: draft` and the `unverified` trust tier.)*
+*(Illustratief NovaPay-lesconcept dat `status: draft` en het trustniveau `unverified` laat zien.)*
 
-**Net Revenue Retention (NRR)** tracks the percentage of [Monthly Recurring Revenue (MRR)](mrr.md) retained from an existing cohort of paid customers in [Customer Subscriptions](../tables/subscriptions.md) over a trailing 12-month period, factoring in plan upgrades, downgrades, and cancellations.[^revops-rfc]
+**Netto-omzetbehoud (NRR)** meet welk percentage van de [maandelijkse terugkerende omzet (MRR)](mrr.md) behouden blijft uit een bestaand cohort betaalde klanten in [klantabonnementen](../tables/subscriptions.md), gemeten over de afgelopen twaalf maanden. Daarbij tellen upgrades, downgrades en opzeggingen mee.[^revops-rfc]
 
-## Open Review Questions (Draft)
+## Openstaande reviewvragen (concept)
 
-- Pending FP&A decision on whether customers acquired via M&A mid-year enter the starting cohort immediately or after 90 days.
-- No sanctioned `Attested Computation` has been approved yet.
+- Finance FP&A moet nog beslissen of klanten die halverwege het jaar via een overname binnenkomen direct in het startcohort vallen of pas na 90 dagen.
+- Er is nog geen goedgekeurde `Attested Computation` voor deze metriek.
 
-[^revops-rfc]: RFC-019: Cohort Net Revenue Retention Proposal
+[^revops-rfc]: RFC-019: voorstel voor netto-omzetbehoud per cohort

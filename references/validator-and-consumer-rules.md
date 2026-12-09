@@ -17,6 +17,16 @@ sources:
 
 # Validator Codes & Consumer Conformance Reference
 
+> **Engelstalige technische referentie.** Deze gids volgt de Engelse OKF-specificatie. Hieronder staat de kern in het Nederlands; de codetabellen blijven Engels.
+
+## Nederlandse samenvatting
+
+- **Errors (`E*`)** betekenen dat de bundel niet conform is; de validator stopt met exitcode 1.
+- **Warnings (`W*`)** wijzen op slordigheden of risico's; met `--strict` worden ze ook fataal.
+- **Info (`I*`)** is alleen een observatie, bijvoorbeeld verouderde kennis (`I201`).
+- Veelvoorkomende fouten: frontmatter in een submap-`index.md` (`E004`), frontmatter in `log.md` (`E006`) en dubbele YAML-sleutels (`E007`).
+- Een lezer moet toleranter zijn dan de validator: sla een kapot bestand of onbekend type over in plaats van de hele bundel te weigeren.
+
 This reference lists all diagnostic codes emitted by [validate.py](scripts/validate.py)[^okf-validator] alongside the corresponding normative consumer rules in OKF v0.3 §11.[^okf-spec-v03]
 
 ---

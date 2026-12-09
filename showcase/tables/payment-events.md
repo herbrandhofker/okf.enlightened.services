@@ -1,7 +1,7 @@
 ---
 type: Table
-title: Payment Webhook Events
-description: Append-only ledger of raw payment processor webhook events received by the billing ingestion service.
+title: Betalingswebhookgebeurtenissen
+description: Alleen-toevoegen-logboek van ruwe webhookgebeurtenissen die de factureringsdienst van de betaalprovider ontvangt.
 resource: sqlite://novapay/payment_events
 tags: [novapay, billing, webhooks, ingestion]
 generated: { by: "antigravity/gemini-4", at: "2026-11-28T10:15:00Z" }
@@ -9,31 +9,31 @@ verified: { by: "process:nightly-schema-sync", at: "2026-12-06T03:00:00Z" }
 sources:
   - id: webhook-proto
     resource: https://git.novapay.example/billing-service/proto/payment_event.proto
-    title: Payment Webhook Event Protobuf Contract
+    title: Protobuf-contract voor betalingswebhookgebeurtenissen
     author: "team:billing-eng"
     last_modified: "2026-11-10T00:00:00Z"
 ---
 
-# Payment Webhook Events (`payment_events`)
+# Betalingswebhookgebeurtenissen (`payment_events`)
 
-*(Illustrative NovaPay teaching concept demonstrating the `machine-confirmed` trust tier via `process:nightly-schema-sync`.)*
+*(Illustratief NovaPay-lesconcept dat het trustniveau `machine-confirmed` laat zien via `process:nightly-schema-sync`.)*
 
-Append-only table recording every inbound payment gateway webhook (`invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`).[^webhook-proto] Downstream workers reconcile these events to update [Customer Subscriptions](subscriptions.md).
+Alleen-toevoegen-tabel die elke inkomende webhook van de betaalprovider vastlegt (`invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`).[^webhook-proto] Downstream-workers verwerken deze gebeurtenissen om [klantabonnementen](subscriptions.md) bij te werken.
 
-**Caveat:** Gateway webhooks have at-least-once delivery semantics; always deduplicate on `gateway_event_id` before counting events! If `received_at` lags behind real time by more than 15 minutes, follow [Incident Response: Payment Webhook Ingestion Lag](../playbooks/webhook-ingestion-lag.md).
+**Let op:** webhooks van de betaalprovider hebben at-least-once-levering; dedupliceer altijd op `gateway_event_id` voordat je gebeurtenissen telt. Loopt `received_at` meer dan 15 minuten achter op de werkelijkheid, volg dan [incidentrespons: vertraging bij de verwerking van betalingswebhooks](../playbooks/webhook-ingestion-lag.md).
 
 # Schema
 
-| Column | Type | Description |
+| Kolom | Type | Beschrijving |
 | :--- | :--- | :--- |
-| `gateway_event_id` | `TEXT` | Globally unique idempotency ID from payment processor. |
-| `subscription_id` | `TEXT` | Foreign key linking to [Customer Subscriptions](subscriptions.md). |
-| `event_type` | `TEXT` | Processor event type (`'invoice.paid'`, `'invoice.payment_failed'`). |
-| `amount_cents` | `INTEGER` | Settled or attempted charge amount in USD cents. |
-| `occurred_at` | `TEXT` | RFC 3339 timestamp when the processor emitted the event. |
-| `received_at` | `TEXT` | RFC 3339 timestamp when NovaPay persisted the webhook. |
+| `gateway_event_id` | `TEXT` | Globaal unieke idempotentie-ID van de betaalprovider. |
+| `subscription_id` | `TEXT` | Vreemde sleutel naar [klantabonnementen](subscriptions.md). |
+| `event_type` | `TEXT` | Type gebeurtenis van de provider (`'invoice.paid'`, `'invoice.payment_failed'`). |
+| `amount_cents` | `INTEGER` | Afgerekend of geprobeerd bedrag in Amerikaanse dollarcenten. |
+| `occurred_at` | `TEXT` | RFC 3339-tijdstempel waarop de provider de gebeurtenis uitstuurde. |
+| `received_at` | `TEXT` | RFC 3339-tijdstempel waarop NovaPay de webhook opsloeg. |
 
-# Examples
+# Voorbeelden
 
 ```sql
 SELECT event_type, COUNT(DISTINCT gateway_event_id) AS unique_events
@@ -42,4 +42,4 @@ WHERE occurred_at >= '2026-11-01T00:00:00Z'
 GROUP BY event_type;
 ```
 
-[^webhook-proto]: Payment Webhook Event Protobuf Contract
+[^webhook-proto]: Protobuf-contract voor betalingswebhookgebeurtenissen

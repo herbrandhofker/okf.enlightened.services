@@ -1,7 +1,7 @@
 ---
 type: Metric
-title: Monthly Recurring Revenue (MRR)
-description: Normalized monthly recurring revenue across active paid subscriptions, excluding one-time setup fees and taxes.
+title: Maandelijkse terugkerende omzet (MRR)
+description: Genormaliseerde maandelijkse terugkerende omzet over actieve betaalde abonnementen, exclusief eenmalige opstartkosten en belastingen.
 tags: [novapay, finance, mrr, revenue, tier-1]
 status: stable
 generated: { by: "antigravity/gemini-4", at: "2026-12-01T09:00:00Z" }
@@ -12,33 +12,33 @@ stale_after: "2027-06-30T00:00:00Z"
 sources:
   - id: rev-policy-v4
     resource: https://wiki.novapay.example/finance/mrr-policy-v4
-    title: NovaPay MRR Recognition Policy v4
+    title: NovaPay MRR-recognitiebeleid v4
     author: "team:finance-fpa"
     last_modified: "2026-10-15T00:00:00Z"
   - id: exec-mrr-dash
     resource: https://bi.novapay.example/dashboards/exec-mrr
-    title: Executive SaaS MRR Scorecard
+    title: Executive SaaS MRR-scorekaart
     author: "team:revops"
     usage_count: 4200
     last_modified: "2026-11-28T09:15:00Z"
 usage_window: { from: "2026-11-01T00:00:00Z", to: "2026-11-30T00:00:00Z" }
 ---
 
-# Monthly Recurring Revenue (MRR)
+# Maandelijkse terugkerende omzet (MRR)
 
-*(Illustrative NovaPay teaching concept demonstrating `human-reviewed` trust, source credibility signals, and linkage to an `Attested Computation`.)*
+*(Illustratief NovaPay-lesconcept dat het trustniveau `human-reviewed`, bronkwaliteit en de koppeling met een `Attested Computation` laat zien.)*
 
-**Monthly Recurring Revenue (MRR)** measures normalized contracted monthly recurring revenue in USD across all active, non-trial contracts in [Customer Subscriptions](../tables/subscriptions.md).[^rev-policy-v4] It replaces the retired [Monthly Recurring Revenue (Legacy Gross)](mrr-legacy.md) definition and powers the headline figure on the executive scorecard.[^exec-mrr-dash]
+**Maandelijkse terugkerende omzet (MRR)** meet de genormaliseerde contractuele maandelijkse terugkerende omzet in USD over alle actieve, niet-proefabonnementen in [klantabonnementen](../tables/subscriptions.md).[^rev-policy-v4] De metriek vervangt de afgeschafte [maandelijkse terugkerende omzet (legacy bruto)](mrr-legacy.md) en levert het hoofdcijfer op de management-scorekaart.[^exec-mrr-dash]
 
-## Inclusion & Normalization Rules
+## Insluitings- en normalisatieregels
 
-1. **Active Paid Only:** Include only rows with `status = 'active'` and `is_trial = 0`.[^rev-policy-v4]
-2. **Annual Normalization:** Divide `recurring_cents` on `billing_interval = 'annual'` contracts by `12.0`.
-3. **Strict Exclusions:** One-time `setup_fee_cents`, usage overages, and sales taxes are excluded.
+1. **Alleen actief en betaald:** Neem alleen rijen mee met `status = 'active'` en `is_trial = 0`.[^rev-policy-v4]
+2. **Jaarnormalisatie:** Deel `recurring_cents` bij contracten met `billing_interval = 'annual'` door `12.0`.
+3. **Strikte uitsluitingen:** Eenmalige `setup_fee_cents`, verbruikskosten boven de limiet en btw worden uitgesloten.
 
-## Sanctioned Computation
+## Goedgekeurde berekening
 
-Always compute MRR values via [Normalized MRR for Billing Month](../computations/monthly-recurring-revenue.md). Consumers must not write ad-hoc MRR queries.
+Bereken MRR altijd via [genormaliseerde MRR voor factuurmaand](../computations/monthly-recurring-revenue.md). Lezers mogen geen ad-hoc-MRR-query's schrijven.
 
-[^rev-policy-v4]: NovaPay MRR Recognition Policy v4
-[^exec-mrr-dash]: Executive SaaS MRR Scorecard
+[^rev-policy-v4]: NovaPay MRR-recognitiebeleid v4
+[^exec-mrr-dash]: Executive SaaS MRR-scorekaart

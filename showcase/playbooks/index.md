@@ -1,3 +1,3 @@
-# NovaPay Operational Playbooks
+# NovaPay-operationele stappenplannen
 
-* [Incident Response: Payment Webhook Ingestion Lag](webhook-ingestion-lag.md) - Triage and recovery runbook when `payment_events` ingestion lags behind the 15-minute billing SLA.
+* [Incidentrespons: vertraging bij de verwerking van betalingswebhooks](webhook-ingestion-lag.md) - Draaiboek voor triage en herstel wanneer de verwerking van `payment_events` achterloopt op de SLA van 15 minuten.

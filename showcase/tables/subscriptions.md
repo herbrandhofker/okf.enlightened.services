@@ -1,7 +1,7 @@
 ---
 type: Table
-title: Customer Subscriptions
-description: One row per SaaS customer subscription contract, tracking plan tier, billing interval, and recurring amount.
+title: Klantabonnementen
+description: Eén rij per abonnement van een SaaS-klant, met abonnementsniveau, factuurinterval en terugkerend bedrag.
 resource: sqlite://novapay/subscriptions
 tags: [novapay, billing, subscriptions, core]
 generated: { by: "antigravity/gemini-4", at: "2026-11-28T10:00:00Z" }
@@ -10,36 +10,36 @@ stale_after: "2027-06-30T00:00:00Z"
 sources:
   - id: billing-ddl
     resource: https://git.novapay.example/billing-service/migrations/004_subscriptions.sql
-    title: Billing Service Subscriptions DDL
+    title: DDL voor abonnementen van de factureringsdienst
     author: "team:billing-eng"
     last_modified: "2026-11-15T00:00:00Z"
 ---
 
-# Customer Subscriptions (`subscriptions`)
+# Klantabonnementen (`subscriptions`)
 
-*(Illustrative NovaPay teaching concept with simulated human verification for course demonstrations.)*
+*(Illustratief NovaPay-lesconcept met gesimuleerde menselijke verificatie voor cursusdemonstraties.)*
 
-The `subscriptions` table stores one row per customer subscription snapshot per `active_month`.[^billing-ddl] It is the authoritative source of truth for [Monthly Recurring Revenue (MRR)](../metrics/mrr.md) and [Quarterly Logo Churn Rate](../computations/churn-rate-quarterly.md).
+De tabel `subscriptions` bevat één rij per abonnementsmoment per `active_month`.[^billing-ddl] Het is de gezaghebbende bron voor [maandelijkse terugkerende omzet (MRR)](../metrics/mrr.md) en [kwartaalverloop van klanten](../computations/churn-rate-quarterly.md).
 
-**Caveats:**
-- Trial subscriptions (`is_trial = 1`) carry a non-zero `recurring_cents` preview price and **must be excluded** from recognized recurring revenue.
-- Annual contracts store the full 12-month contract charge in `recurring_cents` (`billing_interval = 'annual'`) and must be divided by `12.0` when computing monthly recurring figures.
+**Let op:**
+- Proefabonnementen (`is_trial = 1`) hebben een niet-nul `recurring_cents`-previewprijs en **moeten worden uitgesloten** van erkende terugkerende omzet.
+- Jaarcontracten bevatten de volledige contractprijs voor twaalf maanden in `recurring_cents` (`billing_interval = 'annual'`) en moeten bij maandelijkse berekeningen door `12.0` worden gedeeld.
 
 # Schema
 
-| Column | Type | Description |
+| Kolom | Type | Beschrijving |
 | :--- | :--- | :--- |
-| `subscription_id` | `TEXT` | Primary key per contract-month row (`sub_001`, `sub_002`, ...). |
-| `customer_id` | `TEXT` | Unique NovaPay customer account identifier. |
-| `active_month` | `TEXT` | Billing month in `YYYY-MM` format (e.g., `'2026-11'`). |
-| `plan_tier` | `TEXT` | Product tier (`'starter'`, `'growth'`, `'enterprise'`). |
-| `billing_interval` | `TEXT` | Either `'monthly'` or `'annual'`. |
-| `recurring_cents` | `INTEGER` | Contracted recurring fee in USD cents (excludes setup fees and sales tax). |
-| `setup_fee_cents` | `INTEGER` | One-time onboarding charge in USD cents (excluded from normalized MRR). |
-| `is_trial` | `INTEGER` | `1` during free trial period, `0` once converted to paid. |
-| `status` | `TEXT` | `'active'`, `'canceled'`, or `'past_due'`. |
+| `subscription_id` | `TEXT` | Primaire sleutel per contract-maandrij (`sub_001`, `sub_002`, ...). |
+| `customer_id` | `TEXT` | Unieke identificatie van het NovaPay-klantaccount. |
+| `active_month` | `TEXT` | Factuurmaand in `YYYY-MM`-formaat (bijvoorbeeld `'2026-11'`). |
+| `plan_tier` | `TEXT` | Productniveau (`'starter'`, `'growth'`, `'enterprise'`). |
+| `billing_interval` | `TEXT` | Ofwel `'monthly'` ofwel `'annual'`. |
+| `recurring_cents` | `INTEGER` | Contractueel terugkerend bedrag in Amerikaanse dollarcenten (exclusief opstartkosten en btw). |
+| `setup_fee_cents` | `INTEGER` | Eenmalige onboardingkosten in dollarcenten (uitgesloten van genormaliseerde MRR). |
+| `is_trial` | `INTEGER` | `1` tijdens de gratis proefperiode, `0` zodra het abonnement betaald is. |
+| `status` | `TEXT` | `'active'`, `'canceled'` of `'past_due'`. |
 
-# Examples
+# Voorbeelden
 
 ```sql
 SELECT plan_tier, COUNT(*) AS active_paid_contracts
@@ -50,6 +50,6 @@ WHERE active_month = '2026-11'
 GROUP BY plan_tier;
 ```
 
-Joined operationally with [Payment Webhook Events](payment-events.md) on `subscription_id` during billing incident triage.
+Operationeel gekoppeld aan [betalingswebhookgebeurtenissen](payment-events.md) via `subscription_id` tijdens de afhandeling van factureringsincidenten.
 
-[^billing-ddl]: Billing Service Subscriptions DDL
+[^billing-ddl]: DDL voor abonnementen van de factureringsdienst

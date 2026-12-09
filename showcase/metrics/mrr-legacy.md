@@ -1,7 +1,7 @@
 ---
 type: Metric
-title: Monthly Recurring Revenue (Legacy Gross)
-description: Deprecated gross MRR definition that included one-time onboarding fees; superseded by normalized MRR.
+title: Maandelijkse terugkerende omzet (legacy bruto)
+description: Verouderde bruto-MRR-definitie die eenmalige opstartkosten meetelde; vervangen door de genormaliseerde MRR.
 tags: [novapay, finance, mrr, legacy]
 status: deprecated
 superseded_by: /showcase/metrics/mrr.md
@@ -10,14 +10,14 @@ verified: { by: "human:alice-fpa", at: "2026-10-16T11:00:00Z" }
 sources:
   - id: rev-policy-v4
     resource: https://wiki.novapay.example/finance/mrr-policy-v4
-    title: NovaPay MRR Recognition Policy v4
+    title: NovaPay MRR-recognitiebeleid v4
     author: "team:finance-fpa"
 ---
 
-# Monthly Recurring Revenue (Legacy Gross) — DEPRECATED
+# Maandelijkse terugkerende omzet (legacy bruto) — VERVANGEN
 
-> **Deprecated on 2026-10-15:** This metric is retired and superseded by [Monthly Recurring Revenue (MRR)](mrr.md).
+> **Vervangen op 2026-10-15:** Deze metriek is afgeschaft en opgevolgd door [maandelijkse terugkerende omzet (MRR)](mrr.md).
 
-Prior to Finance Policy v4,[^rev-policy-v4] legacy operational dashboards added `setup_fee_cents` from [Customer Subscriptions](../tables/subscriptions.md) into first-month MRR. That practice overstated recurring run-rate during high-onboarding months and must no longer be used for current reporting.
+Vóór financieel beleid v4[^rev-policy-v4] telden oude operationele dashboards `setup_fee_cents` uit [klantabonnementen](../tables/subscriptions.md) op bij de MRR van de eerste maand. Daardoor werd de terugkerende omzet in maanden met veel nieuwe klanten te hoog voorgesteld. Die werkwijze mag niet meer worden gebruikt voor actuele rapportage.
 
-[^rev-policy-v4]: NovaPay MRR Recognition Policy v4
+[^rev-policy-v4]: NovaPay MRR-recognitiebeleid v4

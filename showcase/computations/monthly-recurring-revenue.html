@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Normalized MRR for Billing Month — OKF Cursus</title>
-<meta name="description" content="Sanctioned SQLite computation for normalized Monthly Recurring Revenue in a given `YYYY-MM` billing month." />
+<title>Genormaliseerde MRR voor factuurmaand — OKF Cursus</title>
+<meta name="description" content="Goedgekeurde SQLite-berekening voor genormaliseerde maandelijkse terugkerende omzet in een gegeven factuurmaand (`YYYY-MM`)." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/showcase/computations/monthly-recurring-revenue.html" />
@@ -13,16 +13,16 @@
 <link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/showcase/computations/monthly-recurring-revenue.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/showcase/computations/monthly-recurring-revenue.html" />
-<meta property="og:title" content="Normalized MRR for Billing Month — OKF Cursus" />
-<meta property="og:description" content="Sanctioned SQLite computation for normalized Monthly Recurring Revenue in a given `YYYY-MM` billing month." />
+<meta property="og:title" content="Genormaliseerde MRR voor factuurmaand — OKF Cursus" />
+<meta property="og:description" content="Goedgekeurde SQLite-berekening voor genormaliseerde maandelijkse terugkerende omzet in een gegeven factuurmaand (`YYYY-MM`)." />
 <meta property="og:site_name" content="OKF Cursus" />
 <meta property="og:locale" content="nl_NL" />
 <meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Normalized MRR for Billing Month — OKF Cursus" />
-<meta name="twitter:description" content="Sanctioned SQLite computation for normalized Monthly Recurring Revenue in a given `YYYY-MM` billing month." />
+<meta name="twitter:title" content="Genormaliseerde MRR voor factuurmaand — OKF Cursus" />
+<meta name="twitter:description" content="Goedgekeurde SQLite-berekening voor genormaliseerde maandelijkse terugkerende omzet in een gegeven factuurmaand (`YYYY-MM`)." />
 <meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Normalized MRR for Billing Month",
-  "headline": "Normalized MRR for Billing Month",
-  "description": "Sanctioned SQLite computation for normalized Monthly Recurring Revenue in a given `YYYY-MM` billing month.",
+  "name": "Genormaliseerde MRR voor factuurmaand",
+  "headline": "Genormaliseerde MRR voor factuurmaand",
+  "description": "Goedgekeurde SQLite-berekening voor genormaliseerde maandelijkse terugkerende omzet in een gegeven factuurmaand (`YYYY-MM`).",
   "url": "https://okf.enlightened.services/showcase/computations/monthly-recurring-revenue.html",
   "inLanguage": "nl",
   "isPartOf": {
@@ -61,8 +61,8 @@
   </nav>
 </header>
 <main>
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Normalized MRR for Billing Month</span></p>
-  <h1>Normalized MRR for Billing Month</h1>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Genormaliseerde MRR voor factuurmaand</span></p>
+  <h1>Genormaliseerde MRR voor factuurmaand</h1>
   <article>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">ROUND</span>(<span class="fu">COALESCE</span>(<span class="fu">SUM</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">CASE</span> billing_interval</span>
@@ -75,12 +75,12 @@
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;active&#39;</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> is_trial <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> active_month <span class="op">=</span> <span class="ch">:billing_month</span></span></code></pre></div>
-<p>Computes <a href="../metrics/mrr.html">Monthly Recurring Revenue (MRR)</a> in USD from <a href="../tables/subscriptions.html">Customer Subscriptions</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> according to NovaPay MRR Recognition Policy v4.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Berekent de <a href="../metrics/mrr.html">maandelijkse terugkerende omzet (MRR)</a> in USD uit <a href="../tables/subscriptions.html">klantabonnementen</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> volgens het NovaPay MRR-recognitiebeleid v4.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Customer Subscriptions Table<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>NovaPay MRR Recognition Policy v4<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Tabel klantabonnementen<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>NovaPay MRR-recognitiebeleid v4<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

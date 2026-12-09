@@ -87,7 +87,8 @@ Een **proces** is het geheel van stappen; een **stappenplan** is de beschreven r
 
 > **Wat is een KPI?** KPI staat voor *Key Performance Indicator*: een meetbaar cijfer dat laat zien hoe goed je op een doel presteert. Voorbeelden: maandelijkse omzet, uitvalpercentage (churn), klanttevredenheid. Niet elk cijfer is een KPI—alleen de cijfers die je bewust volgt omdat ze belangrijk zijn voor je doel.
 
-> **Zijn `Tabel`, `Metriek` en `Stappenplan` gereserveerde woorden?** Nee. OKF heeft **geen vaste lijst met types**. Je mag `Tabel`, `Table`, `Dataset`, `Metriek`, `Metric`, `KPI`, `Stappenplan`, `Proces`, `Playbook` of iets anders gebruiken. Alleen de bestandsnamen `index.md` en `log.md` zijn gereserveerd—niet de waarde van `type`. Kies wel één set termen en gebruik die overal, anders kan een tool niet betrouwbaar filteren. In de showcase gebruiken we de Engelse namen (`Table`, `Metric`, `Playbook`); in deze Nederlandse lessen de Nederlandse (`Tabel`, `Metriek`, `Stappenplan`).
+> **Zijn `Tabel`, `Metriek` en `Stappenplan` gereserveerde woorden?** Nee. OKF heeft **geen vaste lijst met types**. Je mag `Tabel`, `Table`, `Dataset`, `Metriek`, `Metric`, `KPI`, `Stappenplan`, `Proces`, `Playbook` of iets anders gebruiken. Alleen de bestandsnamen `index.md` en `log.md` zijn gereserveerd—niet de waarde van `type`. Kies wel één set termen en gebruik die overal, anders kan een tool niet betrouwbaar filteren. Zie ook de [begrippenlijst](../references/glossary.md) voor de vaste betekenis van deze termen.
+> In de showcase gebruiken we de Engelse namen (`Table`, `Metric`, `Playbook`); in deze Nederlandse lessen de Nederlandse (`Tabel`, `Metriek`, `Stappenplan`).
 >
 > **Eén uitzondering:** `Attested Computation` is geen vrije naam. Dat type heeft een vaste betekenis in OKF: er horen een `runtime`, `executor` en `attester` bij (zie Les 5).
 

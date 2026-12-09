@@ -1,6 +1,6 @@
-# NovaPay Showcase (Embedded Case Study)
+# NovaPay-showcase (ingebedde casus)
 
-* [Tables](tables/) - Core transactional and subscription tables for the fictional NovaPay SaaS platform.
-* [Metrics](metrics/) - Executive SaaS metrics illustrating `stable`, `draft`, and `deprecated` (`superseded_by`) lifecycle states.
-* [Attested Computations](computations/) - Sanctioned SQLite computations illustrating fresh human-reviewed vs. stale machine-confirmed states.
-* [Playbooks](playbooks/) - Operational runbooks illustrating abstract concepts not bound to an external `resource` URI.
+* [Tabellen](tables/) - Kerntabellen voor transacties en abonnementen van het fictieve NovaPay-SaaS-platform.
+* [Metrieken](metrics/) - SaaS-metrieken voor het management, met de levenscyclusstatussen `stable`, `draft` en `deprecated` (`superseded_by`).
+* [Attested Computations](computations/) - Goedgekeurde SQLite-berekeningen die verse, door mensen nagekeken kennis en verouderde, machine-bevestigde kennis laten zien.
+* [Stappenplannen](playbooks/) - Operationele draaiboeken die abstracte concepten illustreren zonder externe `resource`-URI.

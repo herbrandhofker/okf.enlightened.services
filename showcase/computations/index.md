@@ -1,4 +1,4 @@
 # NovaPay Attested Computations
 
-* [Normalized MRR for Billing Month](monthly-recurring-revenue.md) - Sanctioned SQLite computation for normalized Monthly Recurring Revenue in a given `YYYY-MM` billing month.
-* [Quarterly Logo Churn Rate](churn-rate-quarterly.md) - Sanctioned SQLite computation for quarterly customer logo churn rate, intentionally past its `stale_after` review date for teaching purposes.
+* [Genormaliseerde MRR voor factuurmaand](monthly-recurring-revenue.md) - Goedgekeurde SQLite-berekening voor genormaliseerde maandelijkse terugkerende omzet in een gegeven factuurmaand (`YYYY-MM`).
+* [Kwartaalverloop van klanten](churn-rate-quarterly.md) - Goedgekeurde SQLite-berekening voor het kwartaalverloop van betalende klanten; bewust voorbij de `stale_after`-datum gezet voor lesdoeleinden.

@@ -1,7 +1,10 @@
-# Reference Guides & Executable Assets
+# Referentiegidsen en uitvoerbare assets
+
+> **Let op:** de technische referentiegidsen hieronder zijn Engelstalig, omdat ze de Engelse OKF-specificatie volgen. Elke gids heeft bovenaan een korte Nederlandse samenvatting. Zie ook de [begrippenlijst](glossary.md).
 
 ## Reference Concepts
 
+* [Begrippenlijst](glossary.md) - Eenduidige uitleg van de termen in de cursus.
 * [OKF v0.3 Frontmatter & Syntax Cheat Sheet](frontmatter-cheatsheet.md) - Quick reference for every OKF v0.3 frontmatter key, RFC 3339 timestamp rule, actor format, and conventional Markdown heading.
 * [Validator Codes & Consumer Conformance Reference](validator-and-consumer-rules.md) - Reference guide to `validate.py` findings (`E*`, `W*`, `I*`) and normative OKF v0.3 consumer behavior.
 * [OKF vs. RAG, MCP & Semantic Layers Decision Guide](okf-vs-rag-architecture.md) - Architectural patterns for combining OKF bundles with vector search, Model Context Protocol (MCP) servers, OpenAPI, and dbt/Looker.

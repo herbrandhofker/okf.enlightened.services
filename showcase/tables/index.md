@@ -1,4 +1,4 @@
-# NovaPay Tables
+# NovaPay-tabellen
 
-* [Customer Subscriptions](subscriptions.md) - One row per SaaS customer subscription contract, tracking plan tier, billing interval, and recurring amount.
-* [Payment Webhook Events](payment-events.md) - Append-only ledger of raw payment processor webhook events received by the billing ingestion service.
+* [Klantabonnementen](subscriptions.md) - Eén rij per abonnement van een SaaS-klant, met abonnementsniveau, factuurinterval en terugkerend bedrag.
+* [Betalingswebhookgebeurtenissen](payment-events.md) - Alleen-toevoegen-logboek van ruwe webhookgebeurtenissen die de factureringsdienst van de betaalprovider ontvangt.

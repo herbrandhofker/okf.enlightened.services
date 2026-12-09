@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Incident Response: Payment Webhook Ingestion Lag — OKF Cursus</title>
-<meta name="description" content="Triage and recovery runbook when `payment_events` ingestion lags behind the 15-minute billing SLA." />
+<title>Incidentrespons: vertraging bij de verwerking van betalingswebhooks — OKF Cursus</title>
+<meta name="description" content="Draaiboek voor triage en herstel wanneer de verwerking van `payment_events` achterloopt op de SLA van 15 minuten." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/showcase/playbooks/webhook-ingestion-lag.html" />
@@ -13,16 +13,16 @@
 <link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/showcase/playbooks/webhook-ingestion-lag.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/showcase/playbooks/webhook-ingestion-lag.html" />
-<meta property="og:title" content="Incident Response: Payment Webhook Ingestion Lag — OKF Cursus" />
-<meta property="og:description" content="Triage and recovery runbook when `payment_events` ingestion lags behind the 15-minute billing SLA." />
+<meta property="og:title" content="Incidentrespons: vertraging bij de verwerking van betalingswebhooks — OKF Cursus" />
+<meta property="og:description" content="Draaiboek voor triage en herstel wanneer de verwerking van `payment_events` achterloopt op de SLA van 15 minuten." />
 <meta property="og:site_name" content="OKF Cursus" />
 <meta property="og:locale" content="nl_NL" />
 <meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Incident Response: Payment Webhook Ingestion Lag — OKF Cursus" />
-<meta name="twitter:description" content="Triage and recovery runbook when `payment_events` ingestion lags behind the 15-minute billing SLA." />
+<meta name="twitter:title" content="Incidentrespons: vertraging bij de verwerking van betalingswebhooks — OKF Cursus" />
+<meta name="twitter:description" content="Draaiboek voor triage en herstel wanneer de verwerking van `payment_events` achterloopt op de SLA van 15 minuten." />
 <meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Incident Response: Payment Webhook Ingestion Lag",
-  "headline": "Incident Response: Payment Webhook Ingestion Lag",
-  "description": "Triage and recovery runbook when `payment_events` ingestion lags behind the 15-minute billing SLA.",
+  "name": "Incidentrespons: vertraging bij de verwerking van betalingswebhooks",
+  "headline": "Incidentrespons: vertraging bij de verwerking van betalingswebhooks",
+  "description": "Draaiboek voor triage en herstel wanneer de verwerking van `payment_events` achterloopt op de SLA van 15 minuten.",
   "url": "https://okf.enlightened.services/showcase/playbooks/webhook-ingestion-lag.html",
   "inLanguage": "nl",
   "isPartOf": {
@@ -61,22 +61,22 @@
   </nav>
 </header>
 <main>
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Incident Response: Payment Webhook Ingestion Lag</span></p>
-  <h1>Incident Response: Payment Webhook Ingestion Lag</h1>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Incidentrespons: vertraging bij de verwerking van betalingswebhooks</span></p>
+  <h1>Incidentrespons: vertraging bij de verwerking van betalingswebhooks</h1>
   <article>
-<p><em>(Illustrative NovaPay operational runbook demonstrating a concept without an external <code>resource</code> URI.)</em></p>
-<p>This alert triggers when <code>MAX(received_at)</code> in <a href="../tables/payment-events.html">Payment Webhook Events</a> lags behind processor event emission by more than <strong>15 minutes</strong>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> During a lag window, recent renewals and cancellations will not yet appear in <a href="../tables/subscriptions.html">Customer Subscriptions</a>.</p>
-<h1 id="triage-steps">Triage Steps</h1>
+<p><em>(Illustratief NovaPay-operationeel draaiboek dat een concept zonder externe <code>resource</code>-URI laat zien.)</em></p>
+<p>Deze alert draait wanneer <code>MAX(received_at)</code> in <a href="../tables/payment-events.html">betalingswebhookgebeurtenissen</a> meer dan <strong>15 minuten</strong> achterloopt op het moment waarop de betaalprovider de gebeurtenis uitstuurde.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Tijdens een vertraging verschijnen recente verlengingen en opzeggingen nog niet in <a href="../tables/subscriptions.html">klantabonnementen</a>.</p>
+<h1 id="triage-stappen">Triage-stappen</h1>
 <ol type="1">
-<li><strong>Check Gateway Status:</strong> Confirm whether the upstream payment processor is experiencing webhook delivery delays.</li>
-<li><strong>Inspect Consumer Queue Depth:</strong> Verify worker pod saturation on the <code>billing-webhook-ingestor</code> deployment.</li>
-<li><strong>Replay Missed Window:</strong> Once workers recover, trigger an idempotent gateway event replay—safe because <code>payment_events</code> keys on <code>gateway_event_id</code>.</li>
-<li><strong>Pause Financial Close Exports:</strong> Notify Finance FP&amp;A if lag overlaps month-end <a href="../metrics/mrr.html">Monthly Recurring Revenue (MRR)</a> close.</li>
+<li><strong>Controleer de gatewaystatus:</strong> Kijk of de upstream-betaalprovider vertraging heeft bij de levering van webhooks.</li>
+<li><strong>Controleer de wachtrij van de consumer:</strong> Controleer of de worker-pods van de deployment <code>billing-webhook-ingestor</code> verzadigd zijn.</li>
+<li><strong>Herhaal het gemiste venster:</strong> Zodra de workers hersteld zijn, start je een idempotente herhaling van de gatewaygebeurtenissen. Dat is veilig omdat <code>payment_events</code> op <code>gateway_event_id</code> dedupliceert.</li>
+<li><strong>Pauzeer exporten voor de financiële afsluiting:</strong> Waarschuw Finance FP&amp;A als de vertraging overlapt met de maandafsluiting van <a href="../metrics/mrr.html">maandelijkse terugkerende omzet (MRR)</a>.</li>
 </ol>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Billing Webhook Ingestion SLA &amp; Architecture<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>SLA en architectuur voor de verwerking van betalingswebhooks<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

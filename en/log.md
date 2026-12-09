@@ -1,6 +1,7 @@
 # Directory Update Log
 
 ## 2026-12-09
+* **Glossary & copy**: Added a glossary with fixed terminology, carried out an English idiom pass across the modules, and kept `knowledge-base/` in the examples.
 * **Landing**: Removed the “Start the course” buttons from the introduction page; the page is itself part of the course, and the top navigation remains available.
 * **Explanations**: Redacted the per-slide Course Studio explanations: speech notation such as “index dot M D” is replaced by normal notation (`index.md`, `E004`, `0.3`), and typos, double spaces and Dutch-English phrasing were cleaned up.
 * **Performance & accessibility**: Mermaid diagrams are now rendered to cached SVG at build time; the browser no longer loads Mermaid. Axe-core checks all key pages in CI against WCAG 2.1 AA; the audit currently reports 0 violations.

@@ -1,5 +1,5 @@
-# NovaPay Metrics
+# NovaPay-metrieken
 
-* [Monthly Recurring Revenue (MRR)](mrr.md) - Normalized monthly recurring revenue across active paid subscriptions, excluding one-time setup fees and taxes.
-* [Monthly Recurring Revenue (Legacy Gross)](mrr-legacy.md) - Deprecated gross MRR definition that included one-time onboarding fees; superseded by normalized MRR.
-* [Net Revenue Retention (NRR)](net-revenue-retention.md) - Draft cohort expansion-minus-churn retention metric currently awaiting Finance FP&A sign-off.
+* [Maandelijkse terugkerende omzet (MRR)](mrr.md) - Genormaliseerde maandelijkse terugkerende omzet over actieve betaalde abonnementen, exclusief eenmalige opstartkosten en belastingen.
+* [Maandelijkse terugkerende omzet (legacy bruto)](mrr-legacy.md) - Verouderde bruto-MRR-definitie die eenmalige opstartkosten meetelde; vervangen door de genormaliseerde MRR.
+* [Netto-omzetbehoud (NRR)](net-revenue-retention.md) - Concept-retentiemetriek op basis van cohortuitbreiding minus verloop, in afwachting van goedkeuring door Finance FP&A.

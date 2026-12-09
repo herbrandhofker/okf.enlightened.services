@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Monthly Recurring Revenue (MRR) — OKF Cursus</title>
-<meta name="description" content="Normalized monthly recurring revenue across active paid subscriptions, excluding one-time setup fees and taxes." />
+<title>Maandelijkse terugkerende omzet (MRR) — OKF Cursus</title>
+<meta name="description" content="Genormaliseerde maandelijkse terugkerende omzet over actieve betaalde abonnementen, exclusief eenmalige opstartkosten en belastingen." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/showcase/metrics/mrr.html" />
@@ -13,16 +13,16 @@
 <link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/showcase/metrics/mrr.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/showcase/metrics/mrr.html" />
-<meta property="og:title" content="Monthly Recurring Revenue (MRR) — OKF Cursus" />
-<meta property="og:description" content="Normalized monthly recurring revenue across active paid subscriptions, excluding one-time setup fees and taxes." />
+<meta property="og:title" content="Maandelijkse terugkerende omzet (MRR) — OKF Cursus" />
+<meta property="og:description" content="Genormaliseerde maandelijkse terugkerende omzet over actieve betaalde abonnementen, exclusief eenmalige opstartkosten en belastingen." />
 <meta property="og:site_name" content="OKF Cursus" />
 <meta property="og:locale" content="nl_NL" />
 <meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Monthly Recurring Revenue (MRR) — OKF Cursus" />
-<meta name="twitter:description" content="Normalized monthly recurring revenue across active paid subscriptions, excluding one-time setup fees and taxes." />
+<meta name="twitter:title" content="Maandelijkse terugkerende omzet (MRR) — OKF Cursus" />
+<meta name="twitter:description" content="Genormaliseerde maandelijkse terugkerende omzet over actieve betaalde abonnementen, exclusief eenmalige opstartkosten en belastingen." />
 <meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Monthly Recurring Revenue (MRR)",
-  "headline": "Monthly Recurring Revenue (MRR)",
-  "description": "Normalized monthly recurring revenue across active paid subscriptions, excluding one-time setup fees and taxes.",
+  "name": "Maandelijkse terugkerende omzet (MRR)",
+  "headline": "Maandelijkse terugkerende omzet (MRR)",
+  "description": "Genormaliseerde maandelijkse terugkerende omzet over actieve betaalde abonnementen, exclusief eenmalige opstartkosten en belastingen.",
   "url": "https://okf.enlightened.services/showcase/metrics/mrr.html",
   "inLanguage": "nl",
   "isPartOf": {
@@ -61,25 +61,25 @@
   </nav>
 </header>
 <main>
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Monthly Recurring Revenue (MRR)</span></p>
-  <h1>Monthly Recurring Revenue (MRR)</h1>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Maandelijkse terugkerende omzet (MRR)</span></p>
+  <h1>Maandelijkse terugkerende omzet (MRR)</h1>
   <article>
-<p><em>(Illustrative NovaPay teaching concept demonstrating <code>human-reviewed</code> trust, source credibility signals, and linkage to an <code>Attested Computation</code>.)</em></p>
-<p><strong>Monthly Recurring Revenue (MRR)</strong> measures normalized contracted monthly recurring revenue in USD across all active, non-trial contracts in <a href="../tables/subscriptions.html">Customer Subscriptions</a>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> It replaces the retired <a href="mrr-legacy.html">Monthly Recurring Revenue (Legacy Gross)</a> definition and powers the headline figure on the executive scorecard.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<h2 id="inclusion--normalization-rules">Inclusion &amp; Normalization Rules</h2>
+<p><em>(Illustratief NovaPay-lesconcept dat het trustniveau <code>human-reviewed</code>, bronkwaliteit en de koppeling met een <code>Attested Computation</code> laat zien.)</em></p>
+<p><strong>Maandelijkse terugkerende omzet (MRR)</strong> meet de genormaliseerde contractuele maandelijkse terugkerende omzet in USD over alle actieve, niet-proefabonnementen in <a href="../tables/subscriptions.html">klantabonnementen</a>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> De metriek vervangt de afgeschafte <a href="mrr-legacy.html">maandelijkse terugkerende omzet (legacy bruto)</a> en levert het hoofdcijfer op de management-scorekaart.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<h2 id="insluitings--en-normalisatieregels">Insluitings- en normalisatieregels</h2>
 <ol type="1">
-<li><strong>Active Paid Only:</strong> Include only rows with <code>status = 'active'</code> and <code>is_trial = 0</code>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
-<li><strong>Annual Normalization:</strong> Divide <code>recurring_cents</code> on <code>billing_interval = 'annual'</code> contracts by <code>12.0</code>.</li>
-<li><strong>Strict Exclusions:</strong> One-time <code>setup_fee_cents</code>, usage overages, and sales taxes are excluded.</li>
+<li><strong>Alleen actief en betaald:</strong> Neem alleen rijen mee met <code>status = 'active'</code> en <code>is_trial = 0</code>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
+<li><strong>Jaarnormalisatie:</strong> Deel <code>recurring_cents</code> bij contracten met <code>billing_interval = 'annual'</code> door <code>12.0</code>.</li>
+<li><strong>Strikte uitsluitingen:</strong> Eenmalige <code>setup_fee_cents</code>, verbruikskosten boven de limiet en btw worden uitgesloten.</li>
 </ol>
-<h2 id="sanctioned-computation">Sanctioned Computation</h2>
-<p>Always compute MRR values via <a href="../computations/monthly-recurring-revenue.html">Normalized MRR for Billing Month</a>. Consumers must not write ad-hoc MRR queries.</p>
+<h2 id="goedgekeurde-berekening">Goedgekeurde berekening</h2>
+<p>Bereken MRR altijd via <a href="../computations/monthly-recurring-revenue.html">genormaliseerde MRR voor factuurmaand</a>. Lezers mogen geen ad-hoc-MRR-query's schrijven.</p>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>NovaPay MRR Recognition Policy v4<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Executive SaaS MRR Scorecard<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>NovaPay MRR Recognition Policy v4<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>NovaPay MRR-recognitiebeleid v4<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Executive SaaS MRR-scorekaart<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>NovaPay MRR-recognitiebeleid v4<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

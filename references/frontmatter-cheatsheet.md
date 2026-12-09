@@ -13,6 +13,17 @@ sources:
 
 # OKF v0.3 Frontmatter & Syntax Cheat Sheet
 
+> **Engelstalige technische referentie.** Deze gids volgt de Engelse OKF-specificatie. Hieronder staat de kern in het Nederlands; de tabellen en voorbeelden blijven Engels.
+
+## Nederlandse samenvatting
+
+- `type` is het enige verplichte veld; alle andere velden zijn optioneel.
+- Gebruik voor datums en tijdstippen RFC 3339, bijvoorbeeld `"2026-12-09T10:00:00Z"`.
+- `status` is `draft`, `stable` of `deprecated`; gebruik `superseded_by` alleen bij `deprecated`.
+- `tags` is altijd een YAML-lijst, nooit één kommagescheiden string.
+- Actoren zijn `human:<id>`, `team:<id>`, `process:<id>` of `<tool>/<version>`.
+- Eigen velden krijgen de prefix `x-`.
+
 ## 1. Complete Concept Frontmatter Template
 
 Every non-reserved `.md` file with a non-empty `type` is an OKF concept (§3.2).[^okf-spec-v03] **`type` is the only required key**; all other keys are optional unless `type` is `Attested Computation` (where `runtime` is required).

@@ -79,7 +79,7 @@
 <p>A <strong>statement</strong> is a sentence that asserts something, for example: <em>"Revenue was € 14,850."</em> Not every statement is automatically a fact; that's why you record where it comes from.</p>
 <hr />
 <h2 id="part-1-recording-sources">Part 1: Recording sources</h2>
-<p>Ask yourself: if an AI summarises a table tomorrow, where did it get that wisdom? Without sources, there's no way to tell.</p>
+<p>Ask yourself: if an AI summarises a table tomorrow, where did it get that information? Without sources, there's no way to tell.</p>
 <p>A <strong>source</strong> is the place where the information originally comes from: a policy document, a dashboard, a database or an email. It is not the OKF file itself—that only points to the source.</p>
 <p>That's why you put a list of <strong>sources</strong> at the top of the file:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sources</span><span class="kw">:</span></span>
@@ -93,7 +93,7 @@
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;team:revops&quot;</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">usage_count</span><span class="kw">:</span><span class="at"> </span><span class="dv">4200</span></span></code></pre></div>
 <p>Each source has a short <strong><code>id</code></strong> (a name you choose yourself), a <strong><code>resource</code></strong> (where the source lives) and a <strong><code>title</code></strong> (what the source is called). Sometimes you add <strong><code>author</code></strong>, how often the source has been used (<strong><code>usage_count</code></strong>) or when it was last modified (<strong><code>last_modified</code></strong>).</p>
-<p>Why those extra details? Because they let you see whether a source is still alive. A dashboard that is viewed thousands of times a month is probably more current than a spreadsheet nobody opens anymore.</p>
+<p>Why those extra details? Because they let you see whether a source is still current. A dashboard that is viewed thousands of times a month is probably more current than a spreadsheet nobody opens anymore.</p>
 <blockquote>
 <p><strong>Important:</strong> OKF never stores a number like "reliability: 87%". Such a number means nothing and goes out of date immediately. Instead, OKF stores <strong>facts</strong>: who created the source, how often it is used and when it changed.</p>
 </blockquote>

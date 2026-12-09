@@ -17,6 +17,16 @@ sources:
 
 # OKF vs. RAG, MCP & Semantic Layers Decision Guide
 
+> **Engelstalige technische referentie.** Deze gids volgt de Engelse OKF-specificatie. Hieronder staat de kern in het Nederlands; de uitwerking blijft Engels.
+
+## Nederlandse samenvatting
+
+- OKF is een **opslag- en uitwisselingsformaat**, geen database of zoekmachine.
+- Gebruik OKF als bron van waarheid en combineer het met vectorzoeken voor brede semantische vragen.
+- Gebruik MCP om een agent gericht toegang te geven tot een OKF-bundel.
+- Gebruik `Attested Computation` voor cijfers die aantoonbaar berekend moeten worden.
+- Houd Git als bron van waarheid; indexeer de Markdown-concepten, niet losse tekstfragmenten.
+
 OKF is an **artifact and interchange specification**, not a database or serving engine.[^okf-spec-v03] Use this decision guide to decide how OKF fits into your AI and data stack.
 
 ---

@@ -40,7 +40,7 @@ On the company computer there are four files that all look alike:
 Which list is the right one? And do people with a free trial month actually count?
 An experienced colleague like Sanne from accounting knows that off the top of her head (*"`customers_new` was a little test from 2024, and trial months never count!"*). But if that explanation isn't properly recorded, two things happen:
 1. **Is knowledge hidden away in separate programs, intranets or old emails?** Then everyone forgets to update it, your knowledge is locked inside that one program, and an AI helper can't get to it.
-2. **Do you put everything in a folder with loose text files and no rules?** That's already much more open, but as soon as both colleagues and AI helpers start adding to and rewriting texts, you can no longer tell from bare text: *who wrote this, has anyone checked it, or is this rule long outdated?*
+2. **Do you put everything in a folder with loose text files and no rules?** That's already much more open, but as soon as both colleagues and AI helpers start adding to and rewriting texts, you can no longer tell from plain text: *who wrote this, has anyone checked it, or is this rule long outdated?*
 
 **The goal of OKF** is to combine the best of both worlds: the simplicity and freedom of ordinary text files in folders, supplemented with a few smart, fixed agreements for reliability.[^okf-spec-v03]
 
@@ -85,7 +85,7 @@ How does OKF ensure that both people and AI systems know whether a text file is 
 
 Compare it to a **jar of strawberry jam in the supermarket**. Without a label you only see red jam in glass, but you don't know who made it, what ingredients are in it or when it expires.
 
-That's why every topic in OKF starts with a small **label** between two lines of three dashes (`---`). On that label are fixed English field names (just like on the care label in clothing, so every program worldwide recognises the same words), followed by your information:[^okf-spec-v03]
+That's why every topic in OKF starts with a small **label** between two lines of three dashes (`---`). The label carries fixed English field names (just like on the care label in clothing, so every program worldwide recognises the same words), followed by your information:[^okf-spec-v03]
 
 ```yaml
 ---
@@ -111,12 +111,12 @@ Let's go through **each part of this label** calmly:
 
 ### 2. Where does this information come from? (`sources`)
 * Under **`sources`** you list which real documents, handbooks or overviews this explanation is based on.
-* In the running text you can even use a footnote (such as `[^admin-handbook]`) to point out per sentence which source a statement comes from. That way no line comes out of thin air.
+* In the body text you can even use a footnote (such as `[^admin-handbook]`) to point out per sentence which source a statement comes from. That way no statement appears without a source.
 
 ### 3. Who wrote it, and who checked it? (`generated` versus `verified`)
 This is one of the smartest parts of OKF when you work together with AI:
 * **`generated` *(made by)*:** Honestly shows who wrote the current text and when (for example last night by an AI helper, or by a colleague).
-* **`verified` *(checked by)*:** Shows who then checked that the content is really correct (for example `human:sanne` on 2 December).
+* **`verified` *(checked by)*:** Shows who then checked that the content is correct (for example `human:sanne` on 2 December).
 * **The built-in safety brake:** Suppose Sanne reviews and approves the file on **2 December**. A week later, on **9 December**, an automatic AI helper fills in a new paragraph; the date under `generated` jumps to 9 December. Every reading program compares the two dates and immediately sees: *the text of 9 December is newer than Sanne's check on 2 December!* Sanne's approval tick therefore automatically stops counting until she reviews the new text again.
 
 ### 4. Does this text still apply, and is it still fresh? (`status`, `superseded_by` and `stale_after`)
@@ -125,7 +125,7 @@ This is one of the smartest parts of OKF when you work together with AI:
 
 ### 5. Fixed calculation recipes for important numbers (`Attested Computation`)
 For important figures—such as monthly revenue or profit—you **never** want an AI assistant to invent a calculation on the fly.
-In OKF you record such an approved calculation in a separate file with `type: Attested Computation`. The AI may not change the sum and may only fill in the requested month number; a small check script then verifies afterwards whether the exact approved recipe was really used.
+In OKF you record such an approved calculation in a separate file with `type: Attested Computation`. The AI may not change the sum and may only fill in the requested month number; a small check script then verifies afterwards whether the exact approved recipe was actually used.
 
 ---
 
@@ -162,7 +162,7 @@ Let's briefly check whether the main ideas of this first lesson are clear:
 1. **Why does OKF mention the `cat` command?**
    *Because `cat` can only show unformatted plain text. That proves that OKF files are never locked inside a special computer program and can be read directly by every person and every AI.*
 2. **What is meant by `git clone`?**
-   *Git is a shared project folder with version history, and `git clone` simply means: fetch one complete copy of that whole folder onto your own computer (though you can just as easily share an OKF folder as an ordinary `.zip` file).*
+   *Git is a shared project folder with version history, and `git clone` means: fetch one complete copy of that whole folder onto your own computer (though you can just as easily share an OKF folder as an ordinary `.zip` file).*
 3. **Why does Sanne's approval tick automatically lapse when an AI updates the text later?**
    *Because the modification date under `generated` then becomes newer than Sanne's check date under `verified`—so everyone immediately sees that Sanne has not yet reviewed the latest change.*
 

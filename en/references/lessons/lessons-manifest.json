@@ -336,7 +336,7 @@
           "badge": "INTRODUCTION · STEP 1/10",
           "click": "#l0-c-old",
           "hud": "<strong>Introduction: The Great Clean-Up</strong>! Before you stick on OKF labels, tidy up first—otherwise you only have neat labels on old mess.",
-          "explanation": "AI can help with a big clean-up! If you put neat OKF labels on a messy pile of old and duplicate files, you still have a mess, only now with a neat label on it. That is why we always start by leaving out old, outdated baggage."
+          "explanation": "AI can help with a big clean-up. If you put neat OKF labels on a messy pile of old and duplicate files, you still have a mess, only now with a neat label on it. That is why we always start by leaving out old, outdated baggage."
         },
         {
           "badge": "INTRODUCTION · STEP 2/10",
@@ -348,7 +348,7 @@
           "badge": "INTRODUCTION · STEP 3/10",
           "click": "#l0-c-name",
           "hud": "<strong>Problem 3:</strong> Avoid words like <code>new</code>, <code>final</code> or <code>v3</code> in file names—choose one timeless name such as <code>monthly-revenue.md</code>.",
-          "explanation": "And third: give files clean, timeless names with lowercase letters and hyphens. Never put words like 'new' or 'final' in a file name, because it will not stay new and it will not stay final."
+          "explanation": "Third: give files clean, timeless names with lowercase letters and hyphens. Never put words like 'new' or 'final' in a file name, because it will not stay new and it will not stay final."
         },
         {
           "badge": "INTRODUCTION · STEP 4/10",
@@ -369,7 +369,7 @@
           "badge": "INTRODUCTION · STEP 6/10",
           "click": "#l0-s4",
           "hud": "<strong>Step 4 (Structure):</strong> Build a calm filing cabinet with 3 to 5 top-level folders in ordinary plain text (<code>.md</code>), one topic per file.",
-          "explanation": "And in step four you build a calm filing cabinet: three to five recognisable top-level folders, one topic per file, written in ordinary plain text. That lays a solid foundation for OKF. But AI can help you with all these steps. Make a complete backup first, then carry out these actions."
+          "explanation": "In step four you build a calm filing cabinet: three to five recognisable top-level folders, one topic per file, written in ordinary plain text. That lays a solid foundation for OKF. But AI can help you with all these steps. Make a complete backup first, then carry out these actions."
         },
         {
           "badge": "INTRODUCTION · STEP 7/10",
@@ -387,7 +387,7 @@
             "#l0-okf-source"
           ],
           "hud": "<strong>Where OKF helps:</strong> not only as a label added afterwards—OKF keeps your table of contents, sources and internal links tidy, even when you connect emails, case files and people to each other.",
-          "explanation": "And this is where OKF comes in. OKF is not just a label that you stick on a clean folder afterwards. It also helps you maintain that clean-up: one table of contents, one change log, one topic per file and ordinary links between case files, people and your email archive. You do not have to copy a mailbox with tens of thousands of messages; you refer to it and record where the information comes from and whether it is still current."
+          "explanation": "This is where OKF comes in. OKF is not just a label that you stick on a clean folder afterwards. It also helps you maintain that clean-up: one table of contents, one change log, one topic per file and ordinary links between case files, people and your email archive. You do not have to copy a mailbox with tens of thousands of messages; you refer to it and record where the information comes from and whether it is still current."
         },
         {
           "badge": "INTRODUCTION · STEP 9/10",
@@ -396,7 +396,7 @@
             "#l0-source-ai"
           ],
           "hud": "<strong>Source data stays yours:</strong> OKF moves or deletes nothing. You just work in your own programs; on top of that, OKF explains what knowledge exists and makes it easily accessible to AI.",
-          "explanation": "And this is important: OKF does not touch your source data. Your emails, case files and spreadsheets stay exactly where they are. You add new files or delete them as you normally would, in your own programs. On top of that, OKF adds a knowledge layer: it describes what knowledge the sources contain, where you can find it and how reliable it is. That makes the knowledge easily accessible to AI, while the source data itself remains untouched."
+          "explanation": "This is important: OKF does not touch your source data. Your emails, case files and spreadsheets stay exactly where they are. You add new files or delete them as you normally would, in your own programs. On top of that, OKF adds a knowledge layer: it describes what knowledge the sources contain, where you can find it and how reliable it is. That makes the knowledge easily accessible to AI, while the source data itself remains untouched."
         },
         {
           "badge": "INTRODUCTION · STEP 10/10",
@@ -408,7 +408,7 @@
             "#l0-q4-a"
           ],
           "hud": "🎉 <strong>Introduction complete!</strong> Next, choose <strong>Lesson 1</strong> to see how the OKF label keeps this clean knowledge base reliable.",
-          "explanation": "And this short self-check sums up lesson zero: first inventory, then clean up old data, deduplicate to one truth and choose timeless names. Make a backup beforehand and let AI help afterwards. Then you are fully ready for lesson one!"
+          "explanation": "This short self-check sums up lesson zero: first inventory, then clean up old data, deduplicate to one truth and choose timeless names. Make a backup beforehand and let AI help afterwards. Then you are fully ready for lesson one."
         }
       ]
     },
@@ -613,19 +613,19 @@
           "badge": "LESSON 1 · STEP 1/9",
           "click": "#l1-tool",
           "hud": "<strong>Lesson 1</strong>! Imagine: someone asks how many customers you had last month, but you see four lists that look alike. Which one is correct?",
-          "explanation": "Lesson one! Imagine: someone asks how many paying customers you had last month, but the computer has four lists that all look alike. Often the explanation is tucked away somewhere in a separate program or old emails, so nobody can find it any more."
+          "explanation": "Imagine: someone asks how many paying customers you had last month, but the computer has four lists that all look alike. Often the explanation is tucked away somewhere in a separate program or old emails, so nobody can find it any more."
         },
         {
           "badge": "LESSON 1 · STEP 2/9",
           "click": "#l1-notes",
           "hud": "A normal folder with loose little text files is already much nicer—but who wrote that text, and is it still correct?",
-          "explanation": "A normal folder with simple little text files is already much nicer, because anyone can open it. But as soon as both colleagues and AI assistants start editing texts, you can no longer tell from a bare text: did a human check this, or did an AI make it up itself?"
+          "explanation": "A normal folder with simple text files is already much better, because anyone can open it. But as soon as both colleagues and AI assistants start editing texts, you can no longer tell from a bare text: did a human check this, or did an AI make it up itself?"
         },
         {
           "badge": "LESSON 1 · STEP 3/9",
           "click": "#l1-okf",
           "hud": "<strong>The OKF solution:</strong> no program or database, but an agreement: readable text files with a <strong>label</strong> at the top. An AI may fill in that label, but must never invent human approval.",
-          "explanation": "That is exactly what the Open Knowledge Format, OKF for short, was invented for. OKF is not a program or a database, but an agreement: you store knowledge as a folder of readable text files and put a clear label at the top of every knowledge file. You can write that label yourself, or have an AI assistant fill it in. But it is not a quality seal: it honestly states who made the text, where it comes from and who checked it. An AI must never present itself as a human checker."
+          "explanation": "That is exactly what the Open Knowledge Format, OKF for short, was created for. OKF is not a program or a database, but an agreement: you store knowledge as a folder of readable text files and put a clear label at the top of every knowledge file. You can write that label yourself, or have an AI assistant fill it in. But it is not a quality seal: it honestly states who made the text, where it comes from and who checked it. An AI must never present itself as a human checker."
         },
         {
           "badge": "LESSON 1 · STEP 4/9",
@@ -637,25 +637,25 @@
           "badge": "LESSON 1 · STEP 5/9",
           "click": "#l1-q2",
           "hud": "<strong>Who wrote it, and who checked it?</strong> If an AI changes the text after Sanne's check, her check mark is automatically invalidated!",
-          "explanation": "You can also see exactly who made the text, and who checked it, for example Sanne from administration. And very clever: if an AI assistant changes the text a week later, everyone can see from the date that Sanne still needs to check that new version."
+          "explanation": "You can also see exactly who made the text, and who checked it, for example Sanne from administration. very clever: if an AI assistant changes the text a week later, everyone can see from the date that Sanne still needs to check that new version."
         },
         {
           "badge": "LESSON 1 · STEP 6/9",
           "click": "#l1-q4",
           "hud": "Is there a new working agreement? Then the old file gets a <strong>signpost</strong> on its label pointing to the new file.",
-          "explanation": "And if you agree on a new way of working? Then you simply put a signpost on the label of the old file pointing to the new file. That way nobody accidentally uses outdated rules."
+          "explanation": "If you agree on a new way of working? Then you simply put a signpost on the label of the old file pointing to the new file. That way nobody accidentally uses outdated rules."
         },
         {
           "badge": "LESSON 1 · STEP 7/9",
           "click": "#nav-3",
           "hud": "<strong>Without a label:</strong> An AI quickly picks up an old text file and makes up a sum in which free trial customers are accidentally included.",
-          "explanation": "Just look at the difference that makes for a question about monthly revenue. Without a label, an AI quickly picks up an old file from last year, and accidentally counts free trial customers. The answer sounds very certain, but it is wrong."
+          "explanation": "The difference is clear for a question about monthly revenue. Without a label, an AI quickly picks up an old file from last year, and accidentally counts free trial customers. The answer sounds very certain, but it is wrong."
         },
         {
           "badge": "LESSON 1 · STEP 8/9",
           "click": "#l1-case-good",
           "hud": "<strong>With OKF:</strong> The AI follows the signpost to Sanne's explanation and uses one fixed, sanctioned calculation—no guesswork!",
-          "explanation": "With OKF, the AI first reads the label, neatly follows the signpost to Sanne's new explanation, and uses the fixed calculation agreed for that purpose. No more guesswork, but a number that is actually correct."
+          "explanation": "With OKF, the AI first reads the label, follows the signpost to Sanne's new explanation, and uses the fixed calculation agreed for that purpose. No more guesswork, but a number that is actually correct."
         },
         {
           "badge": "LESSON 1 · STEP 9/9",
@@ -665,7 +665,7 @@
             "#l1-q2-a"
           ],
           "hud": "🎉 <strong>Ready to use!</strong> At the front of the folder there is a table of contents (<code>index.md</code>) like in a travel guide—and your knowledge is never locked in!",
-          "explanation": "Finally, this short check sums everything up: you do not need expensive or complicated software to share a folder of knowledge like this, and thanks to the labels it always remains clear what is reliable. Feel free to record this lesson in your own words!"
+          "explanation": "This short check sums everything up: you do not need expensive or complicated software to share a folder of knowledge like this, and thanks to the labels it always remains clear what is reliable. Try to summarise this lesson in your own words."
         }
       ]
     },
@@ -1031,7 +1031,7 @@
             "#l2-dir-sub"
           ],
           "hud": "<strong>We start with the folder:</strong> one root folder (the bundle), subfolders by topic, and one concept per <code>.md</code> file.",
-          "explanation": "Lesson two. We start with the folder structure. A bundle is an ordinary folder with subfolders. The name knowledge-base is just an example; you can choose a name yourself. At the top are index.md for the table of contents and log.md for the change log. Below that you create a few recognizable folders, for example tables, metrics and playbooks. tables holds table definitions, metrics holds the KPIs, and playbooks holds the fixed procedures. Each subfolder can have its own index.md—not required, but recommended—and next to it the knowledge files themselves, such as customer-subscriptions dot M D. The structure is hierarchical: a subfolder may have its own subfolders again, with an index at every level. Every file with a label is one concept. Keep it manageable: two or three levels is usually enough."
+          "explanation": "We start with the folder structure. A bundle is an ordinary folder with subfolders. The name knowledge-base is just an example; you can choose a name yourself. At the top are index.md for the table of contents and log.md for the change log. Below that you create a few recognizable folders, for example tables, metrics and playbooks. tables holds table definitions, metrics holds the KPIs, and playbooks holds the fixed procedures. Each subfolder can have its own index.md—not required, but recommended—and next to it the knowledge files themselves, such as customer-subscriptions dot M D. The structure is hierarchical: a subfolder may have its own subfolders again, with an index at every level. Every file with a label is one concept. Keep it manageable: two or three levels is usually enough."
         },
         {
           "badge": "LESSON 2 · STEP 2/12",
@@ -1040,7 +1040,7 @@
             "#l2-b-yaml"
           ],
           "hud": "<strong>Now the four terms:</strong> Markdown (.md), bundle, concept and label (YAML).",
-          "explanation": "Now that you have seen the folder, here are the four terms—from small to large. A Markdown file is plain text with simple formatting, such as hashes for headings and dashes for lists. A concept is one knowledge file about one topic, with a label at the top. All concepts together in one folder make up the bundle. And that label is called frontmatter in technical terms, but we simply call it a label. It is written in YAML: a few lines with a key and a value between three dashes. YAML is not a separate file; the label lives inside the Markdown file itself. Why such a label? Because otherwise you would have to read the whole text to know what it is, where it came from, and whether it is still accurate. Look at the two examples on the slide: a table and a playbook."
+          "explanation": "Now that you have seen the folder, here are the four terms—from small to large. A Markdown file is plain text with simple formatting, such as hashes for headings and dashes for lists. A concept is one knowledge file about one topic, with a label at the top. All concepts together in one folder make up the bundle. that label is called frontmatter in technical terms, but we simply call it a label. It is written in YAML: a few lines with a key and a value between three dashes. YAML is not a separate file; the label lives inside the Markdown file itself. Why such a label? Because otherwise you would have to read the whole text to know what it is, where it came from, and whether it is still accurate. Look at the two examples on the slide: a table and a playbook."
         },
         {
           "badge": "LESSON 2 · STEP 3/12",
@@ -1076,7 +1076,7 @@
           "badge": "LESSON 2 · STEP 7/12",
           "click": "#l2-f-concept",
           "hud": "Every <code>.md</code> file with a non-empty <code>type</code> is a <strong>concept</strong>. <code>type</code> is the only required field!",
-          "explanation": "And this is the heart of it: every Markdown file with a non-empty type at the top is a concept. The type field is the only required field. Title, description and sources make it more useful, but they are not required."
+          "explanation": "This is the heart of it: every Markdown file with a non-empty type at the top is a concept. The type field is the only required field. Title, description and sources make it more useful, but they are not required."
         },
         {
           "badge": "LESSON 2 · STEP 8/12",
@@ -1088,7 +1088,7 @@
           "badge": "LESSON 2 · STEP 9/12",
           "click": "#l2-res-log",
           "hud": "<code>log.md</code> also never has a label (<code>E006</code>) and lists ISO dates (<code>## YYYY-MM-DD</code>) from newest to oldest.",
-          "explanation": "log.md also never has a label, and groups changes from newest to oldest under required year-month-day date headings."
+          "explanation": "Log.md also never has a label, and groups changes from newest to oldest under required year-month-day date headings."
         },
         {
           "badge": "LESSON 2 · STEP 10/12",
@@ -1100,7 +1100,7 @@
           "badge": "LESSON 2 · STEP 11/12",
           "click": "#l2-yaml-good",
           "hud": "This is how it should be: <code>tags: [billing, mrr, tier-1]</code> as a YAML list, and custom fields with the safe <code>x-</code> prefix!",
-          "explanation": "Always use a real YAML list in square brackets for tags, and give custom extension fields the prefix x-, such as x- novapay dash owner."
+          "explanation": "Always use a real YAML list in square brackets for tags, and give custom extension fields the prefix x-, such as x-novapay-owner."
         },
         {
           "badge": "LESSON 2 · STEP 12/12",
@@ -1113,7 +1113,7 @@
             "#l2-q5-a"
           ],
           "hud": "🎉 <strong>Lesson 2 Complete!</strong> You now have a handle on the folder structure, concepts, the label and the reserved files.",
-          "explanation": "And this self-check sums up lesson two: the folder structure, the difference between a concept and a bundle, the label and the reserved files. With that, you are ready for lesson three!"
+          "explanation": "This self-check sums up lesson two: the folder structure, the difference between a concept and a bundle, the label and the reserved files. With that, you are ready for lesson three."
         }
       ],
       "shortLabel": "Lesson 2"
@@ -1289,7 +1289,7 @@
           "badge": "LESSON 3 · STEP 1/7",
           "click": "#l3-edge-body",
           "hud": "<strong>Lesson 3</strong>! A knowledge network connects topics. An <strong>OKF link</strong> is simply a Markdown link to another file in the bundle.",
-          "explanation": "Lesson three: connecting your knowledge. A knowledge network is a collection of knowledge topics that are connected to each other. The folders say where something is; the links say how it fits together. An OKF link is nothing special: it is a regular Markdown link to another file in the bundle. The sentence around it tells you why the two topics belong together."
+          "explanation": "Connecting your knowledge. A knowledge network is a collection of knowledge topics that are connected to each other. The folders say where something is; the links say how it fits together. An OKF link is nothing special: it is a regular Markdown link to another file in the bundle. The sentence around it tells you why the two topics belong together."
         },
         {
           "badge": "LESSON 3 · STEP 2/7",
@@ -1313,7 +1313,7 @@
           "badge": "LESSON 3 · STEP 5/7",
           "click": "#l3-res-sec",
           "hud": "<strong>Safety boundary:</strong> a path or symlink outside the root folder is never read.",
-          "explanation": "And the safety rule: if a path or symlink points outside the root folder, for example to etc passwd, a reader must never read that file from the local disk."
+          "explanation": "The safety rule: if a path or symlink points outside the root folder, for example to etc/passwd, a reader must never read that file from the local disk."
         },
         {
           "badge": "LESSON 3 · STEP 6/7",
@@ -1326,14 +1326,14 @@
             "#l3-q5-a"
           ],
           "hud": "🎉 <strong>Lesson 3 Quiz passed!</strong> You know the knowledge network, OKF links and the path rules.",
-          "explanation": "And this self-check sums up lesson three: a knowledge network consists of topics connected by links. An OKF link is a regular Markdown link, a path with a slash starts at the root folder, and a link to a file that has not been written yet is not an error."
+          "explanation": "This self-check sums up lesson three: a knowledge network consists of topics connected by links. An OKF link is a regular Markdown link, a path with a slash starts at the root folder, and a link to a file that has not been written yet is not an error."
         },
         {
           "badge": "LESSON 3 · STEP 7/7",
           "openViz": true,
           "vizNode": "showcase/tables/subscriptions",
           "hud": "🎉 <strong>Lesson 3 Complete!</strong> Look in the bottom right at <code>Customer Subscriptions</code> for the automatically computed <em>backlinks</em>.",
-          "explanation": "In the live knowledge graph you can see in the bottom right, at the Customer Subscriptions table, how all incoming links automatically appear as backlinks. Lesson three is complete!"
+          "explanation": "In the live knowledge graph you can see in the bottom right, at the Customer Subscriptions table, how all incoming links automatically appear as backlinks. Lesson three is complete."
         }
       ],
       "shortLabel": "Lesson 3"
@@ -1492,7 +1492,7 @@
           "badge": "LESSON 4 · STEP 1/7",
           "click": "#l4-actors",
           "hud": "<strong>Lesson 4: reliability.</strong> We start with who is who: only <code>human:name</code> counts as human-reviewed; team, process and tool are machine-confirmed.",
-          "explanation": "Lesson four. This lesson is about reliability: where does the information come from, who wrote it and who reviewed it, how much trust can you place in it, and is it still current? We start with who is who. Only human:name is a real person and counts as human-reviewed. A team, an automated check or an AI tool counts as machine-confirmed, because it is not fixed which person signed off."
+          "explanation": "This lesson is about reliability: where does the information come from, who wrote it and who reviewed it, how much trust can you place in it, and is it still current? We start with who is who. Only human:name is a real person and counts as human-reviewed. A team, an automated check or an AI tool counts as machine-confirmed, because it is not fixed which person signed off."
         },
         {
           "badge": "LESSON 4 · STEP 2/7",
@@ -1531,7 +1531,7 @@
             "#l4-q3-b"
           ],
           "hud": "🎉 <strong>Lesson 4 Complete!</strong> You now know how sources, trust levels, <code>status</code>, <code>superseded_by</code> and <code>stale_after</code> work together.",
-          "explanation": "And that is how you keep knowledge current: you do not throw outdated knowledge away, but you mark it as deprecated and use superseded by to point to the successor. With stale after you indicate when something must be reviewed again. Stale does not mean wrong, but time for a new check."
+          "explanation": "That is how you keep knowledge current: you do not throw outdated knowledge away, but you mark it as deprecated and use superseded by to point to the successor. With stale after you indicate when something must be reviewed again. Stale does not mean wrong, but time for a new check."
         }
       ],
       "shortLabel": "Lesson 4"
@@ -1703,7 +1703,7 @@
           "badge": "LESSON 5 · STEP 1/7",
           "click": "#l5-c1",
           "hud": "<strong>Lesson 5 is about reliable numbers:</strong> the AI may not invent the computation, only fill in the input.",
-          "explanation": "Lesson five. This lesson is about important numbers. If you ask an AI for revenue, it can answer convincingly and still be wrong. That is why you record the computation once as a sanctioned concept. The AI may only fill in the input, such as the month. A program runs the computation and a checking program proves that exactly the sanctioned recipe was used."
+          "explanation": "This lesson is about important numbers. If you ask an AI for revenue, it can answer convincingly and still be wrong. That is why you record the computation once as a sanctioned concept. The AI may only fill in the input, such as the month. A program runs the computation and a checking program proves that exactly the sanctioned recipe was used."
         },
         {
           "badge": "LESSON 5 · STEP 2/7",
@@ -1743,7 +1743,7 @@
             "#l5-q2-b"
           ],
           "hud": "🎉 <strong>Lesson 5 Complete!</strong> The showcase shows exactly this SQLite executor and attester in action.",
-          "explanation": "Remember the difference: verified checks the stored definition, while attestation guards every individual execution. That completes lesson five!"
+          "explanation": "Remember the difference: verified checks the stored definition, while attestation guards every individual execution. Lesson five is complete."
         }
       ],
       "shortLabel": "Lesson 5"
@@ -1947,7 +1947,7 @@
           "badge": "LESSON 6 · STEP 1/7",
           "click": "#l6-dump",
           "hud": "<strong>Lesson 6 is about the role of the AI agent:</strong> reading frugally, answering honestly and adding knowledge carefully. We start with frugal reading.",
-          "explanation": "Lesson six. This lesson is about the role of the AI agent. An agent must do three things well: read sparingly, answer honestly and add knowledge carefully. We start with frugal reading. Loading all three hundred files in one prompt wastes hundreds of thousands of tokens and causes confusion."
+          "explanation": "This lesson is about the role of the AI agent. An agent must do three things well: read sparingly, answer honestly and add knowledge carefully. We start with frugal reading. Loading all three hundred files in one prompt wastes hundreds of thousands of tokens and causes confusion."
         },
         {
           "badge": "LESSON 6 · STEP 2/7",
@@ -1968,7 +1968,7 @@
             "#l6-steer-tools"
           ],
           "hud": "<strong>Steering = instruction + tools + check.</strong> A system prompt or Agent Skill, an MCP server with limited tools, and validate.py/attester afterwards.",
-          "explanation": "An agent does not follow your rules by itself. You steer it with three things. First a clear instruction: read the table of contents, scan the labels, open few concepts. The official OKF consume skill is one such instruction. Then limited tools: an MCP server with only search, read and compute. And finally a check: validate.py, scan.py and the attester make errors visible."
+          "explanation": "An agent does not follow your rules by itself. You steer it with three things. First a clear instruction: read the table of contents, scan the labels, open few concepts. The official OKF consume skill is one such instruction. Then limited tools: an MCP server with only search, read and compute. finally a check: validate.py, scan.py and the attester make errors visible."
         },
         {
           "badge": "LESSON 6 · STEP 5/7",
@@ -1995,7 +1995,7 @@
             "#l6-q4-b"
           ],
           "hud": "🎉 <strong>Lesson 6 Complete!</strong> You now know how an agent reads, is steered, resolves conflicts and adds knowledge.",
-          "explanation": "And this self-check summarizes lesson six: targeted reading, steering with instructions and tools, resolving conflicts and adding knowledge without inventing facts. That completes lesson six."
+          "explanation": "This self-check summarizes lesson six: targeted reading, steering with instructions and tools, resolving conflicts and adding knowledge without inventing facts. Lesson six is complete."
         }
       ],
       "shortLabel": "Lesson 6"
@@ -2171,7 +2171,7 @@
             "#l7-overview-control"
           ],
           "hud": "<strong>Lesson 7 is about maintenance:</strong> checking with <code>validate.py</code>, detecting with <code>scan.py</code>, viewing with the knowledge graph, and automating in CI.",
-          "explanation": "The final lesson. A knowledge base is never finished. You learn four things: checking with validate.py, detecting with scan.py, viewing with the knowledge graph, and automating in your CI. That way you prevent errors and stale knowledge from quietly lingering."
+          "explanation": "A knowledge base is never finished. You learn four things: checking with validate.py, detecting with scan.py, viewing with the knowledge graph, and automating in your CI. That way you prevent errors and stale knowledge from quietly lingering."
         },
         {
           "badge": "LESSON 7 · STEP 2/7",
@@ -2198,7 +2198,7 @@
           "badge": "LESSON 7 · STEP 5/7",
           "click": "#l7-cli-audit",
           "hud": "<strong>Every week:</strong> <code>scan.py --stale</code> and <code>--unverified</code> show which knowledge needs rechecking.",
-          "explanation": "And every week scan.py scans for stale and unconfirmed knowledge. That way you see, even without changes, which topics need rechecking."
+          "explanation": "Every week scan.py scans for stale and unconfirmed knowledge. That shows you, even without changes, which topics need rechecking."
         },
         {
           "badge": "LESSON 7 · STEP 6/7",
@@ -2210,14 +2210,14 @@
             "#l7-q4-a"
           ],
           "hud": "<strong>Final quiz passed!</strong> Now, as the finale, we open the full interactive knowledge graph of the course.",
-          "explanation": "All answers are correct! As a conclusion, let us open the full interactive knowledge graph of our course."
+          "explanation": "All answers are correct. As a conclusion, let us open the full interactive knowledge graph of our course."
         },
         {
           "badge": "LESSON 7 · STEP 7/7",
           "openViz": true,
           "vizNode": "showcase/computations/churn-rate-quarterly",
           "hud": "🎓 <strong>All 7 lessons completed!</strong> On the right you see <code>churn-rate-quarterly</code> with the orange <strong>stale</strong> badge.",
-          "explanation": "Look on the right at the orange stale badge on Quarterly Churn Rate: exactly as the validator predicted. Congratulations, you have completed all seven lessons!"
+          "explanation": "On the right you see the orange stale badge on Quarterly Churn Rate: exactly as the validator predicted. Congratulations, you have completed all seven lessons."
         }
       ],
       "shortLabel": "Lesson 7"

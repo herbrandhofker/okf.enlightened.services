@@ -1,7 +1,7 @@
 ---
 type: Attested Computation
-title: Normalized MRR for Billing Month
-description: Sanctioned SQLite computation for normalized Monthly Recurring Revenue in a given `YYYY-MM` billing month.
+title: Genormaliseerde MRR voor factuurmaand
+description: Goedgekeurde SQLite-berekening voor genormaliseerde maandelijkse terugkerende omzet in een gegeven factuurmaand (`YYYY-MM`).
 tags: [novapay, finance, mrr, revenue]
 status: stable
 runtime: sqlite
@@ -18,11 +18,11 @@ stale_after: "2027-06-30T00:00:00Z"
 sources:
   - id: rev-policy-v4
     resource: https://wiki.novapay.example/finance/mrr-policy-v4
-    title: NovaPay MRR Recognition Policy v4
+    title: NovaPay MRR-recognitiebeleid v4
     author: "team:finance-fpa"
   - id: subs-table
     resource: /showcase/tables/subscriptions.md
-    title: Customer Subscriptions Table
+    title: Tabel klantabonnementen
 ---
 
 # Computation
@@ -41,7 +41,7 @@ WHERE status = 'active'
   AND active_month = :billing_month
 ```
 
-Computes [Monthly Recurring Revenue (MRR)](../metrics/mrr.md) in USD from [Customer Subscriptions](../tables/subscriptions.md)[^subs-table] according to NovaPay MRR Recognition Policy v4.[^rev-policy-v4]
+Berekent de [maandelijkse terugkerende omzet (MRR)](../metrics/mrr.md) in USD uit [klantabonnementen](../tables/subscriptions.md)[^subs-table] volgens het NovaPay MRR-recognitiebeleid v4.[^rev-policy-v4]
 
-[^rev-policy-v4]: NovaPay MRR Recognition Policy v4
-[^subs-table]: Customer Subscriptions Table
+[^rev-policy-v4]: NovaPay MRR-recognitiebeleid v4
+[^subs-table]: Tabel klantabonnementen

@@ -87,7 +87,7 @@
 <p>Which list is the right one? And do people with a free trial month actually count? An experienced colleague like Sanne from accounting knows that off the top of her head (<em>"<code>customers_new</code> was a little test from 2024, and trial months never count!"</em>). But if that explanation isn't properly recorded, two things happen:</p>
 <ol type="1">
 <li><strong>Is knowledge hidden away in separate programs, intranets or old emails?</strong> Then everyone forgets to update it, your knowledge is locked inside that one program, and an AI helper can't get to it.</li>
-<li><strong>Do you put everything in a folder with loose text files and no rules?</strong> That's already much more open, but as soon as both colleagues and AI helpers start adding to and rewriting texts, you can no longer tell from bare text: <em>who wrote this, has anyone checked it, or is this rule long outdated?</em></li>
+<li><strong>Do you put everything in a folder with loose text files and no rules?</strong> That's already much more open, but as soon as both colleagues and AI helpers start adding to and rewriting texts, you can no longer tell from plain text: <em>who wrote this, has anyone checked it, or is this rule long outdated?</em></li>
 </ol>
 <p><strong>The goal of OKF</strong> is to combine the best of both worlds: the simplicity and freedom of ordinary text files in folders, supplemented with a few smart, fixed agreements for reliability.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <hr />
@@ -120,7 +120,7 @@
 <p>The label may be written by a human, a script or an AI helper. But it is <strong>not a seal of approval</strong>: it records who made the text, where the information comes from and who checked it. So an AI may fill in the label, but never pretend that a human approved the text.</p>
 <p>How does OKF ensure that both people and AI systems know whether a text file is trustworthy?</p>
 <p>Compare it to a <strong>jar of strawberry jam in the supermarket</strong>. Without a label you only see red jam in glass, but you don't know who made it, what ingredients are in it or when it expires.</p>
-<p>That's why every topic in OKF starts with a small <strong>label</strong> between two lines of three dashes (<code>---</code>). On that label are fixed English field names (just like on the care label in clothing, so every program worldwide recognises the same words), followed by your information:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>That's why every topic in OKF starts with a small <strong>label</strong> between two lines of three dashes (<code>---</code>). The label carries fixed English field names (just like on the care label in clothing, so every program worldwide recognises the same words), followed by your information:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">type</span><span class="kw">:</span><span class="at"> Concept</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Monthly Revenue</span></span>
@@ -143,13 +143,13 @@
 <h3 id="2-where-does-this-information-come-from-sources">2. Where does this information come from? (<code>sources</code>)</h3>
 <ul>
 <li>Under <strong><code>sources</code></strong> you list which real documents, handbooks or overviews this explanation is based on.</li>
-<li>In the running text you can even use a footnote (such as <code>[^admin-handbook]</code>) to point out per sentence which source a statement comes from. That way no line comes out of thin air.</li>
+<li>In the body text you can even use a footnote (such as <code>[^admin-handbook]</code>) to point out per sentence which source a statement comes from. That way no statement appears without a source.</li>
 </ul>
 <h3 id="3-who-wrote-it-and-who-checked-it-generated-versus-verified">3. Who wrote it, and who checked it? (<code>generated</code> versus <code>verified</code>)</h3>
 <p>This is one of the smartest parts of OKF when you work together with AI:</p>
 <ul>
 <li><strong><code>generated</code> <em>(made by)</em>:</strong> Honestly shows who wrote the current text and when (for example last night by an AI helper, or by a colleague).</li>
-<li><strong><code>verified</code> <em>(checked by)</em>:</strong> Shows who then checked that the content is really correct (for example <code>human:sanne</code> on 2 December).</li>
+<li><strong><code>verified</code> <em>(checked by)</em>:</strong> Shows who then checked that the content is correct (for example <code>human:sanne</code> on 2 December).</li>
 <li><strong>The built-in safety brake:</strong> Suppose Sanne reviews and approves the file on <strong>2 December</strong>. A week later, on <strong>9 December</strong>, an automatic AI helper fills in a new paragraph; the date under <code>generated</code> jumps to 9 December. Every reading program compares the two dates and immediately sees: <em>the text of 9 December is newer than Sanne's check on 2 December!</em> Sanne's approval tick therefore automatically stops counting until she reviews the new text again.</li>
 </ul>
 <h3 id="4-does-this-text-still-apply-and-is-it-still-fresh-status-superseded_by-and-stale_after">4. Does this text still apply, and is it still fresh? (<code>status</code>, <code>superseded_by</code> and <code>stale_after</code>)</h3>
@@ -158,7 +158,7 @@
 <li><strong><code>status</code> and <code>superseded_by</code> <em>(signpost for when something becomes outdated)</em>:</strong> Is an old calculation rule replaced by a new one? Then don't just throw the old file away (otherwise old links die), but set <code>status: deprecated</code> (<em>outdated</em>) on the label, together with <code>superseded_by: /new-explanation.md</code>. Every reader and every AI is then sent straight to the new agreement, as if by a traffic sign!</li>
 </ul>
 <h3 id="5-fixed-calculation-recipes-for-important-numbers-attested-computation">5. Fixed calculation recipes for important numbers (<code>Attested Computation</code>)</h3>
-<p>For important figures—such as monthly revenue or profit—you <strong>never</strong> want an AI assistant to invent a calculation on the fly. In OKF you record such an approved calculation in a separate file with <code>type: Attested Computation</code>. The AI may not change the sum and may only fill in the requested month number; a small check script then verifies afterwards whether the exact approved recipe was really used.</p>
+<p>For important figures—such as monthly revenue or profit—you <strong>never</strong> want an AI assistant to invent a calculation on the fly. In OKF you record such an approved calculation in a separate file with <code>type: Attested Computation</code>. The AI may not change the sum and may only fill in the requested month number; a small check script then verifies afterwards whether the exact approved recipe was actually used.</p>
 <hr />
 <h2 id="part-4-what-does-a-complete-okf-folder-look-like-in-practice">Part 4: What does a complete OKF folder look like in practice?</h2>
 <p>Suppose your knowledge base grows to fifty or a hundred files. How do you keep an overview? Just like in a good <strong>travel guide</strong>:<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
@@ -174,7 +174,7 @@
 <p>Let's briefly check whether the main ideas of this first lesson are clear:</p>
 <ol type="1">
 <li><strong>Why does OKF mention the <code>cat</code> command?</strong> <em>Because <code>cat</code> can only show unformatted plain text. That proves that OKF files are never locked inside a special computer program and can be read directly by every person and every AI.</em></li>
-<li><strong>What is meant by <code>git clone</code>?</strong> <em>Git is a shared project folder with version history, and <code>git clone</code> simply means: fetch one complete copy of that whole folder onto your own computer (though you can just as easily share an OKF folder as an ordinary <code>.zip</code> file).</em></li>
+<li><strong>What is meant by <code>git clone</code>?</strong> <em>Git is a shared project folder with version history, and <code>git clone</code> means: fetch one complete copy of that whole folder onto your own computer (though you can just as easily share an OKF folder as an ordinary <code>.zip</code> file).</em></li>
 <li><strong>Why does Sanne's approval tick automatically lapse when an AI updates the text later?</strong> <em>Because the modification date under <code>generated</code> then becomes newer than Sanne's check date under <code>verified</code>—so everyone immediately sees that Sanne has not yet reviewed the latest change.</em></li>
 </ol>
 <h3 id="what-are-we-going-to-do-in-the-next-lessons">What are we going to do in the next lessons?</h3>

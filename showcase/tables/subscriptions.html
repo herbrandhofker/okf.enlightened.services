@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Customer Subscriptions — OKF Cursus</title>
-<meta name="description" content="One row per SaaS customer subscription contract, tracking plan tier, billing interval, and recurring amount." />
+<title>Klantabonnementen — OKF Cursus</title>
+<meta name="description" content="Eén rij per abonnement van een SaaS-klant, met abonnementsniveau, factuurinterval en terugkerend bedrag." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/showcase/tables/subscriptions.html" />
@@ -13,16 +13,16 @@
 <link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/showcase/tables/subscriptions.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/showcase/tables/subscriptions.html" />
-<meta property="og:title" content="Customer Subscriptions — OKF Cursus" />
-<meta property="og:description" content="One row per SaaS customer subscription contract, tracking plan tier, billing interval, and recurring amount." />
+<meta property="og:title" content="Klantabonnementen — OKF Cursus" />
+<meta property="og:description" content="Eén rij per abonnement van een SaaS-klant, met abonnementsniveau, factuurinterval en terugkerend bedrag." />
 <meta property="og:site_name" content="OKF Cursus" />
 <meta property="og:locale" content="nl_NL" />
 <meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Customer Subscriptions — OKF Cursus" />
-<meta name="twitter:description" content="One row per SaaS customer subscription contract, tracking plan tier, billing interval, and recurring amount." />
+<meta name="twitter:title" content="Klantabonnementen — OKF Cursus" />
+<meta name="twitter:description" content="Eén rij per abonnement van een SaaS-klant, met abonnementsniveau, factuurinterval en terugkerend bedrag." />
 <meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Customer Subscriptions",
-  "headline": "Customer Subscriptions",
-  "description": "One row per SaaS customer subscription contract, tracking plan tier, billing interval, and recurring amount.",
+  "name": "Klantabonnementen",
+  "headline": "Klantabonnementen",
+  "description": "Eén rij per abonnement van een SaaS-klant, met abonnementsniveau, factuurinterval en terugkerend bedrag.",
   "url": "https://okf.enlightened.services/showcase/tables/subscriptions.html",
   "inLanguage": "nl",
   "isPartOf": {
@@ -61,85 +61,85 @@
   </nav>
 </header>
 <main>
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Customer Subscriptions</span></p>
-  <h1>Customer Subscriptions</h1>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Klantabonnementen</span></p>
+  <h1>Klantabonnementen</h1>
   <article>
-<p><em>(Illustrative NovaPay teaching concept with simulated human verification for course demonstrations.)</em></p>
-<p>The <code>subscriptions</code> table stores one row per customer subscription snapshot per <code>active_month</code>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> It is the authoritative source of truth for <a href="../metrics/mrr.html">Monthly Recurring Revenue (MRR)</a> and <a href="../computations/churn-rate-quarterly.html">Quarterly Logo Churn Rate</a>.</p>
-<p><strong>Caveats:</strong></p>
+<p><em>(Illustratief NovaPay-lesconcept met gesimuleerde menselijke verificatie voor cursusdemonstraties.)</em></p>
+<p>De tabel <code>subscriptions</code> bevat één rij per abonnementsmoment per <code>active_month</code>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Het is de gezaghebbende bron voor <a href="../metrics/mrr.html">maandelijkse terugkerende omzet (MRR)</a> en <a href="../computations/churn-rate-quarterly.html">kwartaalverloop van klanten</a>.</p>
+<p><strong>Let op:</strong></p>
 <ul>
-<li>Trial subscriptions (<code>is_trial = 1</code>) carry a non-zero <code>recurring_cents</code> preview price and <strong>must be excluded</strong> from recognized recurring revenue.</li>
-<li>Annual contracts store the full 12-month contract charge in <code>recurring_cents</code> (<code>billing_interval = 'annual'</code>) and must be divided by <code>12.0</code> when computing monthly recurring figures.</li>
+<li>Proefabonnementen (<code>is_trial = 1</code>) hebben een niet-nul <code>recurring_cents</code>-previewprijs en <strong>moeten worden uitgesloten</strong> van erkende terugkerende omzet.</li>
+<li>Jaarcontracten bevatten de volledige contractprijs voor twaalf maanden in <code>recurring_cents</code> (<code>billing_interval = 'annual'</code>) en moeten bij maandelijkse berekeningen door <code>12.0</code> worden gedeeld.</li>
 </ul>
 <h1 id="schema">Schema</h1>
 <table>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Column</th>
+<th style="text-align: left;">Kolom</th>
 <th style="text-align: left;">Type</th>
-<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Beschrijving</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>subscription_id</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Primary key per contract-month row (<code>sub_001</code>, <code>sub_002</code>, ...).</td>
+<td style="text-align: left;">Primaire sleutel per contract-maandrij (<code>sub_001</code>, <code>sub_002</code>, ...).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>customer_id</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Unique NovaPay customer account identifier.</td>
+<td style="text-align: left;">Unieke identificatie van het NovaPay-klantaccount.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>active_month</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Billing month in <code>YYYY-MM</code> format (e.g., <code>'2026-11'</code>).</td>
+<td style="text-align: left;">Factuurmaand in <code>YYYY-MM</code>-formaat (bijvoorbeeld <code>'2026-11'</code>).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>plan_tier</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Product tier (<code>'starter'</code>, <code>'growth'</code>, <code>'enterprise'</code>).</td>
+<td style="text-align: left;">Productniveau (<code>'starter'</code>, <code>'growth'</code>, <code>'enterprise'</code>).</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>billing_interval</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;">Either <code>'monthly'</code> or <code>'annual'</code>.</td>
+<td style="text-align: left;">Ofwel <code>'monthly'</code> ofwel <code>'annual'</code>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>recurring_cents</code></td>
 <td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">Contracted recurring fee in USD cents (excludes setup fees and sales tax).</td>
+<td style="text-align: left;">Contractueel terugkerend bedrag in Amerikaanse dollarcenten (exclusief opstartkosten en btw).</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>setup_fee_cents</code></td>
 <td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;">One-time onboarding charge in USD cents (excluded from normalized MRR).</td>
+<td style="text-align: left;">Eenmalige onboardingkosten in dollarcenten (uitgesloten van genormaliseerde MRR).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>is_trial</code></td>
 <td style="text-align: left;"><code>INTEGER</code></td>
-<td style="text-align: left;"><code>1</code> during free trial period, <code>0</code> once converted to paid.</td>
+<td style="text-align: left;"><code>1</code> tijdens de gratis proefperiode, <code>0</code> zodra het abonnement betaald is.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>status</code></td>
 <td style="text-align: left;"><code>TEXT</code></td>
-<td style="text-align: left;"><code>'active'</code>, <code>'canceled'</code>, or <code>'past_due'</code>.</td>
+<td style="text-align: left;"><code>'active'</code>, <code>'canceled'</code> of <code>'past_due'</code>.</td>
 </tr>
 </tbody>
 </table>
-<h1 id="examples">Examples</h1>
+<h1 id="voorbeelden">Voorbeelden</h1>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> plan_tier, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> active_paid_contracts</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> subscriptions</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> active_month <span class="op">=</span> <span class="st">&#39;2026-11&#39;</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> status <span class="op">=</span> <span class="st">&#39;active&#39;</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> is_trial <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> plan_tier;</span></code></pre></div>
-<p>Joined operationally with <a href="payment-events.html">Payment Webhook Events</a> on <code>subscription_id</code> during billing incident triage.</p>
+<p>Operationeel gekoppeld aan <a href="payment-events.html">betalingswebhookgebeurtenissen</a> via <code>subscription_id</code> tijdens de afhandeling van factureringsincidenten.</p>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Billing Service Subscriptions DDL<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>DDL voor abonnementen van de factureringsdienst<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

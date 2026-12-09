@@ -16,6 +16,9 @@ const pages = [
   "/changelog.html",
   "/certificate.html",
   "/en/certificate.html",
+  "/references/glossary.html",
+  "/en/references/glossary.html",
+  "/showcase/metrics/mrr.html",
   "/does-not-exist",
 ];
 

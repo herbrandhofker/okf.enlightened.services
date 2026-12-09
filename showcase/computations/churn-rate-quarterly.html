@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Quarterly Logo Churn Rate — OKF Cursus</title>
-<meta name="description" content="Sanctioned SQLite computation for quarterly customer logo churn rate, intentionally past its `stale_after` review date for teaching purposes." />
+<title>Kwartaalverloop van klanten — OKF Cursus</title>
+<meta name="description" content="Goedgekeurde SQLite-berekening voor het kwartaalverloop van betalende klanten; bewust voorbij de `stale_after`-datum gezet voor lesdoeleinden." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="canonical" href="https://okf.enlightened.services/showcase/computations/churn-rate-quarterly.html" />
@@ -13,16 +13,16 @@
 <link rel="alternate" hreflang="x-default" href="https://okf.enlightened.services/showcase/computations/churn-rate-quarterly.html" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://okf.enlightened.services/showcase/computations/churn-rate-quarterly.html" />
-<meta property="og:title" content="Quarterly Logo Churn Rate — OKF Cursus" />
-<meta property="og:description" content="Sanctioned SQLite computation for quarterly customer logo churn rate, intentionally past its `stale_after` review date for teaching purposes." />
+<meta property="og:title" content="Kwartaalverloop van klanten — OKF Cursus" />
+<meta property="og:description" content="Goedgekeurde SQLite-berekening voor het kwartaalverloop van betalende klanten; bewust voorbij de `stale_after`-datum gezet voor lesdoeleinden." />
 <meta property="og:site_name" content="OKF Cursus" />
 <meta property="og:locale" content="nl_NL" />
 <meta property="og:image" content="https://okf.enlightened.services/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Quarterly Logo Churn Rate — OKF Cursus" />
-<meta name="twitter:description" content="Sanctioned SQLite computation for quarterly customer logo churn rate, intentionally past its `stale_after` review date for teaching purposes." />
+<meta name="twitter:title" content="Kwartaalverloop van klanten — OKF Cursus" />
+<meta name="twitter:description" content="Goedgekeurde SQLite-berekening voor het kwartaalverloop van betalende klanten; bewust voorbij de `stale_after`-datum gezet voor lesdoeleinden." />
 <meta name="twitter:image" content="https://okf.enlightened.services/og-image.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "name": "Quarterly Logo Churn Rate",
-  "headline": "Quarterly Logo Churn Rate",
-  "description": "Sanctioned SQLite computation for quarterly customer logo churn rate, intentionally past its `stale_after` review date for teaching purposes.",
+  "name": "Kwartaalverloop van klanten",
+  "headline": "Kwartaalverloop van klanten",
+  "description": "Goedgekeurde SQLite-berekening voor het kwartaalverloop van betalende klanten; bewust voorbij de `stale_after`-datum gezet voor lesdoeleinden.",
   "url": "https://okf.enlightened.services/showcase/computations/churn-rate-quarterly.html",
   "inLanguage": "nl",
   "isPartOf": {
@@ -61,8 +61,8 @@
   </nav>
 </header>
 <main>
-  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Quarterly Logo Churn Rate</span></p>
-  <h1>Quarterly Logo Churn Rate</h1>
+  <p class="breadcrumb"><a href="/">Home</a> / <a href="/references/lessons/course-overview.html">Cursusoverzicht</a> / <span>Kwartaalverloop van klanten</span></p>
+  <h1>Kwartaalverloop van klanten</h1>
   <article>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">ROUND</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fl">100.0</span> <span class="op">*</span> <span class="fu">SUM</span>(<span class="cf">CASE</span> <span class="cf">WHEN</span> status <span class="op">=</span> <span class="st">&#39;canceled&#39;</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span>)</span>
@@ -72,11 +72,11 @@
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> subscriptions</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> is_trial <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> active_month <span class="op">=</span> <span class="ch">:target_month</span></span></code></pre></div>
-<p>Computes paid customer logo cancellation percentage on <a href="../tables/subscriptions.html">Customer Subscriptions</a> per the RevOps standard.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Note that <code>stale_after</code> (<code>2026-10-01T00:00:00Z</code>) has intentionally passed so students can observe <code>I201</code> in <code>validate.py</code> and <code>--stale</code> filtering in <code>scan.py</code>.</p>
+<p>Berekent het percentage betalende klanten dat in een kwartaal vertrekt, op basis van <a href="../tables/subscriptions.html">klantabonnementen</a> en de RevOps-standaard.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Let op: <code>stale_after</code> (<code>2026-10-01T00:00:00Z</code>) is bewust verstreken, zodat cursisten <code>I201</code> in <code>validate.py</code> en het filter <code>--stale</code> in <code>scan.py</code> kunnen zien.</p>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>RevOps Logo Churn Standard<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>RevOps-standaard voor klantverloop<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
