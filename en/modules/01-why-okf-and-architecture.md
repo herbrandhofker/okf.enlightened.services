@@ -58,6 +58,8 @@ An experienced colleague like Sanne from accounting knows that off the top of he
 
 ## Part 2: The problem behind OKF — from YAML hell to a knowledge graph
 
+> **Video:** watch [Google OKF v0.2: Explained](https://www.youtube.com/watch?v=5IEXF_I-6jw) by Coding Kitty (8 minutes).
+
 Many organisations run into the same problem. Knowledge about systems, metrics and working agreements is scattered across:
 
 - bespoke YAML schemas per tool;

@@ -58,6 +58,8 @@ Een ervaren collega zoals Sanne van de administratie weet dat uit haar hoofd (*"
 
 ## Deel 2: Het probleem achter OKF — van YAML-hell naar een kennisgraaf
 
+> **Video:** bekijk [Google OKF v0.2: Explained](https://www.youtube.com/watch?v=5IEXF_I-6jw) van Coding Kitty (8 minuten).
+
 Veel organisaties lopen tegen hetzelfde probleem aan. De kennis over systemen, metrieken en werkafspraken zit verspreid over:
 
 - eigen YAML-schema's per tool;
